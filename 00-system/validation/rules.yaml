@@ -26,6 +26,8 @@ rules:
   - {code: E031-sources-format,       level: ERROR,   stage: metadata,      rule: "sources is a list."}
   - {code: E032-unknown-key,          level: ERROR,   stage: metadata,      rule: "Every key is a schema field or a relationship type (invalid relationship types).", spec: "§21"}
   - {code: E033-schema-ref,           level: ERROR,   stage: metadata,      rule: "Practice templates reference an existing canonical schema or 'none'."}
+  - {code: E034-organization-content, level: ERROR,  stage: metadata,      rule: "Organization-tier (customer) content is never stored in this repository.", spec: "commercial principle 9"}
+  - {code: E035-non-public-tier,     level: ERROR,   stage: metadata,      rule: "With --public: only content tiers with visibility public (community) may be present.", spec: "commercial principle 9"}
   - {code: W020-missing-section,      level: WARNING, stage: metadata,      rule: "Required body section missing."}
   - {code: W030-review-overdue,       level: WARNING, stage: metadata,      rule: "review_date has passed (source/knowledge not reviewed recently).", spec: "§23"}
   # relationships
@@ -41,6 +43,7 @@ rules:
   - {code: W040-generic-relationships, level: WARNING, stage: relationships, rule: "related-to dominates typed relationships.", spec: "§6"}
   - {code: W041-orphan,               level: WARNING, stage: relationships, rule: "Object has no relationships (orphaned objects).", spec: "§21, §23"}
   - {code: W042-redundant-inverse,    level: WARNING, stage: relationships, rule: "Edge stored in both directions; store once (canonical direction)."}
+  - {code: W043-parallel-edges,      level: WARNING, stage: relationships, rule: "Two objects linked by several relationship types (e.g. constrained-by and applies-to): the same fact stated twice."}
   # terminology
   - {code: E050-term-concept,         level: ERROR,   stage: terminology,   rule: "Terminology entries link to existing concepts."}
   - {code: W050-forbidden-term,       level: WARNING, stage: terminology,   rule: "Forbidden term used (inconsistent terminology).", spec: "§21, §24"}

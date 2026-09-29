@@ -18,8 +18,6 @@ sources: []
 summary: Is exactly one authoritative source designated for each shared data element?
 scoring: ordinal-1-5
 maturity_level: 4
-derived-from:
-- '[[Each Data Element Has an Authoritative Source]]'
 assesses:
 - '[[Master Data]]'
 part-of:

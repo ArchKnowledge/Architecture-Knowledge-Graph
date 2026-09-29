@@ -9,7 +9,7 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: open
+publication_tier: professional
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -18,8 +18,6 @@ updated: 2026-09-29
 review_date: 2027-03-29
 sources: []
 summary: Every governed artifact carries the mandatory metadata defined by its schema before it may leave draft/proposed.
-validates:
-- '[[Metadata]]'
 realizes:
 - '[[Metadata Is Captured by Design]]'
 part-of:

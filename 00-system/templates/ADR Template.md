@@ -20,7 +20,7 @@ summary: One-sentence summary.
 layer:
 - conceptual
 decision_status: proposed
-publication_tier: open
+publication_tier: community
 aliases: []
 related-to: []
 ---

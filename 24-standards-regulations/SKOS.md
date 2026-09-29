@@ -7,7 +7,7 @@ status: proposed
 quality: draft
 confidence: high
 epistemic_status: external-standard
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -24,9 +24,6 @@ standard_version: SKOS Reference (W3C Recommendation)
 standard_date: 2009-08-18
 depends-on:
 - '[[RDF 1.1]]'
-applies-to:
-- '[[Taxonomy]]'
-- '[[Controlled Vocabulary]]'
 ---
 
 # SKOS

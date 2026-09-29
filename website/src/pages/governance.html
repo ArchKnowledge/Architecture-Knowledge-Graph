@@ -1,0 +1,79 @@
+---
+title: Governance
+description: The knowledge in the Architecture Knowledge Graph is itself governed — a lifecycle from draft to approved, automated validation, human decision rights and clearly bounded AI assistance.
+---
+<div class="wrap page-head">
+  <p class="eyebrow">Governance</p>
+  <h1>The knowledge itself is governed</h1>
+  <p class="lead">Every object moves through a lifecycle. Automated rules check it; people review and approve it. Generation is not approval.</p>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Lifecycle</h2>
+      <p>The main path, with the current number of objects in each state. States with a green edge count as approved.</p>
+    </div>
+    <ol class="lifecycle">{{ lifecycle_flow }}</ol>
+    <p class="muted" style="margin-top:1rem">Also: <code>rejected</code> (returned for rework) and <code>implemented</code> (for decisions only).</p>
+    <details class="transitions"><summary>All allowed transitions</summary><p>{{ transitions }}</p></details>
+    <div class="table-scroll">
+    <table style="margin-top:1rem">
+      <thead><tr><th>Invalid transition</th><th>Why</th></tr></thead>
+      <tbody>{{ invalid_transitions }}</tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Human governance and AI assistance</h2>
+      <p>AI is used to draft, classify, link and validate knowledge. It has no decision rights.</p>
+    </div>
+    <div class="split">
+      <div>
+        <h3>AI may</h3>
+        <ul><li>discover and extract knowledge</li><li>propose new objects (status at most <code>proposed</code>)</li><li>classify and link objects</li><li>run validation</li></ul>
+      </div>
+      <div>
+        <h3>Only people may</h3>
+        <ul><li>review, validate and approve knowledge</li><li>take architecture and governance decisions</li><li>mark knowledge as authoritative</li><li>decide on commercial IP and publication</li></ul>
+      </div>
+    </div>
+    <div class="table-scroll">
+    <table style="margin-top:1.5rem">
+      <thead><tr><th>Repository role</th><th>Accountable for</th><th>May</th><th>May not</th></tr></thead>
+      <tbody>{{ repo_roles }}</tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap cols-2">
+    <div>
+      <h2>Decision rights by layer</h2>
+      <p>Meaning is decided before representation, and representation before implementation. A lower level may not silently override a higher one.</p>
+      <ol class="hierarchy">
+        <li><strong>Semantic governance</strong><span>defines meaning</span></li>
+        <li><strong>Information model governance</strong><span>defines representation in an information model</span></li>
+        <li><strong>Data architecture governance</strong><span>defines architectural realization</span></li>
+        <li><strong>Technical / formal governance</strong><span>defines implementation</span></li>
+      </ol>
+    </div>
+    <div>
+      <h2>Automated validation</h2>
+      <p>Every change is checked by {{ n_rules }} rules before it can be merged. Results are <strong>valid</strong>, <strong>warning</strong> or <strong>blocking error</strong>. Examples of blocking errors:</p>
+      <ul class="checklist">
+        <li>an object without an ID, or with a duplicate ID</li>
+        <li>missing required metadata</li>
+        <li>a relationship to an object that does not exist</li>
+        <li>an approved object without an owner</li>
+        <li>a lifecycle transition that skips review</li>
+        <li>a changed ID — IDs are immutable</li>
+      </ul>
+    </div>
+  </div>
+</section>

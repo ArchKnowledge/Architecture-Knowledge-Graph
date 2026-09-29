@@ -7,7 +7,7 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: external-standard
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -22,7 +22,6 @@ issuing_organization: ISO
 standard_version: multi-part series (parts and editions to verify)
 standard_date: to verify
 applies-to:
-- '[[Data Quality]]'
 - '[[Master Data]]'
 ---
 

@@ -9,7 +9,7 @@ status: proposed
 quality: draft
 confidence: high
 epistemic_status: recommendation
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -18,11 +18,8 @@ updated: 2026-09-29
 review_date: 2027-03-29
 sources: []
 summary: Significant architecture decisions are recorded with their context, options and rationale, and are traceable from source knowledge to implementation.
-applies-to:
-- '[[Architecture Decision]]'
 validated-by:
 - '[[Traceability Control]]'
-- '[[Decision Approval Control]]'
 assessed-by:
 - '[[Architecture Decisions Are Recorded]]'
 ---

@@ -20,8 +20,6 @@ scoring: ordinal-1-5
 maturity_level: 4
 assesses:
 - '[[Metadata]]'
-derived-from:
-- '[[Metadata Is Captured by Design]]'
 part-of:
 - '[[Data Architecture Practice Assessment]]'
 ---

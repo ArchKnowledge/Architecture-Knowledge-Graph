@@ -10,8 +10,4 @@ epistemic_status:
   hypothesis:             "Plausible but not yet tested."
   experimental:           "Under trial; do not rely on it for decisions."
 confidence: [high, medium, low]
-publication_tier:
-  open:         "Basic concepts, selected patterns, introductory material."
-  professional: "Complete patterns, decision trees, templates, assessments, reference architectures."
-  premium:      "Complete frameworks, implementation guides, advanced assessments, training material."
-  enterprise:   "Licensed knowledge base, private extensions, API access."
+# publication tiers moved to publication-tiers.yaml

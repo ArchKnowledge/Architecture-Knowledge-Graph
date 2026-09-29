@@ -10,7 +10,7 @@ status: proposed
 quality: draft
 confidence: high
 epistemic_status: common-practice
-publication_tier: professional
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0

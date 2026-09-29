@@ -9,7 +9,7 @@ status: proposed
 quality: draft
 confidence: high
 epistemic_status: recommendation
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -19,10 +19,7 @@ review_date: 2027-03-29
 sources: []
 summary: Every governed data set, concept and architecture artifact has exactly one accountable owner with decision rights over it.
 applies-to:
-- '[[Data Ownership]]'
 - '[[Business Concept]]'
-validated-by:
-- '[[Ownership Control]]'
 assessed-by:
 - '[[Data Ownership Is Assigned]]'
 ---

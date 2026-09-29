@@ -20,8 +20,6 @@ scoring: binary
 maturity_level: 3
 assesses:
 - '[[Temporal Data Management]]'
-derived-from:
-- '[[Historical Requirements Are Explicit]]'
 part-of:
 - '[[Data Architecture Practice Assessment]]'
 ---

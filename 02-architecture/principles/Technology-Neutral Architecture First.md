@@ -12,7 +12,7 @@ status: proposed
 quality: draft
 confidence: high
 epistemic_status: recommendation
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -21,9 +21,6 @@ updated: 2026-09-29
 review_date: 2027-03-29
 sources: []
 summary: Architecture is expressed in technology-neutral concepts and patterns first; technology-specific choices reference and realize them.
-applies-to:
-- '[[Data Architecture]]'
-- '[[Data Platform]]'
 supports:
 - '[[Decisions Belong to Their Layer]]'
 ---

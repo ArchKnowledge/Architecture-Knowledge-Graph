@@ -9,7 +9,7 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -18,10 +18,6 @@ updated: 2026-09-29
 review_date: 2027-03-29
 sources: []
 summary: Metadata is produced as part of designing and delivering data assets, preferably automatically, rather than documented afterwards.
-applies-to:
-- '[[Metadata]]'
-validated-by:
-- '[[Mandatory Metadata Control]]'
 assessed-by:
 - '[[Metadata Is Captured and Maintained]]'
 ---

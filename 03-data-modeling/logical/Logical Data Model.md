@@ -10,7 +10,7 @@ quality: draft
 confidence: high
 epistemic_status: common-practice
 maturity: 3
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -25,8 +25,6 @@ specializes:
 - '[[Data Model]]'
 realizes:
 - '[[Information Model]]'
-precedes:
-- '[[Physical Data Model]]'
 ---
 
 # Logical Data Model

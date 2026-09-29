@@ -17,12 +17,12 @@ required_fields:
 - updated
 - review_date
 - sources
+- publication_tier
 optional_fields:
 - aliases
 - tags
 - layer
 - maturity
-- publication_tier
 - summary
 - definition
 - notes
@@ -43,5 +43,6 @@ field_rules:
   sources: List. Wikilinks to standard objects or verbatim citations. Never invented. Empty list [] when unknown.
   layer: List of layer ids from 00-system/taxonomy/layers.yaml.
   maturity: 'Content maturity 1-5: 1 stub, 2 documented, 3 structured and linked, 4 reviewed, 5 used by tooling/assessments.'
-  publication_tier: "open | professional | premium | enterprise (spec \xA728)."
+  publication_tier: Content tier from 00-system/taxonomy/publication-tiers.yaml (community | professional | architect | organization).
+    Licence is derived from the tier.
   relationships: Any key from 00-system/relationships/relationship-types.yaml, value = list of wikilinks.

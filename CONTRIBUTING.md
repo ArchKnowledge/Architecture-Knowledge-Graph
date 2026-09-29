@@ -17,7 +17,7 @@ Branch → Change → Automated validation → Review → Approval → Merge →
 2. Copy the matching authoring template from `00-system/templates/` into the right domain folder or subfolder. Remove the `template_schema` and `template_for` keys.
 3. Name the file exactly after the `title` and assign the next free ID for its type prefix (IDs are immutable).
 4. Fill in all required metadata and sections (see `00-system/schemas/`). Use `sources: []` if you have no verified source — **never invent sources**.
-5. Declare `layer`, `epistemic_status` and `confidence` honestly.
+5. Declare `layer`, `epistemic_status` and `confidence` honestly, and propose a `publication_tier` (foundational knowledge is `community`; see `commercial/commercial-principles.md`). The owner confirms tiers.
 6. Add relationships as front-matter keys from `00-system/relationships/relationship-types.yaml`. Use the most precise type, store each edge once (preferably in the canonical, first-listed direction), and avoid `related-to`.
 7. Run locally:
    ```bash

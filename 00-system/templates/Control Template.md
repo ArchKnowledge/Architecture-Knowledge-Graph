@@ -17,7 +17,7 @@ updated: YYYY-MM-DD
 review_date: YYYY-MM-DD
 sources: []
 summary: One-sentence summary.
-publication_tier: open
+publication_tier: community
 aliases: []
 related-to: []
 ---

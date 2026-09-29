@@ -20,7 +20,7 @@ summary: One-sentence summary.
 issuing_organization: ''
 standard_version: ''
 standard_date: ''
-publication_tier: open
+publication_tier: community
 aliases: []
 related-to: []
 ---

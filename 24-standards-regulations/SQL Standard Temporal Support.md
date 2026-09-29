@@ -7,7 +7,7 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: external-standard
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -22,8 +22,6 @@ aliases:
 issuing_organization: ISO/IEC JTC 1
 standard_version: ISO/IEC 9075:2011 and later editions
 standard_date: '2011'
-applies-to:
-- '[[Temporal Data Management]]'
 ---
 
 # SQL Standard Temporal Support

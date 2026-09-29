@@ -9,7 +9,7 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -18,9 +18,6 @@ updated: 2026-09-29
 review_date: 2027-03-29
 sources: []
 summary: Governance controls are built into the delivery workflow as automated and review steps, rather than applied as a separate documentation phase at the end.
-applies-to:
-- '[[Data Governance]]'
-- '[[Architecture Governance Model]]'
 realized-by:
 - '[[Mandatory Metadata Control]]'
 ---

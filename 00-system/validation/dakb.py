@@ -63,7 +63,8 @@ class Config:
         ep = load_yaml(tax / "epistemic-status.yaml")
         self.epistemic = set(ep["epistemic_status"])
         self.confidence = set(ep["confidence"])
-        self.tiers = set(ep["publication_tier"])
+        self.tier_spec = load_yaml(tax / "publication-tiers.yaml")["tiers"]
+        self.tiers = set(self.tier_spec)
         self.terminology = load_yaml(SYSTEM / "terminology" / "terminology.yaml")["terms"]
         rels = load_yaml(SYSTEM / "relationships" / "relationship-types.yaml")["relationships"]
         self.relationships = {r["name"]: r for r in rels}
@@ -196,8 +197,8 @@ def as_date(v):
 
 # --------------------------------------------------------------------------- validation
 class Validator:
-    def __init__(self, cfg: Config, graph: Graph, base: str | None, today: dt.date) -> None:
-        self.cfg, self.g, self.base, self.today = cfg, graph, base, today
+    def __init__(self, cfg: Config, graph: Graph, base: str | None, today: dt.date, public: bool = False) -> None:
+        self.cfg, self.g, self.base, self.today, self.public = cfg, graph, base, today, public
         self.findings: list[Finding] = []
 
     def err(self, code, doc, msg):
@@ -300,6 +301,11 @@ class Validator:
                 self.err("E028-invalid-value", d, f"{f} '{m[f]}' not in {sorted(allowed)}")
         if "publication_tier" in m and m["publication_tier"] not in cfg.tiers:
             self.err("E028-invalid-value", d, f"publication_tier '{m['publication_tier']}' invalid")
+        if self.public and m.get("publication_tier") in cfg.tier_spec \
+                and cfg.tier_spec[m["publication_tier"]]["visibility"] != "public":
+            self.err("E035-non-public-tier", d, f"tier '{m['publication_tier']}' may not be in a public repository (--public)")
+        if m.get("publication_tier") == "organization":
+            self.err("E034-organization-content", d, "organization-tier content must not be stored in this repository")
         for f, allowed in (cfg.schemas[t].get("enums") or {}).items():
             if f in m and m[f] not in allowed:
                 self.err("E028-invalid-value", d, f"{f} '{m[f]}' not in {allowed}")
@@ -389,6 +395,15 @@ class Validator:
             if (t.rel, inv, s.rel) in seen and (inv != r or s.rel < t.rel):
                 if inv == r or r < inv:
                     self.warn("W042-redundant-inverse", s, f"{r} -> [[{t.stem}]] is also stored as its inverse on the target; store each edge once")
+        between = defaultdict(list)
+        for s, r, t in self.g.edges:
+            between[frozenset((s.rel, t.rel))].append((s, r, t))
+        for es in between.values():
+            types = {r for _, r, _ in es}
+            inv_only = len(es) == 2 and es[0][1] == self.cfg.relationships[es[1][1]]["inverse"]
+            if len(es) > 1 and not inv_only:  # inverse duplicates are reported as W042
+                s0, _, t0 = es[0]
+                self.warn("W043-parallel-edges", s0, f"linked to [[{t0.stem}]] by {len(es)} relationships ({', '.join(sorted(types))}); keep the most specific one")
         degree = Counter()
         for s, _, t in self.g.edges:
             degree[s.rel] += 1
@@ -485,7 +500,7 @@ class Validator:
 def cmd_validate(args) -> int:
     cfg, g = Config(), load_docs()
     today = dt.date.fromisoformat(args.today) if args.today else dt.date.today()
-    findings = Validator(cfg, g, args.base, today).run()
+    findings = Validator(cfg, g, args.base, today, public=args.public).run()
     errors = [f for f in findings if f.level == "ERROR"]
     warnings = [f for f in findings if f.level == "WARNING"]
     for f in sorted(findings, key=lambda x: (x.level, x.path, x.code)):
@@ -665,6 +680,7 @@ def main(argv=None) -> int:
     v.add_argument("--base", help="git ref to compare lifecycle transitions against (e.g. origin/main)")
     v.add_argument("--strict", action="store_true", help="treat warnings as failures")
     v.add_argument("--today", help="override today's date (ISO) for review-date checks")
+    v.add_argument("--public", action="store_true", help="public-repository mode: only public content tiers allowed")
     e = sub.add_parser("export")
     e.add_argument("--out", default="build")
     sub.add_parser("index")

@@ -1,0 +1,634 @@
+#!/usr/bin/env python3
+"""Build the static website from the knowledge graph.
+
+    python website/build.py            # build into website/dist/
+    python website/build.py --serve    # build, then serve on http://localhost:8000
+
+The repository is the source of truth. This script reads it through the same
+module the validator uses (00-system/validation/dakb.py), refuses to build a
+graph with blocking errors, and generates:
+
+- hand-written pages (website/src/pages/*.html) with generated fragments
+  inserted at {{ placeholder }} markers;
+- one page per published knowledge object (knowledge/<id>.html);
+- one page per domain (explore/<slug>.html);
+- sitemap.xml, robots.txt, 404.html;
+- a link check over everything it wrote.
+
+Only objects whose content tier is in `publish_tiers` (site.config.yaml) are
+rendered; other objects appear at most as a title with their tier label.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import html
+import http.server
+import math
+import random
+import re
+import shutil
+import sys
+from collections import Counter, defaultdict
+from functools import partial
+from pathlib import Path
+from urllib.parse import quote
+
+import markdown
+import yaml
+
+SITE = Path(__file__).resolve().parent
+REPO = SITE.parent
+SRC = SITE / "src"
+DIST = SITE / "dist"
+sys.path.insert(0, str(REPO / "00-system" / "validation"))
+import dakb  # noqa: E402
+
+E = html.escape
+
+TYPE_LABEL = {
+    "concept": "Concept", "principle": "Principle", "pattern": "Pattern", "anti-pattern": "Anti-pattern",
+    "decision": "Decision", "decision-tree": "Decision tree", "standard": "Standard", "technology": "Technology",
+    "reference-architecture": "Reference architecture", "template": "Template", "assessment": "Assessment",
+    "assessment-criterion": "Assessment criterion", "role": "Role", "control": "Control",
+    "governance": "Governance model", "governance-decision": "Governance decision", "process": "Process",
+    "requirement": "Requirement", "example": "Example",
+}
+TYPE_GROUP = {  # colour group used by CSS (.t-<group>) and the graph legend
+    "concept": "concept", "principle": "principle", "pattern": "pattern", "anti-pattern": "anti",
+    "decision": "decision", "decision-tree": "decision", "standard": "standard", "technology": "tech",
+    "reference-architecture": "refarch", "template": "tool", "assessment": "tool",
+    "assessment-criterion": "tool", "role": "gov", "control": "gov", "governance": "gov",
+    "governance-decision": "gov", "process": "gov", "requirement": "concept", "example": "concept",
+}
+LEGEND = [("concept", "Concept"), ("principle", "Principle"), ("pattern", "Pattern"), ("anti", "Anti-pattern"),
+          ("decision", "Decision / tree"), ("gov", "Governance"), ("standard", "Standard"),
+          ("tech", "Technology"), ("refarch", "Reference architecture"), ("tool", "Assessment / template")]
+TIER_LABEL = {"community": "Community", "professional": "Professional", "architect": "Architect",
+              "organization": "Organization"}
+NAV = [("why.html", "Why"), ("knowledge-graph.html", "Knowledge Graph"), ("explore.html", "Explore"),
+       ("products.html", "Products"), ("governance.html", "Governance"), ("roadmap.html", "Roadmap")]
+
+
+def plural(label: str, n: int) -> str:
+    if n == 1:
+        return label
+    if label.endswith("criterion"):
+        return label[:-9] + "criteria"
+    if label.endswith("y") and not label.endswith(("ay", "ey", "oy")):
+        return label[:-1] + "ies"
+    return label + "s"
+
+
+def slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+# --------------------------------------------------------------------------- model
+class Site:
+    def __init__(self) -> None:
+        self.cfg = yaml.safe_load((SITE / "site.config.yaml").read_text(encoding="utf-8"))
+        self.commercial = yaml.safe_load((REPO / "commercial" / "commercial-model.yaml").read_text(encoding="utf-8"))
+        self.kcfg = dakb.Config()
+        self.graph = dakb.load_docs()
+        findings = dakb.Validator(self.kcfg, self.graph, None, dt.date.today()).run()
+        errors = [f for f in findings if f.level == "ERROR"]
+        if errors:
+            for f in errors:
+                print(f"ERROR {f.code} {f.path}: {f.message}", file=sys.stderr)
+            raise SystemExit("knowledge graph has blocking errors; site not built")
+        self.objects = [d for d in self.graph.docs if d.is_object]
+        self.by_title = {d.meta["title"]: d for d in self.objects}
+        self.published = {d.meta["title"] for d in self.objects
+                          if d.meta.get("publication_tier") in self.cfg["publish_tiers"]
+                          and d.meta.get("status") in self.cfg["publish_statuses"]}
+        # normalised, de-duplicated edges in canonical direction
+        seen = set()
+        self.edges = []
+        for s, r, t in self.graph.edges:
+            if r not in self.kcfg.canonical:
+                s, r, t = t, self.kcfg.relationships[r]["inverse"], s
+            key = (s.meta["id"], r, t.meta["id"])
+            if key not in seen:
+                seen.add(key)
+                self.edges.append((s, r, t))
+        self.domains = self.kcfg.domains
+        self.folder_of = {d["name"]: d["folder"] for d in self.domains}
+
+    # -- helpers
+    def is_pub(self, d) -> bool:
+        return d.meta["title"] in self.published
+
+    def obj_href(self, d, prefix: str) -> str:
+        return f"{prefix}knowledge/{d.meta['id'].lower()}.html"
+
+    def domain_members(self, name: str):
+        folder = self.folder_of.get(name, "\0")
+        return [d for d in self.objects if d.meta.get("domain") == name or d.rel.startswith(folder + "/")]
+
+    def repo_link(self, path: str = "", label: str | None = None) -> str:
+        """Link into the repository. Deep links only when the repository is public."""
+        base = self.cfg["repository_url"]
+        if self.cfg.get("repository_public"):
+            url = f"{base}/blob/HEAD/{quote(path)}" if path else base
+            return f'<a href="{E(url)}">{E(label or path or "GitHub")}</a>'
+        if path:
+            return f"<code>{E(path)}</code>"
+        return f'<a href="{E(base)}">{E(label or "GitHub")}</a> <span class="muted">(private during phase 1)</span>'
+
+    def ref(self, title: str, prefix: str, label: str | None = None) -> str:
+        """Render a reference to an object: a link if published, otherwise a labelled title."""
+        d = self.by_title.get(title)
+        text = E(label or title)
+        if d is None:
+            return text
+        if self.is_pub(d):
+            return f'<a class="ref t-{TYPE_GROUP[d.otype]}" href="{self.obj_href(d, prefix)}">{text}</a>'
+        tier = TIER_LABEL.get(d.meta.get("publication_tier"), d.meta.get("publication_tier"))
+        return f'<span class="ref-locked" title="{E(tier)} tier — not published on this site">{text} <span class="tier-tag">{E(tier)}</span></span>'
+
+
+# --------------------------------------------------------------------------- layout
+def layout(site: Site, *, title: str, description: str, body: str, path: str, prefix: str,
+           active: str = "", extra_head: str = "") -> str:
+    base = site.cfg["site_url"].rstrip("/")
+    canonical = f"{base}/{path}" if path != "index.html" else f"{base}/"
+    full_title = title if title == site.cfg["site_name"] else f"{title} · {site.cfg['site_name']}"
+    current = ' aria-current="page"'
+    nav = "\n".join(
+        f'<li><a href="{prefix}{href}"{current if href == active else ""}>{E(label)}</a></li>'
+        for href, label in NAV)
+    gh_note = "" if site.cfg.get("repository_public") else ' <span class="nav-note">private</span>'
+    tpl = (SRC / "layout.html").read_text(encoding="utf-8")
+    values = {
+        "title": E(full_title), "description": E(description), "canonical": E(canonical),
+        "og_title": E(title), "prefix": prefix, "nav": nav, "body": body, "extra_head": extra_head,
+        "repo_url": E(site.cfg["repository_url"]), "gh_note": gh_note, "year": str(dt.date.today().year),
+        "footer_repo": site.repo_link(label="Source repository"),
+        "n_objects": str(len(site.objects)), "n_edges": str(len(site.edges)),
+        "build_date": dt.date.today().isoformat(),
+    }
+    return re.sub(r"\{\{\s*(\w+)\s*\}\}", lambda m: values[m.group(1)], tpl)
+
+
+# --------------------------------------------------------------------------- graph drawing
+def force_layout(nodes, edges, width, height, seed=7, iterations=400):
+    """Deterministic Fruchterman-Reingold layout. Small graphs only (build time)."""
+    rnd = random.Random(seed)
+    pos = {n: [rnd.uniform(0.2, 0.8) * width, rnd.uniform(0.2, 0.8) * height] for n in nodes}
+    k = math.sqrt(width * height / max(len(nodes), 1)) * 0.78
+    temp = width / 8
+    for _ in range(iterations):
+        disp = {n: [0.0, 0.0] for n in nodes}
+        for i, a in enumerate(nodes):
+            for b in nodes[i + 1:]:
+                dx, dy = pos[a][0] - pos[b][0], pos[a][1] - pos[b][1]
+                dist = math.hypot(dx, dy) or 0.01
+                f = k * k / dist
+                disp[a][0] += dx / dist * f; disp[a][1] += dy / dist * f
+                disp[b][0] -= dx / dist * f; disp[b][1] -= dy / dist * f
+        for a, b in edges:
+            dx, dy = pos[a][0] - pos[b][0], pos[a][1] - pos[b][1]
+            dist = math.hypot(dx, dy) or 0.01
+            f = dist * dist / k
+            disp[a][0] -= dx / dist * f; disp[a][1] -= dy / dist * f
+            disp[b][0] += dx / dist * f; disp[b][1] += dy / dist * f
+        for n in nodes:  # gravity keeps components together
+            disp[n][0] += (width / 2 - pos[n][0]) * 0.02 * k / 10
+            disp[n][1] += (height / 2 - pos[n][1]) * 0.02 * k / 10
+            dx, dy = disp[n]
+            dist = math.hypot(dx, dy) or 0.01
+            pos[n][0] += dx / dist * min(dist, temp)
+            pos[n][1] += dy / dist * min(dist, temp)
+        temp *= 0.985
+    # fit into the box with a margin
+    xs, ys = [p[0] for p in pos.values()], [p[1] for p in pos.values()]
+    mx, my = 60, 34
+    sx = (width - 2 * mx) / ((max(xs) - min(xs)) or 1)
+    sy = (height - 2 * my) / ((max(ys) - min(ys)) or 1)
+    return {n: (mx + (p[0] - min(xs)) * sx, my + (p[1] - min(ys)) * sy) for n, p in pos.items()}
+
+
+def home_graph(site: Site, prefix: str) -> str:
+    pub = [d for d in site.objects if site.is_pub(d)]
+    deg = Counter()
+    for s, _, t in site.edges:
+        if site.is_pub(s) and site.is_pub(t):
+            deg[s.meta["id"]] += 1
+            deg[t.meta["id"]] += 1
+    top = sorted(pub, key=lambda d: (-deg[d.meta["id"]], d.meta["id"]))[: site.cfg["home_graph_max_nodes"]]
+    ids = [d.meta["id"] for d in top]
+    idset = set(ids)
+    byid = {d.meta["id"]: d for d in top}
+    edges = sorted({(s.meta["id"], t.meta["id"]) for s, _, t in site.edges
+                    if s.meta["id"] in idset and t.meta["id"] in idset})
+    W, H = 600, 470
+    pos = force_layout(ids, edges, W, H)
+    placed, labelled = [], {}
+    for i in sorted(ids, key=lambda i: (-deg[i], i)):  # most connected first
+        x, y = pos[i]
+        r = 4 + min(deg[i], 14) * 0.55
+        w = len(byid[i].meta["title"]) * 7.4
+        anchor = "end" if x > W * 0.62 else "start"
+        x0 = x - r - 5 - w if anchor == "end" else x + r + 5
+        box = (x0, y - 9, x0 + w, y + 6)
+        if x0 < 2 or box[2] > W - 2:
+            continue
+        if any(not (box[2] < b[0] or box[0] > b[2] or box[3] < b[1] or box[1] > b[3]) for b in placed):
+            continue
+        placed.append(box)
+        labelled[i] = anchor
+        if len(labelled) >= 12:
+            break
+    out = [f'<svg class="kg" viewBox="0 0 {W} {H}" role="group" aria-labelledby="kg-title kg-desc">',
+           '<title id="kg-title">Knowledge graph overview</title>',
+           f'<desc id="kg-desc">The {len(ids)} most connected open knowledge objects and the {len(edges)} typed '
+           'relationships between them, generated from the repository. Each node links to its page.</desc>',
+           '<g class="kg-edges">']
+    for a, b in edges:
+        (x1, y1), (x2, y2) = pos[a], pos[b]
+        out.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}"/>')
+    out.append("</g><g class=\"kg-nodes\">")
+    for i in ids:
+        d, (x, y) = byid[i], pos[i]
+        r = 4 + min(deg[i], 14) * 0.55
+        g = TYPE_GROUP[d.otype]
+        label = ""
+        if i in labelled:
+            anchor = labelled[i]
+            dx = -(r + 5) if anchor == "end" else r + 5
+            label = f'<text x="{x + dx:.1f}" y="{y + 4:.1f}" text-anchor="{anchor}">{E(d.meta["title"])}</text>'
+        out.append(f'<a href="{site.obj_href(d, prefix)}" class="t-{g}"><title>{E(d.meta["title"])} '
+                   f'({E(TYPE_LABEL[d.otype])})</title><circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}"/>{label}</a>')
+    out.append("</g></svg>")
+    return "\n".join(out)
+
+
+def ego_graph(site: Site, title: str, prefix: str) -> str:
+    center = site.by_title[title]
+    cid = center.meta["id"]
+    rels = []
+    for s, r, t in site.edges:
+        if s is center:
+            rels.append((r, t))
+        elif t is center:
+            rels.append((site.kcfg.relationships[r]["inverse"], s))
+    rels.sort(key=lambda x: (x[0], x[1].meta["title"]))
+    W, H = 1000, 540
+    cx, cy = W / 2, H / 2
+    n = len(rels)
+    rx, ry = 250, 200
+    out = [f'<svg class="kg ego" viewBox="0 0 {W} {H}" role="group" aria-labelledby="ego-title ego-desc">',
+           f'<title id="ego-title">Relationships of {E(title)}</title>',
+           f'<desc id="ego-desc">{E(title)} and its {n} typed relationships, generated from the repository.</desc>']
+    nodes = []
+    for i, (r, d) in enumerate(rels):
+        a = -math.pi / 2 + 2 * math.pi * i / n
+        x, y = cx + rx * math.cos(a), cy + ry * math.sin(a)
+        mx, my = cx + (x - cx) * 0.52, cy + (y - cy) * 0.52
+        out.append(f'<line class="ego-edge" x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}"/>')
+        out.append(f'<text class="edge-label" x="{mx:.1f}" y="{my:.1f}" text-anchor="middle">{E(r)}</text>')
+        anchor = "middle" if abs(x - cx) < 40 else ("start" if x > cx else "end")
+        dx = 0 if anchor == "middle" else (12 if anchor == "start" else -12)
+        dy = -14 if (anchor == "middle" and y < cy) else (22 if anchor == "middle" else 4)
+        inner = (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8"/><text x="{x + dx:.1f}" y="{y + dy:.1f}" '
+                 f'text-anchor="{anchor}">{E(d.meta["title"])}</text>')
+        g = TYPE_GROUP[d.otype]
+        if site.is_pub(d):
+            nodes.append(f'<a href="{site.obj_href(d, prefix)}" class="t-{g}"><title>{E(d.meta["title"])} '
+                         f'({E(TYPE_LABEL[d.otype])})</title>{inner}</a>')
+        else:
+            nodes.append(f'<g class="t-{g} locked">{inner}</g>')
+    out += nodes
+    out.append(f'<a href="{site.obj_href(center, prefix)}" class="t-concept center"><circle cx="{cx}" cy="{cy}" r="15"/>'
+               f'<text x="{cx}" y="{cy + 34}" text-anchor="middle">{E(title)}</text></a>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def legend_html() -> str:
+    items = "".join(f'<li><span class="dot t-{g}"></span>{E(l)}</li>' for g, l in LEGEND)
+    return f'<ul class="legend" aria-label="Legend: node colour by object type">{items}</ul>'
+
+
+# --------------------------------------------------------------------------- fragments
+def fragments(site: Site, prefix: str) -> dict:
+    cfg, objs = site.cfg, site.objects
+    counts = Counter(d.otype for d in objs)
+    tiers = Counter(d.meta.get("publication_tier") for d in objs)
+    statuses = Counter(d.meta.get("status") for d in objs)
+    f = {}
+    f["n_objects"] = str(len(objs))
+    f["n_edges"] = str(len(site.edges))
+    f["n_published"] = str(len(site.published))
+    f["n_rel_types"] = str(len(site.kcfg.relationships))
+    f["n_domains"] = str(len(site.domains))
+    f["n_rules"] = str(len(yaml.safe_load((REPO / "00-system/validation/rules.yaml").read_text())["rules"]))
+    f["n_approved"] = str(sum(statuses[s] for s in ("approved", "published", "implemented")))
+    f["home_graph"] = home_graph(site, prefix)
+    f["legend"] = legend_html()
+    f["repo_link"] = site.repo_link(label="the source repository")
+    order = ["concept", "principle", "pattern", "anti-pattern", "decision", "decision-tree",
+             "reference-architecture", "standard", "technology", "governance", "role", "control",
+             "assessment", "assessment-criterion", "template"]
+    f["type_stats"] = "".join(
+        f'<li><span class="stat-n">{counts[t]}</span><span class="stat-l">{E(plural(TYPE_LABEL[t], counts[t]))}</span></li>'
+        for t in order if counts[t])
+    f["tier_stats"] = " · ".join(f"{tiers[t]} {TIER_LABEL[t]}" for t in ("community", "professional", "architect") if tiers[t])
+
+    # knowledge graph page
+    ex = cfg["example_object"]
+    f["example_title"] = E(ex)
+    f["example_ref"] = site.ref(ex, prefix)
+    f["ego_graph"] = ego_graph(site, ex, prefix)
+    lines = [E(ex)]
+    center = site.by_title[ex]
+    rels = sorted([(r, t) for s, r, t in site.edges if s is center] +
+                  [(site.kcfg.relationships[r]["inverse"], s) for s, r, t in site.edges if t is center],
+                  key=lambda x: (x[0], x[1].meta["title"]))
+    for i, (r, d) in enumerate(rels):
+        branch = "└──" if i == len(rels) - 1 else "├──"
+        lines.append(f"   {branch} {E(r)} → {site.ref(d.meta['title'], prefix)} <span class=\"muted\">({E(TYPE_LABEL[d.otype])})</span>")
+    f["example_tree"] = "\n".join(lines)
+    used = Counter(r for _, r, _ in site.edges)
+    cats = defaultdict(list)
+    for name, r in site.kcfg.relationships.items():
+        cats[r["category"]].append((name, r))
+    rows = []
+    for cat in ["semantic", "structural", "realization", "dependency", "governance", "flow", "causal",
+                "decision", "assessment", "scope", "provenance", "lifecycle", "generic"]:
+        if cat not in cats:
+            continue
+        names = ", ".join(f"<code>{E(n)}</code>" for n, r in cats[cat] if n in site.kcfg.canonical)
+        n_used = sum(used[n] for n, _ in cats[cat])
+        rows.append(f"<tr><th scope=\"row\">{E(cat.title())}</th><td>{names}</td><td class=\"num\">{n_used}</td></tr>")
+    f["relationship_table"] = "\n".join(rows)
+    f["type_table"] = "\n".join(
+        f'<tr><th scope="row"><span class="dot t-{TYPE_GROUP[t]}"></span>{E(TYPE_LABEL[t])}</th>'
+        f'<td>{E(site.kcfg.types[t]["description"])}</td><td class="num">{counts[t]}</td></tr>'
+        for t in order if t in site.kcfg.types)
+
+    # explore
+    cards = []
+    for fd in cfg["featured_domains"]:
+        members = site.domain_members(fd["domain"])
+        pub = sorted([d for d in members if site.is_pub(d)], key=lambda d: (d.otype != "concept", d.meta["title"]))
+        dom = next(d for d in site.domains if d["name"] == fd["domain"])
+        samples = "".join(f"<li>{site.ref(d.meta['title'], prefix)}</li>" for d in pub[:4])
+        cards.append(
+            f'<article class="card domain-card"><h3><a href="{prefix}explore/{slug(fd["domain"])}.html">{E(fd["label"])}</a></h3>'
+            f'<p>{E(dom["description"])}</p><ul class="samples">{samples}</ul>'
+            f'<p class="card-meta">{len(members)} objects · {len(pub)} published here</p></article>')
+    f["domain_cards"] = "\n".join(cards)
+    f["all_domains"] = "\n".join(
+        f'<tr><td class="num">{E(d["code"])}</td><td><a href="{prefix}explore/{slug(d["name"])}.html">{E(d["name"])}</a></td>'
+        f'<td class="num">{len(site.domain_members(d["name"]))}</td><td><code>{E(d["folder"])}/</code></td></tr>'
+        for d in site.domains)
+
+    # products
+    av = site.commercial["availability"]
+    pcards = []
+    for p in site.commercial["products"]:
+        later = p["availability"] != "available"
+        badge = f'<span class="badge badge-{p["availability"]}">{E(av[p["availability"]])}</span>'
+        note = (f'<p class="availability-note">{E(p.get("availability_note", ""))}</p>' if p.get("availability_note")
+                else '<p class="availability-note">Coming later. Not available for purchase.</p>' if later else "")
+        caps = "".join(f"<li>{E(c)}</li>" for c in p["capabilities"])
+        price = "Free" if p["price"] == "free" else "Pricing not yet defined"
+        pcards.append(
+            f'<article class="card product{" later" if later else ""}" id="{E(p["id"])}">'
+            f'<p class="purpose">{E(p["purpose"])}</p><h3>{E(p["name"])}</h3>{badge}'
+            f'<p class="audience">{E(p["audience"])}</p><ul class="caps">{caps}</ul>{note}'
+            f'<p class="price">{E(price)}</p></article>')
+    f["product_cards"] = "\n".join(pcards)
+    f["product_ladder"] = "".join(
+        f'<li class="{"now" if p["availability"] == "available" else "later"}"><span class="ladder-name">{E(p["name"])}</span>'
+        f'<span class="ladder-purpose">{E(p["purpose"])}</span></li>' for p in site.commercial["products"])
+
+    # roadmap
+    st_label = {"in-progress": "In progress", "planned": "Planned", "vision": "Long-term vision"}
+    f["phases"] = "\n".join(
+        f'<li class="phase phase-{E(ph["status"])}"><span class="phase-n">Phase {ph["n"]}</span>'
+        f'<h3>{E(ph["name"])}</h3><span class="badge badge-{E(ph["status"])}">{E(st_label[ph["status"]])}</span>'
+        f'<p>{E(ph["outcome"])}</p></li>' for ph in site.commercial["phases"])
+
+    # governance
+    lc = site.kcfg.lifecycle
+    main = ["draft", "proposed", "under-review", "validated", "approved", "published", "deprecated", "retired"]
+    f["lifecycle_flow"] = "".join(
+        f'<li class="{"state-approved" if lc["states"][s]["approved"] else ""}"><span class="state">{E(s)}</span>'
+        f'<span class="state-desc">{E(lc["states"][s]["description"])}</span>'
+        f'<span class="state-count">{statuses[s]} object{"s" if statuses[s] != 1 else ""}</span></li>' for s in main)
+    f["transitions"] = ", ".join(f"<code>{E(a)} → {E(b)}</code>" for a, b in lc["allowed_transitions"])
+    f["invalid_transitions"] = "\n".join(
+        f'<tr><td><code>{E(str(x["from"]))} → {E(str(x["to"]))}</code></td><td>{E(x["reason"])}</td></tr>'
+        for x in lc["invalid_transition_examples"])
+    roles = yaml.safe_load((REPO / "00-system/governance/repository-roles.yaml").read_text())["roles"]
+    ai_row = ' class="ai-row"'
+    f["repo_roles"] = "\n".join(
+        f'<tr{ai_row if k == "llm-assistant" else ""}><th scope="row">{E(k.replace("-", " ").title().replace("Llm", "AI (LLM)"))}</th>'
+        f'<td>{E(v["accountable_for"])}</td><td>{E(", ".join(v.get("may", [])))}</td>'
+        f'<td>{E(", ".join(v.get("may_not", [])) or "—")}</td></tr>' for k, v in roles.items())
+    return f
+
+
+def fill(text: str, frags: dict) -> str:
+    def rep(m):
+        key = m.group(1)
+        if key not in frags:
+            raise SystemExit(f"unknown placeholder {{{{ {key} }}}}")
+        return frags[key]
+    return re.sub(r"\{\{\s*(\w+)\s*\}\}", rep, text)
+
+
+# --------------------------------------------------------------------------- object pages
+FENCE_SPLIT = re.compile(r"(```.*?```)", re.S)
+
+
+def render_body(site: Site, body: str, prefix: str) -> str:
+    body = re.sub(r"\A#\s+.*\n", "", body.lstrip())  # title is rendered by the template
+    parts = FENCE_SPLIT.split(body)
+    for i, part in enumerate(parts):
+        if part.startswith("```"):
+            continue
+        parts[i] = re.sub(r"\[\[([^\]\|#]+)(?:#[^\]\|]*)?(?:\|([^\]]*))?\]\]",
+                          lambda m: site.ref(m.group(1).strip(), prefix, m.group(2)), part)
+    return markdown.markdown("".join(parts), extensions=["tables", "fenced_code", "sane_lists"])
+
+
+def object_page(site: Site, d) -> str:
+    prefix = "../"
+    m = d.meta
+    out_rel = sorted([(r, t) for s, r, t in site.edges if s is d], key=lambda x: (x[0], x[1].meta["title"]))
+    in_rel = sorted([(site.kcfg.relationships[r]["inverse"], s) for s, r, t in site.edges if t is d],
+                    key=lambda x: (x[0], x[1].meta["title"]))
+    rel_rows = "".join(
+        f"<tr><td><code>{E(r)}</code></td><td>{site.ref(o.meta['title'], prefix)}</td>"
+        f"<td class=\"muted\">{E(TYPE_LABEL[o.otype])}</td></tr>" for r, o in out_rel + in_rel)
+    layers = ", ".join(m.get("layer") or []) if isinstance(m.get("layer"), list) else (m.get("layer") or "—")
+    lead = m.get("definition") or m.get("summary") or ""
+    draft = ""
+    if m.get("status") not in ("approved", "published", "implemented"):
+        draft = (f'<p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>{E(m["status"])}</code>, '
+                 f'quality <code>{E(m["quality"])}</code>. Not yet reviewed or approved by a human architect.</p>')
+    sources = m.get("sources") or []
+    src_html = ("<ul>" + "".join(f"<li>{E(str(s))}</li>" for s in sources) + "</ul>") if sources else \
+        '<p class="muted">No verified source attached yet.</p>'
+    dl = [("ID", f"<code>{E(m['id'])}</code>"), ("Type", E(TYPE_LABEL[d.otype])), ("Domain",
+          f'<a href="{prefix}explore/{slug(m["domain"])}.html">{E(m["domain"])}</a>'),
+          ("Layer", E(layers)), ("Status", E(m["status"])), ("Quality", E(m["quality"])),
+          ("Confidence", E(m["confidence"])), ("Epistemic status", E(m["epistemic_status"])),
+          ("Content tier", E(TIER_LABEL[m["publication_tier"]])), ("Version", E(str(m["version"]))),
+          ("Updated", E(str(m["updated"]))), ("Source file", site.repo_link(d.rel))]
+    meta_html = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in dl)
+    body = f"""
+<article class="object page-narrow">
+  <p class="eyebrow"><span class="dot t-{TYPE_GROUP[d.otype]}"></span>{E(TYPE_LABEL[d.otype])} · <a href="{prefix}explore/{slug(m['domain'])}.html">{E(m['domain'])}</a></p>
+  <h1>{E(m['title'])}</h1>
+  <p class="lead">{E(str(lead))}</p>
+  {draft}
+  <div class="object-grid">
+    <div class="object-body">{render_body(site, d.body, prefix)}</div>
+    <aside class="object-meta" aria-label="Metadata and relationships">
+      <h2>Metadata</h2><dl>{meta_html}</dl>
+      <h2>Relationships</h2>
+      {"<table class='rels'><tbody>" + rel_rows + "</tbody></table>" if rel_rows else "<p class='muted'>None.</p>"}
+      <h2>Sources</h2>{src_html}
+    </aside>
+  </div>
+</article>"""
+    return layout(site, title=m["title"], description=str(lead)[:300], body=body,
+                  path=f"knowledge/{m['id'].lower()}.html", prefix=prefix, active="explore.html")
+
+
+def domain_page(site: Site, dom: dict) -> str:
+    prefix = "../"
+    members = site.domain_members(dom["name"])
+    groups = defaultdict(list)
+    for d in members:
+        groups[d.otype].append(d)
+    sections = []
+    for t, label in TYPE_LABEL.items():
+        if not groups.get(t):
+            continue
+        def desc(d):  # summaries only for published objects: the commercial boundary covers them too
+            if not site.is_pub(d):
+                return ""
+            text = " ".join(str(d.meta.get("definition") or d.meta.get("summary") or "").split())[:180]
+            return f'<span class="item-desc">{E(text)}</span>'
+        items = "".join(f'<li>{site.ref(d.meta["title"], prefix)}{desc(d)}</li>'
+                        for d in sorted(groups[t], key=lambda x: x.meta["title"]))
+        sections.append(f'<section><h2><span class="dot t-{TYPE_GROUP[t]}"></span>{E(plural(label, len(groups[t])))} <span class="count">{len(groups[t])}</span></h2>'
+                        f'<ul class="object-list">{items}</ul></section>')
+    content = "\n".join(sections) or '<p class="muted">No knowledge objects in this domain yet. It is part of the taxonomy and will be filled in later phases.</p>'
+    body = f"""
+<div class="page-narrow">
+  <p class="eyebrow"><a href="{prefix}explore.html">Explore</a> · Domain {E(dom['code'])}</p>
+  <h1>{E(dom['name'])}</h1>
+  <p class="lead">{E(dom['description'])}</p>
+  <p class="muted">{len(members)} objects. Linked titles are published on this site; titles marked
+  <span class="tier-tag">Professional</span> or <span class="tier-tag">Architect</span> belong to planned commercial tiers.
+  Repository folder: {site.repo_link(dom['folder'])}</p>
+  {content}
+</div>"""
+    return layout(site, title=f"{dom['name']} — domain", description=dom["description"], body=body,
+                  path=f"explore/{slug(dom['name'])}.html", prefix=prefix, active="explore.html")
+
+
+# --------------------------------------------------------------------------- build
+def parse_page(path: Path) -> tuple[dict, str]:
+    text = path.read_text(encoding="utf-8")
+    meta, body, err = dakb.split_front_matter(text)
+    if err or meta is None:
+        raise SystemExit(f"{path}: page needs YAML front matter ({err})")
+    return meta, body
+
+
+def build() -> list[str]:
+    site = Site()
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    (DIST / "knowledge").mkdir(parents=True)
+    (DIST / "explore").mkdir()
+    shutil.copytree(SRC / "assets", DIST / "assets")
+    written = []
+    frag_root = fragments(site, "")
+    for page in sorted((SRC / "pages").glob("*.html")):
+        meta, body = parse_page(page)
+        out = layout(site, title=meta["title"], description=meta["description"], body=fill(body, frag_root),
+                     path=page.name, prefix="", active=page.name)
+        (DIST / page.name).write_text(out, encoding="utf-8")
+        written.append(page.name)
+    for d in site.objects:
+        if site.is_pub(d):
+            p = f"knowledge/{d.meta['id'].lower()}.html"
+            (DIST / p).write_text(object_page(site, d), encoding="utf-8")
+            written.append(p)
+    for dom in site.domains:
+        p = f"explore/{slug(dom['name'])}.html"
+        (DIST / p).write_text(domain_page(site, dom), encoding="utf-8")
+        written.append(p)
+    base = site.cfg["site_url"].rstrip("/")
+    urls = [f"{base}/" if p == "index.html" else f"{base}/{p}" for p in written if p != "404.html"]
+    (DIST / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{E(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
+    (DIST / ".nojekyll").write_text("", encoding="utf-8")
+    print(f"built {len(written)} pages ({len(site.published)} knowledge objects published of {len(site.objects)}) into {DIST.relative_to(REPO)}/")
+    return written
+
+
+# --------------------------------------------------------------------------- link check
+HREF = re.compile(r'(?:href|src)="([^"]+)"')
+IDS = re.compile(r'\sid="([^"]+)"')
+
+
+def check_links(site_url: str = "") -> int:
+    problems, external = [], set()
+    ids_cache = {}
+    for page in DIST.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        for url in HREF.findall(text):
+            url = html.unescape(url)
+            if url.startswith(("http://", "https://", "mailto:")):
+                if not (site_url and url.startswith(site_url)):  # canonical / og:url of our own pages
+                    external.add(url)
+                continue
+            target, _, frag = url.partition("#")
+            tpath = (page.parent / target).resolve() if target else page
+            if target.endswith("/"):
+                tpath = tpath / "index.html"
+            if not tpath.exists():
+                problems.append(f"{page.relative_to(DIST)} -> {url} (missing file)")
+                continue
+            if frag and tpath.suffix == ".html":
+                if tpath not in ids_cache:
+                    ids_cache[tpath] = set(IDS.findall(tpath.read_text(encoding="utf-8")))
+                if frag not in ids_cache[tpath]:
+                    problems.append(f"{page.relative_to(DIST)} -> {url} (missing anchor)")
+    for p in problems:
+        print("BROKEN", p)
+    print(f"link check: {len(problems)} broken internal links; {len(external)} distinct external links:")
+    for u in sorted(external):
+        print("   ", u)
+    return 1 if problems else 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--serve", action="store_true", help="serve dist/ on localhost after building")
+    ap.add_argument("--port", type=int, default=8000)
+    args = ap.parse_args()
+    build()
+    cfg = yaml.safe_load((SITE / "site.config.yaml").read_text(encoding="utf-8"))
+    rc = check_links(cfg["site_url"].rstrip("/"))
+    if args.serve:
+        handler = partial(http.server.SimpleHTTPRequestHandler, directory=str(DIST))
+        print(f"serving on http://localhost:{args.port}")
+        http.server.ThreadingHTTPServer(("", args.port), handler).serve_forever()
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

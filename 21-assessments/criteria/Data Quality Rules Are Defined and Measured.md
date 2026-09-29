@@ -20,8 +20,6 @@ scoring: ordinal-1-5
 maturity_level: 4
 assesses:
 - '[[Data Quality]]'
-derived-from:
-- '[[Quality Is Managed at the Source]]'
 part-of:
 - '[[Data Architecture Practice Assessment]]'
 ---

@@ -1,0 +1,86 @@
+---
+title: Architecture Knowledge Graph
+description: A structured and governed knowledge graph for data, information and enterprise architecture — for understanding, designing, governing and eventually automating architecture.
+---
+<section class="hero grid-bg">
+  <div class="wrap hero-inner">
+    <div>
+      <p class="eyebrow">Open knowledge project · early preview</p>
+      <h1>Architecture Knowledge, Connected.</h1>
+      <p class="lead">A structured and governed knowledge graph for data, information and enterprise architecture.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="explore.html">Explore the Knowledge Graph</a>
+        <a class="btn btn-secondary" href="roadmap.html#get-involved">Join the Project</a>
+      </div>
+      <ul class="hero-facts">
+        <li><strong>{{ n_objects }}</strong> knowledge objects</li>
+        <li><strong>{{ n_edges }}</strong> typed relationships</li>
+        <li><strong>{{ n_rel_types }}</strong> relationship types</li>
+        <li><strong>{{ n_domains }}</strong> domains</li>
+      </ul>
+    </div>
+    <figure class="figure">
+      {{ home_graph }}
+      <figcaption>The most connected open objects, drawn from the repository at build time. Select a node to open it.</figcaption>
+      {{ legend }}
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">In five questions</p>
+      <h2>An architecture knowledge graph for understanding, designing, governing — and eventually automating — architecture.</h2>
+    </div>
+    <ol class="questions">
+      <li><h3>What is this?</h3><p>Architecture knowledge stored as connected objects — concepts, principles, patterns, decisions, standards, governance — instead of documents. <a href="knowledge-graph.html">How the graph works</a></p></li>
+      <li><h3>Who is it for?</h3><p>Data, information and enterprise architects, data governance professionals, architecture teams and CDO/CTO organisations. <a href="why.html#audience">Audience</a></p></li>
+      <li><h3>Why does it exist?</h3><p>Architecture knowledge is scattered across documents, diagrams, standards and people. Connecting it makes it reusable, traceable and governable. <a href="why.html">The problem</a></p></li>
+      <li><h3>What can I explore?</h3><p>{{ n_published }} open objects across data architecture, modeling, semantics, metadata, governance, quality and more. <a href="explore.html">Explore domains</a></p></li>
+      <li><h3>What is coming next?</h3><p>Human review of the draft knowledge, curated professional content, then decision and assessment tools. <a href="roadmap.html">Roadmap</a></p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Where it is heading</p>
+      <h2>From knowledge to automation, one layer at a time</h2>
+      <p class="lead">Each step builds on the same structured knowledge. Today the project is building the knowledge graph itself.</p>
+    </div>
+    <ol class="flow" aria-label="Evolution of the project">
+      <li>Architecture knowledge</li>
+      <li>Structured knowledge</li>
+      <li class="here">Knowledge graph</li>
+      <li>Decision support</li>
+      <li>Architecture governance</li>
+      <li>Automated validation</li>
+      <li>Architecture intelligence</li>
+      <li>Architecture automation</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap cols-2">
+    <div>
+      <p class="eyebrow">What exists today</p>
+      <h2>What the graph contains</h2>
+      <p class="muted">Counted from the repository at build time. {{ tier_stats }} (proposed content tiers).</p>
+      <ul class="stats">{{ type_stats }}</ul>
+    </div>
+    <div>
+      <p class="eyebrow">Honest status</p>
+      <h2>Where the project stands</h2>
+      <ul class="checklist">
+        <li>All {{ n_objects }} objects are <strong>drafts</strong>: generated with AI assistance and awaiting review by a human architect. {{ n_approved }} are approved.</li>
+        <li>A validator checks every change against {{ n_rules }} rules for metadata, relationships, terminology and lifecycle.</li>
+        <li>The knowledge exports to JSON, CSV and RDF, and opens as an Obsidian vault.</li>
+        <li>The source repository is private during phase 1; a public release is planned.</li>
+        <li>No products are for sale. Paid tiers are ideas on the <a href="products.html">product page</a>, marked “Coming later”.</li>
+      </ul>
+    </div>
+  </div>
+</section>

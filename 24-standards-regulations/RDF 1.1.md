@@ -7,7 +7,7 @@ status: proposed
 quality: draft
 confidence: high
 epistemic_status: external-standard
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -23,9 +23,6 @@ aliases:
 issuing_organization: W3C
 standard_version: RDF 1.1 Concepts and Abstract Syntax
 standard_date: 2014-02-25
-supports:
-- '[[SKOS]]'
-- '[[OWL 2]]'
 ---
 
 # RDF 1.1

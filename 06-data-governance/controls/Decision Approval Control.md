@@ -9,7 +9,7 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: open
+publication_tier: professional
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -18,8 +18,6 @@ updated: 2026-09-29
 review_date: 2027-03-29
 sources: []
 summary: Architecture decisions are approved by the role holding decision rights for their layer and recorded before implementation.
-validates:
-- '[[Architecture Decision]]'
 realizes:
 - '[[Architecture Decisions Are Traceable]]'
 part-of:

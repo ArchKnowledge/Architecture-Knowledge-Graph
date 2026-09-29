@@ -9,7 +9,7 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -19,9 +19,6 @@ review_date: 2027-03-29
 sources: []
 summary: Track governance lifecycle (`status`) and knowledge quality (`quality`) as two separate fields, reconcile the spec's Draft/Proposed ambiguity with two initial states, and treat the spec's `approval_status` as derived from `status`.
 decision_status: proposed
-governs:
-- '[[Governance Lifecycle]]'
-- '[[Knowledge Quality Model]]'
 ---
 
 # Separate Lifecycle Status from Knowledge Quality

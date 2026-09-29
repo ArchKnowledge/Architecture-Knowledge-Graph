@@ -7,7 +7,7 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: external-standard
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -22,9 +22,6 @@ aliases:
 issuing_organization: DAMA International
 standard_version: 2nd edition
 standard_date: '2017'
-applies-to:
-- '[[Data Governance]]'
-- '[[Data Architecture]]'
 ---
 
 # DAMA-DMBOK

@@ -29,6 +29,7 @@ quality: {quality}
 confidence: high
 epistemic_status: common-practice
 maturity: 1
+publication_tier: {tier}
 owner: {owner}
 reviewer: {owner}
 version: 0.1.0
@@ -50,8 +51,8 @@ x
 """
 
 
-def obj(title, id, status="proposed", quality="draft", owner="unassigned", extra="", body="x"):
-    return title, BASE.format(title=title, id=id, status=status, quality=quality, owner=owner, extra=extra, body=body)
+def obj(title, id, status="proposed", quality="draft", owner="unassigned", extra="", body="x", tier="community"):
+    return title, BASE.format(title=title, id=id, status=status, quality=quality, owner=owner, extra=extra, body=body, tier=tier)
 
 
 CASES = {
@@ -64,9 +65,11 @@ CASES = {
     "E032-unknown-key": [obj("A", "DA-CON-9001", extra='relates: ["[[B]]"]'), obj("B", "DA-CON-9002")],
     "E060-no-owner": [obj("A", "DA-CON-9001", status="approved")],
     "E070-quality-status": [obj("A", "DA-CON-9001", quality="authoritative", owner="Jane")],
-    "E026-title-filename": [("A", BASE.format(title="Other", id="DA-CON-9001", status="proposed", quality="draft", owner="x", extra="", body="x"))],
+    "E026-title-filename": [("A", BASE.format(title="Other", id="DA-CON-9001", status="proposed", quality="draft", owner="x", extra="", body="x", tier="community"))],
+    "E034-organization-content": [obj("A", "DA-CON-9001", tier="organization")],
     "W050-forbidden-term": [obj("A", "DA-CON-9001", body="We call it meta-data here.")],
     "W041-orphan": [obj("A", "DA-CON-9001")],
+    "W043-parallel-edges": [obj("A", "DA-CON-9001", extra='constrained-by: ["[[B]]"]'), obj("B", "DA-CON-9002", extra='applies-to: ["[[A]]"]')],
     "W011-label-collision": [obj("A", "DA-CON-9001", extra="aliases: [B]"), obj("B", "DA-CON-9002", extra='related-to: ["[[A]]"]')],
 }
 

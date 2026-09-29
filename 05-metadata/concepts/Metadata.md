@@ -10,7 +10,7 @@ quality: draft
 confidence: high
 epistemic_status: common-practice
 maturity: 3
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -20,7 +20,6 @@ review_date: 2027-03-29
 sources: []
 definition: Data that describes other data or data-related assets — their meaning, structure, origin, quality, ownership, usage, security and processing.
 supports:
-- '[[Data Governance]]'
 - '[[Data Quality]]'
 governed-by:
 - '[[Mandatory Metadata Control]]'

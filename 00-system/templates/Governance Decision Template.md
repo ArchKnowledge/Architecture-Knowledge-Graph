@@ -20,7 +20,7 @@ summary: One-sentence summary.
 decision_status: proposed
 decision_body: ''
 decision_date: YYYY-MM-DD
-publication_tier: open
+publication_tier: community
 aliases: []
 related-to: []
 ---

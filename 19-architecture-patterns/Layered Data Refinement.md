@@ -10,7 +10,7 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: common-practice
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -28,7 +28,6 @@ part-of:
 - '[[Governed Analytical Data Platform]]'
 supported-by:
 - '[[Data Quality Gate]]'
-- '[[Apache Iceberg]]'
 ---
 
 # Layered Data Refinement

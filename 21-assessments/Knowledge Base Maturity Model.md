@@ -7,7 +7,7 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: professional
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0

@@ -18,7 +18,7 @@ review_date: YYYY-MM-DD
 sources: []
 summary: One-sentence summary.
 scoring: qualitative
-publication_tier: open
+publication_tier: community
 aliases: []
 related-to: []
 ---

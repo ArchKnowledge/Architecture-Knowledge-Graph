@@ -7,7 +7,7 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: common-practice
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -21,8 +21,6 @@ technology_version: not pinned
 lifecycle_status: current
 implements:
 - '[[Layered Data Refinement]]'
-supports:
-- '[[Physical Data Model]]'
 ---
 
 # Apache Iceberg

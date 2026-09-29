@@ -19,7 +19,7 @@ sources: []
 summary: One-sentence summary.
 layer:
 - conceptual
-publication_tier: open
+publication_tier: community
 aliases: []
 related-to: []
 ---

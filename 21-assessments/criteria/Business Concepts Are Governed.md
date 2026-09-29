@@ -20,8 +20,6 @@ scoring: ordinal-1-5
 maturity_level: 4
 assesses:
 - '[[Business Concept]]'
-derived-from:
-- '[[Meaning Before Representation]]'
 part-of:
 - '[[Data Architecture Practice Assessment]]'
 ---

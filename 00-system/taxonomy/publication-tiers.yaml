@@ -1,0 +1,41 @@
+# Content tiers (commercial boundary) — the value of the `publication_tier` field.
+# See commercial/licensing-model.md and commercial/product-tiers.md.
+#
+# A content tier says WHO MAY SEE an object's content. It is not the same as a
+# product tier: products (Community, Professional, Architect, Team, Enterprise,
+# Platform) are capability bundles. Higher products include all lower content
+# tiers and add capabilities (tools, collaboration, governance, automation).
+#
+# One knowledge graph: every object exists exactly once, with exactly one tier.
+# The licence of an object is DERIVED from its tier (no per-object licence field),
+# so open and proprietary content cannot silently diverge.
+#
+# Tier assignments of release 0.1 are PROPOSED; commercial IP decisions are
+# reserved to the human owner (commercial principle 5).
+version: 0.1.0
+tiers:
+  community:
+    order: 1
+    visibility: public
+    licence: "Open content licence — to be decided by the owner (candidate: CC BY 4.0). Until decided: all rights reserved (see LICENSE)."
+    first_product: Community
+    intent: "Learn. Foundational concepts, principles, generic patterns, terminology, selected decision trees, basic reference architectures and templates."
+  professional:
+    order: 2
+    visibility: subscribers
+    licence: "Proprietary. All rights reserved."
+    first_product: Professional
+    intent: "Apply. Decision archetypes, most decision trees, assessments, controls, professional templates, implementation guides."
+  architect:
+    order: 3
+    visibility: subscribers
+    licence: "Proprietary. All rights reserved."
+    first_product: Architect
+    intent: "Design. Advanced governance frameworks, decision rights models, advanced reference architectures, automation patterns."
+  organization:
+    order: 4
+    visibility: private-to-customer
+    licence: "Customer-owned or per contract. Never stored in this repository."
+    first_product: Team
+    intent: "Organisation-specific extensions (custom taxonomy, standards, controls) layered on the shared graph."
+repository_rule: "Objects of tier `organization` must not be committed to this repository."

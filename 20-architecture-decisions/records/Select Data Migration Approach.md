@@ -20,8 +20,6 @@ review_date: 2027-03-29
 sources: []
 summary: Reusable decision record for choosing between big-bang and phased migration, including history migration and reconciliation strategy.
 decision_status: proposed
-addresses:
-- '[[Data Migration]]'
 decided-by:
 - '[[Data Architect]]'
 supported-by:

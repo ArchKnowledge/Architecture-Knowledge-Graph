@@ -10,7 +10,7 @@ quality: draft
 confidence: medium
 epistemic_status: expert-interpretation
 maturity: 2
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -21,8 +21,6 @@ sources: []
 definition: A paradigm-independent model that represents governed meaning as information structures — classes, attributes, relationships, cardinalities and information-level constraints including history requirements.
 specializes:
 - '[[Data Model]]'
-precedes:
-- '[[Logical Data Model]]'
 ---
 
 # Information Model

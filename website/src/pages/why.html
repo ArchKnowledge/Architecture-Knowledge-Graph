@@ -1,0 +1,83 @@
+---
+title: Why
+description: Architecture knowledge is fragmented across documents, diagrams, spreadsheets, standards, repositories and experts. The Architecture Knowledge Graph connects these pieces.
+---
+<div class="wrap page-head">
+  <p class="eyebrow">About</p>
+  <h1>Why a knowledge graph for architecture?</h1>
+  <p class="lead">Most architecture knowledge exists. It is just not connected — so it is re-created, re-debated and lost.</p>
+</div>
+
+<section class="section">
+  <div class="wrap cols-2">
+    <div>
+      <h2>The problem: fragmentation</h2>
+      <p>In most organisations, architecture knowledge lives in:</p>
+      <ul class="checklist">
+        <li><strong>Documents</strong> — architecture descriptions that are outdated the day they are approved.</li>
+        <li><strong>Diagrams</strong> — pictures of structures, without the reasoning behind them.</li>
+        <li><strong>Spreadsheets</strong> — inventories and RACI matrices disconnected from the models they govern.</li>
+        <li><strong>Standards</strong> — external and internal, rarely linked to the decisions they constrain.</li>
+        <li><strong>Project repositories</strong> — decisions buried in project folders that close with the project.</li>
+        <li><strong>Individual experts</strong> — knowledge that leaves when people do.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>The consequence</h2>
+      <p>The same questions are answered again in every project: which history pattern fits, who decides on a definition, which standard applies, what went wrong last time. Answers are inconsistent, and decisions cannot be traced to the principles and knowledge they rest on.</p>
+      <p>The Architecture Knowledge Graph treats each piece of knowledge as an object with an identity, metadata, a lifecycle and explicit relationships to other objects. Documents become <em>views</em> of the graph instead of its containers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section grid-bg">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Connecting the pieces</h2>
+    </div>
+    <div class="convergence" role="group" aria-label="Sources converge into the knowledge graph, which produces knowledge, decisions, governance and automation">
+      <ul><li>Documents</li><li>Standards</li><li>Patterns</li><li>Decisions</li><li>Models</li><li>Governance</li></ul>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="core"><strong>Architecture Knowledge Graph</strong><span class="muted">objects · typed relationships · lifecycle · validation</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <ul class="out"><li>Knowledge</li><li>Decisions</li><li>Governance</li><li>Automation <span class="muted">(later)</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>What makes it different</h2></div>
+    <div class="cards">
+      <article class="card"><h3>Objects, not documents</h3><p>Every concept, pattern or decision is one object with an immutable ID, a type and required metadata.</p></article>
+      <article class="card"><h3>Relationships are knowledge</h3><p>{{ n_rel_types }} controlled relationship types — <code>realizes</code>, <code>governed-by</code>, <code>constrained-by</code> — instead of vague “see also” links.</p></article>
+      <article class="card"><h3>Layers kept apart</h3><p>Meaning, information, logical and physical design, and technology are separate layers with their own decisions and decision rights.</p></article>
+      <article class="card"><h3>Governed</h3><p>Knowledge moves through a lifecycle from draft to approved, checked by automated rules and approved by people. <a href="governance.html">Governance</a></p></article>
+      <article class="card"><h3>Honest about uncertainty</h3><p>Each object says whether it is a fact, a standard, common practice, interpretation or recommendation, and how confident it is. Sources are never invented.</p></article>
+      <article class="card"><h3>Portable</h3><p>Markdown, YAML and Git as the source; JSON, CSV and RDF as exports. No lock-in to this website or any tool.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="audience">
+  <div class="wrap cols-2">
+    <div>
+      <h2>Who it is for</h2>
+      <ul class="checklist">
+        <li>Data architects and information architects</li>
+        <li>Enterprise and solution architects</li>
+        <li>Semantic architects and ontology engineers</li>
+        <li>Data governance professionals, data owners and stewards</li>
+        <li>Architecture teams and CDO / CTO organisations</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What it is not</h2>
+      <ul class="checklist">
+        <li>Not a vendor's product documentation: technologies are described as realisations of neutral concepts.</li>
+        <li>Not an AI that decides for you: AI helps draft and link knowledge; people review and approve it.</li>
+        <li>Not finished: it is an early, openly labelled draft.</li>
+      </ul>
+    </div>
+  </div>
+</section>

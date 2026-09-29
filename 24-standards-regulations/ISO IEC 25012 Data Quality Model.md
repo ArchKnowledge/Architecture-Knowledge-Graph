@@ -7,7 +7,7 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: external-standard
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -21,9 +21,6 @@ aliases:
 issuing_organization: ISO/IEC JTC 1
 standard_version: '2008'
 standard_date: '2008'
-applies-to:
-- '[[Data Quality]]'
-- '[[Data Quality Dimension]]'
 ---
 
 # ISO IEC 25012 Data Quality Model

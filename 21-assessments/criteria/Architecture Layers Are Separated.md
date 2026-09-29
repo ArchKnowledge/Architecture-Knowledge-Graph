@@ -20,8 +20,6 @@ scoring: qualitative
 maturity_level: 3
 assesses:
 - '[[Architecture Layer]]'
-derived-from:
-- '[[Decisions Belong to Their Layer]]'
 part-of:
 - '[[Data Architecture Practice Assessment]]'
 ---

@@ -9,7 +9,7 @@ status: proposed
 quality: draft
 confidence: high
 epistemic_status: recommendation
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -19,8 +19,6 @@ review_date: 2027-03-29
 sources: []
 summary: Every knowledge object declares epistemic_status (verified fact, external standard, common practice, expert interpretation, recommendation, hypothesis, experimental) and confidence, and leaves sources empty when no verified source exists.
 decision_status: proposed
-governs:
-- '[[Knowledge Quality Model]]'
 ---
 
 # Declare Epistemic Status on Every Object

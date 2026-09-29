@@ -10,7 +10,7 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -20,7 +20,6 @@ review_date: 2027-03-29
 sources: []
 summary: The meaning of a concept is defined and governed before, and independently of, its representation in information and data models.
 applies-to:
-- '[[Semantic Model]]'
 - '[[Information Model]]'
 assessed-by:
 - '[[Business Concepts Are Governed]]'

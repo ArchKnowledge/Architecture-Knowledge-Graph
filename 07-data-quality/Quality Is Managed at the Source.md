@@ -10,7 +10,7 @@ status: proposed
 quality: draft
 confidence: high
 epistemic_status: recommendation
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -19,8 +19,6 @@ updated: 2026-09-29
 review_date: 2027-03-29
 sources: []
 summary: Data quality issues are prevented and corrected as close as possible to where data is created, rather than repaired downstream.
-applies-to:
-- '[[Data Quality]]'
 assessed-by:
 - '[[Data Quality Rules Are Defined and Measured]]'
 ---

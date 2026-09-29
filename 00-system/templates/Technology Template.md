@@ -20,7 +20,7 @@ summary: One-sentence summary.
 vendor: ''
 technology_version: ''
 lifecycle_status: unknown
-publication_tier: open
+publication_tier: community
 aliases: []
 related-to: []
 ---

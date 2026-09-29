@@ -7,7 +7,7 @@ status: proposed
 quality: draft
 confidence: high
 epistemic_status: external-standard
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -24,8 +24,6 @@ standard_version: OWL 2 (Second Edition)
 standard_date: 2012-12-11
 depends-on:
 - '[[RDF 1.1]]'
-applies-to:
-- '[[Ontology]]'
 ---
 
 # OWL 2

@@ -9,7 +9,7 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -23,8 +23,6 @@ part-of:
 decided-by:
 - '[[Separate Lifecycle Status from Knowledge Quality]]'
 - '[[Declare Epistemic Status on Every Object]]'
-measured-by:
-- '[[Knowledge Base Maturity Model]]'
 ---
 
 # Knowledge Quality Model

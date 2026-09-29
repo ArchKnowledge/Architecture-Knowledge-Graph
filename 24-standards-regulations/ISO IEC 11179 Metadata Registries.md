@@ -7,7 +7,7 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: external-standard
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
 version: 0.1.0
@@ -23,7 +23,6 @@ issuing_organization: ISO/IEC JTC 1
 standard_version: multi-part series (editions to verify)
 standard_date: to verify
 applies-to:
-- '[[Metadata]]'
 - '[[Business Concept]]'
 ---
 

@@ -20,8 +20,6 @@ scoring: ordinal-1-5
 maturity_level: 4
 assesses:
 - '[[Architecture Decision]]'
-derived-from:
-- '[[Architecture Decisions Are Traceable]]'
 part-of:
 - '[[Data Architecture Practice Assessment]]'
 ---

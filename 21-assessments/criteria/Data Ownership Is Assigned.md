@@ -20,8 +20,6 @@ scoring: ordinal-1-5
 maturity_level: 4
 assesses:
 - '[[Data Ownership]]'
-derived-from:
-- '[[Data Has an Accountable Owner]]'
 part-of:
 - '[[Data Architecture Practice Assessment]]'
 ---

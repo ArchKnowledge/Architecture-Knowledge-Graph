@@ -20,8 +20,6 @@ review_date: 2027-03-29
 sources: []
 summary: Reusable decision record for choosing a master data implementation style — registry, consolidation, coexistence or centralized.
 decision_status: proposed
-addresses:
-- '[[Master Data]]'
 decided-by:
 - '[[Enterprise Architect]]'
 supported-by:

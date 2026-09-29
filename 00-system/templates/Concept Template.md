@@ -20,7 +20,7 @@ definition: One-sentence definition.
 layer:
 - conceptual
 maturity: 1
-publication_tier: open
+publication_tier: community
 aliases: []
 related-to: []
 ---
