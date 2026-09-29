@@ -13,11 +13,14 @@ maturity: 3
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 definition: A level of abstraction in the architecture stack (business, conceptual, semantic, information, logical, physical, technical) with its own questions, artifacts and decision rights.
 aliases:
 - Architecture Layers

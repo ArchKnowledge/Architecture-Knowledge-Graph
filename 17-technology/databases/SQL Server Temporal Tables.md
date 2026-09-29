@@ -10,11 +10,14 @@ epistemic_status: common-practice
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: Microsoft SQL Server / Azure SQL feature that implements system-versioned (transaction-time) tables with automatic history tables and FOR SYSTEM_TIME queries.
 vendor: Microsoft
 technology_version: SQL Server 2016 and later; Azure SQL

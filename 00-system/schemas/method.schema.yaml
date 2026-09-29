@@ -1,0 +1,13 @@
+schema: method
+version: 0.1.0
+extends: ../metadata/metadata-schema.yaml
+required_fields:
+- summary
+optional_fields: []
+required_sections:
+- Purpose
+- Steps
+- Inputs
+- Outputs
+- When to Use
+recommended_sections: []

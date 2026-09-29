@@ -10,11 +10,14 @@ epistemic_status: external-standard
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: ArchiMate — an Open Group modeling language for enterprise architecture covering business, application and technology layers and their relationships.
 issuing_organization: The Open Group
 standard_version: 3.2 (to verify)

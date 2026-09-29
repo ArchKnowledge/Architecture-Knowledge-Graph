@@ -24,6 +24,7 @@ import argparse
 import datetime as dt
 import html
 import http.server
+import json
 import math
 import random
 import re
@@ -52,7 +53,9 @@ TYPE_LABEL = {
     "reference-architecture": "Reference architecture", "template": "Template", "assessment": "Assessment",
     "assessment-criterion": "Assessment criterion", "role": "Role", "control": "Control",
     "governance": "Governance model", "governance-decision": "Governance decision", "process": "Process",
-    "requirement": "Requirement", "example": "Example",
+    "requirement": "Requirement", "example": "Example", "governance-rule": "Governance rule", "method": "Method",
+    "framework": "Framework", "capability": "Capability", "scoring-model": "Scoring model",
+    "recommendation-rule": "Recommendation rule", "architecture-rule": "Architecture rule",
 }
 TYPE_GROUP = {  # colour group used by CSS (.t-<group>) and the graph legend
     "concept": "concept", "principle": "principle", "pattern": "pattern", "anti-pattern": "anti",
@@ -60,6 +63,8 @@ TYPE_GROUP = {  # colour group used by CSS (.t-<group>) and the graph legend
     "reference-architecture": "refarch", "template": "tool", "assessment": "tool",
     "assessment-criterion": "tool", "role": "gov", "control": "gov", "governance": "gov",
     "governance-decision": "gov", "process": "gov", "requirement": "concept", "example": "concept",
+    "governance-rule": "gov", "method": "tool", "framework": "decision", "capability": "concept",
+    "scoring-model": "decision", "recommendation-rule": "decision", "architecture-rule": "gov",
 }
 LEGEND = [("concept", "Concept"), ("principle", "Principle"), ("pattern", "Pattern"), ("anti", "Anti-pattern"),
           ("decision", "Decision / tree"), ("gov", "Governance"), ("standard", "Standard"),
@@ -88,7 +93,11 @@ def slug(s: str) -> str:
 class Site:
     def __init__(self) -> None:
         self.cfg = yaml.safe_load((SITE / "site.config.yaml").read_text(encoding="utf-8"))
-        self.commercial = yaml.safe_load((REPO / "commercial" / "commercial-model.yaml").read_text(encoding="utf-8"))
+        import products as product_engine  # 00-system/validation/products.py
+        manifests = product_engine.load_manifests()
+        self.capabilities = product_engine.load_capabilities()
+        self.products = [product_engine.resolved(manifests, n) for n in product_engine.ORDER if n in manifests]
+        self.phases = yaml.safe_load((REPO / "commercial" / "release-management" / "roadmap.yaml").read_text(encoding="utf-8"))["phases"]
         self.kcfg = dakb.Config()
         self.graph = dakb.load_docs()
         findings = dakb.Validator(self.kcfg, self.graph, None, dt.date.today()).run()
@@ -329,8 +338,10 @@ def fragments(site: Site, prefix: str) -> dict:
     f["legend"] = legend_html()
     f["repo_link"] = site.repo_link(label="the source repository")
     order = ["concept", "principle", "pattern", "anti-pattern", "decision", "decision-tree",
-             "reference-architecture", "standard", "technology", "governance", "role", "control",
-             "assessment", "assessment-criterion", "template"]
+             "framework", "scoring-model", "recommendation-rule", "architecture-rule",
+             "reference-architecture", "standard", "technology", "capability", "method", "governance",
+             "governance-rule", "process", "role", "control", "assessment", "assessment-criterion",
+             "template", "requirement", "example"]
     f["type_stats"] = "".join(
         f'<li><span class="stat-n">{counts[t]}</span><span class="stat-l">{E(plural(TYPE_LABEL[t], counts[t]))}</span></li>'
         for t in order if counts[t])
@@ -385,32 +396,42 @@ def fragments(site: Site, prefix: str) -> dict:
         f'<td class="num">{len(site.domain_members(d["name"]))}</td><td><code>{E(d["folder"])}/</code></td></tr>'
         for d in site.domains)
 
-    # products
-    av = site.commercial["availability"]
+    # products (from products/*/manifest.yaml)
+    av = {"available": "Available now", "planned": "Planned", "future": "Future"}
     pcards = []
-    for p in site.commercial["products"]:
+    for p in site.products:
         later = p["availability"] != "available"
         badge = f'<span class="badge badge-{p["availability"]}">{E(av[p["availability"]])}</span>'
         note = (f'<p class="availability-note">{E(p.get("availability_note", ""))}</p>' if p.get("availability_note")
                 else '<p class="availability-note">Coming later. Not available for purchase.</p>' if later else "")
-        caps = "".join(f"<li>{E(c)}</li>" for c in p["capabilities"])
+        own = p.get("capabilities") or []
+        caps = "".join(f'<li>{E(site.capabilities[c]["name"])} <span class="cap-{site.capabilities[c]["availability"]}">'
+                       f'{E(av[site.capabilities[c]["availability"]])}</span></li>' for c in own)
+        inherits = (f'<p class="inherits">Everything in {E(next(x["name"] for x in site.products if x["product"] == p["inherits"]))}, plus:</p>'
+                    if p.get("inherits") else "")
+        tiers = ", ".join(p["all_content_tiers"]) or "—"
         price = "Free" if p["price"] == "free" else "Pricing not yet defined"
         pcards.append(
-            f'<article class="card product{" later" if later else ""}" id="{E(p["id"])}">'
+            f'<article class="card product{" later" if later else ""}" id="{E(p["product"])}">'
             f'<p class="purpose">{E(p["purpose"])}</p><h3>{E(p["name"])}</h3>{badge}'
-            f'<p class="audience">{E(p["audience"])}</p><ul class="caps">{caps}</ul>{note}'
+            f'<p class="audience">{E(p["audience"])}</p>{inherits}<ul class="caps">{caps}</ul>'
+            f'<p class="tiers">Content tiers: {E(tiers)}</p>{note}'
             f'<p class="price">{E(price)}</p></article>')
     f["product_cards"] = "\n".join(pcards)
     f["product_ladder"] = "".join(
         f'<li class="{"now" if p["availability"] == "available" else "later"}"><span class="ladder-name">{E(p["name"])}</span>'
-        f'<span class="ladder-purpose">{E(p["purpose"])}</span></li>' for p in site.commercial["products"])
+        f'<span class="ladder-purpose">{E(p["purpose"])}</span></li>' for p in site.products)
+    f["capability_rows"] = "\n".join(
+        f'<tr><td>{E(c["name"])}</td><td><span class="badge badge-{c["availability"]}">{E(av[c["availability"]])}</span></td>'
+        f'<td>{E(", ".join(p["name"] for p in site.products if cid in (p.get("capabilities") or [])))}</td></tr>'
+        for cid, c in site.capabilities.items())
 
     # roadmap
-    st_label = {"in-progress": "In progress", "planned": "Planned", "vision": "Long-term vision"}
+    st_label = {"in-progress": "In progress", "planned": "Planned", "future": "Future"}
     f["phases"] = "\n".join(
         f'<li class="phase phase-{E(ph["status"])}"><span class="phase-n">Phase {ph["n"]}</span>'
         f'<h3>{E(ph["name"])}</h3><span class="badge badge-{E(ph["status"])}">{E(st_label[ph["status"]])}</span>'
-        f'<p>{E(ph["outcome"])}</p></li>' for ph in site.commercial["phases"])
+        f'<p>{E(ph["outcome"])}</p></li>' for ph in site.phases)
 
     # governance
     lc = site.kcfg.lifecycle
@@ -423,10 +444,10 @@ def fragments(site: Site, prefix: str) -> dict:
     f["invalid_transitions"] = "\n".join(
         f'<tr><td><code>{E(str(x["from"]))} → {E(str(x["to"]))}</code></td><td>{E(x["reason"])}</td></tr>'
         for x in lc["invalid_transition_examples"])
-    roles = yaml.safe_load((REPO / "00-system/governance/repository-roles.yaml").read_text())["roles"]
+    roles = yaml.safe_load((REPO / "00-system/governance/roles.yaml").read_text())["repository_roles"]
     ai_row = ' class="ai-row"'
     f["repo_roles"] = "\n".join(
-        f'<tr{ai_row if k == "llm-assistant" else ""}><th scope="row">{E(k.replace("-", " ").title().replace("Llm", "AI (LLM)"))}</th>'
+        f'<tr{ai_row if k == "ai-assistant" else ""}><th scope="row">{E(k.replace("-", " ").title().replace("Ai ", "AI "))}</th>'
         f'<td>{E(v["accountable_for"])}</td><td>{E(", ".join(v.get("may", [])))}</td>'
         f'<td>{E(", ".join(v.get("may_not", [])) or "—")}</td></tr>' for k, v in roles.items())
     return f
@@ -568,6 +589,7 @@ def build() -> list[str]:
         p = f"explore/{slug(dom['name'])}.html"
         (DIST / p).write_text(domain_page(site, dom), encoding="utf-8")
         written.append(p)
+    written += write_api(site)
     base = site.cfg["site_url"].rstrip("/")
     urls = [f"{base}/" if p == "index.html" else f"{base}/{p}" for p in written if p != "404.html"]
     (DIST / "sitemap.xml").write_text(
@@ -577,6 +599,45 @@ def build() -> list[str]:
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
     print(f"built {len(written)} pages ({len(site.published)} knowledge objects published of {len(site.objects)}) into {DIST.relative_to(REPO)}/")
     return written
+
+
+# --------------------------------------------------------------------------- static API (phase-1 precursor of the Knowledge Graph API)
+def write_api(site: Site) -> list[str]:
+    """api/graph.json, api/objects/<id>.json and llms.txt - published tier only, same data as the pages."""
+    import governance_engine
+    api = DIST / "api" / "objects"
+    api.mkdir(parents=True)
+    pub = [d for d in site.objects if site.is_pub(d)]
+    pub_ids = {d.meta["id"] for d in pub}
+    records = [r for _, r, e in governance_engine.load_records() if r]
+    for d in pub:
+        m = d.meta
+        rels = [{"type": r, "direction": "out", "target": t.meta["id"], "title": t.meta["title"]}
+                for s_, r, t in site.edges if s_ is d and t.meta["id"] in pub_ids]
+        rels += [{"type": site.kcfg.relationships[r]["inverse"], "direction": "in", "target": s_.meta["id"], "title": s_.meta["title"]}
+                 for s_, r, t in site.edges if t is d and s_.meta["id"] in pub_ids]
+        rec = dict(dakb.node_record(d))
+        rec.update({"relationships": rels, "sources": m.get("sources") or [], "evidence": m.get("evidence") or [],
+                    "governance": {"status": m["status"], "authority": m.get("authority"),
+                                   "required_levels": governance_engine.required_levels(site.kcfg, d),
+                                   "records": [r["id"] for r in records if str(r.get("object")) == m["id"]]},
+                    "body_markdown": d.body})
+        for k in ("decision_logic", "scoring_model", "rule", "stages", "levels"):
+            if m.get(k) is not None:
+                rec[k] = m[k]
+        (api / f"{m['id'].lower()}.json").write_text(json.dumps(rec, indent=2, default=str), encoding="utf-8")
+    graph = {"nodes": [dakb.node_record(d) for d in pub],
+             "edges": [{"source": s_.meta["id"], "type": r, "target": t.meta["id"]} for s_, r, t in site.edges
+                       if s_.meta["id"] in pub_ids and t.meta["id"] in pub_ids],
+             "context": "https://w3id.org/akg/ontology#"}
+    (DIST / "api" / "graph.json").write_text(json.dumps(graph, indent=2, default=str), encoding="utf-8")
+    lines = [f"# {site.cfg['site_name']}", "",
+             "> A structured and governed knowledge graph for data, information and enterprise architecture. "
+             "All content is draft (status proposed) unless stated otherwise; check `status` and `authority` before relying on it.", "",
+             "## Machine-readable", "", "- [Graph (published objects and typed relationships)](api/graph.json)", ""]
+    lines += ["## Objects", ""] + [f"- [{d.meta['title']}](api/objects/{d.meta['id'].lower()}.json): {d.meta['type']}, {d.meta['status']}" for d in pub]
+    (DIST / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return []
 
 
 # --------------------------------------------------------------------------- link check

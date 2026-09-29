@@ -12,11 +12,14 @@ epistemic_status: recommendation
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: Governance controls are built into the delivery workflow as automated and review steps, rather than applied as a separate documentation phase at the end.
 realized-by:
 - '[[Mandatory Metadata Control]]'

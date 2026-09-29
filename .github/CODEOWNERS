@@ -1,0 +1,12 @@
+# Code owners review every change to the paths they own (approval-rules.yaml AR-008).
+# Requires branch protection on `main` with "Require review from Code Owners".
+# Only the repository owner is listed today. Add domain owners per folder when
+# people are assigned to roles in 00-system/governance/roles.yaml, e.g.:
+#   /03-data-modeling/   @data-modeling-domain-owner
+*                         @DaLuSt
+/00-system/               @DaLuSt
+/00-system/governance/    @DaLuSt
+/.github/                 @DaLuSt
+/products/                @DaLuSt
+/commercial/              @DaLuSt
+/LICENSE                  @DaLuSt

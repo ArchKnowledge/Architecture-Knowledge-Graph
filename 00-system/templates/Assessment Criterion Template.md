@@ -7,53 +7,55 @@ title: Same As File Name
 domain: One of 00-system/taxonomy/domains.yaml
 status: draft
 quality: draft
-confidence: medium
-epistemic_status: expert-interpretation
+version: 0.1.0
 owner: unassigned
 reviewer: unassigned
-version: 0.1.0
+authority: unreviewed
+confidence: medium
+epistemic_status: expert-interpretation
+publication_tier: community
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
+review_cycle: semiannual
 review_date: YYYY-MM-DD
 sources: []
+evidence: []
 summary: One-sentence summary.
 scoring: qualitative
-publication_tier: community
 aliases: []
-related-to: []
 ---
 
-<!-- Authoring template for type `assessment-criterion`. Canonical schema: 00-system/schemas/assessment-criterion.schema.yaml.
-     Copy to the target domain folder, rename the file to the title, assign the next free ID,
-     replace `related-to` with precise relationship keys from 00-system/relationships,
-     and leave `sources: []` if no verified source exists. Never invent sources. -->
+<!-- GENERATED authoring template for type `assessment-criterion` (dakb.py generate). Canonical schema: 00-system/schemas/assessment-criterion.schema.yaml
+     extending 00-system/metadata/metadata-schema.yaml. Copy to a domain folder, remove template_schema/template_for,
+     name the file after the title, assign the next free ID, add precise relationship keys from
+     00-system/relationships/relationship-types.yaml, keep `sources: []` unless a verified source exists. -->
 
 # {{title}}
 
 ## Question
 
-_The assessment question._
+_Write this section._
 
 ## Criterion
 
-_What "good" looks like._
+_Write this section._
 
 ## Evidence
 
-_Acceptable evidence._
+_Write this section._
 
 ## Scoring Mechanism
 
-_Binary, qualitative or ordinal — choose the simplest that works._
+_Write this section._
 
 ## Interpretation
 
-_How to interpret results._
+_Write this section._
 
 ## Recommended Actions
 
-_Actions per result._
+_Write this section._
 
 ## Related Maturity Level
 
-_Maturity level this criterion evidences._
+_Write this section._

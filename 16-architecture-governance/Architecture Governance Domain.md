@@ -54,6 +54,10 @@ Objects are listed if their `domain` is **Architecture Governance** or they live
 - [[Security Classification Control]] `DA-CTL-0008` · proposed — Every governed data set carries a security classification that drives access, storage and sharing controls.
 - [[Traceability Control]] `DA-CTL-0006` · proposed — Important knowledge and decisions are linked along Source → Knowledge → Decision → Architecture → Implementation.
 
+### Processes
+
+- [[Knowledge Change Review Process]] `DA-PRC-0001` · proposed — The pull-request based process by which a proposed change to the knowledge graph is validated, reviewed, decided per governance level, re...
+
 ### Assessment Criteria
 
 - [[Architecture Decisions Are Recorded]] `DA-ACR-0004` · proposed — Are significant architecture decisions recorded with context, options and rationale, and approved by the right role?

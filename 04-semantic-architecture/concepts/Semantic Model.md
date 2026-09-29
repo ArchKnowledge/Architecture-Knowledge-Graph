@@ -13,11 +13,14 @@ maturity: 3
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 definition: An explicit, governed representation of meaning — concepts, their definitions, identity criteria and semantic relationships such as specialization, generalization, part-whole and equivalence.
 represented-by:
 - '[[Information Model]]'

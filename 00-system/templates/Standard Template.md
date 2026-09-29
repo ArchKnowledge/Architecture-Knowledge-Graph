@@ -7,51 +7,53 @@ title: Same As File Name
 domain: One of 00-system/taxonomy/domains.yaml
 status: draft
 quality: draft
-confidence: medium
-epistemic_status: expert-interpretation
+version: 0.1.0
 owner: unassigned
 reviewer: unassigned
-version: 0.1.0
+authority: unreviewed
+confidence: medium
+epistemic_status: expert-interpretation
+publication_tier: community
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
+review_cycle: semiannual
 review_date: YYYY-MM-DD
 sources: []
+evidence: []
 summary: One-sentence summary.
 issuing_organization: ''
 standard_version: ''
 standard_date: ''
-publication_tier: community
 aliases: []
-related-to: []
 ---
 
-<!-- Authoring template for type `standard`. Canonical schema: 00-system/schemas/standard.schema.yaml.
-     Copy to the target domain folder, rename the file to the title, assign the next free ID,
-     replace `related-to` with precise relationship keys from 00-system/relationships,
-     and leave `sources: []` if no verified source exists. Never invent sources. -->
+<!-- GENERATED authoring template for type `standard` (dakb.py generate). Canonical schema: 00-system/schemas/standard.schema.yaml
+     extending 00-system/metadata/metadata-schema.yaml. Copy to a domain folder, remove template_schema/template_for,
+     name the file after the title, assign the next free ID, add precise relationship keys from
+     00-system/relationships/relationship-types.yaml, keep `sources: []` unless a verified source exists. -->
 
 # {{title}}
 
 ## Scope
 
-_Scope._
+_Write this section._
 
 ## Requirements
 
-_Key requirements (paraphrased; do not copy copyrighted text)._
+_Write this section._
 
 ## Applicability
 
-_Where it applies._
+_Write this section._
 
 ## Related Architecture Concepts
 
-_Concepts it constrains._
+_Write this section._
 
 ## Related Controls
 
-_Controls that verify compliance._ _(recommended)_
+_Write this section._ _(recommended)_
 
 ## Verification Notes
 
-_What has / has not been verified against the source._ _(recommended)_
+_Write this section._ _(recommended)_

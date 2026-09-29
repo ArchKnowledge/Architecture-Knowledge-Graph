@@ -1,6 +1,6 @@
 schema: decision
 version: 0.1.0
-extends: common.schema.yaml
+extends: ../metadata/metadata-schema.yaml
 required_fields:
 - summary
 - layer

@@ -13,11 +13,14 @@ epistemic_status: common-practice
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.
 realizes:
 - '[[Temporal Data Management]]'

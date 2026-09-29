@@ -8,6 +8,11 @@
 # (validator warning W042). For each inverse pair, the FIRST-listed name is the
 # canonical direction: exporters normalise edges to it, and when an edge was
 # stored twice, the non-canonical copy is the one to remove.
+#
+# Direction and structure constraints (checked in the canonical direction, so they
+# hold whichever direction was authored):
+#   source_types / target_types  allowed object types at each end (E048)
+#   acyclic: true                no cycles through this relationship type (E049)
 # Prefer a precise relationship; `related-to` is a last resort (the validator
 # warns when generic links dominate an object).
 version: 0.1.0
@@ -15,9 +20,9 @@ relationships:
   # --- generic
   - {name: related-to,      inverse: related-to,      category: generic,     description: "Unspecified association. Use only when no precise relationship applies."}
   # --- structural / semantic
-  - {name: specializes,     inverse: generalizes,     category: semantic,    description: "Source is a more specific kind of target."}
+  - {name: specializes,     inverse: generalizes,     category: semantic,    description: "Source is a more specific kind of target.", acyclic: true}
   - {name: generalizes,     inverse: specializes,     category: semantic,    description: "Source is a more general kind of target."}
-  - {name: part-of,         inverse: has-part,        category: structural,  description: "Source is a component of target."}
+  - {name: part-of,         inverse: has-part,        category: structural,  description: "Source is a component of target.", acyclic: true}
   - {name: has-part,        inverse: part-of,         category: structural,  description: "Target is a component of source."}
   - {name: represented-by,  inverse: represents,      category: semantic,    description: "Source meaning is represented by target model/artifact (cross-layer)."}
   - {name: represents,      inverse: represented-by,  category: semantic,    description: "Source model/artifact represents target meaning."}
@@ -26,13 +31,13 @@ relationships:
   - {name: distinct-from,   inverse: distinct-from,   category: semantic,    description: "Commonly confused with target but different in meaning; the body must state the distinction."}
   - {name: conflicts-with,  inverse: conflicts-with,  category: semantic,    description: "Source and target are contradictory; flag rather than silently resolve."}
   # --- dependency / realization
-  - {name: depends-on,      inverse: dependency-of,   category: dependency,  description: "Source cannot function or be understood without target."}
+  - {name: depends-on,      inverse: dependency-of,   category: dependency,  description: "Source cannot function or be understood without target.", acyclic: true}
   - {name: dependency-of,   inverse: depends-on,      category: dependency,  description: "Target depends on source."}
-  - {name: requires,        inverse: required-by,     category: dependency,  description: "Source mandates the presence of target."}
+  - {name: requires,        inverse: required-by,     category: dependency,  description: "Source mandates the presence of target.", acyclic: true}
   - {name: required-by,     inverse: requires,        category: dependency,  description: "Target mandates the presence of source."}
-  - {name: realizes,        inverse: realized-by,     category: realization, description: "Source (pattern, architecture) realizes target (concept, principle, requirement) at a lower layer."}
+  - {name: realizes,        inverse: realized-by,     category: realization, description: "Source (pattern, architecture) realizes target (concept, principle, requirement) at a lower layer.", acyclic: true}
   - {name: realized-by,     inverse: realizes,        category: realization, description: "Target realizes source."}
-  - {name: implements,      inverse: implemented-by,  category: realization, description: "Source (technology, process) implements target (pattern, concept) technically."}
+  - {name: implements,      inverse: implemented-by,  category: realization, description: "Source (technology, process) implements target (pattern, concept) technically.", source_types: [technology, process, method, pattern, reference-architecture, control, template]}
   - {name: implemented-by,  inverse: implements,      category: realization, description: "Target implements source."}
   - {name: supported-by,    inverse: supports,        category: realization, description: "Source is supported/enabled by target."}
   - {name: supports,        inverse: supported-by,    category: realization, description: "Source supports/enables target."}
@@ -41,9 +46,9 @@ relationships:
   - {name: governs,         inverse: governed-by,     category: governance,  description: "Source governs target."}
   - {name: constrained-by,  inverse: constrains,      category: governance,  description: "Source is limited by target (standard, principle, regulation)."}
   - {name: constrains,      inverse: constrained-by,  category: governance,  description: "Source limits target."}
-  - {name: owned-by,        inverse: owns,            category: governance,  description: "Source is under accountability of target role."}
+  - {name: owned-by,        inverse: owns,            category: governance,  description: "Source is under accountability of target role.", target_types: [role]}
   - {name: owns,            inverse: owned-by,        category: governance,  description: "Source role is accountable for target."}
-  - {name: decided-by,      inverse: decides,         category: governance,  description: "Source is determined by target decision or decision-making role."}
+  - {name: decided-by,      inverse: decides,         category: governance,  description: "Source is determined by target decision or decision-making role.", target_types: [decision, role, governance-decision, decision-tree]}
   - {name: decides,         inverse: decided-by,      category: governance,  description: "Source decision/role determines target."}
   - {name: validated-by,    inverse: validates,       category: governance,  description: "Source is checked by target (control, criterion, process)."}
   - {name: validates,       inverse: validated-by,    category: governance,  description: "Source checks target."}
@@ -54,11 +59,11 @@ relationships:
   - {name: produced-by,     inverse: produces,        category: flow,        description: "Target creates source."}
   - {name: consumes,        inverse: consumed-by,     category: flow,        description: "Source uses target as input."}
   - {name: consumed-by,     inverse: consumes,        category: flow,        description: "Target uses source as input."}
-  - {name: precedes,        inverse: follows,         category: flow,        description: "Source comes before target in a sequence."}
+  - {name: precedes,        inverse: follows,         category: flow,        description: "Source comes before target in a sequence.", acyclic: true}
   - {name: follows,         inverse: precedes,        category: flow,        description: "Source comes after target in a sequence."}
-  - {name: supersedes,      inverse: superseded-by,   category: lifecycle,   description: "Source replaces target."}
+  - {name: supersedes,      inverse: superseded-by,   category: lifecycle,   description: "Source replaces target.", acyclic: true}
   - {name: superseded-by,   inverse: supersedes,      category: lifecycle,   description: "Source is replaced by target."}
-  - {name: derived-from,    inverse: source-of,       category: provenance,  description: "Source knowledge is derived from target (standard, object)."}
+  - {name: derived-from,    inverse: source-of,       category: provenance,  description: "Source knowledge is derived from target (standard, object).", acyclic: true}
   - {name: source-of,       inverse: derived-from,    category: provenance,  description: "Target is derived from source."}
   # --- causal / problem-solution
   - {name: causes,          inverse: caused-by,       category: causal,      description: "Source leads to target (e.g. anti-pattern causes problem)."}
@@ -67,11 +72,11 @@ relationships:
   - {name: mitigated-by,    inverse: mitigates,       category: causal,      description: "Target reduces source."}
   - {name: addresses,       inverse: addressed-by,    category: causal,      description: "Source (pattern, decision) addresses target (concept, problem, requirement)."}
   - {name: addressed-by,    inverse: addresses,       category: causal,      description: "Target addresses source."}
-  - {name: violates,        inverse: violated-by,     category: causal,      description: "Source (anti-pattern) violates target (principle)."}
+  - {name: violates,        inverse: violated-by,     category: causal,      description: "Source (anti-pattern) violates target (principle).", source_types: [anti-pattern], target_types: [principle, governance-rule, architecture-rule]}
   - {name: violated-by,     inverse: violates,        category: causal,      description: "Target violates source."}
-  - {name: recommends,      inverse: recommended-by,  category: decision,    description: "Source (decision tree, decision, assessment) recommends evaluating target."}
+  - {name: recommends,      inverse: recommended-by,  category: decision,    description: "Source (decision tree, decision, assessment) recommends evaluating target.", source_types: [decision-tree, decision, assessment, assessment-criterion, recommendation-rule, scoring-model, framework]}
   - {name: recommended-by,  inverse: recommends,      category: decision,    description: "Target recommends source."}
   - {name: applies-to,      inverse: applicable-to,   category: scope,       description: "Source (principle, control, standard) applies to target."}
   - {name: applicable-to,   inverse: applies-to,      category: scope,       description: "Target applies to source."}
-  - {name: assesses,        inverse: assessed-by,     category: assessment,  description: "Source (assessment, criterion) assesses target."}
+  - {name: assesses,        inverse: assessed-by,     category: assessment,  description: "Source (assessment, criterion) assesses target.", source_types: [assessment, assessment-criterion, scoring-model, architecture-rule]}
   - {name: assessed-by,     inverse: assesses,        category: assessment,  description: "Target assesses source."}

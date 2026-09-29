@@ -12,11 +12,14 @@ epistemic_status: recommendation
 publication_tier: professional
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: Reusable decision record for choosing the formality of a semantic model — controlled vocabulary, SKOS taxonomy/thesaurus, or OWL ontology — and its link to information models.
 decision_status: proposed
 addresses:

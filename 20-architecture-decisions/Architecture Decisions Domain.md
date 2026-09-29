@@ -27,12 +27,4 @@ Objects are listed if their `domain` is **Architecture Decisions** or they live 
 - [[Store Typed Relationships as Front-Matter Keys]] `DA-ADR-0003` · proposed — Represent typed relationships as top-level front-matter keys named after controlled relationship types, each holding a list of wikilinks;...
 - [[Use Markdown and Git as the Initial Knowledge Store]] `DA-ADR-0001` · proposed — Implement the knowledge graph initially as Markdown files with YAML front matter in a Git repository, navigable in Obsidian, validated by...
 - [[Use Title-Based File Names for Knowledge Objects]] `DA-ADR-0002` · proposed — Name each knowledge object file after its title (unique across the repository) and keep the immutable ID in front matter, so Obsidian wik...
-
-### Decision Trees
-
-- [[Data Integration Pattern Decision Tree]] `DA-DTR-0002` · proposed — Guides the choice of an integration style based on copy permission, latency and the need for business intent.
-- [[Data Migration Approach Decision Tree]] `DA-DTR-0004` · proposed — Guides the choice between big-bang and phased migration and the history scope to migrate.
-- [[Database History Pattern Decision Tree]] `DA-DTR-0001` · proposed — Guides the choice of a history mechanism from explicit reconstruction requirements.
-- [[Master Data Architecture Decision Tree]] `DA-DTR-0003` · proposed — Guides the choice between no MDM, reference data hub and the four master data hub styles.
-- [[Semantic Modeling Approach Decision Tree]] `DA-DTR-0005` · proposed — Guides the choice of semantic model formality — controlled vocabulary, SKOS taxonomy/thesaurus or OWL ontology.
 <!-- END GENERATED -->

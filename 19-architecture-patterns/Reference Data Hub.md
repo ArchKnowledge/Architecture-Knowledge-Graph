@@ -13,11 +13,14 @@ epistemic_status: common-practice
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.
 realizes:
 - '[[Reference Data]]'

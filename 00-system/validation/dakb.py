@@ -1,15 +1,26 @@
 #!/usr/bin/env python3
-"""DAKB tooling: validate, export and index the Data Architecture Knowledge Base.
+"""dakb - tooling for the Architecture Knowledge Graph.
 
-Usage:
-    python 00-system/validation/dakb.py validate [--base REF] [--strict]
-    python 00-system/validation/dakb.py export  [--out build]
-    python 00-system/validation/dakb.py index
-    python 00-system/validation/dakb.py stats
+Knowledge engine (this module): load, validate, export and index the graph.
+Engines (sibling modules): governance_engine, decision_engine, rules_engine,
+products, generators, report.
 
-Validation pipeline (spec §22):
-    Markdown -> Parser -> Metadata -> Relationships -> Terminology
-             -> Governance -> Quality -> Result (VALID | WARNING | BLOCKING ERROR)
+Usage (run `dakb.py -h` for all commands):
+    dakb.py validate [--base REF] [--stage S ...] [--json FILE] [--strict] [--public]
+    dakb.py report   [--base REF] [--objects ID ...] [--format text|markdown|json]
+    dakb.py governance-check [--base REF] [--event FILE]
+    dakb.py decide <decision tree> [--answer NODE=ANSWER ...]
+    dakb.py score <scoring model> [--weight CRITERION=W ...]
+    dakb.py recommend --fact KEY=VALUE ...
+    dakb.py rules
+    dakb.py product <name> [--out DIR]
+    dakb.py generate [--check]          # ontology, JSON-LD context, JSON Schemas, templates
+    dakb.py export [--out build] | index | stats
+
+Validation pipeline:
+    Markdown -> structure -> metadata -> taxonomy -> relationships -> terminology
+             -> governance -> quality -> decision logic -> result
+             (VALID | WARNING | BLOCKING ERROR)
 
 Blocking rules and warnings are documented in 00-system/validation/rules.yaml.
 Only dependency: PyYAML.
@@ -78,8 +89,23 @@ class Config:
         self.transitions = {tuple(t) for t in self.lifecycle["allowed_transitions"]}
         self.quality = load_yaml(SYSTEM / "governance" / "quality-model.yaml")["quality_states"]
         sd = SYSTEM / "schemas"
-        self.common = load_yaml(sd / "common.schema.yaml")
+        self.metadata = load_yaml(SYSTEM / "metadata" / "metadata-schema.yaml")
+        mf = self.metadata["fields"]
+        self.common = {
+            "required_fields": [k for k, v in mf.items() if v["requirement"] == "mandatory"],
+            "optional_fields": [k for k, v in mf.items() if v["requirement"] != "mandatory"],
+        }
+        self.enum_fields = {k: set(v["allowed_values"]) for k, v in mf.items()
+                            if isinstance(v.get("allowed_values"), list)}
+        self.evidence_types = set(mf["evidence"]["item"]["type"]["allowed_values"])
         self.schemas = {t: load_yaml(sd / spec["schema"]) for t, spec in self.types.items()}
+        gov = SYSTEM / "governance"
+        self.decision_rights = load_yaml(gov / "decision-rights.yaml")
+        self.approval_rules = load_yaml(gov / "approval-rules.yaml")
+        self.roles = load_yaml(gov / "roles.yaml")
+        rules = load_yaml(SYSTEM / "validation" / "rules.yaml")["rules"]
+        self.rule_stage = {r["code"]: r["stage"] for r in rules}
+        self.rule_ids = {r["code"] for r in rules}
 
     def known_fields(self, otype: str) -> set[str]:
         s = self.schemas[otype]
@@ -230,14 +256,77 @@ class Validator:
             self.check_relationships(d)
         for d in self.g.docs:
             self.check_body_links(d)
+        self.check_relationship_constraints()
         self.check_orphans(objs)
+        self.check_duplicates(objs)
         self.check_terminology(objs)
         self.check_governance(objs)
         self.check_quality(objs)
         self.check_templates()
         if self.base:
             self.check_transitions(objs)
+        # engines (imported lazily: they import this module)
+        import decision_engine, governance_engine, products, rules_engine
+        knowledge = [d for d in objs if d.is_object]
+        governance_engine.check(self, knowledge)
+        decision_engine.check(self, knowledge)
+        rules_engine.check(self)
+        products.check(self)
         return self.findings
+
+    def check_relationship_constraints(self):
+        canon = []
+        for s, r, t in self.g.edges:
+            if r not in self.cfg.canonical:
+                s, r, t = t, self.cfg.relationships[r]["inverse"], s
+            canon.append((s, r, t))
+        for s, r, t in canon:
+            spec = self.cfg.relationships[r]
+            if spec.get("source_types") and s.otype not in spec["source_types"]:
+                self.err("E048-relationship-direction", s, f"{r} -> [[{t.stem}]]: source type '{s.otype}' not allowed (allowed: {spec['source_types']})")
+            if spec.get("target_types") and t.otype not in spec["target_types"]:
+                self.err("E048-relationship-direction", s, f"{r} -> [[{t.stem}]]: target type '{t.otype}' not allowed (allowed: {spec['target_types']})")
+        for r, spec in self.cfg.relationships.items():
+            if not spec.get("acyclic"):
+                continue
+            adj, docs = defaultdict(list), {}
+            for s, rr, t in canon:
+                if rr == r:
+                    adj[s.rel].append(t)
+                    docs[s.rel], docs[t.rel] = s, t
+            state = {}
+            def visit(node, path):
+                state[node] = 1
+                for nxt in adj.get(node, []):
+                    if state.get(nxt.rel) == 1:
+                        names = [docs[n].stem for n in path]
+                        cyc = names[path.index(nxt.rel):] + [nxt.stem]
+                        self.err("E049-relationship-cycle", docs[node], f"cycle through '{r}': {' -> '.join(cyc)}")
+                    elif not state.get(nxt.rel):
+                        visit(nxt.rel, path + [nxt.rel])
+                state[node] = 2
+            for node in list(adj):
+                if not state.get(node):
+                    visit(node, [node])
+
+    def check_duplicates(self, objs):
+        import difflib
+        labels = []
+        for d in objs:
+            if d.is_object:
+                for a in [d.meta.get("title")] + list(d.meta.get("aliases") or []):
+                    if a:
+                        labels.append((re.sub(r"[^a-z0-9 ]", "", str(a).lower()), d))
+        seen = set()
+        for i, (a, da) in enumerate(labels):
+            for b, db in labels[i + 1:]:
+                if da is db or da.otype != db.otype or (da.rel, db.rel) in seen or a == b:
+                    continue
+                ta, tb = {w.rstrip("s") for w in a.split()}, {w.rstrip("s") for w in b.split()}
+                jacc = len(ta & tb) / (len(ta | tb) or 1)
+                if jacc >= 0.75 and difflib.SequenceMatcher(None, a, b).ratio() >= 0.9:
+                    seen.add((da.rel, db.rel))
+                    self.warn("W012-likely-duplicate", da, f"'{a}' is very similar to '{b}' in {db.rel}; check for a duplicate concept")
 
     # -- metadata
     def check_uniqueness(self, objs):
@@ -286,7 +375,7 @@ class Validator:
         for f in cfg.required_fields(t):
             if f not in m:
                 self.err("E024-missing-field", d, f"required metadata '{f}' missing")
-            elif f != "sources" and (m[f] is None or m[f] == "" or m[f] == []):
+            elif not (cfg.metadata["fields"].get(f) or {}).get("empty_allowed") and (m[f] is None or m[f] == "" or m[f] == []):
                 self.err("E025-empty-field", d, f"required metadata '{f}' is empty")
         if m.get("title") and str(m["title"]) != d.stem:
             self.err("E026-title-filename", d, f"title '{m['title']}' must equal file name '{d.stem}'")
@@ -314,6 +403,17 @@ class Validator:
             for l in layers if isinstance(layers, list) else [layers]:
                 if l not in cfg.layers:
                     self.err("E029-invalid-layer", d, f"layer '{l}' not in taxonomy")
+        for f, allowed in cfg.enum_fields.items():
+            if f in m and m[f] not in allowed and f != "confidence":
+                self.err("E028-invalid-value", d, f"{f} '{m[f]}' not in {sorted(allowed)}")
+        ev = m.get("evidence")
+        if "evidence" in m:
+            if not isinstance(ev, list):
+                self.err("E031-sources-format", d, "evidence must be a list ([] when none)")
+            else:
+                for item in ev:
+                    if not isinstance(item, dict) or item.get("type") not in cfg.evidence_types or not item.get("ref"):
+                        self.err("E031-sources-format", d, f"evidence item {item!r} needs type in {sorted(cfg.evidence_types)} and ref")
         if "maturity" in m and m["maturity"] not in (1, 2, 3, 4, 5):
             self.err("E028-invalid-value", d, "maturity must be 1-5")
         if "version" in m and not SEMVER.match(str(m["version"])):
@@ -326,6 +426,9 @@ class Validator:
             self.err("E030-invalid-date", d, "updated precedes created")
         if r and r < self.today:
             self.warn("W030-review-overdue", d, f"review_date {r} has passed")
+        months = {"quarterly": 3, "semiannual": 6, "annual": 12, "biennial": 24}.get(m.get("review_cycle"))
+        if months and u and r and (r - u).days > months * 31 + 1:
+            self.warn("W031-review-cycle", d, f"review_date {r} is more than one {m['review_cycle']} cycle after updated {u}")
         if "sources" in m and not isinstance(m["sources"], list):
             self.err("E031-sources-format", d, "sources must be a list ([] when unknown)")
         if t == "template":
@@ -501,6 +604,10 @@ def cmd_validate(args) -> int:
     cfg, g = Config(), load_docs()
     today = dt.date.fromisoformat(args.today) if args.today else dt.date.today()
     findings = Validator(cfg, g, args.base, today, public=args.public).run()
+    if args.stage:
+        findings = [f for f in findings if cfg.rule_stage.get(f.code, "unknown") in args.stage]
+    if args.json:
+        Path(args.json).write_text(json.dumps([f.__dict__ for f in findings], indent=2), encoding="utf-8")
     errors = [f for f in findings if f.level == "ERROR"]
     warnings = [f for f in findings if f.level == "WARNING"]
     for f in sorted(findings, key=lambda x: (x.level, x.path, x.code)):
@@ -557,30 +664,34 @@ def cmd_export(args) -> int:
         w.writerow(["source", "type", "target"])
         for e in edges:
             w.writerow([e["source"], e["type"], e["target"]])
-    # RDF/Turtle export: demonstrates transformability to a semantic knowledge store.
-    def camel(s):
-        parts = re.split(r"[-\s]+", s)
-        return parts[0] + "".join(p.title() for p in parts[1:])
-    def lit(s):
-        return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ") + '"'
-    lines = ["@prefix dakb: <https://example.org/dakb/ontology#> .",
-             "@prefix kb: <https://example.org/dakb/object/> .",
+    # RDF/Turtle export in the vocabulary of 00-system/ontology/akg-ontology.ttl
+    from generators import KB, NS, camel, lit, pascal
+    lines = [f"@prefix akg: <{NS}> .", f"@prefix kb: <{KB}> .",
              "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .",
              "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .", ""]
     for n in nodes:
-        cls = "".join(p.title() for p in n["type"].split("-"))
-        lines.append(f"kb:{n['id']} a dakb:{cls} ;")
+        lines.append(f"kb:{n['id']} a akg:{pascal(n['type'])} ;")
         lines.append(f"    rdfs:label {lit(n['title'])} ;")
         if n.get("definition"):
             lines.append(f"    skos:definition {lit(n['definition'])} ;")
         for a in n.get("aliases") or []:
             lines.append(f"    skos:altLabel {lit(a)} ;")
-        lines.append(f"    dakb:status {lit(n['status'])} ;")
-        lines.append(f"    dakb:domain {lit(n['domain'])} .")
+        lines.append(f"    akg:status akg:LifecycleState-{pascal(n['status'])} ;")
+        lines.append(f"    akg:publicationTier akg:ContentTier-{pascal(n['publication_tier'])} ;")
+        lines.append(f"    akg:domain akg:Domain-{pascal(n['domain'])} .")
     for e in edges:
-        lines.append(f"kb:{e['source']} dakb:{camel(e['type'])} kb:{e['target']} .")
+        lines.append(f"kb:{e['source']} akg:{camel(e['type'])} kb:{e['target']} .")
     (out / "graph.ttl").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"exported {len(nodes)} nodes, {len(edges)} edges to {out.relative_to(ROOT)}/")
+    # one JSON document per object: metadata, relationships both ways, body - for APIs and LLM retrieval
+    objdir = out / "objects"
+    objdir.mkdir(exist_ok=True)
+    for d in (x for x in g.docs if x.is_object):
+        rec = node_record(d)
+        rec["relationships"] = [{"type": r, "target": t.meta["id"], "title": t.meta["title"]} for s_, r, t in g.edges if s_ is d] + \
+            [{"type": cfg.relationships[r]["inverse"], "target": s_.meta["id"], "title": s_.meta["title"]} for s_, r, t in g.edges if t is d]
+        rec["sources"], rec["evidence"], rec["body_markdown"] = d.meta.get("sources") or [], d.meta.get("evidence") or [], d.body
+        (objdir / f"{d.meta['id']}.json").write_text(json.dumps(rec, indent=2, default=str), encoding="utf-8")
+    print(f"exported {len(nodes)} nodes, {len(edges)} edges to {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}/ (+ objects/*.json)")
     return 0
 
 
@@ -640,6 +751,12 @@ def cmd_index(args) -> int:
                    or (folder and d.rel.startswith(folder + "/"))]
         if replace_generated(idx.path, render_listing(members)):
             updated += 1
+    # objects whose body renders machine-readable logic (decision trees, scoring models, rules, frameworks)
+    import decision_engine
+    for d in objs:
+        md = decision_engine.render_markdown(d)
+        if md and replace_generated(d.path, md):
+            updated += 1
     # home page: domain table + counts
     home = [d for d in indexes if d.meta.get("scope") == "all"]
     if home:
@@ -655,6 +772,23 @@ def cmd_index(args) -> int:
         stats.append(f"| **Total knowledge objects** | **{sum(counts.values())}** |")
         for h in home:
             replace_generated(h.path, "\n".join(rows + stats) + "\n")
+            updated += 1
+    # README statistics (kept true by the CI index check)
+    readme = ROOT / "README.md"
+    if readme.exists() and GENERATED_BEGIN in readme.read_text(encoding="utf-8"):
+        counts = Counter(d.otype for d in objs)
+        tiers = Counter(d.meta.get("publication_tier") for d in objs)
+        statuses = Counter(d.meta.get("status") for d in objs)
+        g2 = load_docs()
+        Validator(cfg, g2, None, dt.date.today()).run()
+        n_rules = len(load_yaml(SYSTEM / "validation" / "rules.yaml")["rules"])
+        rows = ["| Type | Objects |", "|---|---|"] + [f"| {t} | {n} |" for t, n in sorted(counts.items(), key=lambda x: (-x[1], x[0]))]
+        text = "\n".join(rows) + (
+            f"\n\n**{len(objs)} knowledge objects · {len(g2.edges)} typed relationships · {len(cfg.relationships)} relationship types · "
+            f"{len(cfg.domains)} domains · {n_rules} validation rules.** "
+            f"Content tiers: {', '.join(f'{n} {t}' for t, n in tiers.most_common())}. "
+            f"Lifecycle: {', '.join(f'{n} {s}' for s, n in statuses.most_common())}.\n")
+        if replace_generated(readme, text):
             updated += 1
     print(f"updated {updated} index pages")
     return 0
@@ -681,13 +815,48 @@ def main(argv=None) -> int:
     v.add_argument("--strict", action="store_true", help="treat warnings as failures")
     v.add_argument("--today", help="override today's date (ISO) for review-date checks")
     v.add_argument("--public", action="store_true", help="public-repository mode: only public content tiers allowed")
-    e = sub.add_parser("export")
+    v.add_argument("--stage", action="append", choices=["structure", "metadata", "taxonomy", "relationships",
+                   "terminology", "governance", "quality", "decision-logic", "products"],
+                   help="only report findings of these stages (repeatable)")
+    v.add_argument("--json", help="also write findings as JSON to this file")
+    e = sub.add_parser("export", help="JSON, CSV, RDF and per-object JSON (LLM/API ready)")
     e.add_argument("--out", default="build")
-    sub.add_parser("index")
+    sub.add_parser("index", help="regenerate domain maps and rendered decision logic")
     sub.add_parser("stats")
+    r = sub.add_parser("report", help="validation report per changed object")
+    r.add_argument("--base")
+    r.add_argument("--objects", nargs="*")
+    r.add_argument("--format", choices=["text", "markdown", "json"], default="text")
+    r.add_argument("--out")
+    gc = sub.add_parser("governance-check", help="pull-request governance gateway")
+    gc.add_argument("--base")
+    gc.add_argument("--event", help="GitHub event JSON (default: $GITHUB_EVENT_PATH)")
+    gc.add_argument("--branch")
+    dcd = sub.add_parser("decide", help="run a decision tree")
+    dcd.add_argument("tree")
+    dcd.add_argument("--answer", action="append", help="NODE=yes|no")
+    dcd.add_argument("--fact", action="append", help="FACT=VALUE (decision-facts.yaml)")
+    sc = sub.add_parser("score", help="rank options with a scoring model")
+    sc.add_argument("model")
+    sc.add_argument("--weight", action="append", help="CRITERION=WEIGHT")
+    rc = sub.add_parser("recommend", help="evaluate recommendation rules against facts")
+    rc.add_argument("--fact", action="append", required=True)
+    sub.add_parser("rules", help="evaluate architecture rules against the graph")
+    pr = sub.add_parser("product", help="compute a product view from its manifest")
+    pr.add_argument("name")
+    pr.add_argument("--out")
+    gn = sub.add_parser("generate", help="ontology, JSON-LD context, JSON Schemas, templates")
+    gn.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    return {"validate": cmd_validate, "export": cmd_export, "index": cmd_index, "stats": cmd_stats}[args.cmd](args)
+    import decision_engine, generators, governance_engine, products, report, rules_engine
+    cmds = {"validate": cmd_validate, "export": cmd_export, "index": cmd_index, "stats": cmd_stats,
+            "report": report.cmd_report, "governance-check": governance_engine.cmd_governance_check,
+            "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
+            "recommend": decision_engine.cmd_recommend, "rules": rules_engine.cmd_rules,
+            "product": products.cmd_product, "generate": generators.cmd_generate}
+    return cmds[args.cmd](args)
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     sys.exit(main())

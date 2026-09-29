@@ -1,143 +1,195 @@
 # Architecture Knowledge Graph
 
-**A structured and governed knowledge graph for data, information and enterprise architecture — for understanding, designing, governing and eventually automating architecture.**
+**A structured and governed knowledge graph for data, information and enterprise architecture — the first working version of an architecture knowledge platform: knowledge, governance, decision logic and validation in one repository.**
 
-> **Status: phase 1, early preview.** All 139 knowledge objects are drafts (`proposed`), generated with AI assistance and awaiting review by a human architect. The repository is private; licences and public release are pending owner decisions. No products are for sale.
+> **Status: phase 1, early preview.** All knowledge objects are drafts (`proposed`, authority `unreviewed`), created with AI assistance and awaiting human review. No object is approved; none can be without a governance record. The repository is private; licences are pending owner decisions. No products are for sale.
 
----
+> **Folders organize the knowledge. Metadata describes the knowledge. Relationships connect the knowledge. Governance controls the knowledge. Git controls changes to the knowledge. Automation validates the knowledge.**
 
-## 1. What it is
+## What is in it
 
-The Architecture Knowledge Graph stores architecture knowledge as **connected objects** rather than documents: concepts, principles, patterns, anti-patterns, architecture decisions, decision trees, standards, technologies, reference architectures, governance models, roles, controls, assessments and templates. Each object has an immutable ID, typed metadata, a lifecycle status and explicit, typed relationships to other objects.
+<!-- BEGIN GENERATED -->
+| Type | Objects |
+|---|---|
+| concept | 29 |
+| pattern | 16 |
+| role | 15 |
+| assessment-criterion | 10 |
+| decision | 10 |
+| principle | 10 |
+| standard | 10 |
+| control | 8 |
+| governance | 8 |
+| anti-pattern | 6 |
+| decision-tree | 5 |
+| template | 4 |
+| assessment | 3 |
+| governance-rule | 3 |
+| reference-architecture | 3 |
+| technology | 3 |
+| architecture-rule | 2 |
+| capability | 2 |
+| recommendation-rule | 2 |
+| example | 1 |
+| framework | 1 |
+| method | 1 |
+| process | 1 |
+| requirement | 1 |
+| scoring-model | 1 |
 
-| Type | Count | | Type | Count |
-|---|---|---|---|---|
-| Concepts | 29 | | Standards & regulations | 10 |
-| Principles | 10 | | Technologies | 3 |
-| Patterns | 16 | | Governance models & processes | 8 |
-| Anti-patterns | 6 | | Roles | 15 |
-| Architecture decisions | 10 | | Controls | 8 |
-| Decision trees | 5 | | Assessments + criteria | 2 + 10 |
-| Reference architectures | 3 | | Templates | 4 |
+**155 knowledge objects · 388 typed relationships · 57 relationship types · 25 domains · 76 validation rules.** Content tiers: 118 community, 33 professional, 4 architect. Lifecycle: 155 proposed.
+<!-- END GENERATED -->
 
-**139 objects, 335 typed relationships, 57 relationship types, 24 domains.**
-
-## 2. Why it exists
-
-Architecture knowledge is fragmented across documents, diagrams, spreadsheets, standards, project repositories and individual experts. The same questions are answered again in every project, answers are inconsistent, and decisions cannot be traced to the knowledge they rest on.
-
-Treating knowledge as governed, connected objects makes it reusable, traceable, checkable by software, and — eventually — executable:
+## One knowledge graph, many products
 
 ```text
-Architecture Knowledge → Structured Knowledge → Knowledge Graph → Decision Support
-→ Architecture Governance → Automated Validation → Architecture Intelligence → Architecture Automation
-                                  ▲ we are here
+Knowledge Graph  +  Metadata  +  Governance  +  Product Manifests
+        ↓
+Community (Learn) · Professional (Apply) · Architect (Design) · Team (Collaborate) · Enterprise (Govern) · Platform (Automate)
 ```
 
-## 3. Repository structure
+Every object exists **once** and carries a content tier (`community`, `professional`, `architect`). Products are manifests (`products/*/manifest.yaml`) that select tiers, domains and types and add capabilities — never copies of knowledge, never Git branches.
+
+## Repository structure
 
 ```text
-architecture-knowledge-graph/
-├── README.md · LICENSE · CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md · CLAUDE.md
-├── Knowledge Graph Home.md          entry page for Obsidian
-├── 00-system/                       the knowledge base's own architecture (meta-layer)
-│   ├── taxonomy/                    domains, object types, layers, epistemic status, publication tiers
-│   ├── schemas/                     canonical schema per object type
-│   ├── relationships/               controlled relationship vocabulary with inverses
-│   ├── terminology/                 preferred / forbidden terms
-│   ├── governance/                  lifecycle, quality model, repository roles
-│   ├── validation/                  dakb.py (validate / index / export / stats), rules, tests
-│   ├── templates/                   authoring templates generated from the schemas
-│   ├── ontology/, metadata/         reserved for the formal metamodel and metadata standards
-├── 01-foundations/ … 15-security-privacy/     knowledge by domain (with subfolders)
-├── 16-architecture-governance/                governance models and principles
-├── 17-technology/  18-reference-architectures/  19-architecture-patterns/
-├── 20-architecture-decisions/  21-assessments/  22-templates/  23-examples/  24-standards-regulations/
-├── commercial/                      commercial principles, product model, tiers, licensing, roadmap
-└── website/                         static website generated from the knowledge graph
+├── README · LICENSE · CONTRIBUTING · CODE_OF_CONDUCT · SECURITY · CLAUDE.md · Knowledge Graph Home.md
+├── .github/            workflows (validate-schema, validate-knowledge, validate-links, governance-check, website),
+│                       pull_request_template.md, CODEOWNERS
+├── 00-system/          the metamodel and engines
+│   ├── metadata/       canonical metadata schema (mandatory / optional / conditional fields, allowed values, rules)
+│   ├── schemas/        type schemas (YAML) + generated JSON Schemas (schemas/json/)
+│   ├── ontology/       generated OWL/RDFS ontology + SKOS schemes, JSON-LD context
+│   ├── taxonomy/       domains, object types, layers, epistemic status, content tiers, decision facts
+│   ├── relationships/  controlled relationship vocabulary: inverses, direction rules, acyclic types
+│   ├── terminology/    preferred and forbidden terms
+│   ├── governance/     lifecycle, roles, decision-rights, approval-rules, review-process, records/, branching strategy
+│   ├── validation/     dakb.py + governance, decision, rules, products engines, generators, report, tests
+│   ├── templates/      generated authoring templates (one per type) + governance record template
+│   └── PLATFORM-EVOLUTION.md
+├── 01-foundations/ … 24-standards-regulations/   knowledge by domain
+├── 25-decision-intelligence/   decision trees, frameworks, scoring models, assessment models, recommendation and architecture rules
+├── products/           capability vocabulary + one manifest per product
+├── commercial/         principles · licensing/ · brand/ · product-definitions/ · release-management/
+└── website/            static site generated from the graph (pages, static JSON API, llms.txt)
 ```
 
-Folder placement is for human navigation; meaning is carried by metadata (`type`, `domain`, `layer`) and relationships. Links resolve by title, so objects can move between folders without breaking anything.
+## Knowledge object model
 
-## 4. How the knowledge graph works
-
-Every object is a Markdown file named after its title, with YAML front matter:
+27 object types, among them Concept, Principle, Pattern, AntiPattern, ArchitectureDecision (`decision`), DecisionTree, Standard, Technology, ReferenceArchitecture, Template, Assessment, GovernanceRule, Requirement, Control, Example, Method, Framework, Role, Process, Capability, ScoringModel, RecommendationRule and ArchitectureRule. Each is a Markdown file named after its title with YAML front matter:
 
 ```yaml
-id: DA-PAT-0001                  # immutable
+id: DA-PAT-0001                 # stable, immutable
 type: pattern
 title: Bitemporal Data Model
 domain: Data Modeling
-layer: [information, logical]    # business · conceptual · semantic · information · logical · physical · technical
-status: proposed                 # governance lifecycle
-quality: draft                   # knowledge quality
+layer: [information, logical]   # determines which governance levels must approve it
+status: proposed                # lifecycle state - never sufficient for approval
+quality: draft
+authority: unreviewed           # who stands behind it
 confidence: high
-epistemic_status: common-practice   # fact · standard · practice · interpretation · recommendation · hypothesis
-publication_tier: community      # commercial boundary: community · professional · architect
-sources: []                      # never invented; empty when no verified source exists
-realizes: ["[[Temporal Data Management]]"]       # typed relationships, one key per relationship type
+epistemic_status: common-practice
+publication_tier: community     # commercial boundary; licence derives from it
+owner: unassigned
+version: 0.1.0
+review_cycle: semiannual
+review_date: 2027-03-29
+sources: []                     # never invented
+evidence: []                    # required from `validated` onwards
+realizes: ["[[Temporal Data Management]]"]        # typed relationships = the graph
 alternative-to: ["[[System-Versioned History Table]]"]
 ```
 
-- **Relationships are first-class knowledge:** 57 controlled types (`realizes`, `governed-by`, `constrained-by`, `alternative-to`, …) with declared inverses. Each fact is stored once; inverses are derived.
-- **Layers are kept apart:** meaning (semantic), representation (information/logical), realization (physical) and technology are separate, with separate decision rights.
-- **Portable:** the same files are read by people (Obsidian, GitHub), by the validator, by the website, and by exporters producing JSON, CSV and RDF Turtle.
+The canonical field definitions are in `00-system/metadata/metadata-schema.yaml`; the instruction's field names (`modified`, `source`, `description`, `related`, `depends_on`, …) are mapped there.
 
-```bash
-pip install pyyaml
-python 00-system/validation/dakb.py validate            # VALID | WARNING | BLOCKING ERROR
-python 00-system/validation/dakb.py export              # build/graph.json, nodes.csv, edges.csv, graph.ttl
-python 00-system/validation/dakb.py stats
-```
+**Human graph and machine graph.** `[[Wikilinks]]` in the text give Obsidian its graph; typed relationship keys in front matter give software its graph. Both are validated.
 
-Open the folder as an Obsidian vault and start at *Knowledge Graph Home*.
+## Relationships
 
-## 5. How governance works
+57 controlled types (`realizes`, `implemented-by`, `governed-by`, `constrained-by`, `measured-by`, `supersedes`, …) with declared inverses, allowed source/target types and prohibited cycles. Each fact is stored once, in either direction; inverses are derived. The folder hierarchy never carries meaning.
 
-The knowledge itself is governed:
+## Governance
+
+| Governance level | Question | Approvers |
+|---|---|---|
+| Semantic | What does this concept mean? | data owner |
+| Information model | Is it represented in our information model, and as which element? | information architect, data owner |
+| Data architecture | How does the data participate in the target architecture? | data architect, architecture board |
+| Technical / formal | How is the architecture formally and technically represented? | platform / solution architect |
+
+- **Lifecycle** `proposed → under-review → validated → approved → published → implemented → deprecated → retired` with explicit allowed transitions (`lifecycle.yaml`).
+- **Approval is a record, not a field.** An object may only be in an approved state when an append-only governance record in `00-system/governance/records/` establishes the transition for its exact version, with **one decision per required governance level**, taken by members of approver roles who are neither proposer nor owner. Editing `status: approved` alone fails validation (E092).
+- **Pull requests are governance gateways.** Every PR runs structural, relationship, taxonomy, governance and quality validation and produces a report:
 
 ```text
-draft → proposed → under-review → validated → approved → published → deprecated → retired
+ARCHITECTURE KNOWLEDGE CHANGE
+────────────────────────────────────────────
+Change: DA-PAT-0001   Type: pattern   Title: Bitemporal Data Model
+STRUCTURE ✓ · METADATA ✓ · RELATIONSHIPS ✓ 10 valid, 0 broken · TAXONOMY ✓ · TERMINOLOGY ✓ · DECISION LOGIC ✓
+DUPLICATE CHECK ✓ No likely duplicate
+GOVERNANCE · required levels: information-model, data-architecture · code owners: @DaLuSt
+QUALITY · confidence high · ⚠ no evidence attached yet · ⚠ no verified sources
+RESULT: READY FOR ARCHITECT REVIEW
 ```
 
-- **Automated validation** (50 rules in `00-system/validation/rules.yaml`) runs in CI on every change: IDs, required metadata, controlled values, relationship targets, duplicate facts, terminology, lifecycle transitions (`--base`), immutable IDs, and the commercial boundary (`--public`).
-- **Human governance:** AI may discover, extract, propose, classify, link and validate. Only people review, approve, mark knowledge authoritative, take architecture decisions and decide on commercial IP. LLM-generated content enters as `proposed`.
-- **Decision rights by layer:** semantic governance defines meaning → information model governance defines representation → data architecture governance defines realization → technical governance defines implementation.
+Blocking errors prevent merging; warnings must be acknowledged in the PR description. Git plus governance records answer who proposed, what changed, when, which rules ran with which results, who reviewed, who approved, what was decided, when it was published and what it superseded. Branching: `main` is validated knowledge; work happens on `feature/<id>-<name>`, `fix/…`, `schema/…`, `taxonomy/…`, `governance/…` branches (`00-system/governance/branching-strategy.md`).
 
-See `16-architecture-governance/` (Governance Lifecycle, Knowledge Repository Governance, Knowledge Quality Model) and `06-data-governance/decision-rights/`.
+## Decision intelligence
 
-## 6. How to contribute
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). In short: branch → copy a template from `00-system/templates/` → link with precise relationship types → `dakb.py index` and `validate` → pull request → review → approval → merge. Never invent sources. Contributions are welcome once the repository is public; contributor terms will be defined first (see `commercial/licensing-model.md`).
-
-## 7. The commercial ecosystem
-
-**Principle:** make architecture knowledge broadly accessible while creating commercial value through curation, depth, tooling, decision support, governance, collaboration and automation. Basic knowledge is not paywalled.
-
-**One knowledge graph, multiple product experiences.** Every object exists once with one content tier (`community`, `professional`, `architect`); products are views plus capabilities:
-
-| Product | Purpose | Availability |
-|---|---|---|
-| Community | Learn | available now (early preview) |
-| Professional | Apply | planned |
-| Architect | Design | planned |
-| Team | Collaborate | long-term vision |
-| Enterprise | Govern | long-term vision |
-| Platform | Automate | long-term vision |
-
-No prices have been set. Details: [commercial principles](commercial/commercial-principles.md), [product model](commercial/product-model.md), [product tiers](commercial/product-tiers.md), [licensing model](commercial/licensing-model.md), [roadmap](commercial/roadmap.md).
-
-## Website
-
-A static website generated from this repository lives in `website/`:
+Decision logic is structured data, executed by an engine — not prose, not prompts:
 
 ```bash
-pip install -r website/requirements.txt
-python website/build.py --serve     # http://localhost:8000
+D="python 00-system/validation/dakb.py"
+$D decide "Database History Pattern Decision Tree" --fact history.required=true ...   # walk a decision tree
+$D recommend --fact history.retroactive_corrections=true --fact history.reproducibility_required=true
+$D score "History Strategy Scoring Model" --weight retroactive=5                        # weighted comparison
+$D rules                                                                                 # architecture rules
 ```
 
-It publishes only `community`-tier objects, labels every draft as draft, and deploys to any static host. See [website/README.md](website/README.md).
+Question → criteria → conditions → alternatives → consequences → decision → evidence is modelled in the *Architecture Decision Framework*.
 
-## Licence
+## Working with it
 
-Currently **all rights reserved** (placeholder, see [LICENSE](LICENSE)). The intended model — an open licence for community content, proprietary terms for professional and architect content, and a separate decision for software — is described in [commercial/licensing-model.md](commercial/licensing-model.md) and awaits the owner's decision. Referenced standards and regulations belong to their issuing organisations.
+```bash
+pip install pyyaml                          # + markdown for the website
+D="python 00-system/validation/dakb.py"
+$D validate [--base origin/main] [--stage governance]   # VALID | WARNING | BLOCKING ERROR
+$D report --base origin/main                             # per-object change report (text | markdown | json)
+$D governance-check --base origin/main                   # PR gateway
+$D index                                                 # regenerate maps, logic renderings, README statistics
+$D generate [--check]                                    # ontology, JSON-LD, JSON Schemas, templates
+$D export                                                # JSON, CSV, RDF, per-object JSON
+$D product professional                                  # a product's view of the graph
+python 00-system/validation/test_dakb.py                 # test suite
+python website/build.py --serve                          # website on http://localhost:8000
+```
+
+Open the folder in Obsidian and start at *Knowledge Graph Home*.
+
+## LLM compatibility
+
+An LLM (or any program) can answer *what is this, what does it mean, what does it relate to, what governs it, what alternatives exist, what depends on it, what supports it, how authoritative it is, what its lifecycle state is and what changed* from structured metadata, controlled vocabularies, typed relationships, evidence, governance records and Git history. Machine entry points: `build/objects/<id>.json`, the site's `api/` and `llms.txt`, the ontology and JSON-LD context. AI contributions are limited to `proposed` (`CLAUDE.md`).
+
+## Commercial model and licensing
+
+Open core: foundational knowledge is intended to be open; value comes from curation, decision support, governance, collaboration and automation. See `commercial/commercial-principles.md`, `commercial/product-definitions/`, `commercial/licensing/` (boundaries for open knowledge, commercial knowledge, software, brand and third-party content), `commercial/release-management/`. **Current licence: all rights reserved** (placeholder) until the owner decides.
+
+## Definition of done — status
+
+| Criterion | Status |
+|---|---|
+| Repository structure exists | ✓ |
+| Knowledge object model defined | ✓ 27 types, schemas, generated templates and JSON Schemas |
+| Metadata schema defined | ✓ mandatory / optional / conditional fields, allowed values, rules |
+| Relationship types controlled | ✓ vocabulary with inverses, direction rules, acyclic types |
+| Governance lifecycle defined | ✓ |
+| Approval rules defined | ✓ enforced by validator and PR gateway |
+| Git branching strategy documented | ✓ |
+| PR-based review configured | ✓ template, CODEOWNERS, workflows — **branch protection must be enabled by the owner** |
+| Automated validation exists | ✓ four workflows, test suite |
+| Knowledge objects form a real graph | ✓ |
+| Obsidian can visualize relationships | ✓ |
+| Product manifests expose the same graph | ✓ |
+| Licensing boundaries documented | ✓ — **licence choices pending** |
+| Basic website explains the concept | ✓ — **not yet deployed** |
+| Architecture allows evolution into a platform | ✓ `00-system/PLATFORM-EVOLUTION.md` |

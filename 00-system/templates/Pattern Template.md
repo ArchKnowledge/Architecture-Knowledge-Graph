@@ -7,41 +7,43 @@ title: Same As File Name
 domain: One of 00-system/taxonomy/domains.yaml
 status: draft
 quality: draft
-confidence: medium
-epistemic_status: expert-interpretation
+version: 0.1.0
 owner: unassigned
 reviewer: unassigned
-version: 0.1.0
+authority: unreviewed
+confidence: medium
+epistemic_status: expert-interpretation
+publication_tier: community
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
+review_cycle: semiannual
 review_date: YYYY-MM-DD
 sources: []
+evidence: []
 summary: One-sentence summary.
 layer:
 - conceptual
-publication_tier: community
 aliases: []
-related-to: []
 ---
 
-<!-- Authoring template for type `pattern`. Canonical schema: 00-system/schemas/pattern.schema.yaml.
-     Copy to the target domain folder, rename the file to the title, assign the next free ID,
-     replace `related-to` with precise relationship keys from 00-system/relationships,
-     and leave `sources: []` if no verified source exists. Never invent sources. -->
+<!-- GENERATED authoring template for type `pattern` (dakb.py generate). Canonical schema: 00-system/schemas/pattern.schema.yaml
+     extending 00-system/metadata/metadata-schema.yaml. Copy to a domain folder, remove template_schema/template_for,
+     name the file after the title, assign the next free ID, add precise relationship keys from
+     00-system/relationships/relationship-types.yaml, keep `sources: []` unless a verified source exists. -->
 
 # {{title}}
 
 ## Problem
 
-_The recurring problem, stated independent of solution._
+_The recurring problem, independent of the solution._
 
 ## Context
 
-_Situation in which the problem occurs._
+_Write this section._
 
 ## Forces
 
-_Competing concerns the solution must balance._
+_Write this section._
 
 ## Solution
 
@@ -49,31 +51,31 @@ _The essence of the solution._
 
 ## Architecture
 
-_Structure: components and relationships (diagram as text/mermaid)._
+_Write this section._
 
 ## Advantages
 
-_Benefits._
+_Write this section._
 
 ## Disadvantages
 
-_Costs and drawbacks._
+_Write this section._
 
 ## Risks
 
-_What can go wrong._
+_Write this section._
 
 ## When to Use
 
-_Indications._
+_Write this section._
 
 ## When Not to Use
 
-_Contra-indications._
+_Write this section._
 
 ## Alternatives
 
-_Alternative patterns (also as alternative-to links)._
+_Write this section._
 
 ## Examples
 
@@ -81,4 +83,4 @@ _Concrete, preferably technology-neutral, examples._
 
 ## Related Decisions
 
-_Decisions and decision trees where this pattern is an option._
+_Write this section._

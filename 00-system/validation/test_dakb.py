@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""Negative tests for dakb.py: each fixture must trigger the expected rule code.
+"""Tests for the dakb tooling.
 
 Run: python 00-system/validation/test_dakb.py
-Builds a throw-away repository containing the real 00-system/ layer plus
-fixture objects, runs the validator against it and asserts the findings.
+
+1. Seeded-fault cases: each fixture must trigger the expected rule code.
+2. Clean cases: correct fixtures must NOT trigger the listed codes (guards against over-blocking).
+3. Engine tests against the real repository (decision engine, rules engine, products, governance gateway).
+4. Meta-test: every rule code the code can emit is documented in rules.yaml.
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import textwrap
 from pathlib import Path
+
+import yaml
 
 HERE = Path(__file__).resolve()
 REPO = HERE.parents[2]
@@ -20,10 +26,10 @@ TOOL = HERE.parent / "dakb.py"
 BASE = """\
 ---
 id: {id}
-type: concept
+type: {type}
 title: {title}
 domain: Foundations
-layer: [conceptual]
+layer: {layer}
 status: {status}
 quality: {quality}
 confidence: high
@@ -32,12 +38,16 @@ maturity: 1
 publication_tier: {tier}
 owner: {owner}
 reviewer: {owner}
+authority: {authority}
 version: 0.1.0
 created: 2026-01-01
 updated: 2026-01-01
-review_date: 2099-01-01
+review_cycle: semiannual
+review_date: 2026-06-01
 sources: []
+evidence: {evidence}
 definition: A test concept.
+summary: A test object.
 {extra}
 ---
 ## Definition
@@ -51,11 +61,41 @@ x
 """
 
 
-def obj(title, id, status="proposed", quality="draft", owner="unassigned", extra="", body="x", tier="community"):
-    return title, BASE.format(title=title, id=id, status=status, quality=quality, owner=owner, extra=extra, body=body, tier=tier)
+def obj(title, id, status="proposed", quality="draft", owner="unassigned", extra="", body="x", tier="community",
+        type="concept", layer="[conceptual]", authority="unreviewed", evidence="[]"):
+    text = BASE.format(title=title, id=id, status=status, quality=quality, owner=owner, extra=extra, body=body,
+                       tier=tier, type=type, layer=layer, authority=authority, evidence=evidence)
+    if type != "concept":
+        text = text.replace("definition: A test concept.\n", "").replace("maturity: 1\n", "")
+    else:
+        text = text.replace("summary: A test object.\n", "")
+    return title, text
 
+
+APPROVED = dict(status="approved", owner="carol", authority="domain-owner", evidence='[{type: review, ref: "PR 1"}]')
+
+
+def record(obj_id="DA-CON-9001", decisions=None, proposed="@alice", to="approved", frm="validated", kind="approval"):
+    decisions = decisions if decisions is not None else [{"level": "semantic", "decision": "approved", "role": "data-owner", "decided_by": "@bob"}]
+    return ("records/GR-0001.yaml", yaml.safe_dump({
+        "id": "GR-0001", "kind": kind, "object": obj_id, "object_version": "0.1.0",
+        "transition": {"from": frm, "to": to}, "date": "2026-01-02", "proposed_by": proposed,
+        "change_ref": "PR 1", "decisions": decisions}))
+
+
+ROLES_WITH_BOB = ("roles", {"data-owner": ["bob"], "data-architect": ["dave"]})
+
+TREE = """decision_logic:
+  start: q1
+  nodes:
+    q1: {{fact: {fact}, answers: {{"yes": {{outcome: a}}, "no": {{outcome: b}}}}}}
+  outcomes:
+    a: {{label: A, recommends: ["[[B]]"]}}
+    b: {{label: B, recommends: []}}
+recommends: ["[[B]]"]"""
 
 CASES = {
+    # structure / metadata / taxonomy
     "E046-broken-link": [obj("A", "DA-CON-9001", body="see [[Nowhere]]")],
     "E041-broken-relationship": [obj("A", "DA-CON-9001", extra='related-to: ["[[Nowhere]]"]')],
     "E011-duplicate-id": [obj("A", "DA-CON-9001"), obj("B", "DA-CON-9001")],
@@ -63,52 +103,161 @@ CASES = {
     "E021-no-id": [obj("A", "")],
     "E028-invalid-value": [obj("A", "DA-CON-9001", status="done")],
     "E032-unknown-key": [obj("A", "DA-CON-9001", extra='relates: ["[[B]]"]'), obj("B", "DA-CON-9002")],
-    "E060-no-owner": [obj("A", "DA-CON-9001", status="approved")],
-    "E070-quality-status": [obj("A", "DA-CON-9001", quality="authoritative", owner="Jane")],
-    "E026-title-filename": [("A", BASE.format(title="Other", id="DA-CON-9001", status="proposed", quality="draft", owner="x", extra="", body="x", tier="community"))],
+    "E026-title-filename": [("A", obj("Other", "DA-CON-9001")[1])],
     "E034-organization-content": [obj("A", "DA-CON-9001", tier="organization")],
-    "W050-forbidden-term": [obj("A", "DA-CON-9001", body="We call it meta-data here.")],
+    "E031-sources-format": [obj("A", "DA-CON-9001", evidence="[{type: rumour}]")],
+    # relationships
+    "E048-relationship-direction": [obj("A", "DA-CON-9001", extra='owned-by: ["[[B]]"]'), obj("B", "DA-CON-9002")],
+    "E049-relationship-cycle": [obj("A", "DA-CON-9001", extra='specializes: ["[[B]]"]'), obj("B", "DA-CON-9002", extra='specializes: ["[[A]]"]')],
     "W041-orphan": [obj("A", "DA-CON-9001")],
     "W043-parallel-edges": [obj("A", "DA-CON-9001", extra='constrained-by: ["[[B]]"]'), obj("B", "DA-CON-9002", extra='applies-to: ["[[A]]"]')],
+    # terminology / quality
+    "W050-forbidden-term": [obj("A", "DA-CON-9001", body="We call it meta-data here.")],
     "W011-label-collision": [obj("A", "DA-CON-9001", extra="aliases: [B]"), obj("B", "DA-CON-9002", extra='related-to: ["[[A]]"]')],
+    "W012-likely-duplicate": [obj("Data Quality Rules", "DA-CON-9001", extra='related-to: ["[[Data Quality Rule]]"]'), obj("Data Quality Rule", "DA-CON-9002")],
+    "W031-review-cycle": [("A", obj("A", "DA-CON-9001")[1].replace("review_cycle: semiannual", "review_cycle: quarterly"))],
+    # governance
+    "E060-no-owner": [obj("A", "DA-CON-9001", status="under-review")],
+    "E070-quality-status": [obj("A", "DA-CON-9001", quality="authoritative", owner="Jane")],
+    "E092-unapproved-status": [obj("A", "DA-CON-9001", **APPROVED)],
+    "E093-authority": [obj("A", "DA-CON-9001", **{**APPROVED, "authority": "unreviewed"}), record(), ROLES_WITH_BOB],
+    "E094-no-evidence": [obj("A", "DA-CON-9001", status="validated", owner="carol")],
+    "E095-missing-level-decision": [obj("A", "DA-CON-9001", layer="[conceptual, logical]", **APPROVED), record(), ROLES_WITH_BOB],
+    "E096-separation-of-duties": [obj("A", "DA-CON-9001", **APPROVED), record(proposed="@bob"), ROLES_WITH_BOB],
+    "E097-decision-rights": [obj("A", "DA-CON-9001", **APPROVED), record()],
+    "E099-invalid-record": [obj("A", "DA-CON-9001"), record(obj_id="DA-CON-9999")],
+    "E104-governance-rule-ref": [obj("R", "DA-GRL-9001", type="governance-rule", extra="rule_ref: AR-999")],
+    # decision logic
+    "E101-decision-logic": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="no.such.fact")), obj("B", "DA-CON-9002")],
+    "W101-logic-not-in-graph": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required").replace('recommends: ["[[B]]"]\n', "").rsplit("\n", 1)[0] + '\nrelated-to: ["[[B]]"]'), obj("B", "DA-CON-9002")],
+    "E102-scoring-model": [obj("S", "DA-SCM-9001", type="scoring-model", extra='scoring_model: {scale: {min: 1, max: 5}, criteria: [{id: c, name: C, weight: 1}], options: [{option: "[[B]]", scores: {}}]}\nassesses: ["[[B]]"]'), obj("B", "DA-CON-9002")],
+    "E103-recommendation-rule": [obj("R", "DA-RRL-9001", type="recommendation-rule", extra='rule: {when: [{fact: nope, equals: true}], recommend: ["[[B]]"]}\nrecommends: ["[[B]]"]'), obj("B", "DA-CON-9002")],
+    "W100-architecture-rule": [obj("R", "DA-ARL-9001", type="architecture-rule", extra='rule: {for_type: concept, assert: {relationship: implemented-by, min: 1}, severity: warning}\nrelated-to: ["[[B]]"]'), obj("B", "DA-CON-9002")],
+    # products
+    "E110-product-manifest": [("products/community/manifest.yaml", "product: community\n")],
+    "E111-product-availability": [("products", "planned-capability")],
 }
 
+CLEAN = {
+    "valid approval record": ([obj("A", "DA-CON-9001", **APPROVED), record(), ROLES_WITH_BOB],
+                              ["E092", "E093", "E094", "E095", "E096", "E097", "E099"]),
+    "valid decision tree": ([obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required")), obj("B", "DA-CON-9002")],
+                            ["E101", "W101"]),
+}
 
-def run_case(code, files):
+MANIFEST = """product: {p}
+name: {name}
+purpose: Learn
+audience: x
+availability: {av}
+inherits: {inh}
+content_tiers: []
+included_domains: all
+included_types: all
+capabilities: [{caps}]
+price: free
+"""
+
+
+def build_fixture(files) -> Path:
     tmp = Path(tempfile.mkdtemp())
+    shutil.copytree(REPO / "00-system", tmp / "00-system", ignore=shutil.ignore_patterns("records", "__pycache__"))
+    (tmp / "00-system/governance/records").mkdir()
+    shutil.copytree(REPO / "00-system/templates", tmp / "00-system/templates", dirs_exist_ok=True)
+    stubs = tmp / "stubs"
+    stubs.mkdir()
+    for t in yaml.safe_load(open(tmp / "00-system/terminology/terminology.yaml"))["terms"]:
+        name = t["concept"].strip('"[]')
+        (stubs / f"{name}.md").write_text(f"# {name}\n")
+    (tmp / "fx").mkdir()
+    for name, text in files:
+        if name == "roles":
+            roles = yaml.safe_load(open(tmp / "00-system/governance/roles.yaml"))
+            for role, members in text.items():
+                roles["governance_roles"][role]["members"] = members
+            yaml.safe_dump(roles, open(tmp / "00-system/governance/roles.yaml", "w"))
+        elif name.startswith("records/"):
+            (tmp / "00-system/governance" / name).write_text(text)
+        elif name == "products":  # full set of manifests; community claims availability with a planned capability
+            (tmp / "products").mkdir()
+            (tmp / "products/capabilities.yaml").write_text("capabilities:\n  a: {name: A, availability: available}\n  b: {name: B, availability: planned}\n")
+            prev = "null"
+            for p in ["community", "professional", "architect", "team", "enterprise", "platform"]:
+                (tmp / "products" / p).mkdir()
+                caps = "a, b" if p == "community" else "a"
+                (tmp / "products" / p / "manifest.yaml").write_text(MANIFEST.format(p=p, name=p.title(), av="available", inh=prev, caps=caps))
+                prev = p
+        elif "/" in name:
+            (tmp / name).parent.mkdir(parents=True, exist_ok=True)
+            (tmp / name).write_text(text)
+        else:
+            (tmp / "fx" / f"{name}.md").write_text(text)
+    return tmp
+
+
+def run_validate(files) -> str:
+    tmp = build_fixture(files)
     try:
-        shutil.copytree(REPO / "00-system", tmp / "00-system")
-        # terminology concepts must resolve: provide stubs with matching titles
-        stubs = tmp / "stubs"
-        stubs.mkdir()
-        import yaml
-        terms = yaml.safe_load(open(tmp / "00-system/terminology/terminology.yaml"))["terms"]
-        for i, t in enumerate(terms):
-            name = t["concept"].strip('"[]')
-            (stubs / f"{name}.md").write_text(f"# {name}\n")
-        for title, text in files:
-            (tmp / "fx").mkdir(exist_ok=True)
-            (tmp / "fx" / f"{title}.md").write_text(text)
         env = dict(os.environ, DAKB_ROOT=str(tmp))
-        out = subprocess.run([sys.executable, str(TOOL), "validate"], env=env, capture_output=True, text=True).stdout
-        return code in out, out
+        return subprocess.run([sys.executable, str(TOOL), "validate", "--today", "2026-01-15"], env=env, capture_output=True, text=True).stdout
     finally:
         shutil.rmtree(tmp)
 
 
+def run_tool(*args) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, str(TOOL), *args], capture_output=True, text=True, cwd=REPO)
+
+
 def main():
-    failed = 0
+    results = []
     for code, files in CASES.items():
-        ok, out = run_case(code, files)
-        print(f"{'PASS' if ok else 'FAIL'} {code}")
+        out = run_validate(files)
+        results.append((code in out, f"triggers {code}", out))
+    for name, (files, forbidden) in CLEAN.items():
+        out = run_validate(files)
+        hit = [c for c in forbidden if re.search(rf"\b{c}", out)]
+        results.append((not hit, f"clean: {name}", out))
+
+    # engines on the real repository
+    r = run_tool("decide", "Database History Pattern Decision Tree", "--fact", "history.required=true",
+                 "--fact", "history.analytical_attributes_only=false", "--fact", "history.operational_queries=true",
+                 "--fact", "history.retroactive_corrections=true")
+    results.append((r.returncode == 0 and "Bitemporal Data Model" in r.stdout, "decision engine: bitemporal path", r.stdout + r.stderr))
+    r = run_tool("decide", "DA-DTR-0002", "--answer", "q1=yes")
+    results.append((r.returncode == 2 and "NEXT QUESTION" in r.stdout, "decision engine: asks next question", r.stdout + r.stderr))
+    r = run_tool("recommend", "--fact", "integration.cross_team=true")
+    results.append(("Data Contract" in r.stdout, "recommendation rules fire", r.stdout + r.stderr))
+    r = run_tool("score", "History Strategy Scoring Model", "--weight", "retroactive=5")
+    first = next((l for l in r.stdout.splitlines() if "%" in l), "")
+    results.append(("Bitemporal Data Model" in first, "scoring model re-ranks with weights", r.stdout + r.stderr))
+    r = run_tool("rules")
+    results.append((r.returncode == 0, "architecture rules pass on the graph", r.stdout + r.stderr))
+    r = run_tool("product", "community")
+    results.append(("PRODUCT VIEW" in r.stdout and r.returncode == 0, "product view computes", r.stdout + r.stderr))
+    r = run_tool("governance-check", "--branch", "professional/new-content")
+    results.append((r.returncode == 1 and "G01" in r.stdout, "governance gateway rejects product-tier branch", r.stdout + r.stderr))
+    r = run_tool("generate", "--check")
+    results.append((r.returncode == 0, "generated artifacts up to date", r.stdout + r.stderr))
+
+    # meta-test: every emitted code is documented
+    documented = {x["code"] for x in yaml.safe_load(open(HERE.parent / "rules.yaml"))["rules"]}
+    emitted = set()
+    for py in HERE.parent.glob("*.py"):
+        if py.name != HERE.name:
+            emitted |= set(re.findall(r'"([EW]\d{3}-[a-z0-9-]+)"', py.read_text()))
+    missing = sorted(emitted - documented)
+    results.append((not missing, "all emitted rule codes documented in rules.yaml", f"undocumented: {missing}"))
+
+    r = run_tool("validate")
+    results.append((r.returncode == 0, "repository validates", r.stdout[-2000:]))
+
+    failed = 0
+    for ok, name, out in results:
+        print(f"{'PASS' if ok else 'FAIL'} {name}")
         if not ok:
             failed += 1
-            print(textwrap.indent(out, "    "))
-    # the real repository must be free of blocking errors
-    real = subprocess.run([sys.executable, str(TOOL), "validate"], capture_output=True, text=True)
-    print(f"{'PASS' if real.returncode == 0 else 'FAIL'} repository validates")
-    failed += real.returncode != 0
-    print(f"\n{len(CASES) + 1 - failed} passed, {failed} failed")
+            print(textwrap.indent(out[-3000:], "    "))
+    print(f"\n{len(results) - failed} passed, {failed} failed")
     return 1 if failed else 0
 
 

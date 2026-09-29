@@ -26,6 +26,25 @@ description: The knowledge in the Architecture Knowledge Graph is itself governe
   </div>
 </section>
 
+<section class="section grid-bg">
+  <div class="wrap cols-2">
+    <div>
+      <h2>Approval is a record, not a field</h2>
+      <p>Changing <code>status: approved</code> approves nothing. An object counts as approved only when an append-only <strong>governance record</strong> establishes that transition for its exact version. The record holds one decision for every governance level the object's layers require, each taken by someone with decision rights for that level who is neither the proposer nor the owner.</p>
+      <p>The validator rejects any approved object without such a record; the pull-request check requires the record to arrive in the same change. {{ n_approved }} objects are approved today — none has been through human review yet.</p>
+    </div>
+    <div>
+      <h3>What the audit trail answers</h3>
+      <ul class="checklist">
+        <li>Who proposed the change, and what changed — pull request and Git history</li>
+        <li>Which validation rules ran, with which results — validation report attached to every check run</li>
+        <li>Who reviewed and who approved, per governance level — governance record</li>
+        <li>What was decided, when it was published, what it superseded — record, release tag, <code>supersedes</code> relationships</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="section">
   <div class="wrap">
     <div class="section-head">

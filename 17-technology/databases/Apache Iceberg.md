@@ -10,11 +10,14 @@ epistemic_status: common-practice
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: Open table format for large analytic datasets providing snapshots, time travel, schema evolution and hidden partitioning on file/object storage.
 vendor: Apache Software Foundation (open source)
 technology_version: not pinned

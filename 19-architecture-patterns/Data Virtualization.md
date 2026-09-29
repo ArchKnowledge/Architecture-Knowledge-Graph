@@ -13,11 +13,14 @@ epistemic_status: common-practice
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: Provide an integrated, queryable view over multiple sources at query time without physically copying the data.
 aliases:
 - Data Federation

@@ -12,11 +12,14 @@ epistemic_status: recommendation
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: How this knowledge base itself is governed — repository roles, Git workflow, automated validation, human-in-the-loop approval and rules for LLM contributions.
 part-of:
 - '[[Architecture Governance Model]]'
@@ -37,7 +40,7 @@ All content in this repository, including `00-system/`.
 
 ## Repository Roles
 
-Machine-readable in `00-system/governance/repository-roles.yaml`.
+Machine-readable in `00-system/governance/roles.yaml` (repository roles and governance roles, with members).
 
 | Role | Accountable for | May |
 |---|---|---|
@@ -57,7 +60,8 @@ Every important object carries `owner`, `reviewer`, `version`, `created`, `updat
 Branch → Change → Automated validation (CI) → Review → Approval → Merge → Publication (tag)
 ```
 
-- CI runs `python 00-system/validation/dakb.py validate --base origin/main` on each pull request; BLOCKING ERRORs fail the build; WARNINGs do not.
+- Four workflows run on every pull request: validate-schema, validate-knowledge, validate-links and governance-check. BLOCKING ERRORs fail the build; WARNINGs must be acknowledged in the PR description.
+- Approval is established by an append-only governance record (`00-system/governance/records/`) with one decision per required governance level — see [[Status Change Requires Governance Record]] and [[Knowledge Change Review Process]].
 - Status transitions are checked against the lifecycle; ID changes are rejected.
 - Changes to objects with quality `authoritative` raise a warning that explicit approval must be recorded in the pull request.
 

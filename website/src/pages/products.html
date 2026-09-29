@@ -19,10 +19,25 @@ description: The product evolution of the Architecture Knowledge Graph — Commu
 </section>
 
 <section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Capabilities and their availability</h2>
+      <p>Each product manifest lists capabilities from one controlled vocabulary. A product can only be declared available when every capability it includes exists — the repository's validator enforces this.</p>
+    </div>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Capability</th><th>Availability</th><th>Introduced in</th></tr></thead>
+      <tbody>{{ capability_rows }}</tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap cols-2">
     <div>
       <h2>How the tiers relate</h2>
-      <p>Every knowledge object exists once and has one content tier: <em>community</em>, <em>professional</em> or <em>architect</em>. A product is a view that sees some of these tiers and adds capabilities. Team and Enterprise add the customer's own extensions, which are kept separate from the shared graph.</p>
+      <p>Every knowledge object exists once and has one content tier: <em>community</em>, <em>professional</em> or <em>architect</em>. A product is a <strong>manifest</strong> — a view that sees some of these tiers and adds capabilities — not a copy of the knowledge and not a separate branch. Each product inherits everything from the one before it. Team and Enterprise add the customer's own extensions, which are kept separate from the shared graph.</p>
       <p>Tier assignments are metadata in each object. They are currently proposals awaiting the owner's decision: {{ tier_stats }}.</p>
     </div>
     <div>

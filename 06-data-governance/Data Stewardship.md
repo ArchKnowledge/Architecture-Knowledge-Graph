@@ -14,11 +14,14 @@ maturity: 2
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 definition: The operational care for data on behalf of its owner — maintaining definitions, metadata, quality rules and issue resolution.
 part-of:
 - '[[Data Governance]]'

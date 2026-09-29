@@ -1,10 +1,11 @@
 schema: decision-tree
 version: 0.1.0
-extends: common.schema.yaml
+extends: ../metadata/metadata-schema.yaml
 required_fields:
 - summary
 optional_fields:
 - layer
+- decision_logic
 required_sections:
 - Purpose
 - Entry Question

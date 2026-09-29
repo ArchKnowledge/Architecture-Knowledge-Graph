@@ -31,12 +31,12 @@ repository (Markdown + YAML)          website/src/
                    sitemap.xml, robots.txt, .nojekyll
 ```
 
-- **The repository is the source of truth.** Pages about knowledge are generated from the object files; numbers, lists, graphs, the lifecycle and the product tiers are read at build time (`commercial/commercial-model.yaml` for products and roadmap). Nothing is copied by hand.
+- **The repository is the source of truth.** Pages about knowledge are generated from the object files; numbers, lists, graphs, the lifecycle and the product tiers are read at build time (`products/*/manifest.yaml` and `products/capabilities.yaml` for products, `commercial/release-management/roadmap.yaml` for the roadmap). Nothing is copied by hand.
 - **Commercial boundary.** Only objects whose `publication_tier` is in `publish_tiers` (default: `community`) get pages. Other objects appear at most as a title with a tier tag.
 - **Honest status.** Every object page shows its lifecycle status; unapproved objects carry a "Draft knowledge" notice. For the official launch, restrict `publish_statuses` in `site.config.yaml` to approved states.
 - **Graph drawings** are SVG computed at build time (deterministic force layout for the home page, radial layout for the example). They work without JavaScript and every node is a link.
 - **Private repository.** While `repository_public: false`, the site does not deep-link into repository files (visitors would get 404s); it shows file paths instead and labels the GitHub link "private".
-- **Accessible and fast:** semantic HTML, skip link, visible focus, labelled SVGs, light/dark via `prefers-color-scheme`, system fonts (no third-party requests), ~1.4 MB for all 137 pages.
+- **Accessible and fast:** semantic HTML, skip link, visible focus, labelled SVGs, light/dark via `prefers-color-scheme`, system fonts (no third-party requests), a small static footprint.
 
 ## Configuration — `site.config.yaml`
 

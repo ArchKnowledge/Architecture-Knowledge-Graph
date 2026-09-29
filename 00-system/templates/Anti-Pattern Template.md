@@ -7,56 +7,58 @@ title: Same As File Name
 domain: One of 00-system/taxonomy/domains.yaml
 status: draft
 quality: draft
-confidence: medium
-epistemic_status: expert-interpretation
+version: 0.1.0
 owner: unassigned
 reviewer: unassigned
-version: 0.1.0
+authority: unreviewed
+confidence: medium
+epistemic_status: expert-interpretation
+publication_tier: community
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
+review_cycle: semiannual
 review_date: YYYY-MM-DD
 sources: []
+evidence: []
 summary: One-sentence summary.
-publication_tier: community
 aliases: []
-related-to: []
 ---
 
-<!-- Authoring template for type `anti-pattern`. Canonical schema: 00-system/schemas/anti-pattern.schema.yaml.
-     Copy to the target domain folder, rename the file to the title, assign the next free ID,
-     replace `related-to` with precise relationship keys from 00-system/relationships,
-     and leave `sources: []` if no verified source exists. Never invent sources. -->
+<!-- GENERATED authoring template for type `anti-pattern` (dakb.py generate). Canonical schema: 00-system/schemas/anti-pattern.schema.yaml
+     extending 00-system/metadata/metadata-schema.yaml. Copy to a domain folder, remove template_schema/template_for,
+     name the file after the title, assign the next free ID, add precise relationship keys from
+     00-system/relationships/relationship-types.yaml, keep `sources: []` unless a verified source exists. -->
 
 # {{title}}
 
 ## Problem
 
-_The recurring problem, stated independent of solution._
+_The recurring problem, independent of the solution._
 
 ## Symptoms
 
-_Observable signs._
+_Write this section._
 
 ## Root Causes
 
-_Why teams fall into it._
+_Write this section._
 
 ## Consequences
 
-_Positive and negative effects of adhering to it._
+_Write this section._
 
 ## Detection
 
-_How to detect it (queries, reviews, metrics)._
+_Write this section._
 
 ## Remediation
 
-_How to get out._
+_Write this section._
 
 ## Alternative Patterns
 
-_Patterns to use instead._
+_Write this section._
 
 ## When It May Be Acceptable
 
-_An anti-pattern is not an absolute rule: acceptable contexts._ _(recommended)_
+_Write this section._ _(recommended)_

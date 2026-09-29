@@ -1,9 +1,10 @@
 schema: assessment
 version: 0.1.0
-extends: common.schema.yaml
+extends: ../metadata/metadata-schema.yaml
 required_fields:
 - summary
-optional_fields: []
+optional_fields:
+- levels
 required_sections:
 - Purpose
 - Scope

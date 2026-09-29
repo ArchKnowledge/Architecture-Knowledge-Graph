@@ -10,12 +10,15 @@ epistemic_status: external-standard
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources:
 - OWL 2 Web Ontology Language Document Overview (Second Edition), W3C Recommendation, https://www.w3.org/TR/owl2-overview/
+evidence: []
 summary: Web Ontology Language 2 — a W3C language for ontologies with formally defined semantics, enabling reasoning over classes, properties and individuals.
 aliases:
 - Web Ontology Language

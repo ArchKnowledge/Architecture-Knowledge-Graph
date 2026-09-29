@@ -1,0 +1,14 @@
+schema: scoring-model
+version: 0.1.0
+extends: ../metadata/metadata-schema.yaml
+required_fields:
+- summary
+- scoring_model
+optional_fields: []
+required_sections:
+- Purpose
+- Criteria
+- Options
+- How to Use
+- Limitations
+recommended_sections: []

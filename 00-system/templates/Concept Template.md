@@ -7,28 +7,30 @@ title: Same As File Name
 domain: One of 00-system/taxonomy/domains.yaml
 status: draft
 quality: draft
-confidence: medium
-epistemic_status: expert-interpretation
+version: 0.1.0
 owner: unassigned
 reviewer: unassigned
-version: 0.1.0
+authority: unreviewed
+confidence: medium
+epistemic_status: expert-interpretation
+publication_tier: community
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
+review_cycle: semiannual
 review_date: YYYY-MM-DD
 sources: []
+evidence: []
 definition: One-sentence definition.
 layer:
 - conceptual
 maturity: 1
-publication_tier: community
 aliases: []
-related-to: []
 ---
 
-<!-- Authoring template for type `concept`. Canonical schema: 00-system/schemas/concept.schema.yaml.
-     Copy to the target domain folder, rename the file to the title, assign the next free ID,
-     replace `related-to` with precise relationship keys from 00-system/relationships,
-     and leave `sources: []` if no verified source exists. Never invent sources. -->
+<!-- GENERATED authoring template for type `concept` (dakb.py generate). Canonical schema: 00-system/schemas/concept.schema.yaml
+     extending 00-system/metadata/metadata-schema.yaml. Copy to a domain folder, remove template_schema/template_for,
+     name the file after the title, assign the next free ID, add precise relationship keys from
+     00-system/relationships/relationship-types.yaml, keep `sources: []` unless a verified source exists. -->
 
 # {{title}}
 
@@ -38,7 +40,7 @@ _One precise, technology-neutral definition. Must match the `definition` field._
 
 ## Explanation
 
-_What the concept covers, why it matters, at which layer it lives._
+_What it covers, why it matters, at which layer it lives._
 
 ## Distinctions
 
@@ -50,8 +52,8 @@ _Concrete, preferably technology-neutral, examples._
 
 ## Relationships
 
-_Narrative on the most important typed relationships (the typed links themselves live in front matter)._ _(recommended)_
+_Write this section._ _(recommended)_
 
 ## Open Questions
 
-_Uncertainties, contradictions to flag, missing sources._ _(recommended)_
+_Write this section._ _(recommended)_

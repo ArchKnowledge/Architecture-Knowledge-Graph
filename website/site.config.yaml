@@ -28,3 +28,4 @@ featured_domains:
   - {label: Reference Architectures,  domain: Reference Architectures}
   - {label: Architecture Patterns,    domain: Architecture Patterns}
   - {label: Architecture Decisions,   domain: Architecture Decisions}
+  - {label: Decision Intelligence,    domain: Decision Intelligence}

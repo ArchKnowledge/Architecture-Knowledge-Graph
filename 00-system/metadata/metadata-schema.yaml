@@ -1,0 +1,191 @@
+# Canonical metadata schema for knowledge objects.
+#
+# Single source of truth for COMMON metadata fields. Type-specific fields live in
+# 00-system/schemas/<type>.schema.yaml, which extend this file. The validator
+# (00-system/validation/dakb.py), the JSON Schemas (00-system/schemas/json/),
+# the ontology (00-system/ontology/) and the authoring templates are derived
+# from — or checked against — this file.
+#
+# requirement:
+#   mandatory   - key must be present on every knowledge object (value may be [] only where stated)
+#   conditional - required when `condition` holds (enforced by the rule in `rule`)
+#   optional    - may be present
+#
+# spec_name records the name used in the master build instruction where it differs,
+# so that consumers using those names can map them. The field names below are the
+# canonical, stored names; aliases are never accepted as keys (one name per field).
+version: 1.0.0
+id_pattern: '^DA-[A-Z]{3}-[0-9]{4}$'
+
+fields:
+  id:
+    requirement: mandatory
+    datatype: string
+    rule: "E021/E022/E023 - matches id_pattern, prefix matches type, unique (E011), immutable (E090)"
+    description: "Stable identifier. Never reused, never changed."
+  type:
+    requirement: mandatory
+    datatype: enum
+    allowed_values: "00-system/taxonomy/object-types.yaml"
+    rule: E020
+    description: "Knowledge object type (kebab-case; ontology class names are PascalCase, e.g. decision-tree -> DecisionTree)."
+  title:
+    requirement: mandatory
+    datatype: string
+    rule: "E026 (equals file name), E012 (unique), W012 (no likely duplicate)"
+    description: "Human-readable name; also the Obsidian link target."
+  domain:
+    requirement: mandatory
+    datatype: enum
+    allowed_values: "00-system/taxonomy/domains.yaml (name)"
+    rule: E027
+    description: "Primary knowledge domain. Cross-domain relevance is expressed with relationships and tags, not multiple domains."
+  layer:
+    requirement: conditional
+    condition: "type in [concept, principle, pattern, decision]"
+    datatype: list[enum]
+    allowed_values: "00-system/taxonomy/layers.yaml"
+    rule: "E024 (when required), E029"
+    description: "Architecture layer(s) the object belongs to. Determines the governance levels that must approve it (decision-rights.yaml)."
+  status:
+    requirement: mandatory
+    datatype: enum
+    allowed_values: "00-system/governance/lifecycle.yaml (states)"
+    rule: "E028; transitions E091; approved states require a governance record E092"
+    description: "Governance lifecycle state. Changing it is necessary but never sufficient for approval."
+  quality:
+    requirement: mandatory
+    datatype: enum
+    allowed_values: "00-system/governance/quality-model.yaml"
+    rule: "E028, E070, E071"
+    description: "Knowledge quality status, orthogonal to lifecycle status."
+  version:
+    requirement: mandatory
+    datatype: semver
+    rule: E028
+    description: "Content version (MAJOR.MINOR.PATCH). Governance records approve a specific version."
+  owner:
+    requirement: mandatory
+    datatype: string
+    rule: "E060 - must not be 'unassigned' from status under-review onwards"
+    description: "Accountable knowledge owner (person handle or role id from roles.yaml)."
+  reviewer:
+    requirement: mandatory
+    datatype: string
+    rule: "E060"
+    description: "Assigned reviewer (person handle or role id)."
+  authority:
+    requirement: mandatory
+    datatype: enum
+    allowed_values: [unreviewed, author, peer-reviewed, domain-owner, governance-body, external-authority]
+    rule: "E028; E093 - approved states require domain-owner, governance-body or external-authority"
+    description: "Who stands behind the content. 'unreviewed' for anything not yet reviewed (including AI-assisted drafts)."
+  confidence:
+    requirement: mandatory
+    datatype: enum
+    allowed_values: [high, medium, low]
+    rule: E028
+    description: "Confidence in the content."
+  epistemic_status:
+    requirement: mandatory
+    datatype: enum
+    allowed_values: "00-system/taxonomy/epistemic-status.yaml"
+    rule: E028
+    description: "Kind of knowledge: verified fact, external standard, common practice, interpretation, recommendation, hypothesis, experimental."
+  publication_tier:
+    requirement: mandatory
+    datatype: enum
+    allowed_values: "00-system/taxonomy/publication-tiers.yaml"
+    rule: "E028, E034, E035 (--public)"
+    description: "Content tier / commercial boundary. Licence is derived from it."
+  created:
+    requirement: mandatory
+    datatype: date
+    rule: E030
+    description: "Creation date (ISO)."
+  updated:
+    requirement: mandatory
+    datatype: date
+    spec_name: modified
+    rule: "E030 - on or after created"
+    description: "Date of the last content change (ISO)."
+  review_cycle:
+    requirement: mandatory
+    datatype: enum
+    allowed_values: [quarterly, semiannual, annual, biennial, on-change]
+    rule: "E028; W031 - review_date must not lie further from `updated` than the cycle"
+    description: "How often the object must be reviewed."
+  review_date:
+    requirement: mandatory
+    datatype: date
+    rule: "E030, W030 (overdue), W031"
+    description: "Next scheduled review."
+  sources:
+    requirement: mandatory
+    datatype: list[string | wikilink]
+    empty_allowed: true
+    spec_name: source
+    rule: "E031, E044 (wikilinks resolve)"
+    description: "Citations or links to standard objects. Never invented; [] when no verified source exists."
+  evidence:
+    requirement: mandatory
+    datatype: list[evidence-item]
+    empty_allowed: true
+    condition_nonempty: "status in [validated, approved, published, implemented]"
+    rule: "E031 (format), E094 (non-empty when validated or later)"
+    description: "What supports the content and its governance state (sources checked, reviews, validation runs, decision records, usage)."
+    item:
+      type: {allowed_values: [source-check, review, validation-run, governance-record, usage, expert-judgement, test]}
+      ref: {datatype: string, description: "Citation, PR, CI run, record id or other reference."}
+      date: {datatype: date, optional: true}
+      note: {datatype: string, optional: true}
+  definition:
+    requirement: conditional
+    condition: "type == concept"
+    datatype: string
+    spec_name: description
+    rule: E024
+    description: "One-sentence definition (concepts)."
+  summary:
+    requirement: conditional
+    condition: "type != concept"
+    datatype: string
+    spec_name: description
+    rule: E024
+    description: "One-sentence summary (all other types)."
+  maturity:
+    requirement: conditional
+    condition: "type == concept"
+    datatype: integer 1-5
+    rule: E028
+    description: "Content maturity: 1 stub, 2 documented, 3 structured and linked, 4 reviewed, 5 used by tooling."
+  aliases:
+    requirement: optional
+    datatype: list[string]
+    rule: W011
+    description: "Synonyms and alternative labels (Obsidian aliases)."
+  tags:
+    requirement: optional
+    datatype: list[string]
+    description: "Free keywords for search. Not a substitute for relationships or taxonomy."
+  notes:
+    requirement: optional
+    datatype: string
+    description: "Editorial notes."
+
+# Relationship fields are top-level keys named after relationship types
+# (00-system/relationships/relationship-types.yaml), each a list of wikilinks.
+# Mapping of the instruction's relationship-style fields:
+relationship_fields:
+  related: related-to
+  depends_on: depends-on
+  governed_by: governed-by
+  supersedes: supersedes
+  superseded_by: superseded-by
+
+conditional_rules:
+  - {rule: E060, when: "status in [under-review, validated, approved, published, implemented, deprecated]", then: "owner and reviewer are not 'unassigned'"}
+  - {rule: E071, when: "quality == superseded", then: "superseded-by is present"}
+  - {rule: E092, when: "status in [approved, published, implemented, deprecated, retired]", then: "a governance record in 00-system/governance/records/ establishes the transition for the current version"}
+  - {rule: E093, when: "status in [approved, published, implemented]", then: "authority in [domain-owner, governance-body, external-authority]"}
+  - {rule: E094, when: "status in [validated, approved, published, implemented]", then: "evidence is non-empty"}

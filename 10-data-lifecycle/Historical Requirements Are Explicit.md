@@ -13,11 +13,14 @@ epistemic_status: recommendation
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: Requirements for history — which data, which time dimensions, which reconstruction questions and retention — are stated explicitly at the information layer before a history mechanism is chosen.
 assessed-by:
 - '[[History Requirements Are Specified]]'

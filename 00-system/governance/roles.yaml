@@ -1,0 +1,60 @@
+# Roles (spec §9, §16). Two groups:
+#   repository roles  - govern THIS knowledge base (who may change, review, approve, publish)
+#   governance roles  - hold decision rights at a governance level (decision-rights.yaml)
+# `members` are GitHub handles. Assigning people to roles is a decision of the
+# repository owner; roles without members cannot approve anything (the validator
+# rejects governance records whose decider holds no matching role).
+version: 1.0.0
+
+repository_roles:
+  repository-owner:
+    accountable_for: "The repository, its governance model and commercial IP decisions"
+    may: [assign-roles, change-governance-model, approve-commercial-ip, configure-branch-protection]
+    members: [DaLuSt]
+  knowledge-owner:
+    accountable_for: "Content of an object"
+    may: [create, edit, request-review]
+    members: []
+  domain-owner:
+    accountable_for: "Coherence of a domain and its taxonomy"
+    may: [assign-reviewers, resolve-conflicts, approve-domain-objects]
+    members: []
+  reviewer:
+    accountable_for: "Content review"
+    may: [set-status-validated, set-quality-reviewed, set-quality-validated, reject]
+    members: []
+  publisher:
+    accountable_for: "Releases and knowledge products"
+    may: [set-status-published, tag-release]
+    members: []
+  maintainer:
+    accountable_for: "00-system, tooling, CI"
+    may: [change-schemas, change-vocabularies, change-validation]
+    members: []
+  ai-assistant:
+    accountable_for: "Nothing - assists only (spec §33)"
+    may: [discover, extract, propose, classify, link, validate]
+    may_not: [approve, publish, set-status-beyond-proposed, overwrite-authoritative, decide-commercial-ip]
+    members: []
+
+# Governance roles map to role objects in 06-data-governance/roles/.
+governance_roles:
+  data-owner:            {object: "[[Data Owner]]",            members: []}
+  data-steward:          {object: "[[Data Steward]]",          members: []}
+  domain-expert:         {object: "[[Domain Expert]]",         members: []}
+  semantic-architect:    {object: "[[Semantic Architect]]",    members: []}
+  ontology-engineer:     {object: "[[Ontology Engineer]]",     members: []}
+  information-architect: {object: "[[Information Architect]]", members: []}
+  data-architect:        {object: "[[Data Architect]]",        members: []}
+  domain-architect:      {object: "[[Domain Architect]]",      members: []}
+  enterprise-architect:  {object: "[[Enterprise Architect]]",  members: []}
+  solution-architect:    {object: "[[Solution Architect]]",    members: []}
+  platform-architect:    {object: "[[Platform Architect]]",    members: []}
+  security-architect:    {object: "[[Security Architect]]",    members: []}
+  privacy-specialist:    {object: "[[Privacy Specialist]]",    members: []}
+  data-custodian:        {object: "[[Data Custodian]]",        members: []}
+  architecture-board:    {object: "[[Architecture Board]]",    members: []}
+
+separation_of_duties:
+  - "A decider in a governance record is neither the proposer of the change nor the owner of the object (AR-003)."
+  - "Changes to 00-system/ require maintainer or repository-owner review (CODEOWNERS)."

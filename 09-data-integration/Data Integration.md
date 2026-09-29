@@ -15,11 +15,14 @@ maturity: 2
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 definition: The combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.
 part-of:
 - '[[Data Architecture]]'

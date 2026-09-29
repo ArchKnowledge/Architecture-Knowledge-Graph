@@ -23,4 +23,11 @@ types:
   process:               {prefix: PRC, schema: process.schema.yaml,               description: "A repeatable process with steps, inputs and outputs."}
   requirement:           {prefix: REQ, schema: requirement.schema.yaml,           description: "A requirement that architecture must satisfy."}
   example:               {prefix: EXA, schema: example.schema.yaml,               description: "A worked example or case study."}
+  governance-rule:       {prefix: GRL, schema: governance-rule.schema.yaml,       description: "A governance rule stated as knowledge; references its machine-enforced rule in approval-rules.yaml where one exists."}
+  method:                {prefix: MTH, schema: method.schema.yaml,                description: "A repeatable way of working that produces an architectural result (steps, inputs, outputs)."}
+  framework:             {prefix: FWK, schema: framework.schema.yaml,             description: "A structured set of concepts, stages and rules for approaching a class of problems (e.g. a decision framework)."}
+  capability:            {prefix: CAP, schema: capability.schema.yaml,            description: "What an organisation or platform is able to do, independent of how (assessable with a maturity model)."}
+  scoring-model:         {prefix: SCM, schema: scoring-model.schema.yaml,         description: "Machine-readable weighted criteria and option scores for comparing alternatives."}
+  recommendation-rule:   {prefix: RRL, schema: recommendation-rule.schema.yaml,   description: "Machine-readable IF-conditions-THEN-recommend rule linking situations to knowledge objects."}
+  architecture-rule:     {prefix: ARL, schema: architecture-rule.schema.yaml,     description: "Machine-checkable assertion about an architecture (applied today to this knowledge graph itself)."}
   index:                 {prefix: IDX, schema: index.schema.yaml,                 description: "Navigation page (map of content). Not a knowledge object; excluded from content counts."}

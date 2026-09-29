@@ -1,5 +1,5 @@
 # Content tiers (commercial boundary) — the value of the `publication_tier` field.
-# See commercial/licensing-model.md and commercial/product-tiers.md.
+# See commercial/licensing/licensing-model.md, commercial/licensing/licensing-boundaries.yaml and products/.
 #
 # A content tier says WHO MAY SEE an object's content. It is not the same as a
 # product tier: products (Community, Professional, Architect, Team, Enterprise,

@@ -7,54 +7,56 @@ title: Same As File Name
 domain: One of 00-system/taxonomy/domains.yaml
 status: draft
 quality: draft
-confidence: medium
-epistemic_status: expert-interpretation
+version: 0.1.0
 owner: unassigned
 reviewer: unassigned
-version: 0.1.0
+authority: unreviewed
+confidence: medium
+epistemic_status: expert-interpretation
+publication_tier: community
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
+review_cycle: semiannual
 review_date: YYYY-MM-DD
 sources: []
+evidence: []
 summary: One-sentence summary.
 layer:
 - conceptual
-publication_tier: community
 aliases: []
-related-to: []
 ---
 
-<!-- Authoring template for type `principle`. Canonical schema: 00-system/schemas/principle.schema.yaml.
-     Copy to the target domain folder, rename the file to the title, assign the next free ID,
-     replace `related-to` with precise relationship keys from 00-system/relationships,
-     and leave `sources: []` if no verified source exists. Never invent sources. -->
+<!-- GENERATED authoring template for type `principle` (dakb.py generate). Canonical schema: 00-system/schemas/principle.schema.yaml
+     extending 00-system/metadata/metadata-schema.yaml. Copy to a domain folder, remove template_schema/template_for,
+     name the file after the title, assign the next free ID, add precise relationship keys from
+     00-system/relationships/relationship-types.yaml, keep `sources: []` unless a verified source exists. -->
 
 # {{title}}
 
 ## Statement
 
-_One sentence, normative ("X shall ...")._
+_One normative sentence._
 
 ## Rationale
 
-_Why the principle exists._
+_Why this exists._
 
 ## Implications
 
-_What must be done differently because of it._
+_Write this section._
 
 ## Consequences
 
-_Positive and negative effects of adhering to it._
+_Write this section._
 
 ## Applicability
 
-_Where it applies._
+_Write this section._
 
 ## Exceptions
 
-_When it may be waived, and who may grant the exception._
+_Write this section._
 
 ## Related Principles
 
-_Supporting and conflicting principles._ _(recommended)_
+_Write this section._ _(recommended)_

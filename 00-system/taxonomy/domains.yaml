@@ -29,3 +29,4 @@ domains:
   - {code: "22", name: "Templates & Artifacts",    folder: "22-templates",                 release_priority: false, description: "Reusable practice artifacts generated from the knowledge base."}
   - {code: "23", name: "Examples & Case Studies",  folder: "23-examples",                  release_priority: false, description: "Worked examples and case studies."}
   - {code: "24", name: "Standards & Regulations",  folder: "24-standards-regulations",                 release_priority: false, description: "External and internal standards and regulations."}
+  - {code: "25", name: "Decision Intelligence",    folder: "25-decision-intelligence",     release_priority: false, description: "Machine-readable decision logic: decision trees, frameworks, scoring models, assessment models, recommendation and architecture rules."}

@@ -10,11 +10,14 @@ epistemic_status: common-practice
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: Open-source, log-based change data capture platform, commonly deployed on Kafka Connect, emitting row-level change events from databases.
 vendor: Open source (Red Hat-sponsored community)
 technology_version: not pinned

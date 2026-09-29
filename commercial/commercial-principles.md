@@ -29,7 +29,7 @@ Each principle has a statement, what it means in practice, and how it is enforce
 - Products are *views* (filters by tier, plus capabilities) over the same graph.
 - Proprietary content that cannot live in the public repository lives in a separate private repository **with the same schemas and ID space**, merged at build time — never forked and edited in parallel.
 
-**Enforced today.** Unique IDs and titles (validator E011/E012); tier as mandatory metadata (E024); the website renders only the community tier from the same files.
+**Enforced today.** Unique IDs and titles (validator E011/E012); tier as mandatory metadata (E024); products are manifests over the graph (`products/*/manifest.yaml`, validated by E110/E111, computed by `dakb.py product`); the website renders only the community tier from the same files.
 
 ### Principle 2 — Open Knowledge Creates Reach
 
@@ -37,7 +37,7 @@ Each principle has a statement, what it means in practice, and how it is enforce
 
 **Implications.** Concepts, principles, generic patterns, terminology, selected decision trees, basic reference architectures and basic templates default to tier `community`.
 
-**Enforced today.** 105 of 139 objects are proposed as `community`. The repository itself is still private and under an all-rights-reserved placeholder licence; opening it is a pending owner decision (see licensing-model.md).
+**Enforced today.** Most objects are proposed as `community` (current split: README statistics). The repository itself is still private and under an all-rights-reserved placeholder licence; opening it is a pending owner decision (see licensing/licensing-model.md).
 
 ### Principle 3 — Commercial Value Comes From Operationalisation
 
@@ -97,7 +97,7 @@ Community  Professional  Architect  Team  Enterprise  Platform
 
 **Statement.** Open content, proprietary content, software, trademarks and third-party content are clearly identified. Proprietary IP must not accidentally be placed under an open licence.
 
-**Implications.** Licence is derived from `publication_tier` (see `00-system/taxonomy/publication-tiers.yaml`); software has its own licence; third-party standards are paraphrased and referenced, never copied; customer (`organization`) content never enters this repository.
+**Implications.** Licence is derived from `publication_tier` (see `00-system/taxonomy/publication-tiers.yaml` and `licensing/licensing-boundaries.yaml`); software has its own licence; third-party standards are paraphrased and referenced, never copied; customer (`organization`) content never enters this repository.
 
 **Enforced today.** Tier is mandatory metadata; validator error E034 blocks organization-tier content.
 

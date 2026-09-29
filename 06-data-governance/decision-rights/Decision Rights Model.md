@@ -12,11 +12,14 @@ epistemic_status: recommendation
 publication_tier: architect
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: Defines the governance decision hierarchy — semantic, information model, data architecture, technical/formal governance — and the decision rights, approvers and evidence per level.
 part-of:
 - '[[Architecture Governance Model]]'
@@ -49,6 +52,8 @@ IMPLEMENTATION
 ```
 
 A lower level may not change a decision of a higher level. If it cannot comply, it escalates through the [[Architecture Change Process]].
+
+Machine-readable in `00-system/governance/decision-rights.yaml`: the levels an object needs are derived from its layers, and an approval must contain one decision per level ([[Separate Decision per Governance Level]]).
 
 ## Decision Rights per Level
 

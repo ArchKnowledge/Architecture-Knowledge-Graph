@@ -1,5 +1,7 @@
 # Governance lifecycle of knowledge objects (spec §13) — machine-readable.
 # Human-readable explanation: [[Governance Lifecycle]] (16-architecture-governance).
+# A transition into an approved state is valid only together with a governance
+# record (approval-rules.yaml AR-001); editing `status` alone is rejected (E092).
 #
 # Reconciliation note (flagged, not silently resolved): the spec lists the
 # lifecycle as starting at "Proposed" but its transition example starts at
@@ -26,6 +28,7 @@ allowed_transitions:
   - [proposed, draft]            # withdrawn for rework
   - [proposed, under-review]
   - [under-review, validated]
+  - [under-review, proposed]     # returned to proposer
   - [under-review, draft]        # returned for rework
   - [under-review, rejected]
   - [validated, approved]

@@ -1,0 +1,69 @@
+# Decision rights (spec §9, §11). Four governance levels, never collapsed into
+# one approval step. The levels an object needs are derived from its `layer`
+# (or, when it has no layer, from its type). A governance record must contain
+# one decision per required level (approval-rules.yaml AR-002).
+# Human-readable explanation: [[Decision Rights Model]].
+version: 1.0.0
+levels:
+  - id: semantic
+    order: 1
+    name: Semantic governance
+    question: "What does this concept mean?"
+    decides: [definitions, identity criteria, preferred terms, specialization, equivalence]
+    proposers: [data-steward, semantic-architect]
+    approvers: [data-owner]
+    consulted: [domain-expert, ontology-engineer]
+    evidence_required: [definition, source-or-rationale, impact-on-existing-concepts]
+  - id: information-model
+    order: 2
+    name: Information model governance
+    question: "Is this concept represented in our information model, and as which information-model element?"
+    decides: [classes, attributes, cardinalities, information-level history and quality requirements]
+    proposers: [information-architect]
+    approvers: [information-architect, data-owner]
+    consulted: [semantic-architect, data-steward]
+    evidence_required: [concept-traceability, model-validation-report]
+  - id: data-architecture
+    order: 3
+    name: Data architecture governance
+    question: "How does the information/data participate in the target architecture?"
+    decides: [paradigms, authoritative sources, integration style, history mechanism, MDM style, patterns and principles]
+    proposers: [data-architect, domain-architect]
+    approvers: [data-architect, architecture-board]
+    consulted: [solution-architect, security-architect, privacy-specialist]
+    evidence_required: [option-analysis, principle-compliance]
+    escalation_to: architecture-board
+  - id: technical
+    order: 4
+    name: Technical / formal governance
+    question: "How is the architecture formally and technically represented?"
+    decides: [data types, physical structures, products, pipelines, naming conformance, schemas and formal representations]
+    proposers: [solution-architect, platform-architect]
+    approvers: [platform-architect, solution-architect]
+    consulted: [data-custodian, security-architect]
+    evidence_required: [design-review, automated-checks]
+
+# layer -> governance level
+layer_levels:
+  business: semantic
+  conceptual: semantic
+  semantic: semantic
+  information: information-model
+  logical: data-architecture
+  cross-layer: data-architecture
+  physical: technical
+  technical: technical
+
+# levels for objects without `layer`
+type_levels:
+  standard: [data-architecture]
+  technology: [technical]
+  role: [data-architecture]
+  control: [data-architecture]
+  governance: [data-architecture]
+  governance-rule: [data-architecture]
+  governance-decision: [data-architecture]
+  default: [data-architecture]
+
+# Any level may be decided by the repository owner while governance roles are unstaffed?
+# No: this is deliberately NOT allowed. Staff the roles in roles.yaml first.

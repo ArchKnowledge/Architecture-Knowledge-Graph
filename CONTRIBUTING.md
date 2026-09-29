@@ -1,47 +1,39 @@
 # Contributing
 
-Thank you for helping to build the Data Architecture Knowledge Base. The knowledge base is a **governed knowledge graph**: every contribution passes the same lifecycle, validation and human approval, whether it is written by a person or with LLM assistance.
+The repository is a **governed knowledge graph**. Every change — by a person or with AI assistance — is a pull request that passes automated validation and human governance. A pull request is *a proposed change to the governed Architecture Knowledge Graph*.
 
 ## Before you start
 
-- Read [Knowledge Repository Governance](16-architecture-governance/Knowledge%20Repository%20Governance.md) and the [Governance Lifecycle](16-architecture-governance/Governance%20Lifecycle.md).
-- Search for existing objects — titles **and** `aliases` — before creating a new one. Extend and link rather than duplicate.
+- Read *Knowledge Repository Governance* (`16-architecture-governance/`) and the *Governance Lifecycle*.
+- Search for existing objects — titles **and** `aliases` — before creating one. Extend and link rather than duplicate (the validator flags likely duplicates).
 
 ## Workflow
 
 ```text
-Branch → Change → Automated validation → Review → Approval → Merge → Publication
+branch → change → automated validation → review → governance decisions per level → record → merge → publication
 ```
 
-1. Create a branch.
-2. Copy the matching authoring template from `00-system/templates/` into the right domain folder or subfolder. Remove the `template_schema` and `template_for` keys.
-3. Name the file exactly after the `title` and assign the next free ID for its type prefix (IDs are immutable).
-4. Fill in all required metadata and sections (see `00-system/schemas/`). Use `sources: []` if you have no verified source — **never invent sources**.
-5. Declare `layer`, `epistemic_status` and `confidence` honestly, and propose a `publication_tier` (foundational knowledge is `community`; see `commercial/commercial-principles.md`). The owner confirms tiers.
-6. Add relationships as front-matter keys from `00-system/relationships/relationship-types.yaml`. Use the most precise type, store each edge once (preferably in the canonical, first-listed direction), and avoid `related-to`.
-7. Run locally:
+1. **Branch** from `main`: `feature/<id>-<name>`, `fix/<id>-<name>`, `schema/<change>`, `taxonomy/<change>` or `governance/<change>` (`00-system/governance/branching-strategy.md`). Never branch per product tier.
+2. **Create or edit** objects from `00-system/templates/` (remove `template_schema`/`template_for`). Name the file after the title; assign the next free ID for the type prefix; IDs are immutable.
+3. Fill every mandatory field of `00-system/metadata/metadata-schema.yaml`. Use `sources: []` and `evidence: []` if nothing is verified — **never invent sources**. Declare `layer`, `authority`, `confidence` and `epistemic_status` honestly and propose a `publication_tier` (the owner confirms tiers).
+4. **Link** with precise relationship types from `00-system/relationships/relationship-types.yaml`; store each fact once; avoid `related-to`. Use `[[Wikilinks]]` in the text for readers.
+5. **Machine-readable logic** (decision trees, scoring models, rules) goes in front matter; `dakb.py index` renders it into the text.
+6. **Check locally:**
    ```bash
-   pip install pyyaml
+   pip install pyyaml markdown
    python 00-system/validation/dakb.py index
    python 00-system/validation/dakb.py validate --base origin/main
+   python 00-system/validation/dakb.py report --base origin/main
    python 00-system/validation/test_dakb.py
    ```
-8. Open a pull request describing what changed and any contradictions or open questions you found.
+7. **Open the pull request** with the template. Tick the acknowledgement box if the report lists warnings. Disclose AI assistance.
 
-## Lifecycle rules
+## Status changes and approval
 
-- New content enters as `draft` or `proposed`, quality `draft`.
-- Only a reviewer moves content to `validated`; only an approver with decision rights (see [Decision Rights Model](06-data-governance/decision-rights/Decision%20Rights%20Model.md)) moves it to `approved`.
-- Changes to `authoritative` knowledge require explicit approval recorded in the pull request.
-- Contradictions are flagged (Open Questions section or `conflicts-with`), never silently resolved.
+- Contributors may move their objects between `draft` and `proposed`. Reviewers move objects to `under-review` and `validated` (evidence required from `validated`).
+- **Approval is never a field edit.** Moving an object to `approved`, `published`, `implemented`, `deprecated` or `retired` requires a governance record in `00-system/governance/records/` added in the same pull request, with one decision per governance level required by the object's layers, by members of approver roles (`roles.yaml`, `decision-rights.yaml`) who are neither the proposer nor the owner. Records are append-only.
+- Code owners review every pull request (`.github/CODEOWNERS`).
 
 ## Changes to `00-system/`
 
-Schemas, vocabularies, lifecycle rules and validation tooling are maintained by the maintainer role. Such changes need maintainer review and must keep `test_dakb.py` passing.
-
-## Style
-
-- Technology-neutral concepts first; technology objects `implements` the generic pattern.
-- Structured sections over long narrative.
-- Keep facts, standards, common practice, interpretation and recommendations distinguishable.
-- Follow the controlled terminology in `00-system/terminology/terminology.yaml`.
+Maintainer review is required. Run `dakb.py generate` after schema or vocabulary changes; keep the test suite green; document new rule codes in `rules.yaml`.

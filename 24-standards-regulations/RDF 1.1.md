@@ -10,12 +10,15 @@ epistemic_status: external-standard
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources:
 - RDF 1.1 Concepts and Abstract Syntax, W3C Recommendation, https://www.w3.org/TR/rdf11-concepts/
+evidence: []
 summary: Resource Description Framework 1.1 — the W3C graph data model of subject–predicate–object triples identified by IRIs, underlying SKOS and OWL.
 aliases:
 - Resource Description Framework

@@ -12,11 +12,14 @@ epistemic_status: common-practice
 publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: Architect responsible for data platform capabilities, technical standards and technology lifecycle.
 governs:
 - '[[Data Platform]]'

@@ -1,0 +1,35 @@
+name: validate-schema
+# Metamodel integrity: YAML syntax, derived artifacts up to date, structure/metadata/taxonomy of objects.
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install pyyaml
+      - name: YAML syntax (all YAML files)
+        run: |
+          python - <<'PY'
+          import pathlib, sys, yaml
+          bad = []
+          for p in pathlib.Path('.').rglob('*.y*ml'):
+              if '.git' in p.parts or 'node_modules' in p.parts:
+                  continue
+              try:
+                  yaml.safe_load(p.read_text(encoding='utf-8'))
+              except yaml.YAMLError as e:
+                  bad.append(f"{p}: {e}")
+          print("\n".join(bad) or "all YAML files parse")
+          sys.exit(1 if bad else 0)
+          PY
+      - name: Derived artifacts are up to date (ontology, JSON-LD context, JSON Schemas, templates)
+        run: python 00-system/validation/dakb.py generate --check
+      - name: Validator self-tests
+        run: python 00-system/validation/test_dakb.py
+      - name: Structure, metadata and taxonomy of knowledge objects
+        run: python 00-system/validation/dakb.py validate --stage structure --stage metadata --stage taxonomy
