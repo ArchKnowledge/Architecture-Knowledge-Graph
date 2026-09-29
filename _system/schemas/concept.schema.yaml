@@ -1,0 +1,16 @@
+schema: concept
+version: 0.1.0
+extends: common.schema.yaml
+required_fields:
+- definition
+- layer
+- maturity
+optional_fields: []
+required_sections:
+- Definition
+- Explanation
+- Distinctions
+- Examples
+recommended_sections:
+- Relationships
+- Open Questions

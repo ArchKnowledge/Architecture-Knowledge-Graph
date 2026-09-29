@@ -1,0 +1,45 @@
+---
+id: DA-CON-0006
+type: concept
+title: Conceptual Data Model
+domain: Data Modeling
+layer:
+- conceptual
+status: proposed
+quality: draft
+confidence: high
+epistemic_status: common-practice
+maturity: 3
+publication_tier: open
+owner: unassigned
+reviewer: unassigned
+version: 0.1.0
+created: 2026-09-29
+updated: 2026-09-29
+review_date: 2027-03-29
+sources: []
+definition: A data model that identifies the business things of interest and their high-level relationships, without attributes' technical detail and independent of any implementation.
+specializes:
+- '[[Data Model]]'
+precedes:
+- '[[Information Model]]'
+---
+
+# Conceptual Data Model
+
+## Definition
+
+A Conceptual Data Model identifies the business things of interest and their high-level relationships, without technical detail and independent of any implementation.
+
+## Explanation
+
+It fixes **scope** and **vocabulary**: which [[Business Concept|business concepts]] are in view and how they relate. It is the first data model to be agreed with business stakeholders and a key input to the [[Information Model]]. Every entity should trace to a governed concept ([[Concept-to-Model Traceability]]).
+
+## Distinctions
+
+- Versus [[Semantic Model]]: a conceptual model shows *which* concepts and relationships matter; the semantic model states *precisely what they mean* (definitions, identity criteria, specialization, equivalence). In many practices these are merged; this knowledge base keeps them separate (see [[Architecture Layer]]).
+- Versus [[Logical Data Model]]: no keys, no normalization, no paradigm.
+
+## Examples
+
+- "A Customer holds one or more Agreements; an Agreement covers one or more Products."

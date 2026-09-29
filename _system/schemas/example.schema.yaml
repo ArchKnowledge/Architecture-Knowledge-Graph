@@ -1,0 +1,11 @@
+schema: example
+version: 0.1.0
+extends: common.schema.yaml
+required_fields:
+- summary
+optional_fields: []
+required_sections:
+- Context
+- Illustration
+- Lessons
+recommended_sections: []

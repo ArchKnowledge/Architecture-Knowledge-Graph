@@ -1,0 +1,23 @@
+# Knowledge quality model (spec §17) — machine-readable.
+# Human-readable explanation: [[Knowledge Quality Model]].
+# `quality` is orthogonal to `status`: status says where an object is in the
+# governance process; quality says how trustworthy its content is.
+version: 0.1.0
+quality_states:
+  draft:         {description: "Unreviewed content.", requires_status: null}
+  reviewed:      {description: "A reviewer read it; issues may remain.", requires_status: [under-review, validated, approved, published, implemented]}
+  validated:     {description: "Checked against criteria and sources.", requires_status: [validated, approved, published, implemented]}
+  authoritative: {description: "Approved reference knowledge. Must not be overwritten without explicit approval.", requires_status: [approved, published, implemented]}
+  deprecated:    {description: "No longer recommended.", requires_status: [deprecated, retired]}
+  superseded:    {description: "Replaced; must have a superseded-by relationship.", requires_status: [deprecated, retired], requires_relationship: superseded-by}
+criteria:
+  accuracy:      "Content is correct against sources and practice."
+  completeness:  "All required sections and metadata are present and substantive."
+  consistency:   "Terminology and relationships agree with the rest of the graph."
+  traceability:  "Claims trace to sources; decisions trace to knowledge."
+  currency:      "Content and sources are up to date; review_date not passed."
+  applicability: "Context and limits of applicability are stated."
+  clarity:       "Unambiguous, structured, readable."
+  reusability:   "Usable across contexts and products."
+  authority:     "Backed by a recognized source or approved by an authorized role."
+  confidence:    "Declared confidence and epistemic status match the evidence."

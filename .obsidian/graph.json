@@ -1,0 +1,71 @@
+{
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "colorGroups": [
+    {
+      "query": "path:19-patterns/anti-patterns",
+      "color": {
+        "a": 1,
+        "rgb": 14242639
+      }
+    },
+    {
+      "query": "path:19-patterns",
+      "color": {
+        "a": 1,
+        "rgb": 6076508
+      }
+    },
+    {
+      "query": "path:20-decisions",
+      "color": {
+        "a": 1,
+        "rgb": 15773006
+      }
+    },
+    {
+      "query": "path:16-architecture-governance",
+      "color": {
+        "a": 1,
+        "rgb": 10181046
+      }
+    },
+    {
+      "query": "path:24-standards",
+      "color": {
+        "a": 1,
+        "rgb": 8359053
+      }
+    },
+    {
+      "query": "path:17-technologies",
+      "color": {
+        "a": 1,
+        "rgb": 1752220
+      }
+    },
+    {
+      "query": "path:18-reference-architectures",
+      "color": {
+        "a": 1,
+        "rgb": 3049153
+      }
+    },
+    {
+      "query": "path:21-assessments",
+      "color": {
+        "a": 1,
+        "rgb": 15105570
+      }
+    },
+    {
+      "query": "path:22-templates",
+      "color": {
+        "a": 1,
+        "rgb": 12436423
+      }
+    }
+  ]
+}

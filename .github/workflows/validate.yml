@@ -1,0 +1,36 @@
+name: Validate knowledge graph
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pyyaml
+      - name: Validator self-tests
+        run: python _system/validation/test_dakb.py
+      - name: Validate (with lifecycle transition checks against base branch)
+        if: github.event_name == 'pull_request'
+        run: python _system/validation/dakb.py validate --base "origin/${{ github.base_ref }}"
+      - name: Validate
+        if: github.event_name != 'pull_request'
+        run: python _system/validation/dakb.py validate
+      - name: Indexes are up to date
+        run: |
+          python _system/validation/dakb.py index
+          git diff --exit-code -- '*.md' || (echo "Run: python _system/validation/dakb.py index" && exit 1)
+      - name: Export graph
+        run: python _system/validation/dakb.py export
+      - uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-graph-export
+          path: build/

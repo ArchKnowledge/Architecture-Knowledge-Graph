@@ -1,0 +1,17 @@
+schema: standard
+version: 0.1.0
+extends: common.schema.yaml
+required_fields:
+- summary
+- issuing_organization
+- standard_version
+- standard_date
+optional_fields: []
+required_sections:
+- Scope
+- Requirements
+- Applicability
+- Related Architecture Concepts
+recommended_sections:
+- Related Controls
+- Verification Notes

@@ -1,0 +1,12 @@
+schema: template
+version: 0.1.0
+extends: common.schema.yaml
+required_fields:
+- summary
+- schema_ref
+optional_fields: []
+required_sections:
+- Purpose
+- Template
+recommended_sections:
+- Usage Guidance

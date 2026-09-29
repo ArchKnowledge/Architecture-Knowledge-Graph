@@ -1,0 +1,27 @@
+schema: technology
+version: 0.1.0
+extends: common.schema.yaml
+required_fields:
+- summary
+- vendor
+- technology_version
+- lifecycle_status
+optional_fields: []
+required_sections:
+- Purpose
+- Capabilities
+- Limitations
+- Architecture Role
+- Applicable Patterns
+- Alternatives
+- Integration
+recommended_sections:
+- Verification Notes
+enums:
+  lifecycle_status:
+  - emerging
+  - current
+  - mature
+  - declining
+  - end-of-support
+  - unknown

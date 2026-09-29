@@ -1,0 +1,75 @@
+# Controlled terminology (spec §24).
+# The validator warns when a forbidden term appears in a knowledge object body.
+# `concept` must resolve to an existing knowledge object.
+# Synonyms are acceptable alternative labels (stored as `aliases` on the concept);
+# forbidden terms are ambiguous or deprecated labels that must not be used.
+version: 0.1.0
+terms:
+  - preferred: Data Architecture
+    concept: "[[Data Architecture]]"
+    abbreviations: [DA]
+    synonyms: []
+    forbidden: ["Data Arch", "Data Structure Architecture"]
+    status: proposed
+  - preferred: Metadata
+    concept: "[[Metadata]]"
+    synonyms: []
+    forbidden: ["meta-data", "meta data"]
+    status: proposed
+  - preferred: Data Lineage
+    concept: "[[Data Lineage]]"
+    synonyms: ["lineage"]
+    forbidden: []
+    status: proposed
+  - preferred: Master Data
+    concept: "[[Master Data]]"
+    abbreviations: [MDM]
+    synonyms: []
+    forbidden: ["golden data"]
+    status: proposed
+    note: "'Golden record' is an accepted term for the consolidated best version of a master data entity; 'golden data' is ambiguous."
+  - preferred: Reference Data
+    concept: "[[Reference Data]]"
+    synonyms: ["code list", "code table"]
+    forbidden: []
+    status: proposed
+  - preferred: Data Steward
+    concept: "[[Data Steward]]"
+    synonyms: []
+    forbidden: []
+    status: proposed
+  - preferred: Data Owner
+    concept: "[[Data Owner]]"
+    synonyms: []
+    forbidden: []
+    status: proposed
+  - preferred: Logical Data Model
+    concept: "[[Logical Data Model]]"
+    abbreviations: [LDM]
+    synonyms: []
+    forbidden: []
+    status: proposed
+  - preferred: Physical Data Model
+    concept: "[[Physical Data Model]]"
+    abbreviations: [PDM]
+    synonyms: ["database design"]
+    forbidden: []
+    status: proposed
+  - preferred: Architecture Decision
+    concept: "[[Architecture Decision]]"
+    abbreviations: [ADR]
+    synonyms: ["architecture decision record"]
+    forbidden: []
+    status: proposed
+  - preferred: Change Data Capture
+    concept: "[[Change Data Capture]]"
+    abbreviations: [CDC]
+    synonyms: []
+    forbidden: []
+    status: proposed
+  - preferred: Data Quality
+    concept: "[[Data Quality]]"
+    abbreviations: [DQ]
+    synonyms: []
+    forbidden: ["data cleanliness"]
+    status: proposed

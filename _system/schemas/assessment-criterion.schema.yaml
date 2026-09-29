@@ -1,0 +1,22 @@
+schema: assessment-criterion
+version: 0.1.0
+extends: common.schema.yaml
+required_fields:
+- summary
+- scoring
+optional_fields:
+- maturity_level
+required_sections:
+- Question
+- Criterion
+- Evidence
+- Scoring Mechanism
+- Interpretation
+- Recommended Actions
+- Related Maturity Level
+recommended_sections: []
+enums:
+  scoring:
+  - binary
+  - qualitative
+  - ordinal-1-5

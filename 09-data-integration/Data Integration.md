@@ -1,0 +1,57 @@
+---
+id: DA-CON-0029
+type: concept
+title: Data Integration
+domain: Data Integration
+layer:
+- logical
+- physical
+- technical
+status: proposed
+quality: draft
+confidence: high
+epistemic_status: common-practice
+maturity: 2
+publication_tier: open
+owner: unassigned
+reviewer: unassigned
+version: 0.1.0
+created: 2026-09-29
+updated: 2026-09-29
+review_date: 2027-03-29
+sources: []
+definition: The combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.
+part-of:
+- '[[Data Architecture]]'
+governed-by:
+- '[[Data Contract]]'
+decided-by:
+- '[[Select Data Integration Style]]'
+---
+
+# Data Integration
+
+## Definition
+
+Data Integration is the combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.
+
+## Explanation
+
+Integration styles differ in latency, coupling, and where transformation happens:
+
+| Style | Latency | Coupling | Pattern |
+|---|---|---|---|
+| Batch | hours–days | low runtime coupling | [[Batch Extract-Transform-Load]] |
+| Change-based | seconds–minutes | medium | [[Change Data Capture]] |
+| Event-based | seconds | domain events as contract | [[Event Sourcing]] / event streaming |
+| Virtual | query-time | high runtime coupling | [[Data Virtualization]] |
+
+The semantic side of integration (do these fields mean the same?) is often the harder part; see [[Meaning Before Representation]]. Interfaces should be governed by explicit [[Data Contract|data contracts]]. Anti-pattern: [[Point-to-Point Integration Sprawl]].
+
+## Distinctions
+
+- Integration vs [[Data Migration]]: permanent vs transitional.
+
+## Examples
+
+- Replicating customer changes from CRM to the data warehouse via CDC every minute.

@@ -1,0 +1,47 @@
+# Architecture layers (spec §7). Layers are NOT interchangeable.
+# Every concept, pattern, principle and decision declares the layer(s) it belongs to.
+# `decisions` lists the kinds of decisions that belong at that layer.
+# The distinction between the semantic, information and logical layers is an
+# interpretation adopted by this knowledge base (see [[Architecture Layer]]).
+version: 0.1.0
+layers:
+  - id: business
+    order: 1
+    name: Business
+    question: "What does the organisation do, need and decide?"
+    decisions: ["business scope", "business rules", "accountability for data", "regulatory obligations"]
+  - id: conceptual
+    order: 2
+    name: Conceptual
+    question: "Which things and relationships matter to the business?"
+    decisions: ["scope of business concepts", "high-level relationships between concepts"]
+  - id: semantic
+    order: 3
+    name: Semantic
+    question: "What exactly does each concept mean, and how does it relate to other meanings?"
+    decisions: ["concept definitions", "identity criteria", "specialization/generalization", "equivalence between vocabularies"]
+  - id: information
+    order: 4
+    name: Information
+    question: "How is that meaning represented as information structures, independent of storage paradigm?"
+    decisions: ["entities/classes and attributes", "cardinalities", "information-level history requirements", "reference to code lists"]
+  - id: logical
+    order: 5
+    name: Logical Data
+    question: "How is the information structured in a chosen data paradigm (relational, dimensional, graph, document)?"
+    decisions: ["normalization level", "keys", "temporal modeling approach", "paradigm-specific structures"]
+  - id: physical
+    order: 6
+    name: Physical Data
+    question: "How is the logical model realized in a specific data store?"
+    decisions: ["data types", "partitioning", "indexing", "storage format", "physical history mechanism"]
+  - id: technical
+    order: 7
+    name: Technical Implementation
+    question: "Which technologies, pipelines and operations implement the physical design?"
+    decisions: ["product selection", "deployment", "pipelines", "operational configuration"]
+  - id: cross-layer
+    order: 0
+    name: Cross-layer
+    question: "Applies across multiple layers (e.g. governance, metadata, quality)."
+    decisions: []

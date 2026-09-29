@@ -1,0 +1,14 @@
+schema: assessment
+version: 0.1.0
+extends: common.schema.yaml
+required_fields:
+- summary
+optional_fields: []
+required_sections:
+- Purpose
+- Scope
+- Structure
+- Scoring Mechanism
+- Interpretation
+recommended_sections:
+- Recommended Actions

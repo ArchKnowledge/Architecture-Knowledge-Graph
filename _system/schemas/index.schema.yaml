@@ -1,0 +1,15 @@
+schema: index
+version: 0.1.0
+extends: null
+required_fields:
+- id
+- type
+- title
+- domain
+optional_fields:
+- scope
+- description
+required_sections: []
+recommended_sections: []
+description: Navigation page. Requires only id, type, title and domain. Content between
+  generated markers is rebuilt by dakb.py index.

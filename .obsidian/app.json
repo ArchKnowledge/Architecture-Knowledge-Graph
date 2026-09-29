@@ -1,0 +1,9 @@
+{
+  "userIgnoreFilters": [
+    "_system/templates/",
+    "build/"
+  ],
+  "newFileLocation": "folder",
+  "newFileFolderPath": "01-foundations",
+  "alwaysUpdateLinks": true
+}

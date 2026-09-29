@@ -1,0 +1,14 @@
+# Repository governance roles (spec §16). These govern the KNOWLEDGE BASE ITSELF,
+# as opposed to the domain roles in 16-architecture-governance/roles.
+version: 0.1.0
+roles:
+  knowledge-owner: {accountable_for: "Content of an object", may: [create, edit, request-review]}
+  domain-owner:    {accountable_for: "Coherence of a domain and its taxonomy", may: [approve-domain-objects, assign-reviewers, resolve-conflicts]}
+  reviewer:        {accountable_for: "Content review", may: [set-status-validated, set-quality-reviewed, set-quality-validated, reject]}
+  approver:        {accountable_for: "Governance decision on objects", may: [set-status-approved, set-quality-authoritative, approve-deprecation]}
+  publisher:       {accountable_for: "Releases and knowledge products", may: [set-status-published, tag-release]}
+  maintainer:      {accountable_for: "_system layer, validation tooling, CI", may: [change-schemas, change-vocabularies, change-validation]}
+  llm-assistant:   {accountable_for: "Nothing — assists only (spec §33)", may: [discover, extract, propose, classify, link, validate], may_not: [approve, publish, set-status-beyond-proposed, overwrite-authoritative]}
+separation_of_duties:
+  - "The approver of an object must not be its knowledge owner."
+  - "Changes to _system/ require maintainer review."

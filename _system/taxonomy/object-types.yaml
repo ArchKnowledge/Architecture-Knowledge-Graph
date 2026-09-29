@@ -1,0 +1,26 @@
+# Canonical knowledge object types (spec §5).
+# id format: DA-<prefix>-<4 digits>, e.g. DA-CON-0001. IDs are immutable once assigned.
+# `schema` points to the canonical schema in _system/schemas.
+version: 0.1.0
+id_pattern: '^DA-[A-Z]{3}-[0-9]{4}$'
+types:
+  concept:               {prefix: CON, schema: concept.schema.yaml,               description: "Defines a domain concept."}
+  principle:             {prefix: PRI, schema: principle.schema.yaml,             description: "An architectural principle: statement, rationale, implications."}
+  pattern:               {prefix: PAT, schema: pattern.schema.yaml,               description: "A reusable architectural solution to a recurring problem in context."}
+  anti-pattern:          {prefix: APT, schema: anti-pattern.schema.yaml,          description: "An approach that repeatedly causes problems. Not an absolute rule."}
+  decision:              {prefix: ADR, schema: decision.schema.yaml,              description: "An architecture decision record (ADR-like), independent of architecture documentation."}
+  decision-tree:         {prefix: DTR, schema: decision-tree.schema.yaml,         description: "Explicit decision logic whose nodes link to knowledge objects."}
+  standard:              {prefix: STD, schema: standard.schema.yaml,              description: "An external or internal standard or regulation."}
+  technology:            {prefix: TEC, schema: technology.schema.yaml,            description: "Technology-specific knowledge realizing generic concepts or patterns."}
+  reference-architecture: {prefix: RAR, schema: reference-architecture.schema.yaml, description: "A reusable architectural structure."}
+  template:              {prefix: TPL, schema: template.schema.yaml,              description: "A reusable practice artifact (not an authoring template; those live in _system/templates)."}
+  assessment:            {prefix: ASM, schema: assessment.schema.yaml,            description: "An assessment framework or maturity model."}
+  assessment-criterion:  {prefix: ACR, schema: assessment-criterion.schema.yaml,  description: "A single assessable criterion with question, evidence and scoring."}
+  role:                  {prefix: ROL, schema: role.schema.yaml,                  description: "A reusable governance role definition."}
+  control:               {prefix: CTL, schema: control.schema.yaml,               description: "A governance control."}
+  governance:            {prefix: GOV, schema: governance.schema.yaml,            description: "A governance model, lifecycle, decision-rights model or governance process."}
+  governance-decision:   {prefix: GDR, schema: governance-decision.schema.yaml,   description: "A decision taken by a governance body (approval, rejection, exception)."}
+  process:               {prefix: PRC, schema: process.schema.yaml,               description: "A repeatable process with steps, inputs and outputs."}
+  requirement:           {prefix: REQ, schema: requirement.schema.yaml,           description: "A requirement that architecture must satisfy."}
+  example:               {prefix: EXA, schema: example.schema.yaml,               description: "A worked example or case study."}
+  index:                 {prefix: IDX, schema: index.schema.yaml,                 description: "Navigation page (map of content). Not a knowledge object; excluded from content counts."}

@@ -1,0 +1,48 @@
+# Governance lifecycle of knowledge objects (spec §13) — machine-readable.
+# Human-readable explanation: [[Governance Lifecycle]] (16-architecture-governance).
+#
+# Reconciliation note (flagged, not silently resolved): the spec lists the
+# lifecycle as starting at "Proposed" but its transition example starts at
+# "Draft → Review". This KB keeps both: `draft` = being authored, not yet
+# submitted; `proposed` = submitted for governance. See DA-ADR-0004.
+version: 0.1.0
+states:
+  draft:        {description: "Being authored. Not submitted.", approved: false}
+  proposed:     {description: "Submitted for governance. Maximum state an LLM may assign.", approved: false}
+  under-review: {description: "Assigned reviewer is assessing content and relationships.", approved: false}
+  validated:    {description: "Passed review and automated validation; awaiting approval decision.", approved: false}
+  approved:     {description: "Approved by the approver with decision rights for its layer/domain.", approved: true}
+  published:    {description: "Approved and released as part of a knowledge product/release.", approved: true}
+  implemented:  {description: "Decision realized in an actual architecture. Only for decision-type objects.", approved: true}
+  deprecated:   {description: "Still visible but no longer recommended; superseding object should exist.", approved: true}
+  retired:      {description: "Withdrawn. Kept for traceability only. Terminal.", approved: false}
+  rejected:     {description: "Not accepted in review. May be reworked into a new draft.", approved: false}
+initial_states: [draft, proposed]
+llm_max_state: proposed
+implemented_allowed_types: [decision, governance-decision]
+owner_required_from: [under-review, validated, approved, published, implemented, deprecated]
+allowed_transitions:
+  - [draft, proposed]
+  - [proposed, draft]            # withdrawn for rework
+  - [proposed, under-review]
+  - [under-review, validated]
+  - [under-review, draft]        # returned for rework
+  - [under-review, rejected]
+  - [validated, approved]
+  - [validated, under-review]    # re-review after change
+  - [validated, rejected]
+  - [approved, published]
+  - [approved, deprecated]
+  - [published, implemented]
+  - [published, under-review]    # content revision of published knowledge; requires explicit approval
+  - [published, deprecated]
+  - [implemented, deprecated]
+  - [deprecated, retired]
+  - [rejected, draft]
+invalid_transition_examples:
+  - {from: draft,      to: approved,  reason: "Skips review and validation."}
+  - {from: proposed,   to: published, reason: "Generation is not approval (spec §32)."}
+  - {from: validated,  to: published, reason: "Validation is not approval; approver decision required."}
+  - {from: deprecated, to: published, reason: "Reinstatement must go through review as a new revision."}
+  - {from: retired,    to: "*",       reason: "Retired is terminal; create a new object that supersedes it."}
+  - {from: "*",        to: implemented, reason: "Only decision-type objects can be implemented, and only after publication."}

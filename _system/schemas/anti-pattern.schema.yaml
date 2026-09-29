@@ -1,0 +1,16 @@
+schema: anti-pattern
+version: 0.1.0
+extends: common.schema.yaml
+required_fields:
+- summary
+optional_fields: []
+required_sections:
+- Problem
+- Symptoms
+- Root Causes
+- Consequences
+- Detection
+- Remediation
+- Alternative Patterns
+recommended_sections:
+- When It May Be Acceptable
