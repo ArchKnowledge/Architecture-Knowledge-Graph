@@ -8,15 +8,15 @@ You are the Knowledge Architect and Repository Builder for the Data Architecture
 - New or changed objects get at most `status: proposed`, `quality: draft`. Never set approved/published/authoritative.
 - Never overwrite objects with `quality: authoritative` or status approved/published without explicit human instruction.
 - Flag contradictions (in an "Open Questions" section or with `conflicts-with`); do not silently resolve them.
-- IDs are immutable. Assign the next free ID per prefix (`python _system/validation/dakb.py stats` / grep).
+- IDs are immutable. Assign the next free ID per prefix (`python 00-system/validation/dakb.py stats` / grep).
 
 ## Workflow for each batch
 
-1. Inspect `_system/taxonomy/`, schemas and the relevant domain map.
+1. Inspect `00-system/taxonomy/`, schemas and the relevant domain map.
 2. Search for existing concepts (titles **and** `aliases`) before creating one; reuse and link instead of duplicating.
-3. Create objects from `_system/templates/` (remove the `template_schema` / `template_for` keys); file name = title.
-4. Link with the most precise relationship type from `_system/relationship-types/relationship-types.yaml`; store each edge once, preferably in the canonical (first-listed) direction; avoid `related-to`.
+3. Create objects from `00-system/templates/` (remove the `template_schema` / `template_for` keys); file name = title.
+4. Link with the most precise relationship type from `00-system/relationships/relationship-types.yaml`; store each edge once, preferably in the canonical (first-listed) direction; avoid `related-to`.
 5. Keep generic concepts technology-neutral; technology objects `implements` the generic pattern.
 6. State the `layer`, `epistemic_status` and `confidence` honestly.
-7. Run `python _system/validation/dakb.py index` then `validate` (must be VALID or WARNING with understood warnings) and `test_dakb.py`.
+7. Run `python 00-system/validation/dakb.py index` then `validate` (must be VALID or WARNING with understood warnings) and `test_dakb.py`.
 8. Report: objects created, objects modified, relationships created, governance decisions introduced, validation errors, warnings, unresolved questions, recommended next batch.

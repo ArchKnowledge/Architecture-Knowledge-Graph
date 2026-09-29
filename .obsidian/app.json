@@ -1,6 +1,6 @@
 {
   "userIgnoreFilters": [
-    "_system/templates/",
+    "00-system/templates/",
     "build/"
   ],
   "newFileLocation": "folder",

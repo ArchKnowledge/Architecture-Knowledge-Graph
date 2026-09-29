@@ -33,11 +33,11 @@ Govern the knowledge base as an architecture repository (spec §16, §21, §33).
 
 ## Scope
 
-All content in this repository, including `_system/`.
+All content in this repository, including `00-system/`.
 
 ## Repository Roles
 
-Machine-readable in `_system/governance/repository-roles.yaml`.
+Machine-readable in `00-system/governance/repository-roles.yaml`.
 
 | Role | Accountable for | May |
 |---|---|---|
@@ -46,7 +46,7 @@ Machine-readable in `_system/governance/repository-roles.yaml`.
 | Reviewer | content review | set validated / reviewed, reject |
 | Approver | governance decision | set approved, authoritative, approve deprecation |
 | Publisher | releases, products | set published, tag releases |
-| Maintainer | `_system`, tooling, CI | change schemas, vocabularies, validation |
+| Maintainer | `00-system`, tooling, CI | change schemas, vocabularies, validation |
 | LLM assistant | nothing | discover, extract, propose, classify, link, validate — **never** approve, publish or overwrite authoritative knowledge |
 
 Every important object carries `owner`, `reviewer`, `version`, `created`, `updated`, `review_date` and `status` (approval status is derived from `status`, see [[Separate Lifecycle Status from Knowledge Quality]]).
@@ -57,7 +57,7 @@ Every important object carries `owner`, `reviewer`, `version`, `created`, `updat
 Branch → Change → Automated validation (CI) → Review → Approval → Merge → Publication (tag)
 ```
 
-- CI runs `python _system/validation/dakb.py validate --base origin/main` on each pull request; BLOCKING ERRORs fail the build; WARNINGs do not.
+- CI runs `python 00-system/validation/dakb.py validate --base origin/main` on each pull request; BLOCKING ERRORs fail the build; WARNINGs do not.
 - Status transitions are checked against the lifecycle; ID changes are rejected.
 - Changes to objects with quality `authoritative` raise a warning that explicit approval must be recorded in the pull request.
 

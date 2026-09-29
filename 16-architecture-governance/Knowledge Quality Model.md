@@ -31,7 +31,7 @@ measured-by:
 
 ## Purpose
 
-Make knowledge trustworthiness explicit and assessable. Machine-readable in `_system/governance/quality-model.yaml`.
+Make knowledge trustworthiness explicit and assessable. Machine-readable in `00-system/governance/quality-model.yaml`.
 
 ## Scope
 

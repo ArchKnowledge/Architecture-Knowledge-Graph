@@ -28,7 +28,7 @@ decided-by:
 
 ## Purpose
 
-Define the states a governed artifact (knowledge object, definition, model, decision) moves through, and which transitions are allowed. Machine-readable in `_system/governance/lifecycle.yaml`; enforced by `dakb.py validate --base <ref>`.
+Define the states a governed artifact (knowledge object, definition, model, decision) moves through, and which transitions are allowed. Machine-readable in `00-system/governance/lifecycle.yaml`; enforced by `dakb.py validate --base <ref>`.
 
 ## Scope
 

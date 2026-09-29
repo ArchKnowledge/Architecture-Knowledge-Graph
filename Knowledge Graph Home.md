@@ -49,7 +49,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 03 | Data Modeling ★ | 13 | [[Data Modeling Domain]] |
 | 04 | Semantic Architecture ★ | 13 | [[Semantic Architecture Domain]] |
 | 05 | Metadata Management ★ | 8 | [[Metadata Management Domain]] |
-| 06 | Data Governance ★ | 8 | [[Data Governance Domain]] |
+| 06 | Data Governance ★ | 29 | [[Data Governance Domain]] |
 | 07 | Data Quality ★ | 6 | [[Data Quality Domain]] |
 | 08 | Data Platforms ★ | 4 | [[Data Platforms Domain]] |
 | 09 | Data Integration | 7 | [[Data Integration Domain]] |
@@ -59,7 +59,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 13 | Reference Data | 2 | [[Reference Data Domain]] |
 | 14 | Analytics & BI | 1 | [[Analytics & BI Domain]] |
 | 15 | Data Security & Privacy | 2 | [[Data Security & Privacy Domain]] |
-| 16 | Architecture Governance ★ | 37 | [[Architecture Governance Domain]] |
+| 16 | Architecture Governance ★ | 23 | [[Architecture Governance Domain]] |
 | 17 | Technologies | 3 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 3 | [[Reference Architectures Domain]] |
 | 19 | Architecture Patterns | 22 | [[Architecture Patterns Domain]] |

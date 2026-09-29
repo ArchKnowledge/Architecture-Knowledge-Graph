@@ -36,7 +36,7 @@ Terms used in knowledge objects and in governed data definitions.
 
 ## Term Record
 
-Each governed term has: preferred term, definition (on the linked concept), synonyms, forbidden terms, abbreviations, related terms, domain, source, status. Machine-readable in `_system/taxonomy/terminology.yaml`; the definition lives in the linked concept object to avoid duplication.
+Each governed term has: preferred term, definition (on the linked concept), synonyms, forbidden terms, abbreviations, related terms, domain, source, status. Machine-readable in `00-system/terminology/terminology.yaml`; the definition lives in the linked concept object to avoid duplication.
 
 ## Rules
 

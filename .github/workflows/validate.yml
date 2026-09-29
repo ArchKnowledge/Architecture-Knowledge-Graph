@@ -17,19 +17,19 @@ jobs:
           python-version: "3.11"
       - run: pip install pyyaml
       - name: Validator self-tests
-        run: python _system/validation/test_dakb.py
+        run: python 00-system/validation/test_dakb.py
       - name: Validate (with lifecycle transition checks against base branch)
         if: github.event_name == 'pull_request'
-        run: python _system/validation/dakb.py validate --base "origin/${{ github.base_ref }}"
+        run: python 00-system/validation/dakb.py validate --base "origin/${{ github.base_ref }}"
       - name: Validate
         if: github.event_name != 'pull_request'
-        run: python _system/validation/dakb.py validate
+        run: python 00-system/validation/dakb.py validate
       - name: Indexes are up to date
         run: |
-          python _system/validation/dakb.py index
-          git diff --exit-code -- '*.md' || (echo "Run: python _system/validation/dakb.py index" && exit 1)
+          python 00-system/validation/dakb.py index
+          git diff --exit-code -- '*.md' || (echo "Run: python 00-system/validation/dakb.py index" && exit 1)
       - name: Export graph
-        run: python _system/validation/dakb.py export
+        run: python 00-system/validation/dakb.py export
       - uses: actions/upload-artifact@v4
         with:
           name: knowledge-graph-export
