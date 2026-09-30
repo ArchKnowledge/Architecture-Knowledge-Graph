@@ -41,7 +41,7 @@ repository (Markdown + YAML)          website/src/
 ## Search and feedback
 
 - **Search:** `search.html` searches a `search-index.json` generated at build time (published objects, domains, site pages) with ~100 lines of dependency-free JavaScript: every term must match; title, ID and phrase matches rank highest; results show type, domain, ID and a highlighted snippet. Without JavaScript the page points to Explore. Only published (community) content is indexed.
-- **Feedback:** a "Send feedback" link in the footer, "Give feedback on this page" on every knowledge page (prefilled with the object's ID and title) and a "tell us" link when a search finds nothing. The destination is `feedback_url` in `site.config.yaml` — currently an e-mail address. A `mailto:` gets a subject and a structured body (page, kind of feedback, what should change, source); a GitHub issue-form URL is prefilled instead (`.github/ISSUE_TEMPLATE/feedback.yml`, kept for people with repository access); any other URL is used as-is. The build warns while the feedback URL points to issues of a private repository, which public visitors cannot open.
+- **Feedback:** a "Send feedback" link in the footer, "Give feedback on this page" on every knowledge page (prefilled with the object's ID and title) and a "tell us" link when a search finds nothing. The destination is `feedback_url` in `site.config.yaml` — currently a Tally form (https://tally.so/r/0QN1YP) that anyone can fill in without an account; responses are in the Tally dashboard. A `{page}` placeholder in the URL is replaced by the page's ID and title, which the form's hidden field `page` puts into its first question. A `mailto:` gets a subject and a structured body (page, kind of feedback, what should change, source); a GitHub issue-form URL is prefilled instead (`.github/ISSUE_TEMPLATE/feedback.yml`, kept for people with repository access); any other URL is used as-is. The build warns while the feedback URL points to issues of a private repository, which public visitors cannot open.
 
 ## Configuration — `site.config.yaml`
 
@@ -51,7 +51,7 @@ repository (Markdown + YAML)          website/src/
 | `repository_url`, `repository_public` | Repository link and whether deep links are safe. |
 | `publish_tiers` | Content tiers rendered as pages. |
 | `publish_statuses` | Lifecycle states rendered as pages. |
-| `feedback_url` | Destination of all feedback links (GitHub issue form, `mailto:` or any URL). |
+| `feedback_url` | Destination of all feedback links: a form URL (`{page}` is replaced by the page reference), a GitHub issue form, `mailto:` or any URL. |
 | `featured_domains` | The domain cards on the Explore page. |
 | `example_object` | The object used for the relationship example. |
 
