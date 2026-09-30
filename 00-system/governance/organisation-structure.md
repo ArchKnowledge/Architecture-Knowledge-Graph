@@ -27,20 +27,21 @@ Principles this follows: `commercial/commercial-principles.md` (proprietary cont
 
 GitHub teams grant repository access and are named after the repository roles in `roles.yaml`.
 
-| Team | Parent | Role (`roles.yaml`) | Access |
-|---|---|---|---|
-| `owners` | | repository-owner | Organisation owners, admin on all repositories |
-| `maintainers` | | maintainer | Write; code owner of `00-system/`, `.github/`, workflows |
-| `publishers` | | publisher | May run `publish-site` and tag releases |
-| `reviewers` | | reviewer | Write; reviews pull requests |
-| `domain-owners` | `reviewers` | domain-owner | Inherits reviewer access |
-| `modeling-semantics` | `domain-owners` | domain-owner | Domains 03, 04, 05 |
-| `governance-quality` | `domain-owners` | domain-owner | Domains 06, 07, 12, 13, 15, 16, 24 |
-| `platforms-integration` | `domain-owners` | domain-owner | Domains 08, 09, 10, 11, 14, 17 |
-| `architecture-practice` | `domain-owners` | domain-owner | Domains 02, 18, 19, 20, 21, 22, 23, 25 |
-| `architecture-board` | | governance role architecture-board | Decision rights only, no extra repository access |
-| `customer-<name>` | | none | External collaborators on `akg-org-<name>` only |
+| Team | Parent | Role (`roles.yaml`) | Visibility | Repository access | Description (GitHub team description) |
+|---|---|---|---|---|---|
+| `owners` | | repository-owner | Visible | Admin as organisation owners | Repository owners: governance model, role assignments, commercial IP decisions and branch protection. |
+| `maintainers` | | maintainer | Visible | Write | Maintain 00-system schemas, validation tooling, CI workflows and .github; code owners of those paths. |
+| `publishers` | | publisher | Visible | Write | Run publish-site and tag releases; responsible for what reaches the public website and product releases. |
+| `reviewers` | | reviewer | Visible | Write | Review pull requests for content quality; may set objects to validated or reject them. |
+| `domain-owners` | `reviewers` | domain-owner | Visible | Inherited | Keep a domain coherent: assign reviewers, resolve conflicts, approve domain objects. |
+| `modeling-semantics` | `domain-owners` | domain-owner | Visible | Inherited | Domain owners for data modeling, semantic architecture and metadata (domains 03–05). |
+| `governance-quality` | `domain-owners` | domain-owner | Visible | Inherited | Domain owners for data governance, quality, master and reference data, security and privacy, architecture governance, standards (06, 07, 12, 13, 15, 16, 24). |
+| `platforms-integration` | `domain-owners` | domain-owner | Visible | Inherited | Domain owners for data platforms, integration, lifecycle, migration, analytics and technology (08–11, 14, 17). |
+| `architecture-practice` | `domain-owners` | domain-owner | Visible | Inherited | Domain owners for architecture, reference architectures, patterns, decisions, assessments, templates, examples, decision intelligence (02, 18–23, 25). |
+| `architecture-board` | | governance role architecture-board | Visible | Read | Holds governance decision rights at board level; decides through governance records, not repository access. |
+| `customer-<name>` | | none | Secret | `akg-org-<name>` only | External collaborators of <customer>; access to akg-org-<customer> only. |
 
+- Create parent teams first (`reviewers`, then `domain-owners`, then the domain teams); GitHub only offers existing teams as parent. Repository access above is for `Architecture-Knowledge-Graph`. Customer teams are secret so organisation members cannot see the customer list. Teams other than `owners` stay empty until people are assigned to roles.
 - Domains are grouped into four teams, not one per folder. A group is split when it has enough people.
 - Child teams inherit their parent's access, so a domain owner is automatically a reviewer.
 - When teams have members, `.github/CODEOWNERS` names teams instead of people, for example `/03-data-modeling/ @ArchKnowledge/modeling-semantics`. Membership changes then need no pull request.
