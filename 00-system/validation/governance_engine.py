@@ -136,7 +136,7 @@ def check(v, objs: list) -> None:
 
     if v.base:
         try:
-            out = subprocess.run(["git", "diff", "--name-status", v.base, "--", RECORD_DIR_REL], cwd=dakb.ROOT,
+            out = subprocess.run(["git", "-c", "core.quotePath=false", "diff", "--name-status", v.base, "--", RECORD_DIR_REL], cwd=dakb.ROOT,
                                  capture_output=True, text=True, check=True).stdout
         except subprocess.CalledProcessError:
             out = ""
@@ -202,7 +202,7 @@ def owners_for(path: str, rules) -> list[str]:
 
 # --------------------------------------------------------------------------- PR check command
 def changed_files(base: str) -> list[tuple[str, str]]:
-    out = subprocess.run(["git", "diff", "--name-status", f"{base}...HEAD"], cwd=dakb.ROOT,
+    out = subprocess.run(["git", "-c", "core.quotePath=false", "diff", "--name-status", f"{base}...HEAD"], cwd=dakb.ROOT,
                          capture_output=True, text=True).stdout
     res = []
     for line in out.splitlines():

@@ -29,9 +29,9 @@ def changed_objects(g, base: str | None, ids: list[str] | None):
         want = {i.lower() for i in ids}
         return [d for d in objs if str(d.meta.get("id")).lower() in want or d.stem.lower() in want]
     if base:
-        out = subprocess.run(["git", "diff", "--name-only", f"{base}...HEAD"], cwd=dakb.ROOT, capture_output=True, text=True).stdout
-        out += subprocess.run(["git", "diff", "--name-only"], cwd=dakb.ROOT, capture_output=True, text=True).stdout
-        paths = set(out.split())
+        out = subprocess.run(["git", "-c", "core.quotePath=false", "diff", "--name-only", f"{base}...HEAD"], cwd=dakb.ROOT, capture_output=True, text=True).stdout
+        out += subprocess.run(["git", "-c", "core.quotePath=false", "diff", "--name-only"], cwd=dakb.ROOT, capture_output=True, text=True).stdout
+        paths = {line.strip() for line in out.splitlines() if line.strip()}  # paths contain spaces
         return [d for d in objs if d.rel in paths]
     return []
 
