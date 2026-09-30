@@ -12,12 +12,27 @@ Principles this follows: `commercial/commercial-principles.md` (proprietary cont
 |---|---|---|---|
 | `Architecture-Knowledge-Graph` | private, public later | exists | Knowledge, `00-system/` schemas, `dakb.py` tooling. When the repository goes public it holds community content only. |
 | `archknowledge.github.io` | public | exists | The generated website only, written by the `publish-site` workflow. Never edited by hand. |
-| `.github` | public | now (not yet created) | Organisation profile (`profile/README.md`) and default community files for all repositories. |
+| `.github` | public | exists | Organisation profile (`profile/README.md`) and default community files for all repositories. |
 | `akg-professional` | private | before `Architecture-Knowledge-Graph` goes public | Professional and architect content, same `00-system/` and ID space, merged in at build time. `dakb.py validate --public` shows what must move. |
 | `akg-org-template` | private | first organisation-tier customer | GitHub template repository for customer repositories. |
 | `akg-org-<customer>` | private | per customer | Organisation-tier extensions of one customer. Access for that customer only. |
 | `akg-schema` | private | three or more content repositories | `00-system/` and `dakb.py` as one versioned package, so the content repositories cannot drift apart. Until then the schemas stay in `Architecture-Knowledge-Graph`. |
 | `akg-platform` | private | when a platform application exists | Applications behind planned capabilities (`products/capabilities.yaml`): interactive decision trees, advanced search, self-assessments. |
+
+### GitHub descriptions
+
+The text for each repository's *About* field on GitHub (repository page → ⚙️ next to *About*).
+
+| Repository | Description |
+|---|---|
+| `Architecture-Knowledge-Graph` | A governed, interconnected knowledge graph for data and enterprise architecture: concepts, patterns, decisions, standards, governance, reference architectures and assessments, with schemas and validation tooling. |
+| `archknowledge.github.io` | Generated website of the Architecture Knowledge Graph (Community edition). Published automatically; do not edit by hand. *Website:* `https://archknowledge.github.io` |
+| `.github` | Organisation profile and default community files for ArchKnowledge. |
+| `akg-professional` | Professional and Architect edition content of the Architecture Knowledge Graph. Same schemas and ID space; merged at build time. |
+| `akg-org-template` | Template for customer extension repositories of the Architecture Knowledge Graph (organisation tier). |
+| `akg-org-<customer>` | Organisation-specific architecture knowledge of <customer>, extending the Architecture Knowledge Graph with shared schemas. |
+| `akg-schema` | Metamodel, schemas, vocabularies and validation tooling (dakb.py) shared by all Architecture Knowledge Graph repositories. |
+| `akg-platform` | Applications on the Architecture Knowledge Graph: interactive decision trees, advanced search and self-assessments. |
 
 - New repositories use the prefix `akg-`. `Architecture-Knowledge-Graph` keeps its name.
 - Planned capabilities that are content (template packs, checklists, implementation guides) are knowledge objects and product manifests, not repositories.
@@ -58,8 +73,9 @@ GitHub teams grant repository access and are named after the repository roles in
 
 ## Current state (2026-09-30)
 
-- Exist: `Architecture-Knowledge-Graph` (private, `protect-main` ruleset active), `archknowledge.github.io` (public, GitHub Pages).
-- Not yet created: `.github` (the Claude GitHub App may not create organisation repositories; the owner creates it) and all teams.
+- Exist: `Architecture-Knowledge-Graph` (private, `protect-main` ruleset active), `archknowledge.github.io` (public, GitHub Pages), `.github` (public; created by the owner, because the Claude GitHub App may not create organisation repositories).
+- Not yet created: all teams.
+- AI sessions cannot attach `.github` (names starting with a dot are refused), so its files, such as `profile/README.md`, are edited by the owner on GitHub.
 
 ## Open questions
 
