@@ -137,6 +137,8 @@ CASES = {
     # products
     "E110-product-manifest": [("products/community/manifest.yaml", "product: community\n")],
     "E111-product-availability": [("products", "planned-capability")],
+    "E112-offer": [("products", "planned-capability"),
+                   ("commercial/offers/community.yaml", "id: offer-community\nproduct: nope\n")],
 }
 
 CLEAN = {

@@ -85,6 +85,7 @@ rules:
   - {code: E104-governance-rule-ref,  level: ERROR,   stage: governance,     rule: "governance-rule objects reference an existing rule id in approval-rules.yaml."}
   - {code: E110-product-manifest,     level: ERROR,   stage: products,       rule: "Product manifests complete and consistent with taxonomy, tiers and capability vocabulary."}
   - {code: E111-product-availability, level: ERROR,   stage: products,       rule: "A product is not declared more available than its least available capability."}
+  - {code: E112-offer,                level: ERROR,   stage: products,       rule: "Offers (commercial/offers) are complete and consistent with their product and the billing policy; every product has an offer."}
   # pull-request checks (dakb.py governance-check; not part of `validate`)
   - {code: G01, level: ERROR,   stage: governance, rule: "Branch names never represent product tiers."}
   - {code: G02, level: WARNING, stage: governance, rule: "Branch naming: feature/<id>-<name>, fix/<id>-<name>, schema/, taxonomy/, governance/, release/, website/, docs/, system/."}

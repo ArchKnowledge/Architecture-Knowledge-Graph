@@ -9,11 +9,11 @@ Availability legend: **Available now** · **Planned** (intended next, not built)
 | Tier | Purpose | Audience | Availability | Price |
 |---|---|---|---|---|
 | Community | Learn | anyone | **Available now** as an early preview: knowledge files and a generated website (repository public release pending) | free |
-| Professional | Apply | individual professionals | Planned | `[PRICE-TBD: individual, recurring]` |
-| Architect | Design | experienced architects | Planned | `[PRICE-TBD: individual, recurring, above Professional]` |
-| Team | Collaborate | architecture and data teams | Future | `[PRICE-TBD: per team / seat]` |
-| Enterprise | Govern | organisations | Future | `[PRICE-TBD: contract]` |
-| Platform | Automate | organisations with architecture-as-code ambitions | Future | `[PRICE-TBD: usage / contract]` |
+| Professional | Apply | individual professionals | Planned | €29/month, €290/year, €79 3-month pass |
+| Architect | Design | experienced architects | Planned | €79/month, €790/year, €199 3-month pass |
+| Team | Collaborate | architecture and data teams | Future | from €750/month |
+| Enterprise | Govern | organisations | Future | from €25,000/year (contract) |
+| Platform | Automate | organisations with architecture-as-code ambitions | Future | from €75,000/year (contract) |
 
 ## Community — Learn
 
@@ -53,4 +53,4 @@ Availability legend: **Available now** · **Planned** (intended next, not built)
 
 1. A tier is sold only when its capabilities exist. Until then it is labelled "Coming later" and cannot be purchased.
 2. No tier splits community knowledge; upgrading adds capabilities and deeper curated content.
-3. Price placeholders use the form `[PRICE-TBD: basis]` so they can be found and replaced deliberately.
+3. Prices are defined per offer in `commercial/offers/` (decided by the owner on 2026-09-30) and checked by the validator (E112). A price that is not decided yet uses the placeholder `[PRICE-TBD: basis]`. Prices are published only when the offer is on sale.

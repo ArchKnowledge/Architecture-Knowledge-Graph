@@ -435,7 +435,7 @@ def fragments(site: Site, prefix: str) -> dict:
         inherits = (f'<p class="inherits">Everything in {E(next(x["name"] for x in site.products if x["product"] == p["inherits"]))}, plus:</p>'
                     if p.get("inherits") else "")
         tiers = ", ".join(p["all_content_tiers"]) or "—"
-        price = "Free" if p["price"] == "free" else "Pricing not yet defined"
+        price = "Free" if p["price"] == "free" else "Pricing announced at launch"
         pcards.append(
             f'<article class="card product{" later" if later else ""}" id="{E(p["product"])}">'
             f'<p class="purpose">{E(p["purpose"])}</p><h3>{E(p["name"])}</h3>{badge}'
