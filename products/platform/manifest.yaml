@@ -8,4 +8,4 @@ content_tiers: []
 included_domains: all
 included_types: all
 capabilities: [architecture-as-code, validation-engine, governance-engine, decision-engine-service, metadata-engine, model-validation, artifact-generation, change-management, automation]
-price: "[PRICE-TBD]"
+price: "see commercial/offers"

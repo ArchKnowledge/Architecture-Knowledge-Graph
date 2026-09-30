@@ -8,4 +8,4 @@ content_tiers: [organization]      # the team's own extensions, stored outside t
 included_domains: all
 included_types: all
 capabilities: [shared-workspace, team-repository, team-standards, governance-workflows, custom-taxonomy, shared-assessments]
-price: "[PRICE-TBD]"
+price: "see commercial/offers"

@@ -1,0 +1,26 @@
+# Offer: how a product is sold. Schema and rules: commercial/offers/README.md and commercial/billing/.
+id: offer-professional-monthly
+product: professional
+name: Professional Monthly
+status: planned
+audience: Individual professionals
+owner: user
+billing:
+  model: recurring
+  interval: month
+  amount: 29
+  currency: EUR
+access:
+  duration: billing_period
+renewal:
+  automatic: true
+payment_failure:
+  grace_days: 14
+  retry_days: [3, 7, 14]
+refund:
+  eligible_days: 14
+  condition: no_meaningful_use
+  on_full_refund: end_access
+cancellation:
+  effective: end_of_period
+decided: 2026-09-30

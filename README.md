@@ -37,7 +37,7 @@
 | requirement | 1 |
 | scoring-model | 1 |
 
-**155 knowledge objects · 388 typed relationships · 57 relationship types · 25 domains · 76 validation rules.** Content tiers: 118 community, 33 professional, 4 architect. Lifecycle: 155 proposed.
+**155 knowledge objects · 388 typed relationships · 57 relationship types · 25 domains · 77 validation rules.** Content tiers: 118 community, 33 professional, 4 architect. Lifecycle: 155 proposed.
 <!-- END GENERATED -->
 
 ## One knowledge graph, many products

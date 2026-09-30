@@ -10,6 +10,8 @@ import json
 import re
 from pathlib import Path
 
+import yaml
+
 import dakb
 
 ORDER = ["community", "professional", "architect", "team", "enterprise", "platform"]
@@ -107,6 +109,83 @@ def check(v) -> None:
             if AVAIL_RANK[m["availability"]] < worst:
                 v.err("E111-product-availability", rel(name),
                       f"declared '{m['availability']}' but includes capabilities that are only {list(AVAIL_RANK)[worst]}")
+    check_offers(v, manifests)
+
+
+# --- offers (commercial/offers/*.yaml): how products are sold
+OFFER_MODELS = {"free", "recurring", "one_time", "contract"}
+DURATION = re.compile(r"^[1-9][0-9]*_(day|month|year)s?$")
+
+
+def offers_dir() -> Path:
+    return dakb.ROOT / "commercial" / "offers"
+
+
+def load_offers() -> dict:
+    return {p.stem: (yaml.safe_load(p.read_text(encoding="utf-8")) or {}) for p in sorted(offers_dir().glob("*.yaml"))}
+
+
+def check_offers(v, manifests: dict) -> None:
+    """E112: offers are complete, consistent with their product, and every product has one."""
+    if not offers_dir().exists():
+        return
+    offers = load_offers()
+    for stem, o in offers.items():
+        rel = f"commercial/offers/{stem}.yaml"
+
+        def bad(msg):
+            v.err("E112-offer", rel, msg)
+        if o.get("id") != f"offer-{stem}":
+            bad(f"id must be 'offer-{stem}'")
+        product = manifests.get(o.get("product"))
+        if product is None:
+            bad(f"unknown product '{o.get('product')}'")
+            continue
+        b, access, renewal = o.get("billing") or {}, o.get("access") or {}, o.get("renewal") or {}
+        model = b.get("model")
+        if model not in OFFER_MODELS:
+            bad(f"billing.model must be one of {sorted(OFFER_MODELS)}")
+            continue
+        if o.get("status") not in AVAIL_RANK:
+            bad(f"status must be one of {list(AVAIL_RANK)}")
+        elif product["availability"] in AVAIL_RANK and AVAIL_RANK[o["status"]] < AVAIL_RANK[product["availability"]]:
+            bad(f"status '{o['status']}' is more available than product '{product['product']}' ({product['availability']})")
+        if o.get("owner") not in ("user", "organization"):
+            bad("owner must be user or organization")
+        if not isinstance(b.get("amount"), (int, float)) or isinstance(b.get("amount"), bool) or b["amount"] < 0:
+            bad("billing.amount must be a number >= 0 (major units, e.g. 29 for EUR 29)")
+        if not re.fullmatch(r"[A-Z]{3}", str(b.get("currency", ""))):
+            bad("billing.currency must be an ISO 4217 code such as EUR")
+        if (model == "free") != (product.get("price") == "free"):
+            bad("billing.model 'free' is for the free product only, and the free product is only offered free")
+        if model == "free" and b.get("amount") != 0:
+            bad("a free offer has amount 0")
+        if model == "recurring":
+            if b.get("interval") not in ("month", "year"):
+                bad("recurring offers need billing.interval month or year")
+            if access.get("duration") != "billing_period" or renewal.get("automatic") is not True:
+                bad("recurring offers give access for the billing period and renew automatically")
+            if not isinstance((o.get("payment_failure") or {}).get("grace_days"), int):
+                bad("recurring offers need payment_failure.grace_days")
+            if (o.get("cancellation") or {}).get("effective") != "end_of_period":
+                bad("recurring offers are cancelled at the end of the paid period")
+        else:
+            if "interval" in b:
+                bad("only recurring offers have billing.interval")
+            if renewal.get("automatic") is not False:
+                bad("only recurring offers renew automatically")
+        if model == "one_time" and not DURATION.match(str(access.get("duration", ""))):
+            bad("one-time offers need access.duration such as 3_months")
+        if model == "contract" and (o.get("refund") or {}).get("terms") != "contract":
+            bad("contract offers take refund terms from the contract (refund.terms: contract)")
+        if model in ("recurring", "one_time"):
+            r = o.get("refund") or {}
+            if not isinstance(r.get("eligible_days"), int) or r.get("on_full_refund") not in ("end_access", "keep_access"):
+                bad("paid offers need refund.eligible_days and refund.on_full_refund (end_access | keep_access)")
+    offered = {o.get("product") for o in offers.values()}
+    for name in manifests:
+        if name not in offered:
+            v.err("E112-offer", "commercial/offers/", f"product '{name}' has no offer")
 
 
 def view(name: str) -> dict:
