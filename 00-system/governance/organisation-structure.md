@@ -75,8 +75,8 @@ GitHub teams grant repository access and are named after the repository roles in
 
 - Exist: `Architecture-Knowledge-Graph` (private, `protect-main` ruleset active), `archknowledge.github.io` (public, GitHub Pages), `.github` (public). The owner also created `akg-professional`, `akg-org-template`, `akg-org--customer-` (placeholder until a customer is named), `akg-schema` and `akg-platform` ahead of the moments in section 1; each has a scaffold (README, CODEOWNERS, and for content repositories a pull request template and a `validate` workflow).
 - `akg-schema` and `akg-platform` are reserved: the schemas stay in `00-system/` here until the extraction, and there is no platform application yet.
-- `akg-professional` validates its content merged over this repository's `main`; it needs the secret `AKG_READ_TOKEN` (read access to this repository) once it has content. The `akg-org-*` repositories only check folders and tiers, because E034 rejects organization-tier objects in a merged validation.
-- Owner actions: the `protect-main` ruleset on each content repository; *Template repository* on for `akg-org-template`; the `AKG_READ_TOKEN` secret.
+- `akg-professional` validates its content merged over this repository's `main`, with the secret `AKG_READ_TOKEN` (fine-grained, read-only access to the contents of this repository; renew it before it expires). The `akg-org-*` repositories only check folders and tiers, because E034 rejects organization-tier objects in a merged validation.
+- Done by the owner (2026-09-30): the `protect-main` ruleset on the new repositories, *Template repository* on for `akg-org-template`, and the `AKG_READ_TOKEN` secret in `akg-professional` (confirmed working by its `validate` run).
 - Not yet created: all teams.
 - The Claude GitHub App cannot create organisation repositories; the owner creates them. `.github` can be attached to an AI session.
 
