@@ -38,6 +38,11 @@ repository (Markdown + YAML)          website/src/
 - **Private repository.** While `repository_public: false`, the site does not deep-link into repository files (visitors would get 404s); it shows file paths instead and labels the GitHub link "private".
 - **Accessible and fast:** semantic HTML, skip link, visible focus, labelled SVGs, light/dark via `prefers-color-scheme`, system fonts (no third-party requests), a small static footprint.
 
+## Search and feedback
+
+- **Search:** `search.html` searches a `search-index.json` generated at build time (published objects, domains, site pages) with ~100 lines of dependency-free JavaScript: every term must match; title, ID and phrase matches rank highest; results show type, domain, ID and a highlighted snippet. Without JavaScript the page points to Explore. Only published (community) content is indexed.
+- **Feedback:** a "Send feedback" link in the footer, "Give feedback on this page" on every knowledge page (prefilled with the object's ID and title) and a "tell us" link when a search finds nothing. The destination is `feedback_url` in `site.config.yaml` — currently an e-mail address. A `mailto:` gets a subject and a structured body (page, kind of feedback, what should change, source); a GitHub issue-form URL is prefilled instead (`.github/ISSUE_TEMPLATE/feedback.yml`, kept for people with repository access); any other URL is used as-is. The build warns while the feedback URL points to issues of a private repository, which public visitors cannot open.
+
 ## Configuration — `site.config.yaml`
 
 | Key | Purpose |
@@ -46,6 +51,7 @@ repository (Markdown + YAML)          website/src/
 | `repository_url`, `repository_public` | Repository link and whether deep links are safe. |
 | `publish_tiers` | Content tiers rendered as pages. |
 | `publish_statuses` | Lifecycle states rendered as pages. |
+| `feedback_url` | Destination of all feedback links (GitHub issue form, `mailto:` or any URL). |
 | `featured_domains` | The domain cards on the Explore page. |
 | `example_object` | The object used for the relationship example. |
 

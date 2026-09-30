@@ -1,0 +1,19 @@
+---
+title: Search
+description: Search the open knowledge of the Architecture Knowledge Graph - concepts, principles, patterns, decision logic, governance and standards.
+---
+<div class="page-narrow">
+  <p class="eyebrow">Search</p>
+  <h1>Search the knowledge graph</h1>
+  <p class="lead">Search titles, synonyms, summaries and page text of the {{ n_published }} open knowledge objects, the domains and the site pages.</p>
+  <form class="search-form" role="search" action="search.html" method="get">
+    <label for="q" class="visually-hidden">Search terms</label>
+    <input id="q" name="q" type="search" placeholder="e.g. bitemporal, data owner, lineage, DA-PAT-0001" autocomplete="off">
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+  <p id="search-status" class="muted" role="status" aria-live="polite"></p>
+  <ol id="search-results" class="search-results"></ol>
+  <p id="search-missing" class="notice" hidden>Nothing found. Missing something that should be here? <a href="{{ feedback_link }}">Tell us</a> — or browse by domain on <a href="explore.html">Explore</a>.</p>
+  <noscript><p class="notice">Search needs JavaScript. Browse by domain on <a href="explore.html">Explore</a>.</p></noscript>
+</div>
+<script src="assets/search.js" defer></script>
