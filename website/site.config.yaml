@@ -1,8 +1,9 @@
 # Website configuration. The knowledge itself is read from the repository at build time.
 site_name: Architecture Knowledge Graph
-# Absolute URL where the site will be served (used for canonical links, Open Graph and sitemap).
-# Placeholder until a hosting decision is made; change before deploying.
-site_url: https://archknowledge.github.io/Architecture-Knowledge-Graph
+# Absolute URL where the site is served (canonical links, Open Graph, sitemap).
+# Hosted on GitHub Pages from the public repository ArchKnowledge/archknowledge.github.io,
+# which receives only the built site (workflow publish-site.yml).
+site_url: https://archknowledge.github.io
 repository_url: https://github.com/ArchKnowledge/Architecture-Knowledge-Graph
 # The repository is private during phase 1. While false, the site says so next to every
 # repository link and does not deep-link into repository files (they would 404 for visitors).

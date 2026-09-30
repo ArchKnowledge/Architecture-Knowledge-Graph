@@ -694,6 +694,41 @@ def write_api(site: Site) -> list[str]:
     return []
 
 
+# --------------------------------------------------------------------------- commercial boundary check
+def check_boundary() -> int:
+    """Fail if the output contains anything of an unpublished object (the output may be made public)."""
+    site = Site()
+    pub_ids = {d.meta["id"].lower() for d in site.objects if site.is_pub(d)}
+    problems = []
+    for p in (DIST / "knowledge").glob("*.html"):
+        if p.stem not in pub_ids:
+            problems.append(f"page for unpublished object: {p.relative_to(DIST)}")
+    for p in (DIST / "api" / "objects").glob("*.json"):
+        if p.stem not in pub_ids:
+            problems.append(f"API document for unpublished object: {p.relative_to(DIST)}")
+    for e in json.loads((DIST / "search-index.json").read_text(encoding="utf-8")):
+        if e.get("id") and e["id"].lower() not in pub_ids:
+            problems.append(f"search entry for unpublished object: {e['id']}")
+    corpus = "\n".join(html.unescape(p.read_text(encoding="utf-8", errors="ignore"))
+                       for p in DIST.rglob("*") if p.is_file() and p.suffix in (".html", ".json", ".txt", ".xml"))
+    corpus = " ".join(corpus.split())
+    public_src = " ".join(" ".join((str(d.meta.get("summary") or d.meta.get("definition") or "") + " " + d.body).split())
+                          for d in site.objects if site.is_pub(d))
+    for d in site.objects:
+        if site.is_pub(d):
+            continue
+        probes = [" ".join(str(d.meta.get("summary") or d.meta.get("definition") or "").split())[:80]]
+        probes += [" ".join(par.split())[:80] for par in d.body.split("\n\n") if len(par.strip()) > 100][:5]
+        for probe in probes:
+            if len(probe) >= 40 and probe in corpus and probe not in public_src:  # text shared with published objects is not a leak
+                problems.append(f"content of unpublished {d.meta['id']} ({d.meta.get('publication_tier')}) found in output: '{probe[:50]}…'")
+                break
+    for p in problems:
+        print("BOUNDARY", p)
+    print(f"boundary check: {len(problems)} problem(s); {len(pub_ids)} published objects, {len(site.objects) - len(pub_ids)} unpublished")
+    return 1 if problems else 0
+
+
 # --------------------------------------------------------------------------- link check
 HREF = re.compile(r'(?:href|src)="([^"]+)"')
 IDS = re.compile(r'\sid="([^"]+)"')
@@ -738,6 +773,7 @@ def main() -> int:
     build()
     cfg = yaml.safe_load((SITE / "site.config.yaml").read_text(encoding="utf-8"))
     rc = check_links(cfg["site_url"].rstrip("/"))
+    rc |= check_boundary()
     if args.serve:
         handler = partial(http.server.SimpleHTTPRequestHandler, directory=str(DIST))
         print(f"serving on http://localhost:{args.port}")
