@@ -8,11 +8,13 @@ repository_url: https://github.com/ArchKnowledge/Architecture-Knowledge-Graph
 # The repository is private during phase 1. While false, the site says so next to every
 # repository link and does not deep-link into repository files (they would 404 for visitors).
 repository_public: false
-# Feedback: where the "Feedback" links go. A mailto: address gets a subject and a
-# structured body (page, kind of feedback, what should change, source). A GitHub
-# "new issue" URL gets the page prefilled (issue form .github/ISSUE_TEMPLATE/feedback.yml);
-# any other URL is used as-is. The build warns if the target is the issues of a private repository.
-feedback_url: mailto:dalust1997@gmail.com
+# Feedback: where the "Feedback" links go. A form URL may contain {page}, which is
+# replaced by the page's ID and title (Tally form "Feedback on the Architecture Knowledge
+# Graph", hidden field `page`; no account needed to respond). A mailto: address gets a
+# subject and a structured body; a GitHub "new issue" URL gets the page prefilled (issue
+# form .github/ISSUE_TEMPLATE/feedback.yml); any other URL is used as-is.
+# The build warns if the target is the issues of a private repository.
+feedback_url: https://tally.so/r/0QN1YP?page={page}
 # Commercial boundary: only these content tiers are rendered as pages.
 publish_tiers: [community]
 # Lifecycle states rendered as pages. Early preview includes `proposed` (clearly labelled

@@ -147,7 +147,7 @@ class Site:
         return f'<a href="{E(base)}">{E(label or "GitHub")}</a> <span class="muted">(private during phase 1)</span>'
 
     def feedback_link(self, subject: str = "", page_ref: str = "") -> str:
-        """Feedback URL; GitHub issue-form URLs get the page prefilled, mailto: gets a subject."""
+        """Feedback URL; GitHub issue-form URLs and {page} placeholders get the page prefilled, mailto: gets a subject."""
         from urllib.parse import quote as q
         url = self.cfg.get("feedback_url") or ""
         if not url:
@@ -163,6 +163,8 @@ class Site:
                     "What should change, and why:\n\n\nSource (optional):\n")
             subj = "Feedback: " + (subject or "Architecture Knowledge Graph")
             return url + ("&" if "?" in url else "?") + f"subject={q(subj)}&body={q(body)}"
+        if "{page}" in url:  # form services (Tally, Google Forms): prefill the page field
+            return url.replace("{page}", q(page_ref))
         return url
 
     def ref(self, title: str, prefix: str, label: str | None = None) -> str:

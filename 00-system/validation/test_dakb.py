@@ -251,7 +251,9 @@ def main():
         closed = {d.meta["id"] for d in __import__("dakb").load_docs().docs if d.is_object and d.meta["publication_tier"] != "community"} \
             if str(HERE.parent) in sys.path else set()
         leaked = [e["id"] for e in idx if e["id"] in closed]
-        feedback = "Give feedback on this page" in (dist / "knowledge" / "da-pat-0001.html").read_text()
+        page_html = (dist / "knowledge" / "da-pat-0001.html").read_text()
+        # the feedback link names the page it came from (prefilled form, issue or e-mail)
+        feedback = "Give feedback on this page" in page_html and "DA-PAT-0001" in page_html.split("Give feedback on this page")[0].rsplit("<a ", 1)[-1]
         results.append((r.returncode == 0 and idx and not missing_pages and not leaked and feedback,
                         "website: search index and feedback links", r.stdout[-800:] + f" missing={missing_pages[:5]} leaked={leaked[:5]} feedback={feedback}"))
     except ImportError:
