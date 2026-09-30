@@ -45,11 +45,11 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | # | Domain | Objects | Map |
 |---|---|---|---|
 | 01 | Foundations | 5 | [[Foundations Domain]] |
-| 02 | Architecture ★ | 13 | [[Architecture Domain]] |
+| 02 | Architecture ★ | 16 | [[Architecture Domain]] |
 | 03 | Data Modeling ★ | 13 | [[Data Modeling Domain]] |
 | 04 | Semantic Architecture ★ | 13 | [[Semantic Architecture Domain]] |
 | 05 | Metadata Management ★ | 8 | [[Metadata Management Domain]] |
-| 06 | Data Governance ★ | 8 | [[Data Governance Domain]] |
+| 06 | Data Governance ★ | 29 | [[Data Governance Domain]] |
 | 07 | Data Quality ★ | 6 | [[Data Quality Domain]] |
 | 08 | Data Platforms ★ | 4 | [[Data Platforms Domain]] |
 | 09 | Data Integration | 7 | [[Data Integration Domain]] |
@@ -59,15 +59,16 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 13 | Reference Data | 2 | [[Reference Data Domain]] |
 | 14 | Analytics & BI | 1 | [[Analytics & BI Domain]] |
 | 15 | Data Security & Privacy | 2 | [[Data Security & Privacy Domain]] |
-| 16 | Architecture Governance ★ | 37 | [[Architecture Governance Domain]] |
+| 16 | Architecture Governance ★ | 27 | [[Architecture Governance Domain]] |
 | 17 | Technologies | 3 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 3 | [[Reference Architectures Domain]] |
 | 19 | Architecture Patterns | 22 | [[Architecture Patterns Domain]] |
-| 20 | Architecture Decisions | 15 | [[Architecture Decisions Domain]] |
+| 20 | Architecture Decisions | 10 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
-| 23 | Examples & Case Studies | 0 | [[Examples & Case Studies Domain]] |
+| 23 | Examples & Case Studies | 2 | [[Examples & Case Studies Domain]] |
 | 24 | Standards & Regulations | 10 | [[Standards & Regulations Domain]] |
+| 25 | Decision Intelligence | 12 | [[Decision Intelligence Domain]] |
 
 | Type | Count |
 |---|---|
@@ -83,8 +84,11 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Governance Models & Processes | 8 |
 | Roles | 15 |
 | Controls | 8 |
-| Assessments | 2 |
+| Processes | 1 |
+| Assessments | 3 |
 | Assessment Criteria | 10 |
 | Templates | 4 |
-| **Total knowledge objects** | **139** |
+| Requirements | 1 |
+| Examples | 1 |
+| **Total knowledge objects** | **155** |
 <!-- END GENERATED -->

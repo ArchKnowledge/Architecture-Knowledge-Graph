@@ -9,14 +9,17 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: How this knowledge base itself is governed — repository roles, Git workflow, automated validation, human-in-the-loop approval and rules for LLM contributions.
 part-of:
 - '[[Architecture Governance Model]]'
@@ -33,11 +36,11 @@ Govern the knowledge base as an architecture repository (spec §16, §21, §33).
 
 ## Scope
 
-All content in this repository, including `_system/`.
+All content in this repository, including `00-system/`.
 
 ## Repository Roles
 
-Machine-readable in `_system/governance/repository-roles.yaml`.
+Machine-readable in `00-system/governance/roles.yaml` (repository roles and governance roles, with members).
 
 | Role | Accountable for | May |
 |---|---|---|
@@ -46,7 +49,7 @@ Machine-readable in `_system/governance/repository-roles.yaml`.
 | Reviewer | content review | set validated / reviewed, reject |
 | Approver | governance decision | set approved, authoritative, approve deprecation |
 | Publisher | releases, products | set published, tag releases |
-| Maintainer | `_system`, tooling, CI | change schemas, vocabularies, validation |
+| Maintainer | `00-system`, tooling, CI | change schemas, vocabularies, validation |
 | LLM assistant | nothing | discover, extract, propose, classify, link, validate — **never** approve, publish or overwrite authoritative knowledge |
 
 Every important object carries `owner`, `reviewer`, `version`, `created`, `updated`, `review_date` and `status` (approval status is derived from `status`, see [[Separate Lifecycle Status from Knowledge Quality]]).
@@ -57,7 +60,8 @@ Every important object carries `owner`, `reviewer`, `version`, `created`, `updat
 Branch → Change → Automated validation (CI) → Review → Approval → Merge → Publication (tag)
 ```
 
-- CI runs `python _system/validation/dakb.py validate --base origin/main` on each pull request; BLOCKING ERRORs fail the build; WARNINGs do not.
+- Four workflows run on every pull request: validate-schema, validate-knowledge, validate-links and governance-check. BLOCKING ERRORs fail the build; WARNINGs must be acknowledged in the PR description.
+- Approval is established by an append-only governance record (`00-system/governance/records/`) with one decision per required governance level — see [[Status Change Requires Governance Record]] and [[Knowledge Change Review Process]].
 - Status transitions are checked against the lifecycle; ID changes are rejected.
 - Changes to objects with quality `authoritative` raise a warning that explicit approval must be recorded in the pull request.
 

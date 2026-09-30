@@ -1,0 +1,29 @@
+# Decision facts: the controlled vocabulary of situation facts used by machine-readable
+# decision logic (decision trees, recommendation rules). A decision-tree question
+# is bound to a fact, so answering a tree and evaluating rules use the same facts:
+#   dakb.py decide "Database History Pattern Decision Tree" --fact history.required=true ...
+#   dakb.py recommend --fact history.retroactive_corrections=true ...
+version: 1.0.0
+facts:
+  history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
+  history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}
+  history.operational_queries:      {type: boolean, question: "Is historical data queried operationally (by applications or users of the operational system)?"}
+  history.retroactive_corrections:  {type: boolean, question: "Must backdated business corrections be reconstructable 'as known at' a past time?"}
+  history.change_intent_required:   {type: boolean, question: "Is the reason or intent of each change required (audit with business meaning, replay)?"}
+  history.reproducibility_required: {type: boolean, question: "Must past decisions or reports be reproducible exactly (e.g. for regulators)?"}
+  integration.copy_allowed:         {type: boolean, question: "May the data be physically copied to the consumer's environment?"}
+  integration.low_latency:          {type: boolean, question: "Is latency below the organisation's near-real-time threshold required?"}
+  integration.business_events_needed: {type: boolean, question: "Do consumers need business events (intent) rather than row changes?"}
+  integration.cross_team:           {type: boolean, question: "Is the interface cross-team or used by several consumers?"}
+  mdm.shared_entity:                {type: boolean, question: "Is the entity shared by more than one system or process with material cost of inconsistency?"}
+  mdm.is_code_list:                 {type: boolean, question: "Is it a code list or classification rather than a business entity?"}
+  mdm.operational_consistency:      {type: boolean, question: "Is consistency needed operationally, not only for analytics?"}
+  mdm.single_authoring_point:       {type: boolean, question: "Can authoring be moved to one place?"}
+  mdm.sources_accept_updates:       {type: boolean, question: "Can source systems accept updates back from the hub?"}
+  migration.data_profiled:          {type: boolean, question: "Has the source data been profiled?"}
+  migration.downtime_tolerated:     {type: boolean, question: "Can the business tolerate the downtime of a single cut-over, including rollback margin?"}
+  migration.partitionable:          {type: boolean, question: "Can the data be partitioned into independent waves?"}
+  migration.single_event_risk_acceptable: {type: boolean, question: "Is the risk of one cut-over event acceptable after rehearsals?"}
+  semantic.reasoning_required:      {type: boolean, question: "Must machines infer new facts or check logical consistency from the model?"}
+  semantic.hierarchy_or_mappings:   {type: boolean, question: "Are hierarchy, synonyms or mappings to external vocabularies needed?"}
+  semantic.represented_in_data_models: {type: boolean, question: "Will data models represent these concepts?"}

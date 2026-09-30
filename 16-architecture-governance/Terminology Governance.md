@@ -9,14 +9,17 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: How preferred terms, definitions, synonyms, forbidden terms and abbreviations are governed and how terminology inconsistencies are detected.
 part-of:
 - '[[Architecture Governance Model]]'
@@ -36,7 +39,7 @@ Terms used in knowledge objects and in governed data definitions.
 
 ## Term Record
 
-Each governed term has: preferred term, definition (on the linked concept), synonyms, forbidden terms, abbreviations, related terms, domain, source, status. Machine-readable in `_system/taxonomy/terminology.yaml`; the definition lives in the linked concept object to avoid duplication.
+Each governed term has: preferred term, definition (on the linked concept), synonyms, forbidden terms, abbreviations, related terms, domain, source, status. Machine-readable in `00-system/terminology/terminology.yaml`; the definition lives in the linked concept object to avoid duplication.
 
 ## Rules
 

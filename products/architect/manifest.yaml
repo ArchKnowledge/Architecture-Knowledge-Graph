@@ -1,0 +1,11 @@
+product: architect
+name: Architect
+purpose: Design
+audience: Experienced architects
+availability: planned
+inherits: professional
+content_tiers: [architect]
+included_domains: all
+included_types: all
+capabilities: [advanced-decision-support, architecture-frameworks]
+price: "[PRICE-TBD]"

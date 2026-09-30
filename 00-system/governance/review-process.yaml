@@ -1,0 +1,39 @@
+# Review process (spec §11). Each change to the knowledge graph is a pull request.
+version: 1.0.0
+steps:
+  - id: submit
+    actor: contributor
+    action: "Open a pull request from a feature/fix/schema/taxonomy/governance branch using the PR template; disclose AI assistance."
+  - id: validate
+    actor: automation
+    action: "Workflows validate-schema, validate-knowledge, validate-links and governance-check run; the validation report is written to the job summary and uploaded as JSON."
+    outcome: "BLOCKED (errors) | READY FOR ARCHITECT REVIEW (with or without acknowledged warnings)"
+  - id: triage
+    actor: domain-owner
+    action: "Assign a reviewer; confirm the governance levels required (from the report)."
+  - id: content-review
+    actor: reviewer
+    action: "Review against the quality criteria (quality-model.yaml): accuracy, completeness, consistency, traceability, currency, applicability, clarity, reusability, authority, confidence. May move proposed -> under-review -> validated."
+  - id: level-decisions
+    actor: "approvers per level (decision-rights.yaml)"
+    action: "Decide in order: semantic -> information-model -> data-architecture -> technical. Each decision is recorded separately in a governance record."
+  - id: record
+    actor: approver
+    action: "Add the governance record (00-system/governance/records/) in the same pull request as the status change."
+  - id: merge
+    actor: code owners
+    action: "Merge after required reviews and green checks. Git preserves who changed what and when."
+  - id: publish
+    actor: publisher
+    action: "Tag a release; objects move to published with a publication record."
+audit_trail:
+  proposed_by: "pull request author; governance record `proposed_by`"
+  what_changed: "git diff of the pull request"
+  when: "commit and merge timestamps; record `date`"
+  validation_rules_run: "validation report JSON (CI artifact) and record `validation_ref`"
+  validation_results: "validation report JSON"
+  reviewed_by: "pull request reviews; record `reviewers`"
+  approved_by: "record `decisions[].decided_by` per governance level"
+  decision: "record `decisions[].decision` and `rationale`"
+  published_when: "publication record and release tag"
+  superseded: "`supersedes` / `superseded-by` relationships and record `supersedes`"

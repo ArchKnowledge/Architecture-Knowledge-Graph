@@ -1,0 +1,21 @@
+schema: reference-architecture
+version: 0.1.0
+extends: ../metadata/metadata-schema.yaml
+required_fields:
+- summary
+optional_fields: []
+required_sections:
+- Purpose
+- Scope
+- Context
+- Architecture
+- Components
+- Interfaces
+- Data Flows
+- Governance
+- Security
+- Operational Considerations
+- Variants
+- Trade-offs
+- Implementation Considerations
+recommended_sections: []

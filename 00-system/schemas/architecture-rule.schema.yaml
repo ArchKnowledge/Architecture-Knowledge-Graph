@@ -1,0 +1,13 @@
+schema: architecture-rule
+version: 0.1.0
+extends: ../metadata/metadata-schema.yaml
+required_fields:
+- summary
+- rule
+optional_fields: []
+required_sections:
+- Rule
+- Rationale
+- Enforcement
+- Exceptions
+recommended_sections: []

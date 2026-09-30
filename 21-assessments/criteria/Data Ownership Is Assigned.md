@@ -10,18 +10,19 @@ epistemic_status: recommendation
 publication_tier: professional
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: Do all governed data sets and key concepts have an accountable owner with real decision authority?
 scoring: ordinal-1-5
 maturity_level: 4
 assesses:
 - '[[Data Ownership]]'
-derived-from:
-- '[[Data Has an Accountable Owner]]'
 part-of:
 - '[[Data Architecture Practice Assessment]]'
 ---

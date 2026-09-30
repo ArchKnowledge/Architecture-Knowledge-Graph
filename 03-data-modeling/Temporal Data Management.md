@@ -12,14 +12,17 @@ quality: draft
 confidence: high
 epistemic_status: common-practice
 maturity: 3
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 definition: The capture, storage and querying of how data and knowledge about data change over time, including valid time (when a fact is true in reality) and transaction time (when the fact was recorded).
 aliases:
 - Data History

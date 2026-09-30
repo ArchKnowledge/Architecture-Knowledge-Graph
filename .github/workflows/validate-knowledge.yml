@@ -1,0 +1,40 @@
+name: validate-knowledge
+# Full validation of the knowledge graph, with a human- and machine-readable report.
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  knowledge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install pyyaml
+      - name: Set comparison base
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then echo "BASE=origin/${{ github.base_ref }}" >> "$GITHUB_ENV"; fi
+      - name: Validate (all stages; lifecycle transitions and record immutability against base)
+        run: python 00-system/validation/dakb.py validate ${BASE:+--base "$BASE"} --json validation-findings.json
+      - name: Architecture rules
+        run: python 00-system/validation/dakb.py rules
+      - name: Generated navigation and decision-logic renderings are up to date
+        run: |
+          python 00-system/validation/dakb.py index
+          git diff --exit-code -- '*.md' || (echo "Run: python 00-system/validation/dakb.py index" && exit 1)
+      - name: Change report
+        if: always()
+        run: |
+          python 00-system/validation/dakb.py report ${BASE:+--base "$BASE"} --format markdown --out report.md || true
+          python 00-system/validation/dakb.py report ${BASE:+--base "$BASE"} --format json --out validation-report.json || true
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation-report
+          path: |
+            validation-report.json
+            validation-findings.json
+            report.md

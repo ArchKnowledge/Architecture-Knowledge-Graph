@@ -10,18 +10,19 @@ epistemic_status: recommendation
 publication_tier: professional
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: Are semantic, information, logical and physical decisions taken and documented at their own layer by the right roles?
 scoring: qualitative
 maturity_level: 3
 assesses:
 - '[[Architecture Layer]]'
-derived-from:
-- '[[Decisions Belong to Their Layer]]'
 part-of:
 - '[[Data Architecture Practice Assessment]]'
 ---

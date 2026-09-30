@@ -1,0 +1,54 @@
+# Approval rules (spec §8, §9, §11, §13). Enforced by dakb.py (codes in
+# 00-system/validation/rules.yaml) and by the governance-check workflow.
+# Governance-rule knowledge objects reference these ids via `rule_ref`.
+version: 1.0.0
+rules:
+  - id: AR-001
+    name: Status escalation requires a governance record
+    statement: "An object may be in status approved, published, implemented, deprecated or retired only if a governance record establishes that transition for its current version. Editing `status` alone approves nothing."
+    enforced_by: [E092]
+  - id: AR-002
+    name: One decision per governance level
+    statement: "An approval record contains a separate decision for every governance level required by the object's layers (decision-rights.yaml). Levels are never collapsed into a single approval."
+    enforced_by: [E095]
+  - id: AR-003
+    name: Separation of duties
+    statement: "A decider is neither the proposer of the change nor the owner of the object."
+    enforced_by: [E096]
+  - id: AR-004
+    name: Deciders hold decision rights
+    statement: "Each decision is taken by a member of a role listed as approver for that level (roles.yaml, decision-rights.yaml)."
+    enforced_by: [E097]
+  - id: AR-005
+    name: Governance records are append-only
+    statement: "Existing governance records are never modified or deleted; corrections are new records."
+    enforced_by: [E098]
+  - id: AR-006
+    name: Authority matches approval
+    statement: "Approved, published and implemented objects have authority domain-owner, governance-body or external-authority, and non-empty evidence."
+    enforced_by: [E093, E094]
+  - id: AR-007
+    name: Warnings are acknowledged
+    statement: "A pull request whose validation report contains warnings must tick the acknowledgement box in the pull request template."
+    enforced_by: [governance-check workflow]
+  - id: AR-008
+    name: Code owners review
+    statement: "Every pull request is reviewed by the code owners of the paths it changes (.github/CODEOWNERS). Requires branch protection on main with 'Require review from Code Owners' - a repository setting."
+    enforced_by: [branch protection]
+  - id: AR-009
+    name: Lifecycle transitions follow lifecycle.yaml
+    statement: "Status changes follow the allowed transitions; IDs never change."
+    enforced_by: [E091, E090]
+  - id: AR-010
+    name: AI assistance stops at proposed
+    statement: "Content created or changed with AI assistance enters at most as `proposed` and is disclosed in the pull request."
+    enforced_by: [pull request template, review]
+
+# What a governance record must contain, per target state.
+transition_requirements:
+  approved:    {record_kind: approval,       decisions: all-required-levels}
+  published:   {record_kind: publication,    decisions: none, requires_role: publisher}
+  implemented: {record_kind: implementation, decisions: none, requires_role: knowledge-owner}
+  deprecated:  {record_kind: deprecation,    decisions: any-required-level}
+  retired:     {record_kind: retirement,     decisions: any-required-level}
+  rejected:    {record_kind: rejection,      decisions: any-required-level}

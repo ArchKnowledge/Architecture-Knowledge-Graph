@@ -5,21 +5,35 @@
   "showOrphans": true,
   "colorGroups": [
     {
-      "query": "path:19-patterns/anti-patterns",
+      "query": "path:06-data-governance/roles",
+      "color": {
+        "a": 1,
+        "rgb": 9323693
+      }
+    },
+    {
+      "query": "path:06-data-governance/controls",
+      "color": {
+        "a": 1,
+        "rgb": 9323693
+      }
+    },
+    {
+      "query": "path:19-architecture-patterns/anti-patterns",
       "color": {
         "a": 1,
         "rgb": 14242639
       }
     },
     {
-      "query": "path:19-patterns",
+      "query": "path:19-architecture-patterns",
       "color": {
         "a": 1,
         "rgb": 6076508
       }
     },
     {
-      "query": "path:20-decisions",
+      "query": "path:20-architecture-decisions",
       "color": {
         "a": 1,
         "rgb": 15773006
@@ -33,14 +47,14 @@
       }
     },
     {
-      "query": "path:24-standards",
+      "query": "path:24-standards-regulations",
       "color": {
         "a": 1,
         "rgb": 8359053
       }
     },
     {
-      "query": "path:17-technologies",
+      "query": "path:17-technology",
       "color": {
         "a": 1,
         "rgb": 1752220

@@ -1,0 +1,14 @@
+schema: process
+version: 0.1.0
+extends: ../metadata/metadata-schema.yaml
+required_fields:
+- summary
+optional_fields: []
+required_sections:
+- Purpose
+- Trigger
+- Steps
+- Inputs
+- Outputs
+- Roles
+recommended_sections: []

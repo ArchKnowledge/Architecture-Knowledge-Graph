@@ -10,13 +10,16 @@ epistemic_status: recommendation
 publication_tier: professional
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: Template specifying the mandatory and optional metadata for a data asset type across the nine metadata categories.
-schema_ref: common.schema.yaml
+schema_ref: ../metadata/metadata-schema.yaml
 supports:
 - '[[Mandatory Metadata Control]]'
 derived-from:
@@ -27,7 +30,7 @@ derived-from:
 
 ## Purpose
 
-Define, per asset type (data set, data element, report, pipeline), which metadata is mandatory — the data-asset equivalent of this repository's `common.schema.yaml`.
+Define, per asset type (data set, data element, report, pipeline), which metadata is mandatory — the data-asset equivalent of this repository's `00-system/metadata/metadata-schema.yaml`.
 
 ## Template
 

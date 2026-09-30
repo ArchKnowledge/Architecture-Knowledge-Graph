@@ -1,0 +1,13 @@
+# Product manifest: a VIEW over the one knowledge graph plus capabilities. No knowledge is copied.
+product: community
+name: Community
+purpose: Learn
+audience: Anyone learning or practising architecture
+availability: available
+availability_note: "Early preview. Knowledge is in draft; the source repository is not yet public."
+inherits: null
+content_tiers: [community]
+included_domains: all
+included_types: all
+capabilities: [knowledge-browse, graph-visualization, open-exports, knowledge-validation, decision-engine-cli]
+price: free

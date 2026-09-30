@@ -9,29 +9,30 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: Quality criteria and quality statuses for knowledge objects, and how quality relates to lifecycle status, confidence and epistemic status.
 part-of:
 - '[[Architecture Governance Model]]'
 decided-by:
 - '[[Separate Lifecycle Status from Knowledge Quality]]'
 - '[[Declare Epistemic Status on Every Object]]'
-measured-by:
-- '[[Knowledge Base Maturity Model]]'
 ---
 
 # Knowledge Quality Model
 
 ## Purpose
 
-Make knowledge trustworthiness explicit and assessable. Machine-readable in `_system/governance/quality-model.yaml`.
+Make knowledge trustworthiness explicit and assessable. Machine-readable in `00-system/governance/quality-model.yaml`.
 
 ## Scope
 

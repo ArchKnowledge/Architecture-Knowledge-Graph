@@ -1,0 +1,24 @@
+# Governance record template (00-system/governance/records/GR-NNNN.yaml).
+# Records are append-only (AR-005). One record per governance transition.
+# Required: id, kind, object, object_version, transition, date, proposed_by, change_ref.
+id: GR-0000                      # equals the file name
+kind: approval                   # approval | publication | implementation | deprecation | retirement | rejection
+object: DA-PAT-0000              # knowledge object id
+object_version: 0.2.0            # the exact version approved
+transition: {from: validated, to: approved}
+date: YYYY-MM-DD
+proposed_by: "@proposer"         # author of the change (never a decider)
+change_ref: "PR #0"              # pull request or commit
+validation_ref: "Actions run 0"  # validation run whose report was reviewed
+reviewers: ["@reviewer"]
+decisions:                       # one per governance level required by the object's layers (AR-002)
+  - level: semantic              # semantic | information-model | data-architecture | technical
+    decision: approved           # approved | approved-with-conditions | rejected | not-applicable
+    role: data-owner             # must be an approver role for the level (decision-rights.yaml)
+    decided_by: "@person"        # must be a member of that role (roles.yaml); not proposer, not owner
+    rationale: "Why."
+conditions: []
+supersedes: []                   # earlier record ids this record corrects
+# publication / implementation records instead use top-level:
+# decided_by: "@person"
+# role: publisher

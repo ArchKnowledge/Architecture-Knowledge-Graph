@@ -11,14 +11,17 @@ quality: draft
 confidence: high
 epistemic_status: common-practice
 maturity: 2
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 definition: The consolidated, best-known version of a master data entity, assembled from one or more source records according to survivorship rules.
 aliases:
 - Best Version of the Truth

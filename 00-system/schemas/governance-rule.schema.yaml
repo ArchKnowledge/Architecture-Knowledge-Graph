@@ -1,0 +1,14 @@
+schema: governance-rule
+version: 0.1.0
+extends: ../metadata/metadata-schema.yaml
+required_fields:
+- summary
+optional_fields:
+- rule_ref
+required_sections:
+- Rule
+- Rationale
+- Scope
+- Enforcement
+- Exceptions
+recommended_sections: []

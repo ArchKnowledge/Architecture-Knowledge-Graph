@@ -1,0 +1,31 @@
+# Website configuration. The knowledge itself is read from the repository at build time.
+site_name: Architecture Knowledge Graph
+# Absolute URL where the site will be served (used for canonical links, Open Graph and sitemap).
+# Placeholder until a hosting decision is made; change before deploying.
+site_url: https://dalust.github.io/Architecture-Knowledge-Graph
+repository_url: https://github.com/DaLuSt/Architecture-Knowledge-Graph
+# The repository is private during phase 1. While false, the site says so next to every
+# repository link and does not deep-link into repository files (they would 404 for visitors).
+repository_public: false
+# Commercial boundary: only these content tiers are rendered as pages.
+publish_tiers: [community]
+# Lifecycle states rendered as pages. Early preview includes `proposed` (clearly labelled
+# as draft). For an official launch, restrict to [approved, published, implemented, deprecated].
+publish_statuses: [proposed, under-review, validated, approved, published, implemented, deprecated]
+home_graph_max_nodes: 38
+example_object: Temporal Data Management
+# The 12 domains featured on the Explore page (label shown -> taxonomy domain name).
+featured_domains:
+  - {label: Data Architecture,        domain: Architecture}
+  - {label: Data Modeling,            domain: Data Modeling}
+  - {label: Semantic Architecture,    domain: Semantic Architecture}
+  - {label: Metadata,                 domain: Metadata Management}
+  - {label: Data Governance,          domain: Data Governance}
+  - {label: Data Quality,             domain: Data Quality}
+  - {label: Data Integration,         domain: Data Integration}
+  - {label: Data Lifecycle,           domain: Data Lifecycle}
+  - {label: Architecture Governance,  domain: Architecture Governance}
+  - {label: Reference Architectures,  domain: Reference Architectures}
+  - {label: Architecture Patterns,    domain: Architecture Patterns}
+  - {label: Architecture Decisions,   domain: Architecture Decisions}
+  - {label: Decision Intelligence,    domain: Decision Intelligence}

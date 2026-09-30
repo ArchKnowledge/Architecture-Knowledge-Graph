@@ -10,18 +10,19 @@ epistemic_status: recommendation
 publication_tier: professional
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: Are significant architecture decisions recorded with context, options and rationale, and approved by the right role?
 scoring: ordinal-1-5
 maturity_level: 4
 assesses:
 - '[[Architecture Decision]]'
-derived-from:
-- '[[Architecture Decisions Are Traceable]]'
 part-of:
 - '[[Data Architecture Practice Assessment]]'
 ---

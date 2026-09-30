@@ -1,0 +1,17 @@
+schema: control
+version: 0.1.0
+extends: ../metadata/metadata-schema.yaml
+required_fields:
+- summary
+optional_fields: []
+required_sections:
+- Control
+- Purpose
+- Scope
+- Owner
+- Trigger
+- Evidence
+- Validation
+- Exception Process
+- Consequences
+recommended_sections: []

@@ -9,14 +9,17 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: open
+publication_tier: community
 owner: unassigned
 reviewer: unassigned
+authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
+review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
+evidence: []
 summary: The lifecycle states of governed artifacts and knowledge objects, the allowed and invalid transitions, and who may perform each transition.
 part-of:
 - '[[Architecture Governance Model]]'
@@ -28,7 +31,7 @@ decided-by:
 
 ## Purpose
 
-Define the states a governed artifact (knowledge object, definition, model, decision) moves through, and which transitions are allowed. Machine-readable in `_system/governance/lifecycle.yaml`; enforced by `dakb.py validate --base <ref>`.
+Define the states a governed artifact (knowledge object, definition, model, decision) moves through, and which transitions are allowed. Machine-readable in `00-system/governance/lifecycle.yaml`; enforced by `dakb.py validate --base <ref>`.
 
 ## Scope
 
@@ -60,7 +63,7 @@ draft ─▶ proposed ─▶ under-review ─▶ validated ─▶ approved ─�
 
 ## Allowed Transitions
 
-`draft→proposed`, `proposed→draft`, `proposed→under-review`, `under-review→validated`, `under-review→draft`, `under-review→rejected`, `validated→approved`, `validated→under-review`, `validated→rejected`, `approved→published`, `approved→deprecated`, `published→implemented`, `published→under-review` (revision, requires explicit approval), `published→deprecated`, `implemented→deprecated`, `deprecated→retired`, `rejected→draft`.
+`draft→proposed`, `proposed→draft`, `proposed→under-review`, `under-review→proposed`, `under-review→validated`, `under-review→draft`, `under-review→rejected`, `validated→approved`, `validated→under-review`, `validated→rejected`, `approved→published`, `approved→deprecated`, `published→implemented`, `published→under-review` (revision, requires explicit approval), `published→deprecated`, `implemented→deprecated`, `deprecated→retired`, `rejected→draft`.
 
 ## Invalid Transitions (examples)
 
@@ -72,6 +75,10 @@ draft ─▶ proposed ─▶ under-review ─▶ validated ─▶ approved ─�
 | deprecated → published | reinstatement requires a new review |
 | retired → anything | terminal; create a superseding object |
 | any → implemented (non-decision) | only decisions are implemented |
+
+## Approval Requires a Governance Record
+
+A transition into `approved`, `published`, `implemented`, `deprecated` or `retired` is valid only together with a governance record for the object's current version ([[Status Change Requires Governance Record]]). Editing the status field alone is rejected by validation.
 
 ## Change Statuses Are Not the Same
 

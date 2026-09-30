@@ -1,0 +1,97 @@
+# Validation rules implemented by dakb.py (spec §22, §23).
+# ERROR   = blocking: CI fails, the change cannot be merged / published.
+# WARNING = non-blocking: reported, does not prevent publication.
+# Stages (used by `validate --stage` and by the GitHub workflows):
+#   structure -> metadata -> taxonomy -> relationships -> terminology -> governance
+#   -> quality -> decision-logic -> products
+version: 0.1.0
+rules:
+  # parser
+  - {code: E001-parse,                level: ERROR,   stage: structure,        rule: "Front matter is valid YAML mapping."}
+  - {code: E002-no-type,              level: ERROR,   stage: structure,        rule: "Front matter declares a type."}
+  # metadata
+  - {code: E011-duplicate-id,         level: ERROR,   stage: structure,      rule: "Duplicate ID detected.", spec: "§23"}
+  - {code: E012-duplicate-title,      level: ERROR,   stage: structure,      rule: "Titles are unique (no duplicate concepts / ambiguous links)."}
+  - {code: E013-ambiguous-filename,   level: ERROR,   stage: structure,      rule: "File names of objects are unique across the repository."}
+  - {code: E020-invalid-type,         level: ERROR,   stage: taxonomy,      rule: "Type is one of 00-system/taxonomy/object-types.yaml."}
+  - {code: E021-no-id,                level: ERROR,   stage: structure,      rule: "Knowledge object has no ID.", spec: "§23"}
+  - {code: E022-id-format,            level: ERROR,   stage: structure,      rule: "ID matches DA-XXX-0000."}
+  - {code: E023-id-prefix,            level: ERROR,   stage: structure,      rule: "ID prefix matches the type."}
+  - {code: E024-missing-field,        level: ERROR,   stage: metadata,      rule: "Required metadata missing.", spec: "§23"}
+  - {code: E025-empty-field,          level: ERROR,   stage: metadata,      rule: "Required metadata is empty (sources may be [])."}
+  - {code: E026-title-filename,       level: ERROR,   stage: structure,      rule: "Title equals file name (Obsidian link resolution)."}
+  - {code: E027-invalid-domain,       level: ERROR,   stage: taxonomy,      rule: "Domain is in the taxonomy."}
+  - {code: E028-invalid-value,        level: ERROR,   stage: metadata,      rule: "Controlled values (status, quality, confidence, epistemic_status, tier, enums, maturity, version) are valid.", spec: "§23 invalid lifecycle states"}
+  - {code: E029-invalid-layer,        level: ERROR,   stage: taxonomy,      rule: "Layer is in the layer taxonomy."}
+  - {code: E030-invalid-date,         level: ERROR,   stage: metadata,      rule: "Dates are ISO; updated >= created."}
+  - {code: E031-sources-format,       level: ERROR,   stage: metadata,      rule: "sources is a list."}
+  - {code: E032-unknown-key,          level: ERROR,   stage: metadata,      rule: "Every key is a schema field or a relationship type (invalid relationship types).", spec: "§21"}
+  - {code: E033-schema-ref,           level: ERROR,   stage: structure,      rule: "Practice templates reference an existing canonical schema or 'none'."}
+  - {code: E034-organization-content, level: ERROR,  stage: governance,      rule: "Organization-tier (customer) content is never stored in this repository.", spec: "commercial principle 9"}
+  - {code: E035-non-public-tier,     level: ERROR,   stage: governance,      rule: "With --public: only content tiers with visibility public (community) may be present.", spec: "commercial principle 9"}
+  - {code: W020-missing-section,      level: WARNING, stage: metadata,      rule: "Required body section missing."}
+  - {code: W030-review-overdue,       level: WARNING, stage: metadata,      rule: "review_date has passed (source/knowledge not reviewed recently).", spec: "§23"}
+  # relationships
+  - {code: E040-relationship-format,  level: ERROR,   stage: relationships, rule: "Relationship values are lists of wikilinks."}
+  - {code: E041-broken-relationship,  level: ERROR,   stage: relationships, rule: "Relationship points to nonexistent object.", spec: "§23"}
+  - {code: E042-relationship-target,  level: ERROR,   stage: relationships, rule: "Relationship targets a knowledge object, not a navigation page."}
+  - {code: E043-self-relationship,    level: ERROR,   stage: relationships, rule: "No self-relationships."}
+  - {code: E044-broken-source,        level: ERROR,   stage: relationships, rule: "Wikilinked sources resolve."}
+  - {code: E045-decision-tree-refs,   level: ERROR,   stage: relationships, rule: "Decision trees reference actual knowledge objects.", spec: "§38"}
+  - {code: E046-broken-link,          level: ERROR,   stage: relationships, rule: "Body wikilinks resolve (broken links).", spec: "§21"}
+  - {code: E047-ambiguous-link,       level: ERROR,   stage: relationships, rule: "Body wikilinks are unambiguous."}
+  - {code: W011-label-collision,      level: WARNING, stage: quality, rule: "Same title/alias on two objects: possible duplicate concept.", spec: "§38 no duplicate concepts"}
+  - {code: W040-generic-relationships, level: WARNING, stage: relationships, rule: "related-to dominates typed relationships.", spec: "§6"}
+  - {code: W041-orphan,               level: WARNING, stage: relationships, rule: "Object has no relationships (orphaned objects).", spec: "§21, §23"}
+  - {code: W042-redundant-inverse,    level: WARNING, stage: relationships, rule: "Edge stored in both directions; store once (canonical direction)."}
+  - {code: W043-parallel-edges,      level: WARNING, stage: relationships, rule: "Two objects linked by several relationship types (e.g. constrained-by and applies-to): the same fact stated twice."}
+  # terminology
+  - {code: E050-term-concept,         level: ERROR,   stage: terminology,   rule: "Terminology entries link to existing concepts."}
+  - {code: W050-forbidden-term,       level: WARNING, stage: terminology,   rule: "Forbidden term used (inconsistent terminology).", spec: "§21, §24"}
+  # governance
+  - {code: E060-no-owner,             level: ERROR,   stage: governance,    rule: "Object at under-review or later has owner and reviewer (approved object has no owner).", spec: "§23"}
+  - {code: E061-invalid-state,        level: ERROR,   stage: governance,    rule: "'implemented' only for decision types."}
+  - {code: E090-id-changed,           level: ERROR,   stage: governance,    rule: "IDs are immutable (requires --base)."}
+  - {code: E091-invalid-transition,   level: ERROR,   stage: governance,    rule: "Lifecycle transition allowed by lifecycle.yaml (requires --base).", spec: "§13"}
+  - {code: W060-decision-status,      level: WARNING, stage: governance,    rule: "Approved decision object still has decision_status proposed."}
+  - {code: W090-authoritative-change, level: WARNING, stage: governance,    rule: "Authoritative knowledge changed; explicit approval must be recorded (requires --base).", spec: "§31.14"}
+  # quality
+  - {code: E070-quality-status,       level: ERROR,   stage: quality,       rule: "Quality status compatible with lifecycle status (draft and authoritative distinguishable)."}
+  - {code: E071-quality-relationship, level: ERROR,   stage: quality,       rule: "superseded requires superseded-by."}
+  - {code: W070-untraced-standard,    level: WARNING, stage: quality,       rule: "external-standard content without sources."}
+  # templates
+  - {code: E080-template,             level: ERROR,   stage: structure,      rule: "Authoring template front matter valid."}
+  - {code: E081-template-schema,      level: ERROR,   stage: structure,      rule: "Authoring templates reference canonical schemas.", spec: "§38"}
+  - {code: E082-template-type,        level: ERROR,   stage: structure,      rule: "Template type matches its schema."}
+  # added in version 1.0 of the metamodel
+  - {code: W012-likely-duplicate,     level: WARNING, stage: quality,        rule: "Title or alias very similar to another object's label (fuzzy match): likely duplicate concept."}
+  - {code: W031-review-cycle,         level: WARNING, stage: quality,        rule: "review_date lies further from `updated` than the review_cycle allows."}
+  - {code: E048-relationship-direction, level: ERROR, stage: relationships,  rule: "Relationship source/target types allowed by the vocabulary (checked in canonical direction)."}
+  - {code: E049-relationship-cycle,   level: ERROR,   stage: relationships,  rule: "No cycles through relationships declared acyclic (specializes, part-of, depends-on, requires, realizes, precedes, supersedes, derived-from)."}
+  - {code: E092-unapproved-status,    level: ERROR,   stage: governance,     rule: "Approved/published/implemented/deprecated/retired status is established by a governance record for the current version (AR-001).", spec: "status alone is never approval"}
+  - {code: E093-authority,            level: ERROR,   stage: governance,     rule: "Approved states require authority domain-owner, governance-body or external-authority (AR-006)."}
+  - {code: E094-no-evidence,          level: ERROR,   stage: governance,     rule: "Validated or later requires non-empty evidence (AR-006)."}
+  - {code: E095-missing-level-decision, level: ERROR, stage: governance,     rule: "One positive decision per required governance level (AR-002)."}
+  - {code: E096-separation-of-duties, level: ERROR,   stage: governance,     rule: "Deciders are neither proposer nor owner (AR-003)."}
+  - {code: E097-decision-rights,      level: ERROR,   stage: governance,     rule: "Deciders are members of an approver role for the level (AR-004)."}
+  - {code: E098-record-modified,      level: ERROR,   stage: governance,     rule: "Governance records are append-only (AR-005; requires --base)."}
+  - {code: E099-invalid-record,       level: ERROR,   stage: governance,     rule: "Governance record is well-formed and refers to an existing object and an allowed transition."}
+  - {code: E100-architecture-rule,    level: ERROR,   stage: quality,        rule: "Architecture rule (severity error) violated, or rule definition invalid."}
+  - {code: W100-architecture-rule,    level: WARNING, stage: quality,        rule: "Architecture rule (severity warning) violated."}
+  - {code: E101-decision-logic,       level: ERROR,   stage: decision-logic, rule: "Decision tree / framework logic well-formed: known facts, existing nodes and outcomes, reachable, acyclic, outcomes reference objects."}
+  - {code: W101-logic-not-in-graph,   level: WARNING, stage: decision-logic, rule: "Machine logic recommends an object that the human graph does not link with `recommends`."}
+  - {code: E102-scoring-model,        level: ERROR,   stage: decision-logic, rule: "Scoring model well-formed: scale, unique weighted criteria, every option scores every criterion within scale."}
+  - {code: E103-recommendation-rule,  level: ERROR,   stage: decision-logic, rule: "Recommendation rule uses declared facts, one operator per condition, resolvable recommendations."}
+  - {code: E104-governance-rule-ref,  level: ERROR,   stage: governance,     rule: "governance-rule objects reference an existing rule id in approval-rules.yaml."}
+  - {code: E110-product-manifest,     level: ERROR,   stage: products,       rule: "Product manifests complete and consistent with taxonomy, tiers and capability vocabulary."}
+  - {code: E111-product-availability, level: ERROR,   stage: products,       rule: "A product is not declared more available than its least available capability."}
+  # pull-request checks (dakb.py governance-check; not part of `validate`)
+  - {code: G01, level: ERROR,   stage: governance, rule: "Branch names never represent product tiers."}
+  - {code: G02, level: WARNING, stage: governance, rule: "Branch naming: feature/<id>-<name>, fix/<id>-<name>, schema/, taxonomy/, governance/, release/, website/, docs/, system/."}
+  - {code: G03, level: ERROR,   stage: governance, rule: ".github/CODEOWNERS exists."}
+  - {code: G04, level: ERROR,   stage: governance, rule: "A status escalation is accompanied by a governance record added in the same pull request."}
+  - {code: G05, level: ERROR,   stage: governance, rule: "Validation warnings on changed files are acknowledged in the pull request description (AR-007)."}
+not_yet_automated:
+  - "Published object has unresolved blocking validation errors (spec §23): implicit — CI blocks merge on any ERROR, so nothing with errors can be published."
+  - "Technology version approaching end of support (spec §23): needs lifecycle dates per technology; not modelled yet."
+  - "Contradiction detection beyond explicit conflicts-with links."

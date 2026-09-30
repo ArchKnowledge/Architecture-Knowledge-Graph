@@ -1,0 +1,44 @@
+# Product capabilities: the controlled vocabulary used by product manifests.
+# availability: available (exists and works today) | planned (next phases) | future (vision)
+# `implemented_by` points to what realizes an available capability. A product may only
+# declare `availability: available` if all of its capabilities are available (E111).
+version: 1.0.0
+capabilities:
+  # --- available now
+  knowledge-browse:        {name: Browse published knowledge,         availability: available, implemented_by: "website/build.py (object and domain pages)"}
+  graph-visualization:     {name: Graph visualization,                availability: available, implemented_by: "Obsidian graph view; website SVG graphs"}
+  open-exports:            {name: "Open exports (JSON, CSV, RDF)",      availability: available, implemented_by: "dakb.py export; dakb.py product"}
+  knowledge-validation:    {name: Knowledge validation,               availability: available, implemented_by: "dakb.py validate / report; GitHub Actions"}
+  decision-engine-cli:     {name: "Decision trees, scoring and rules (command line)", availability: available, implemented_by: "dakb.py decide / score / recommend / rules"}
+  # --- planned
+  knowledge-search:        {name: Knowledge search,                   availability: planned}
+  interactive-decision-trees: {name: Interactive decision trees,     availability: planned}
+  self-assessments:        {name: Self-assessments,                   availability: planned}
+  template-packs:          {name: Template packs,                     availability: planned}
+  implementation-guides:   {name: Implementation guides,              availability: planned}
+  checklists:              {name: Architecture checklists,            availability: planned}
+  advanced-decision-support: {name: Advanced decision support,        availability: planned}
+  architecture-frameworks: {name: Advanced architecture frameworks,   availability: planned}
+  # --- future
+  shared-workspace:        {name: Shared knowledge workspace,         availability: future}
+  team-repository:         {name: Team architecture repository,       availability: future}
+  team-standards:          {name: Team standards,                     availability: future}
+  governance-workflows:    {name: Governance workflows,               availability: future}
+  custom-taxonomy:         {name: Custom taxonomy,                    availability: future}
+  shared-assessments:      {name: Shared assessments,                 availability: future}
+  enterprise-knowledge-graph: {name: Enterprise knowledge graph,     availability: future}
+  decision-rights-management: {name: Decision rights management,     availability: future}
+  custom-controls:         {name: Custom controls,                    availability: future}
+  audit-trail:             {name: Auditability and audit trail,       availability: future}
+  integrations:            {name: "Integrations with architecture repositories", availability: future}
+  api:                     {name: Knowledge graph API,                availability: future}
+  iam:                     {name: "Enterprise identity and access management", availability: future}
+  architecture-as-code:    {name: Architecture-as-code,               availability: future}
+  validation-engine:       {name: "Validation engine for customer architectures", availability: future}
+  governance-engine:       {name: Governance engine,                  availability: future}
+  decision-engine-service: {name: Decision engine service,            availability: future}
+  metadata-engine:         {name: Metadata engine,                    availability: future}
+  model-validation:        {name: Model validation,                   availability: future}
+  artifact-generation:     {name: Artifact generation,                availability: future}
+  change-management:       {name: Architecture change management,     availability: future}
+  automation:              {name: Automation,                         availability: future}

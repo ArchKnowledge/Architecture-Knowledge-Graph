@@ -1,0 +1,376 @@
+"""Decision engine: machine-readable decision trees, scoring models and recommendation rules.
+
+Decision logic lives in the front matter of knowledge objects (not in prompts),
+so it can be validated, executed, rendered and exported:
+
+decision tree (`decision_logic`)
+    start: q1
+    nodes:    {q1: {fact: history.required, answers: {yes: {next: q2}, no: {outcome: none}}}}
+    outcomes: {none: {label: ..., recommends: ["[[X]]"], next: q9?}}
+
+scoring model (`scoring_model`)
+    scale: {min: 1, max: 5}
+    criteria: [{id, name, weight}]
+    options:  [{option: "[[X]]", scores: {criterion-id: n}}]
+
+recommendation rule (`rule`)
+    when:      [{fact: history.retroactive_corrections, equals: true}, ...]
+    recommend: ["[[X]]"]
+    because:   ["[[Principle]]"]
+"""
+from __future__ import annotations
+
+import sys
+
+import dakb
+
+OPERATORS = {"equals", "not_equals", "in"}
+
+
+def facts_vocabulary() -> dict:
+    return dakb.load_yaml(dakb.SYSTEM / "taxonomy" / "decision-facts.yaml")["facts"]
+
+
+def parse_value(raw: str):
+    low = raw.strip().lower()
+    if low in ("true", "yes", "y"):
+        return True
+    if low in ("false", "no", "n"):
+        return False
+    try:
+        return float(raw) if "." in raw else int(raw)
+    except ValueError:
+        return raw
+
+
+def answer_key(value) -> str:
+    return "yes" if value is True else "no" if value is False else str(value)
+
+
+def answers_of(node: dict) -> dict:
+    """Answer keys normalised to strings (YAML 1.1 reads bare yes/no as booleans)."""
+    return {answer_key(k) if isinstance(k, bool) else str(k): v for k, v in (node.get("answers") or {}).items()}
+
+
+def targets(items) -> list[str]:
+    return [n for it in (items or []) for n in dakb.link_targets(it)]
+
+
+# --------------------------------------------------------------------------- validation
+def check(v, objs) -> None:
+    facts = facts_vocabulary()
+    for d in objs:
+        m = d.meta
+        if d.otype == "decision-tree" and m.get("decision_logic") is not None:
+            check_tree(v, d, m["decision_logic"], facts)
+        if d.otype == "scoring-model":
+            check_scoring(v, d, m.get("scoring_model"))
+        if d.otype == "recommendation-rule":
+            check_rule(v, d, m.get("rule"), facts)
+        if d.otype == "framework" and m.get("stages") is not None:
+            if not isinstance(m["stages"], list) or not all(isinstance(s, dict) and s.get("id") and s.get("name") for s in m["stages"]):
+                v.err("E101-decision-logic", d, "stages must be a list of {id, name, ...}")
+
+
+def check_tree(v, d, logic, facts) -> None:
+    def bad(msg):
+        v.err("E101-decision-logic", d, msg)
+    if not isinstance(logic, dict) or "start" not in logic or not isinstance(logic.get("nodes"), dict):
+        return bad("decision_logic needs start, nodes and outcomes")
+    nodes, outcomes = logic["nodes"], logic.get("outcomes") or {}
+    if logic["start"] not in nodes:
+        bad(f"start node '{logic['start']}' does not exist")
+    edges = {}
+    for nid, node in nodes.items():
+        if node.get("fact") not in facts:
+            bad(f"node '{nid}': fact '{node.get('fact')}' is not in 00-system/taxonomy/decision-facts.yaml")
+        answers = answers_of(node)
+        if not answers:
+            bad(f"node '{nid}' has no answers")
+        succ = []
+        for ans, tgt in answers.items():
+            if not isinstance(tgt, dict) or len({"next", "outcome"} & set(tgt)) != 1:
+                bad(f"node '{nid}' answer '{ans}' needs exactly one of next / outcome")
+                continue
+            if "next" in tgt:
+                if tgt["next"] not in nodes:
+                    bad(f"node '{nid}' answer '{ans}': next node '{tgt['next']}' does not exist")
+                succ.append(("n", tgt["next"]))
+            else:
+                if tgt["outcome"] not in outcomes:
+                    bad(f"node '{nid}' answer '{ans}': outcome '{tgt['outcome']}' does not exist")
+                succ.append(("o", tgt["outcome"]))
+        edges[("n", nid)] = succ
+    linked = {t.lower() for t in targets(d.meta.get("recommends"))}
+    for oid, out in outcomes.items():
+        if not isinstance(out, dict) or not out.get("label"):
+            bad(f"outcome '{oid}' needs a label")
+            continue
+        for name in targets(out.get("recommends")):
+            tgt = v.resolve(name)
+            if tgt is None or not tgt.is_object:
+                bad(f"outcome '{oid}' recommends [[{name}]] which is not a knowledge object")
+            elif name.lower() not in linked:
+                v.warn("W101-logic-not-in-graph", d, f"outcome '{oid}' recommends [[{name}]] but the object has no `recommends` relationship to it")
+        if out.get("next"):
+            if out["next"] not in nodes:
+                bad(f"outcome '{oid}': next node '{out['next']}' does not exist")
+            edges[("o", oid)] = [("n", out["next"])]
+    # reachability and cycles
+    seen, stack = set(), set()
+    def walk(n):
+        if n in stack:
+            bad(f"decision logic contains a cycle at {n[1]}")
+            return
+        if n in seen:
+            return
+        seen.add(n); stack.add(n)
+        for s in edges.get(n, []):
+            walk(s)
+        stack.discard(n)
+    walk(("n", logic["start"]))
+    for nid in nodes:
+        if ("n", nid) not in seen:
+            bad(f"node '{nid}' is unreachable from start")
+    for oid in outcomes:
+        if ("o", oid) not in seen:
+            bad(f"outcome '{oid}' is unreachable from start")
+
+
+def check_scoring(v, d, model) -> None:
+    def bad(msg):
+        v.err("E102-scoring-model", d, msg)
+    if not isinstance(model, dict):
+        return bad("scoring_model is required: scale, criteria, options")
+    scale = model.get("scale") or {}
+    lo, hi = scale.get("min"), scale.get("max")
+    if not isinstance(lo, (int, float)) or not isinstance(hi, (int, float)) or lo >= hi:
+        bad("scale needs numeric min < max")
+    crit = model.get("criteria") or []
+    ids = [c.get("id") for c in crit]
+    if not crit or len(set(ids)) != len(ids):
+        bad("criteria must be a non-empty list with unique ids")
+    for c in crit:
+        if not isinstance(c.get("weight"), (int, float)) or c["weight"] <= 0 or not c.get("name"):
+            bad(f"criterion {c.get('id')} needs a name and a positive weight")
+    for o in model.get("options") or []:
+        names = targets([o.get("option")])
+        if len(names) != 1 or v.resolve(names[0]) is None:
+            bad(f"option {o.get('option')!r} must be a wikilink to an existing object")
+        sc = o.get("scores") or {}
+        if set(sc) != set(ids):
+            bad(f"option {o.get('option')} must score exactly the criteria {ids}")
+        for k, val in sc.items():
+            if not isinstance(val, (int, float)) or (isinstance(lo, (int, float)) and not lo <= val <= hi):
+                bad(f"option {o.get('option')} score {k}={val} outside scale")
+
+
+def check_rule(v, d, rule, facts) -> None:
+    def bad(msg):
+        v.err("E103-recommendation-rule", d, msg)
+    if not isinstance(rule, dict) or not rule.get("when") or not rule.get("recommend"):
+        return bad("rule needs when (conditions) and recommend")
+    for c in rule["when"]:
+        if c.get("fact") not in facts:
+            bad(f"condition fact '{c.get('fact')}' not in decision-facts.yaml")
+        if len(OPERATORS & set(c)) != 1:
+            bad(f"condition {c!r} needs exactly one operator of {sorted(OPERATORS)}")
+    for name in targets(rule["recommend"]) + targets(rule.get("because")):
+        if v.resolve(name) is None:
+            bad(f"[[{name}]] does not resolve")
+
+
+# --------------------------------------------------------------------------- evaluation
+def find_object(g, key: str):
+    key_l = key.lower()
+    for d in g.docs:
+        if d.is_object and (str(d.meta.get("id", "")).lower() == key_l or d.stem.lower() == key_l):
+            return d
+    raise SystemExit(f"no knowledge object with id or title '{key}'")
+
+
+def describe(g, name: str) -> str:
+    hits = g.by_stem.get(name.lower()) or []
+    if not hits or not hits[0].is_object:
+        return name
+    m = hits[0].meta
+    return f"{m['title']} [{m['id']}, {m['type']}, {m['status']}]"
+
+
+def parse_pairs(pairs) -> dict:
+    out = {}
+    for p in pairs or []:
+        k, _, val = p.partition("=")
+        out[k.strip()] = parse_value(val)
+    return out
+
+
+def run_tree(logic: dict, facts: dict, answers: dict):
+    """Walk the tree. Returns (path, recommendations, missing_node_or_None)."""
+    path, recs, node_id = [], [], logic["start"]
+    while node_id:
+        node = logic["nodes"][node_id]
+        if node_id in answers:
+            val = answers[node_id]
+        elif node["fact"] in facts:
+            val = facts[node["fact"]]
+        else:
+            return path, recs, (node_id, node)
+        key = answer_key(val)
+        options = answers_of(node)
+        if key not in options:
+            raise SystemExit(f"answer '{key}' not valid for {node_id}; options: {list(options)}")
+        path.append((node_id, node, key))
+        tgt = options[key]
+        if "next" in tgt:
+            node_id = tgt["next"]
+            continue
+        out = logic["outcomes"][tgt["outcome"]]
+        recs.append((tgt["outcome"], out))
+        node_id = out.get("next")
+    return path, recs, None
+
+
+def cmd_decide(args) -> int:
+    g = dakb.load_docs()
+    d = find_object(g, args.tree)
+    logic = d.meta.get("decision_logic")
+    if d.otype != "decision-tree" or not logic:
+        raise SystemExit(f"{d.stem} has no machine-readable decision_logic")
+    vocab = facts_vocabulary()
+    path, recs, missing = run_tree(logic, parse_pairs(args.fact), parse_pairs(args.answer))
+    print(f"DECISION TREE  {d.meta['title']} [{d.meta['id']}]")
+    for nid, node, key in path:
+        print(f"  {nid}: {vocab[node['fact']]['question']}  → {key}")
+    if missing:
+        nid, node = missing
+        print(f"\nNEXT QUESTION  {nid}: {vocab[node['fact']]['question']}")
+        print(f"  answer with --answer {nid}=<{'|'.join(answers_of(node))}>  or  --fact {node['fact']}=<true|false>")
+        return 2
+    print("\nOUTCOME")
+    for oid, out in recs:
+        print(f"  • {out['label']}")
+        for name in targets(out.get("recommends")):
+            print(f"      evaluate: {describe(g, name)}")
+    print("\nThe tree recommends options to evaluate; the decision itself is recorded as an architecture decision.")
+    return 0
+
+
+def score(model: dict, weights: dict | None = None) -> list[tuple[str, float]]:
+    crit = model["criteria"]
+    w = {c["id"]: float((weights or {}).get(c["id"], c["weight"])) for c in crit}
+    total = sum(w.values()) or 1
+    hi = model["scale"]["max"]
+    res = []
+    for o in model["options"]:
+        s = sum(w[c] * o["scores"][c] for c in w) / (total * hi)
+        res.append((targets([o["option"]])[0], round(100 * s, 1)))
+    return sorted(res, key=lambda x: -x[1])
+
+
+def cmd_score(args) -> int:
+    g = dakb.load_docs()
+    d = find_object(g, args.model)
+    model = d.meta.get("scoring_model")
+    if not model:
+        raise SystemExit(f"{d.stem} has no scoring_model")
+    weights = {k: float(v) for k, v in parse_pairs(args.weight).items()}
+    print(f"SCORING MODEL  {d.meta['title']} [{d.meta['id']}]  (confidence: {d.meta.get('confidence')}, {d.meta.get('epistemic_status')})")
+    print("  weights: " + ", ".join(f"{c['id']}={weights.get(c['id'], c['weight'])}" for c in model["criteria"]))
+    for name, pct in score(model, weights):
+        print(f"  {pct:5.1f}%  {describe(g, name)}")
+    print("Scores are expert judgement; adjust weights with --weight CRITERION=W to reflect your context.")
+    return 0
+
+
+def evaluate_rules(g, facts: dict) -> list:
+    fired = []
+    for d in g.docs:
+        if not (d.is_object and d.otype == "recommendation-rule"):
+            continue
+        rule = d.meta.get("rule") or {}
+        ok = True
+        for c in rule.get("when") or []:
+            val = facts.get(c["fact"])
+            if "equals" in c:
+                ok &= val == c["equals"]
+            elif "not_equals" in c:
+                ok &= val is not None and val != c["not_equals"]
+            elif "in" in c:
+                ok &= val in c["in"]
+        if ok:
+            fired.append(d)
+    return fired
+
+
+def cmd_recommend(args) -> int:
+    g = dakb.load_docs()
+    facts = parse_pairs(args.fact)
+    unknown = set(facts) - set(facts_vocabulary())
+    if unknown:
+        raise SystemExit(f"unknown facts: {sorted(unknown)} (see 00-system/taxonomy/decision-facts.yaml)")
+    fired = evaluate_rules(g, facts)
+    print("RECOMMENDATIONS")
+    if not fired:
+        print("  no recommendation rule applies to these facts")
+    for d in fired:
+        rule = d.meta["rule"]
+        print(f"  • {d.meta['title']} [{d.meta['id']}, status {d.meta['status']}]")
+        for name in targets(rule["recommend"]):
+            print(f"      recommend: {describe(g, name)}")
+        for name in targets(rule.get("because")):
+            print(f"      because:   {describe(g, name)}")
+    return 0
+
+
+def render_markdown(d) -> str | None:
+    """Human-readable rendering of machine-readable logic (inserted by `dakb.py index`)."""
+    m = d.meta
+    vocab = facts_vocabulary()
+    if d.otype == "decision-tree" and m.get("decision_logic"):
+        logic = m["decision_logic"]
+        lines = []
+        def node_md(nid, level, seen):
+            node = logic["nodes"][nid]
+            ind = "    " * level  # 4 spaces per level: CommonMark / Python-Markdown / Obsidian nesting
+            lines.append(f"{ind}- **{nid}. {vocab[node['fact']]['question']}** `{node['fact']}`")
+            for ans, tgt in answers_of(node).items():
+                if "next" in tgt:
+                    lines.append(f"{ind}    - **{ans.upper()}** →")
+                    if tgt["next"] not in seen:
+                        node_md(tgt["next"], level + 2, seen | {tgt["next"]})
+                else:
+                    out = logic["outcomes"][tgt["outcome"]]
+                    recs = ", ".join(f"[[{n}]]" for n in targets(out.get("recommends"))) or "—"
+                    lines.append(f"{ind}    - **{ans.upper()}** → {out['label']}: {recs}")
+                    if out.get("next"):
+                        lines.append(f"{ind}        - then:")
+                        node_md(out["next"], level + 3, seen | {out["next"]})
+        node_md(logic["start"], 0, {logic["start"]})
+        return "\n".join(lines) + "\n"
+    if d.otype == "scoring-model" and m.get("scoring_model"):
+        model = m["scoring_model"]
+        crit = model["criteria"]
+        head = "| Option | " + " | ".join(f"{c['name']} (w{c['weight']})" for c in crit) + " | Weighted |"
+        sep = "|---|" + "---|" * len(crit) + "---|"
+        ranking = dict(score(model))
+        rows = [f"| [[{targets([o['option']])[0]}]] | " + " | ".join(str(o["scores"][c["id"]]) for c in crit)
+                + f" | {ranking[targets([o['option']])[0]]}% |" for o in model["options"]]
+        return "\n".join([head, sep] + rows) + f"\n\nScale {model['scale']['min']}–{model['scale']['max']}. Weighted score = Σ(weight × score) / (Σ weights × max).\n"
+    if d.otype == "recommendation-rule" and m.get("rule"):
+        rule = m["rule"]
+        conds = "\n".join(f"  - `{c['fact']}` {next(k for k in OPERATORS if k in c).replace('_', ' ')} `{c.get('equals', c.get('not_equals', c.get('in')))}`" for c in rule["when"])
+        recs = ", ".join(f"[[{n}]]" for n in targets(rule["recommend"]))
+        because = ", ".join(f"[[{n}]]" for n in targets(rule.get("because"))) or "—"
+        return f"- **IF** all of:\n{conds}\n- **THEN** recommend: {recs}\n- **BECAUSE**: {because}\n"
+    if d.otype == "framework" and m.get("stages"):
+        return "\n".join(f"{i}. **{s['name']}** — {s.get('question', '')}" + (f" *(output: {s['output']})*" if s.get("output") else "")
+                         for i, s in enumerate(m["stages"], 1)) + "\n"
+    if d.otype == "assessment" and m.get("levels"):
+        return "\n".join(f"| {l['level']} | **{l['name']}** | {l['description']} |" for l in m["levels"]).join(
+            ["| Level | Name | Description |\n|---|---|---|\n", "\n"])
+    return None
+
+
+if __name__ == "__main__":
+    sys.exit("use dakb.py decide | score | recommend")
