@@ -1,0 +1,40 @@
+name: Feedback on knowledge
+description: Report an error, something unclear or missing, or suggest an improvement to a knowledge page.
+title: "[Feedback] "
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Feedback becomes input to the governed review process: a maintainer triages it and, where it leads to a change, that change goes through validation and review like any other.
+  - type: input
+    id: page
+    attributes:
+      label: Page or knowledge object
+      description: The page title or ID (e.g. DA-PAT-0001), or the page URL.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of feedback
+      options:
+        - Factual error
+        - Unclear or ambiguous
+        - Missing knowledge or relationship
+        - Terminology
+        - Suggestion
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should change, and why?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source (optional)
+      description: A verifiable source that supports your feedback, if you have one.

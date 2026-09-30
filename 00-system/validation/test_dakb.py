@@ -20,6 +20,7 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).resolve()
+sys.path.insert(0, str(HERE.parent))
 REPO = HERE.parents[2]
 TOOL = HERE.parent / "dakb.py"
 
@@ -238,6 +239,23 @@ def main():
     results.append((r.returncode == 1 and "G01" in r.stdout, "governance gateway rejects product-tier branch", r.stdout + r.stderr))
     r = run_tool("generate", "--check")
     results.append((r.returncode == 0, "generated artifacts up to date", r.stdout + r.stderr))
+
+    # website: search index covers only published pages that exist; feedback links present
+    try:
+        import json as _json
+        import markdown  # noqa: F401  (website dependency)
+        r = subprocess.run([sys.executable, str(REPO / "website" / "build.py")], capture_output=True, text=True, cwd=REPO)
+        dist = REPO / "website" / "dist"
+        idx = _json.loads((dist / "search-index.json").read_text())
+        missing_pages = [e["u"] for e in idx if not (dist / e["u"]).exists()]
+        closed = {d.meta["id"] for d in __import__("dakb").load_docs().docs if d.is_object and d.meta["publication_tier"] != "community"} \
+            if str(HERE.parent) in sys.path else set()
+        leaked = [e["id"] for e in idx if e["id"] in closed]
+        feedback = "Give feedback on this page" in (dist / "knowledge" / "da-pat-0001.html").read_text()
+        results.append((r.returncode == 0 and idx and not missing_pages and not leaked and feedback,
+                        "website: search index and feedback links", r.stdout[-800:] + f" missing={missing_pages[:5]} leaked={leaked[:5]} feedback={feedback}"))
+    except ImportError:
+        print("SKIP website test (pip install markdown)")
 
     # meta-test: every emitted code is documented
     documented = {x["code"] for x in yaml.safe_load(open(HERE.parent / "rules.yaml"))["rules"]}

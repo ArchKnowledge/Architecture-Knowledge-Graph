@@ -38,20 +38,59 @@ repository (Markdown + YAML)          website/src/
 - **Private repository.** While `repository_public: false`, the site does not deep-link into repository files (visitors would get 404s); it shows file paths instead and labels the GitHub link "private".
 - **Accessible and fast:** semantic HTML, skip link, visible focus, labelled SVGs, light/dark via `prefers-color-scheme`, system fonts (no third-party requests), a small static footprint.
 
+## Search and feedback
+
+- **Search:** `search.html` searches a `search-index.json` generated at build time (published objects, domains, site pages) with ~100 lines of dependency-free JavaScript: every term must match; title, ID and phrase matches rank highest; results show type, domain, ID and a highlighted snippet. Without JavaScript the page points to Explore. Only published (community) content is indexed.
+- **Feedback:** a "Send feedback" link in the footer, "Give feedback on this page" on every knowledge page (prefilled with the object's ID and title) and a "tell us" link when a search finds nothing. The destination is `feedback_url` in `site.config.yaml` — currently an e-mail address. A `mailto:` gets a subject and a structured body (page, kind of feedback, what should change, source); a GitHub issue-form URL is prefilled instead (`.github/ISSUE_TEMPLATE/feedback.yml`, kept for people with repository access); any other URL is used as-is. The build warns while the feedback URL points to issues of a private repository, which public visitors cannot open.
+
 ## Configuration — `site.config.yaml`
 
 | Key | Purpose |
 |---|---|
-| `site_url` | Absolute URL of the deployed site (canonical links, Open Graph, sitemap). **Placeholder** — set it when hosting is decided. |
+| `site_url` | Absolute URL of the published site (canonical links, Open Graph, sitemap): `https://archknowledge.github.io`. |
 | `repository_url`, `repository_public` | Repository link and whether deep links are safe. |
 | `publish_tiers` | Content tiers rendered as pages. |
 | `publish_statuses` | Lifecycle states rendered as pages. |
+| `feedback_url` | Destination of all feedback links (GitHub issue form, `mailto:` or any URL). |
 | `featured_domains` | The domain cards on the Explore page. |
 | `example_object` | The object used for the relationship example. |
 
-## Deploy
+## Publish on GitHub Pages
 
-Any static host works: upload `website/dist/`. A GitHub Pages workflow is included (`.github/workflows/website.yml`): it builds and link-checks on every push and pull request, and deploys **only when run manually** (`workflow_dispatch`). GitHub Pages must be enabled with "GitHub Actions" as source; for a private repository this requires a paid GitHub plan. Other options: Netlify, Cloudflare Pages or any object storage with static hosting (build command `pip install -r website/requirements.txt && python website/build.py`, output `website/dist`).
+The knowledge repository stays **private**; GitHub Pages on the Free plan only serves public repositories. So the built site — and only the built site — is pushed to a separate **public** repository, `ArchKnowledge/archknowledge.github.io`, which GitHub serves at **https://archknowledge.github.io**.
+
+```text
+private: ArchKnowledge/Architecture-Knowledge-Graph          public: ArchKnowledge/archknowledge.github.io
+  knowledge + tooling + paid content                           generated HTML/JSON only (community edition)
+        │  workflow publish-site (manual)                              │
+        └── build → link check → boundary check → push (token) ──────►│──► GitHub Pages → https://archknowledge.github.io
+```
+
+The build fails — and nothing is published — if any page, API document, search entry or text of an unpublished (paid) object would end up in the output (`check_boundary()` in `build.py`).
+
+### One-time setup
+
+Everything below can be done in the GitHub website (also from a phone).
+
+1. **Create the public repository** in the ArchKnowledge organisation: name exactly `archknowledge.github.io`, visibility *Public*, tick *Add a README*.
+2. **Enable Pages** in that repository: *Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, folder `/ (root)` → Save*.
+3. **Create a fine-grained access token:** *your profile → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token*:
+   - Resource owner: `ArchKnowledge`
+   - Repository access: *Only select repositories* → `archknowledge.github.io`
+   - Permissions → Repository permissions → **Contents: Read and write** (nothing else)
+   - Expiration: e.g. one year (note the date: publishing stops working when it expires)
+4. If the organisation requires approval for fine-grained tokens, approve it: *ArchKnowledge → Settings → Personal access tokens → Pending requests*.
+5. **Store the token** in the private repository: *Architecture-Knowledge-Graph → Settings → Secrets and variables → Actions → New repository secret*, name `SITE_TOKEN`, paste the token, save. Do not store it anywhere else.
+
+The token can only read and write the public site repository.
+
+**Alternative: SSH deploy key.** Instead of steps 3–5, generate a key pair on a computer (`ssh-keygen -t ed25519 -C "publish-site" -f site_deploy_key -N ""`), add `site_deploy_key.pub` as a deploy key **with write access** in `archknowledge.github.io` (*Settings → Deploy keys*), store the contents of `site_deploy_key` as secret `SITE_DEPLOY_KEY` in the private repository, and delete both files. Deploy keys do not expire. If both secrets exist, `SITE_TOKEN` is used.
+
+### Publishing
+
+In the private repository: *Actions → publish-site → Run workflow* (branch `main`). The workflow validates the knowledge graph, builds the site, runs the link and boundary checks, and pushes the result; the site is live a few minutes later. Republishing an unchanged site is a no-op. A custom domain can be added later in the public repository's Pages settings (its `CNAME` file is preserved by the workflow).
+
+The `Website` workflow builds and checks the site on every push and pull request without publishing.
 
 ## Evolving toward a platform
 

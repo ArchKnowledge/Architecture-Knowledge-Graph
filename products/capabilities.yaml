@@ -6,12 +6,14 @@ version: 1.0.0
 capabilities:
   # --- available now
   knowledge-browse:        {name: Browse published knowledge,         availability: available, implemented_by: "website/build.py (object and domain pages)"}
+  basic-search:            {name: "Search (titles, synonyms, summaries, page text)", availability: available, implemented_by: "website: search page and build-time search index"}
+  feedback-channel:        {name: "Feedback on knowledge", availability: available, implemented_by: "website feedback links; .github/ISSUE_TEMPLATE/feedback.yml"}
   graph-visualization:     {name: Graph visualization,                availability: available, implemented_by: "Obsidian graph view; website SVG graphs"}
   open-exports:            {name: "Open exports (JSON, CSV, RDF)",      availability: available, implemented_by: "dakb.py export; dakb.py product"}
   knowledge-validation:    {name: Knowledge validation,               availability: available, implemented_by: "dakb.py validate / report; GitHub Actions"}
   decision-engine-cli:     {name: "Decision trees, scoring and rules (command line)", availability: available, implemented_by: "dakb.py decide / score / recommend / rules"}
   # --- planned
-  knowledge-search:        {name: Knowledge search,                   availability: planned}
+  knowledge-search:        {name: "Advanced knowledge search (graph and semantic queries)",                   availability: planned}
   interactive-decision-trees: {name: Interactive decision trees,     availability: planned}
   self-assessments:        {name: Self-assessments,                   availability: planned}
   template-packs:          {name: Template packs,                     availability: planned}

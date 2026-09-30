@@ -1,0 +1,72 @@
+name: publish-site
+# Publishes the built website to the PUBLIC repository that GitHub Pages serves
+# (https://archknowledge.github.io). Only the generated site is pushed - never the
+# knowledge sources, tooling or unpublished (paid) content; the build fails if any
+# unpublished content would end up in the output.
+#
+# Manual only: publication is a deliberate human act.
+# Setup (once): see website/README.md, section "Publish on GitHub Pages".
+on:
+  workflow_dispatch:
+concurrency:
+  group: publish-site
+  cancel-in-progress: false
+env:
+  SITE_REPO: ArchKnowledge/archknowledge.github.io
+  SITE_BRANCH: main
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'   # publish only what is on main
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r website/requirements.txt
+      - name: Validate the knowledge graph
+        run: python 00-system/validation/dakb.py validate
+      - name: Build site (link check + commercial boundary check)
+        run: python website/build.py
+      - name: Push the built site
+        env:
+          # Credentials (either one; SITE_TOKEN is preferred):
+          #   SITE_TOKEN      fine-grained personal access token, repository archknowledge.github.io only,
+          #                   permission Contents: Read and write
+          #   SITE_DEPLOY_KEY private SSH deploy key whose public key has write access to archknowledge.github.io
+          SITE_TOKEN: ${{ secrets.SITE_TOKEN }}
+          SITE_DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
+        run: |
+          if [ -n "$SITE_TOKEN" ]; then
+            REMOTE="https://x-access-token:${SITE_TOKEN}@github.com/${SITE_REPO}.git"
+          elif [ -n "$SITE_DEPLOY_KEY" ]; then
+            mkdir -p ~/.ssh
+            printf '%s\n' "$SITE_DEPLOY_KEY" > ~/.ssh/site_deploy_key
+            chmod 600 ~/.ssh/site_deploy_key
+            ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+            export GIT_SSH_COMMAND="ssh -i ~/.ssh/site_deploy_key -o IdentitiesOnly=yes"
+            REMOTE="git@github.com:${SITE_REPO}.git"
+          else
+            echo "::error::Set the secret SITE_TOKEN (or SITE_DEPLOY_KEY) - see website/README.md, 'Publish on GitHub Pages'"
+            exit 1
+          fi
+          git clone -q "$REMOTE" "$RUNNER_TEMP/site"
+          cd "$RUNNER_TEMP/site"
+          git checkout -B "$SITE_BRANCH"
+          # replace everything except git metadata and a custom-domain CNAME
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name CNAME -exec rm -rf {} +
+          cp -R "$GITHUB_WORKSPACE/website/dist/." .
+          cat > README.md <<README
+          # archknowledge.github.io
+
+          Generated website of the Architecture Knowledge Graph (Community edition), served by GitHub Pages.
+          **Do not edit this repository** - every publish replaces its contents.
+          Built from ${GITHUB_REPOSITORY}; the source commit is named in each publish commit.
+          README
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Site unchanged - nothing to publish"; exit 0; fi
+          git commit -m "Publish site from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+          git push origin "$SITE_BRANCH"
+          echo "Published to https://github.com/${SITE_REPO} - live at https://archknowledge.github.io within a few minutes" >> "$GITHUB_STEP_SUMMARY"

@@ -9,5 +9,5 @@ inherits: null
 content_tiers: [community]
 included_domains: all
 included_types: all
-capabilities: [knowledge-browse, graph-visualization, open-exports, knowledge-validation, decision-engine-cli]
+capabilities: [knowledge-browse, basic-search, feedback-channel, graph-visualization, open-exports, knowledge-validation, decision-engine-cli]
 price: free

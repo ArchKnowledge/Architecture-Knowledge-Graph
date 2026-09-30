@@ -72,7 +72,8 @@ LEGEND = [("concept", "Concept"), ("principle", "Principle"), ("pattern", "Patte
 TIER_LABEL = {"community": "Community", "professional": "Professional", "architect": "Architect",
               "organization": "Organization"}
 NAV = [("why.html", "Why"), ("knowledge-graph.html", "Knowledge Graph"), ("explore.html", "Explore"),
-       ("products.html", "Products"), ("governance.html", "Governance"), ("roadmap.html", "Roadmap")]
+       ("products.html", "Products"), ("governance.html", "Governance"), ("roadmap.html", "Roadmap"),
+       ("search.html", "Search")]
 
 
 def plural(label: str, n: int) -> str:
@@ -145,6 +146,25 @@ class Site:
             return f"<code>{E(path)}</code>"
         return f'<a href="{E(base)}">{E(label or "GitHub")}</a> <span class="muted">(private during phase 1)</span>'
 
+    def feedback_link(self, subject: str = "", page_ref: str = "") -> str:
+        """Feedback URL; GitHub issue-form URLs get the page prefilled, mailto: gets a subject."""
+        from urllib.parse import quote as q
+        url = self.cfg.get("feedback_url") or ""
+        if not url:
+            return ""
+        if "github.com" in url and "/issues/new" in url:
+            sep = "&" if "?" in url else "?"
+            parts = [f"title={q('[Feedback] ' + subject)}" if subject else "", f"page={q(page_ref)}" if page_ref else ""]
+            extra = "&".join(p for p in parts if p)
+            return url + (sep + extra if extra else "")
+        if url.startswith("mailto:"):
+            body = (f"Page or knowledge object: {page_ref or '(page title, ID or URL)'}\n"
+                    "Kind of feedback (factual error / unclear / missing / terminology / suggestion / other): \n"
+                    "What should change, and why:\n\n\nSource (optional):\n")
+            subj = "Feedback: " + (subject or "Architecture Knowledge Graph")
+            return url + ("&" if "?" in url else "?") + f"subject={q(subj)}&body={q(body)}"
+        return url
+
     def ref(self, title: str, prefix: str, label: str | None = None) -> str:
         """Render a reference to an object: a link if published, otherwise a labelled title."""
         d = self.by_title.get(title)
@@ -176,6 +196,7 @@ def layout(site: Site, *, title: str, description: str, body: str, path: str, pr
         "footer_repo": site.repo_link(label="Source repository"),
         "n_objects": str(len(site.objects)), "n_edges": str(len(site.edges)),
         "build_date": dt.date.today().isoformat(),
+        "feedback": (f'<a href="{E(site.feedback_link())}">Send feedback</a> · ' if site.feedback_link() else ""),
     }
     return re.sub(r"\{\{\s*(\w+)\s*\}\}", lambda m: values[m.group(1)], tpl)
 
@@ -337,6 +358,8 @@ def fragments(site: Site, prefix: str) -> dict:
     f["home_graph"] = home_graph(site, prefix)
     f["legend"] = legend_html()
     f["repo_link"] = site.repo_link(label="the source repository")
+    fb = site.feedback_link()
+    f["feedback_link"] = E(fb) if fb else "roadmap.html#get-involved"
     order = ["concept", "principle", "pattern", "anti-pattern", "decision", "decision-tree",
              "framework", "scoring-model", "recommendation-rule", "architecture-rule",
              "reference-architecture", "standard", "technology", "capability", "method", "governance",
@@ -502,6 +525,9 @@ def object_page(site: Site, d) -> str:
           ("Content tier", E(TIER_LABEL[m["publication_tier"]])), ("Version", E(str(m["version"]))),
           ("Updated", E(str(m["updated"]))), ("Source file", site.repo_link(d.rel))]
     meta_html = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in dl)
+    fb = site.feedback_link(f"{m['id']} {m['title']}", f"{m['id']} - {m['title']}")
+    feedback_html = (f'<h2>Feedback</h2><p><a href="{E(fb)}">Give feedback on this page</a> — report an error, '
+                     'something unclear or missing, or a source.</p>') if fb else ""
     body = f"""
 <article class="object page-narrow">
   <p class="eyebrow"><span class="dot t-{TYPE_GROUP[d.otype]}"></span>{E(TYPE_LABEL[d.otype])} · <a href="{prefix}explore/{slug(m['domain'])}.html">{E(m['domain'])}</a></p>
@@ -515,6 +541,7 @@ def object_page(site: Site, d) -> str:
       <h2>Relationships</h2>
       {"<table class='rels'><tbody>" + rel_rows + "</tbody></table>" if rel_rows else "<p class='muted'>None.</p>"}
       <h2>Sources</h2>{src_html}
+      {feedback_html}
     </aside>
   </div>
 </article>"""
@@ -590,6 +617,7 @@ def build() -> list[str]:
         (DIST / p).write_text(domain_page(site, dom), encoding="utf-8")
         written.append(p)
     written += write_api(site)
+    write_search_index(site)
     base = site.cfg["site_url"].rstrip("/")
     urls = [f"{base}/" if p == "index.html" else f"{base}/{p}" for p in written if p != "404.html"]
     (DIST / "sitemap.xml").write_text(
@@ -597,8 +625,34 @@ def build() -> list[str]:
         + "".join(f"  <url><loc>{E(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
+    fb = site.cfg.get("feedback_url") or ""
+    if not site.cfg.get("repository_public") and site.cfg["repository_url"].split("//")[-1] in fb:
+        print("WARNING: feedback_url points to the repository's issues, which public visitors cannot open while the repository is private")
     print(f"built {len(written)} pages ({len(site.published)} knowledge objects published of {len(site.objects)}) into {DIST.relative_to(REPO)}/")
     return written
+
+
+# --------------------------------------------------------------------------- search index
+def write_search_index(site: Site) -> None:
+    """search-index.json: published objects, domains and main pages. Matched client-side (assets/search.js)."""
+    entries = []
+    for d in site.objects:
+        if not site.is_pub(d):
+            continue
+        m = d.meta
+        text = re.sub(r"<!--.*?-->|```.*?```|\[\[([^\]|]+)(?:\|([^\]]*))?\]\]|[#*_`|>]", lambda x: x.group(2) or x.group(1) or " ",
+                      d.body, flags=re.S)
+        entries.append({"u": f"knowledge/{m['id'].lower()}.html", "t": m["title"], "k": TYPE_LABEL[d.otype],
+                        "d": m["domain"], "a": m.get("aliases") or [], "id": m["id"],
+                        "s": " ".join(str(m.get("definition") or m.get("summary") or "").split()),
+                        "x": " ".join(text.split())[:1500]})
+    for dom in site.domains:
+        entries.append({"u": f"explore/{slug(dom['name'])}.html", "t": dom["name"], "k": "Domain", "d": dom["name"],
+                        "a": [], "id": "", "s": dom["description"], "x": ""})
+    for href, label in NAV:
+        if href != "search.html":
+            entries.append({"u": href, "t": label, "k": "Page", "d": "", "a": [], "id": "", "s": "", "x": ""})
+    (DIST / "search-index.json").write_text(json.dumps(entries, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 # --------------------------------------------------------------------------- static API (phase-1 precursor of the Knowledge Graph API)
@@ -638,6 +692,41 @@ def write_api(site: Site) -> list[str]:
     lines += ["## Objects", ""] + [f"- [{d.meta['title']}](api/objects/{d.meta['id'].lower()}.json): {d.meta['type']}, {d.meta['status']}" for d in pub]
     (DIST / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return []
+
+
+# --------------------------------------------------------------------------- commercial boundary check
+def check_boundary() -> int:
+    """Fail if the output contains anything of an unpublished object (the output may be made public)."""
+    site = Site()
+    pub_ids = {d.meta["id"].lower() for d in site.objects if site.is_pub(d)}
+    problems = []
+    for p in (DIST / "knowledge").glob("*.html"):
+        if p.stem not in pub_ids:
+            problems.append(f"page for unpublished object: {p.relative_to(DIST)}")
+    for p in (DIST / "api" / "objects").glob("*.json"):
+        if p.stem not in pub_ids:
+            problems.append(f"API document for unpublished object: {p.relative_to(DIST)}")
+    for e in json.loads((DIST / "search-index.json").read_text(encoding="utf-8")):
+        if e.get("id") and e["id"].lower() not in pub_ids:
+            problems.append(f"search entry for unpublished object: {e['id']}")
+    corpus = "\n".join(html.unescape(p.read_text(encoding="utf-8", errors="ignore"))
+                       for p in DIST.rglob("*") if p.is_file() and p.suffix in (".html", ".json", ".txt", ".xml"))
+    corpus = " ".join(corpus.split())
+    public_src = " ".join(" ".join((str(d.meta.get("summary") or d.meta.get("definition") or "") + " " + d.body).split())
+                          for d in site.objects if site.is_pub(d))
+    for d in site.objects:
+        if site.is_pub(d):
+            continue
+        probes = [" ".join(str(d.meta.get("summary") or d.meta.get("definition") or "").split())[:80]]
+        probes += [" ".join(par.split())[:80] for par in d.body.split("\n\n") if len(par.strip()) > 100][:5]
+        for probe in probes:
+            if len(probe) >= 40 and probe in corpus and probe not in public_src:  # text shared with published objects is not a leak
+                problems.append(f"content of unpublished {d.meta['id']} ({d.meta.get('publication_tier')}) found in output: '{probe[:50]}…'")
+                break
+    for p in problems:
+        print("BOUNDARY", p)
+    print(f"boundary check: {len(problems)} problem(s); {len(pub_ids)} published objects, {len(site.objects) - len(pub_ids)} unpublished")
+    return 1 if problems else 0
 
 
 # --------------------------------------------------------------------------- link check
@@ -684,6 +773,7 @@ def main() -> int:
     build()
     cfg = yaml.safe_load((SITE / "site.config.yaml").read_text(encoding="utf-8"))
     rc = check_links(cfg["site_url"].rstrip("/"))
+    rc |= check_boundary()
     if args.serve:
         handler = partial(http.server.SimpleHTTPRequestHandler, directory=str(DIST))
         print(f"serving on http://localhost:{args.port}")

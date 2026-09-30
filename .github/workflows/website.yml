@@ -1,19 +1,10 @@
 name: Website
-
+# Builds the website on every change and checks internal links, anchors and the
+# commercial boundary (no unpublished content in the output). Publishing to the
+# public site is a separate, manual workflow: publish-site.yml.
 on:
   pull_request:
   push:
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,20 +14,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r website/requirements.txt
-      - name: Build website and check links
+      - name: Build website, check links and commercial boundary
         run: python website/build.py
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: website/dist
-
-  deploy:
-    # Deployment is a deliberate, manual act (publication requires human approval).
-    if: github.event_name == 'workflow_dispatch'
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
