@@ -73,11 +73,17 @@ GitHub teams grant repository access and are named after the repository roles in
 
 ## Current state (2026-09-30)
 
-- Exist: `Architecture-Knowledge-Graph` (private, `protect-main` ruleset active), `archknowledge.github.io` (public, GitHub Pages), `.github` (public; created by the owner, because the Claude GitHub App may not create organisation repositories).
+- Exist: `Architecture-Knowledge-Graph` (private, `protect-main` ruleset active), `archknowledge.github.io` (public, GitHub Pages), `.github` (public). The owner also created `akg-professional`, `akg-org-template`, `akg-org--customer-` (placeholder until a customer is named), `akg-schema` and `akg-platform` ahead of the moments in section 1; each has a scaffold (README, CODEOWNERS, and for content repositories a pull request template and a `validate` workflow).
+- `akg-schema` and `akg-platform` are reserved: the schemas stay in `00-system/` here until the extraction, and there is no platform application yet.
+- `akg-professional` validates its content merged over this repository's `main`; it needs the secret `AKG_READ_TOKEN` (read access to this repository) once it has content. The `akg-org-*` repositories only check folders and tiers, because E034 rejects organization-tier objects in a merged validation.
+- Owner actions: the `protect-main` ruleset on each content repository; *Template repository* on for `akg-org-template`; the `AKG_READ_TOKEN` secret.
 - Not yet created: all teams.
-- AI sessions cannot attach `.github` (names starting with a dot are refused), so its files, such as `profile/README.md`, are edited by the owner on GitHub.
+- The Claude GitHub App cannot create organisation repositories; the owner creates them. `.github` can be attached to an AI session.
 
 ## Open questions
+
+- **Merged validation for customer repositories.** An `akg-org-*` repository cannot run `dakb.py validate` merged over this graph, because E034 rejects organization-tier objects anywhere in the tree. The owner decides whether and how the validator distinguishes a customer build from this repository.
+- **Governance records and IDs outside this repository.** Where records for professional, architect and organization objects live (here they would reveal paid titles once public), and whether customer repositories get a reserved ID range.
 
 - **Two lists of people.** GitHub team membership and the `members` of repository roles in `roles.yaml` both list people and can drift apart. Proposal: GitHub teams are the source of truth for repository access; `roles.yaml` stays the source of truth for governance decision rights and for the validator. The repository owner decides.
 - **Security contact.** A `SECURITY.md` in `.github` needs a reporting channel that does not publish a personal e-mail address: a dedicated security address, or GitHub private vulnerability reporting once a public repository has code.
