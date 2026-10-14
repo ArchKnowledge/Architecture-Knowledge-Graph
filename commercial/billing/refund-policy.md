@@ -20,7 +20,7 @@ A refund returns money. It is not a cancellation, and access follows the offer's
 | Full refund within the window (`on_full_refund: end_access`) | Paid access from that purchase ends when the refund is made. A refunded subscription is also cancelled immediately. Community remains. |
 | Partial or goodwill refund | Access is unchanged. |
 
-In practice (akg-platform), the owner issues the refund in Stripe. For a subscription, the owner also cancels it immediately. The verified webhooks then end the entitlement.
+In practice, once a payment platform exists, the owner issues the refund in the payment provider and, for a subscription, also cancels it immediately. The provider's verified events then end the access.
 
 ## Legal review
 
