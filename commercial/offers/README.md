@@ -37,4 +37,4 @@ An **offer** is how a product is sold: price, billing model, access period, rene
 
 `dakb.py validate` checks every offer (rule E112): references, allowed values, consistency with the billing policy, and that every product has an offer.
 
-The platform (`akg-platform`) reads these files at deployment and stores them as plans. Stripe holds the actual prices, test and live per environment, and they must match `billing.amount`.
+No payment platform reads these files today (`00-system/governance/organisation-structure.md`). A future platform reads them at deployment; the payment provider then holds the actual prices, and they must match `billing.amount`.

@@ -2,22 +2,38 @@
 
 How the ArchKnowledge GitHub organisation is laid out: repositories, teams, and how the product tiers map to repositories. Each part is marked with when it is created, so the structure can grow without being redesigned.
 
-**Status: proposed (2026-09-30).** The repository owner decides what is created and when (`roles.yaml`: repository-owner may `assign-roles`, `configure-branch-protection`). AI assistants may propose changes to this document, never create repositories or teams on their own initiative.
+**Status: proposed (2026-09-30); updated 2026-10-14.** The repository owner decides what is created and when (`roles.yaml`: repository-owner may `assign-roles`, `configure-branch-protection`). AI assistants may propose changes to this document, never create repositories or teams on their own initiative.
 
 Principles this follows: `commercial/commercial-principles.md` (proprietary content in a separate private repository with the same schemas and ID space, merged at build time), `commercial/licensing/licensing-model.md` (only community content in a public repository), validator rule E034 (organization-tier content never in this repository), and `CLAUDE.md` (product tiers are manifests, never branches).
 
 ## 1. Repositories
 
+**Decision of the owner (2026-10-14): the organisation keeps two repositories.** The paid editions and the platform application are not being built for now. The repositories created for them on 2026-09-30 are retired (archived or deleted by the owner), and backups are kept by the owner (`git clone --mirror`).
+
+| Repository | Visibility | Holds |
+|---|---|---|
+| `Architecture-Knowledge-Graph` | private, public later | Knowledge, `00-system/` schemas, `dakb.py` tooling, products and commercial definitions. When the repository goes public it holds community content only. |
+| `archknowledge.github.io` | public | The generated website only, written by the `publish-site` workflow (secret `SITE_TOKEN`). Never edited by hand. |
+
+**Retired (2026-10-14).** None of these was needed by the two repositories above:
+
+| Repository | What it held |
+|---|---|
+| `.github` | Organisation profile and default community files. |
+| `akg-professional` | Scaffold for Professional and Architect content (no content yet). |
+| `akg-org-template`, `akg-org--customer-` | Scaffold for customer repositories (no content). |
+| `akg-schema` | Reserved; empty apart from a README. |
+| `akg-platform` | Phase-1 platform: PostgreSQL migrations (users, organizations, entitlements, billing, knowledge snapshot), catalog sync, a Next.js web application, and its docs. Its Supabase staging database is retired with it. |
+
+**If paid editions are built later**, the layout below is the plan. The retired repositories, restored from backup, are its starting point.
+
 | Repository | Visibility | When | Holds |
 |---|---|---|---|
-| `Architecture-Knowledge-Graph` | private, public later | exists | Knowledge, `00-system/` schemas, `dakb.py` tooling. When the repository goes public it holds community content only. |
-| `archknowledge.github.io` | public | exists | The generated website only, written by the `publish-site` workflow. Never edited by hand. |
-| `.github` | public | exists | Organisation profile (`profile/README.md`) and default community files for all repositories. |
 | `akg-professional` | private | before `Architecture-Knowledge-Graph` goes public | Professional and architect content, same `00-system/` and ID space, merged in at build time. `dakb.py validate --public` shows what must move. |
 | `akg-org-template` | private | first organisation-tier customer | GitHub template repository for customer repositories. |
 | `akg-org-<customer>` | private | per customer | Organisation-tier extensions of one customer. Access for that customer only. |
 | `akg-schema` | private | three or more content repositories | `00-system/` and `dakb.py` as one versioned package, so the content repositories cannot drift apart. Until then the schemas stay in `Architecture-Knowledge-Graph`. |
-| `akg-platform` | private | when a platform application exists | Applications behind planned capabilities (`products/capabilities.yaml`): interactive decision trees, advanced search, self-assessments. |
+| `akg-platform` | private | when a platform application is built | Applications behind planned capabilities (`products/capabilities.yaml`), accounts, entitlements and payments. |
 
 ### GitHub descriptions
 
@@ -27,12 +43,8 @@ The text for each repository's *About* field on GitHub (repository page → ⚙�
 |---|---|
 | `Architecture-Knowledge-Graph` | A governed, interconnected knowledge graph for data and enterprise architecture: concepts, patterns, decisions, standards, governance, reference architectures and assessments, with schemas and validation tooling. |
 | `archknowledge.github.io` | Generated website of the Architecture Knowledge Graph (Community edition). Published automatically; do not edit by hand. *Website:* `https://archknowledge.github.io` |
-| `.github` | Organisation profile and default community files for ArchKnowledge. |
-| `akg-professional` | Professional and Architect edition content of the Architecture Knowledge Graph. Same schemas and ID space; merged at build time. |
-| `akg-org-template` | Template for customer extension repositories of the Architecture Knowledge Graph (organisation tier). |
-| `akg-org-<customer>` | Organisation-specific architecture knowledge of <customer>, extending the Architecture Knowledge Graph with shared schemas. |
-| `akg-schema` | Metamodel, schemas, vocabularies and validation tooling (dakb.py) shared by all Architecture Knowledge Graph repositories. |
-| `akg-platform` | Applications on the Architecture Knowledge Graph: interactive decision trees, advanced search and self-assessments. |
+
+The descriptions of the retired repositories are kept in Git history (this file before 2026-10-14).
 
 - New repositories use the prefix `akg-`. `Architecture-Knowledge-Graph` keeps its name.
 - Planned capabilities that are content (template packs, checklists, implementation guides) are knowledge objects and product manifests, not repositories.
@@ -54,7 +66,7 @@ GitHub teams grant repository access and are named after the repository roles in
 | `platforms-integration` | `domain-owners` | domain-owner | Visible | Inherited | Domain owners for data platforms, integration, lifecycle, migration, analytics and technology (08–11, 14, 17). |
 | `architecture-practice` | `domain-owners` | domain-owner | Visible | Inherited | Domain owners for architecture, reference architectures, patterns, decisions, assessments, templates, examples, decision intelligence (02, 18–23, 25). |
 | `architecture-board` | | governance role architecture-board | Visible | Read | Holds governance decision rights at board level; decides through governance records, not repository access. |
-| `customer-<name>` | | none | Secret | `akg-org-<name>` only | External collaborators of <customer>; access to akg-org-<customer> only. |
+| `customer-<name>` | | none | Secret | `akg-org-<name>` only | Only if customer repositories are created (section 1, plan). |
 
 - Create parent teams first (`reviewers`, then `domain-owners`, then the domain teams); GitHub only offers existing teams as parent. Repository access above is for `Architecture-Knowledge-Graph`. Customer teams are secret so organisation members cannot see the customer list. Teams other than `owners` stay empty until people are assigned to roles.
 - Domains are grouped into four teams, not one per folder. A group is split when it has enough people.
@@ -67,23 +79,18 @@ GitHub teams grant repository access and are named after the repository roles in
 | Tier (`products/`) | Content lives in | Delivered by |
 |---|---|---|
 | Community | `Architecture-Knowledge-Graph` (public later) | `archknowledge.github.io` |
-| Professional, Architect | `akg-professional` | Build-time merge, releases |
-| Team (organization tier) | `akg-org-<customer>` | The customer's own build |
-| Enterprise, Platform | No content of their own; capabilities | `akg-platform` |
+| Professional, Architect | `Architecture-Knowledge-Graph` (tiers `professional`, `architect`), not published | Not delivered; the website publishes the community tier only |
+| Team, Enterprise, Platform | None | Not built |
 
-## Current state (2026-09-30)
+## Current state (2026-10-14)
 
-- Exist: `Architecture-Knowledge-Graph` (private, `protect-main` ruleset active), `archknowledge.github.io` (public, GitHub Pages), `.github` (public). The owner also created `akg-professional`, `akg-org-template`, `akg-org--customer-` (placeholder until a customer is named), `akg-schema` and `akg-platform` ahead of the moments in section 1; each has a scaffold (README, CODEOWNERS, and for content repositories a pull request template and a `validate` workflow).
-- `akg-schema` and `akg-platform` are reserved: the schemas stay in `00-system/` here until the extraction, and there is no platform application yet.
-- `akg-professional` validates its content merged over this repository's `main`, with the secret `AKG_READ_TOKEN` (fine-grained, read-only access to the contents of this repository; renew it before it expires). The `akg-org-*` repositories only check folders and tiers, because E034 rejects organization-tier objects in a merged validation.
-- Done by the owner (2026-09-30): the `protect-main` ruleset on the new repositories, *Template repository* on for `akg-org-template`, and the `AKG_READ_TOKEN` secret in `akg-professional` (confirmed working by its `validate` run).
-- Not yet created: all teams.
-- The Claude GitHub App cannot create organisation repositories; the owner creates them. `.github` can be attached to an AI session.
+- Exist: `Architecture-Knowledge-Graph` (private, `protect-main` ruleset active) and `archknowledge.github.io` (public, GitHub Pages).
+- Retired by the owner: `.github`, `akg-professional`, `akg-org-template`, `akg-org--customer-`, `akg-schema`, `akg-platform`, with their secrets (`AKG_READ_TOKEN`, `DATABASE_URL`) and the Supabase projects. The offers and billing policy in `commercial/` stay: they are the owner's commercial decisions, independent of any implementation.
+- Not created: all teams.
+- The Claude GitHub App cannot create organisation repositories; the owner creates them.
 
 ## Open questions
 
-- **Merged validation for customer repositories.** An `akg-org-*` repository cannot run `dakb.py validate` merged over this graph, because E034 rejects organization-tier objects anywhere in the tree. The owner decides whether and how the validator distinguishes a customer build from this repository.
-- **Governance records and IDs outside this repository.** Where records for professional, architect and organization objects live (here they would reveal paid titles once public), and whether customer repositories get a reserved ID range.
-
 - **Two lists of people.** GitHub team membership and the `members` of repository roles in `roles.yaml` both list people and can drift apart. Proposal: GitHub teams are the source of truth for repository access; `roles.yaml` stays the source of truth for governance decision rights and for the validator. The repository owner decides.
-- **Security contact.** A `SECURITY.md` in `.github` needs a reporting channel that does not publish a personal e-mail address: a dedicated security address, or GitHub private vulnerability reporting once a public repository has code.
+- **Security contact.** `SECURITY.md` needs a reporting channel that does not publish a personal e-mail address: a dedicated security address, or GitHub private vulnerability reporting once a public repository has code.
+- Questions that only matter when paid editions are built again (validating customer repositories against E034, where governance records and IDs of non-community content live) are recorded in issue #12 and this file's Git history.
