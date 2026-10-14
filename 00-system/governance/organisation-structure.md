@@ -8,18 +8,18 @@ Principles this follows: `commercial/commercial-principles.md` (proprietary cont
 
 ## 1. Repositories
 
-**Decision of the owner (2026-10-14): the organisation keeps two repositories.** The paid editions and the platform application are not being built for now. The repositories created for them on 2026-09-30 are retired (archived or deleted by the owner), and backups are kept by the owner (`git clone --mirror`).
+**Decision of the owner (2026-10-14): the organisation keeps the knowledge repository, the site and the organisation profile.** The paid editions and the platform application are not being built for now. The repositories created for them on 2026-09-30 are retired (archived or deleted by the owner), and backups are kept by the owner (`git clone --mirror`).
 
 | Repository | Visibility | Holds |
 |---|---|---|
 | `Architecture-Knowledge-Graph` | private, public later | Knowledge, `00-system/` schemas, `dakb.py` tooling, products and commercial definitions. When the repository goes public it holds community content only. |
 | `archknowledge.github.io` | public | The generated website only, written by the `publish-site` workflow (secret `SITE_TOKEN`). Never edited by hand. |
+| `.github` | public | Organisation profile (`profile/README.md`, shown on https://github.com/ArchKnowledge) and default community files (code of conduct, contributing). |
 
-**Retired (2026-10-14).** None of these was needed by the two repositories above:
+**Retired (2026-10-14).** None of these was needed by the repositories above:
 
 | Repository | What it held |
 |---|---|
-| `.github` | Organisation profile and default community files. |
 | `akg-professional` | Scaffold for Professional and Architect content (no content yet). |
 | `akg-org-template`, `akg-org--customer-` | Scaffold for customer repositories (no content). |
 | `akg-schema` | Reserved; empty apart from a README. |
@@ -43,6 +43,7 @@ The text for each repository's *About* field on GitHub (repository page → ⚙�
 |---|---|
 | `Architecture-Knowledge-Graph` | A governed, interconnected knowledge graph for data and enterprise architecture: concepts, patterns, decisions, standards, governance, reference architectures and assessments, with schemas and validation tooling. |
 | `archknowledge.github.io` | Generated website of the Architecture Knowledge Graph (Community edition). Published automatically; do not edit by hand. *Website:* `https://archknowledge.github.io` |
+| `.github` | Organisation profile and default community files for ArchKnowledge. |
 
 The descriptions of the retired repositories are kept in Git history (this file before 2026-10-14).
 
@@ -84,8 +85,8 @@ GitHub teams grant repository access and are named after the repository roles in
 
 ## Current state (2026-10-14)
 
-- Exist: `Architecture-Knowledge-Graph` (private, `protect-main` ruleset active) and `archknowledge.github.io` (public, GitHub Pages).
-- Retired by the owner: `.github`, `akg-professional`, `akg-org-template`, `akg-org--customer-`, `akg-schema`, `akg-platform`, with their secrets (`AKG_READ_TOKEN`, `DATABASE_URL`) and the Supabase projects. The offers and billing policy in `commercial/` stay: they are the owner's commercial decisions, independent of any implementation.
+- Exist: `Architecture-Knowledge-Graph` (private, `protect-main` ruleset active), `archknowledge.github.io` (public, GitHub Pages) and `.github` (public, organisation profile).
+- Retired by the owner: `akg-professional`, `akg-org-template`, `akg-org--customer-`, `akg-schema`, `akg-platform`, with their secrets (`AKG_READ_TOKEN`, `DATABASE_URL`) and the Supabase projects. The offers and billing policy in `commercial/` stay: they are the owner's commercial decisions, independent of any implementation.
 - Not created: all teams.
 - The Claude GitHub App cannot create organisation repositories; the owner creates them.
 
