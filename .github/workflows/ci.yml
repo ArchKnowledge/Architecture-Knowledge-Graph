@@ -1,7 +1,9 @@
 name: ci
 # Everything a change must pass, except the pull-request gateway (governance-check.yml).
-# The job names schema, knowledge, links and build are required status checks in the
-# ruleset `protect-main`: renaming one blocks every merge until the ruleset is updated.
+# The job names schema, knowledge, links and build are the checks the ruleset
+# `protect-main` requires: renaming one means updating the ruleset too. GitHub does not
+# enforce the ruleset while this repository is private (CONTRIBUTING.md), so wait for
+# green checks before merging.
 # Locally: python 00-system/validation/dakb.py check
 on:
   pull_request:

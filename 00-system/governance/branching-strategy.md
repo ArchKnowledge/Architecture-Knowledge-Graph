@@ -20,5 +20,5 @@ The governance-check workflow warns on names that do not follow this table (G02)
 These cannot be set from files in the repository:
 
 1. Create `main` and make it the default branch.
-2. Protect `main`: require pull requests, require status checks `schema`, `knowledge`, `links`, `governance`, `build`, require review from Code Owners, disallow force pushes.
+2. Protect `main`: require pull requests, require status checks `schema`, `knowledge`, `links`, `governance`, `build`, require review from Code Owners, disallow force pushes. GitHub enforces this only once the repository is public or the plan is upgraded; until then it is a working agreement (`CONTRIBUTING.md`, *Repository setup decisions*).
 3. Assign people to roles in `roles.yaml` and extend `.github/CODEOWNERS` per domain.
