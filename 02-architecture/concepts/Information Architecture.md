@@ -12,7 +12,6 @@ quality: draft
 confidence: medium
 epistemic_status: expert-interpretation
 maturity: 2
-publication_tier: community
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed

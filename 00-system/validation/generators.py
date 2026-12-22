@@ -84,7 +84,6 @@ def ontology(cfg: dakb.Config) -> str:
         "LifecycleState": [(s, v["description"]) for s, v in cfg.lifecycle["states"].items()],
         "ArchitectureLayer": [(l["id"], l["question"]) for l in dakb.load_yaml(dakb.SYSTEM / "taxonomy" / "layers.yaml")["layers"]],
         "Domain": [(d["name"], d["description"]) for d in cfg.domains],
-        "ContentTier": [(t, v["intent"]) for t, v in cfg.tier_spec.items()],
         "GovernanceLevel": [(l["id"], l["question"]) for l in cfg.decision_rights["levels"]],
         "QualityState": [(q, v["description"]) for q, v in cfg.quality.items()],
     }
@@ -134,8 +133,6 @@ def json_schema(cfg: dakb.Config, t: str) -> str:
             p = {"enum": sorted(cfg.quality)}
         elif f == "epistemic_status":
             p = {"enum": sorted(cfg.epistemic)}
-        elif f == "publication_tier":
-            p = {"enum": sorted(cfg.tiers)}
         elif f == "layer":
             p = {"type": "array", "items": {"enum": sorted(cfg.layers)}}
         elif dtp == "date":
@@ -185,7 +182,7 @@ GUIDANCE = {
 PLACEHOLDER = {"id": "DA-XXX-0000", "title": "Same As File Name", "domain": "One of 00-system/taxonomy/domains.yaml",
                "layer": ["conceptual"], "status": "draft", "quality": "draft", "version": "0.1.0", "owner": "unassigned",
                "reviewer": "unassigned", "authority": "unreviewed", "confidence": "medium",
-               "epistemic_status": "expert-interpretation", "publication_tier": "community", "created": "YYYY-MM-DD",
+               "epistemic_status": "expert-interpretation", "created": "YYYY-MM-DD",
                "updated": "YYYY-MM-DD", "review_cycle": "semiannual", "review_date": "YYYY-MM-DD", "sources": [],
                "evidence": [], "definition": "One-sentence definition.", "summary": "One-sentence summary.", "maturity": 1,
                "decision_status": "proposed", "scoring": "qualitative", "lifecycle_status": "unknown", "schema_ref": "none"}

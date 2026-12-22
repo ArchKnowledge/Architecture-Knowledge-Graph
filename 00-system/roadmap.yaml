@@ -1,0 +1,25 @@
+# Roadmap phases, in order of dependency (no dates: none have been decided).
+# status: in-progress | planned | future. Rendered on the website by website/build.py.
+# Concrete work per phase: GitHub issues, labels `phase-1` ... `phase-5`.
+version: 2.0.0
+phases:
+- n: 1
+  name: Knowledge graph
+  status: in-progress
+  outcome: Governed, connected knowledge objects with typed relationships, validation, exports and a website generated from the graph.
+- n: 2
+  name: Trusted knowledge
+  status: planned
+  outcome: Verified sources and evidence on every core object, and the first objects reviewed and approved by people.
+- n: 3
+  name: Decision machine
+  status: planned
+  outcome: From situation facts to ranked, explained options - decision trees, rules and scoring models combined, covering the main architecture decisions.
+- n: 4
+  name: Architecture questions answered
+  status: planned
+  outcome: An MCP server that lets AI assistants search the graph and run the decision machine, with answers that cite objects and state how far they can be trusted.
+- n: 5
+  name: Architecture automation
+  status: future
+  outcome: An organisation's own architecture described as a graph and checked against the principles, patterns and rules.

@@ -25,14 +25,14 @@ repository (Markdown + YAML)          website/src/
    website/build.py ───────────────────────────┘
         │
         ▼
-   website/dist/   index, why, knowledge-graph, explore, products, governance, roadmap, 404
+   website/dist/   index, why, knowledge-graph, explore, governance, roadmap, search, 404
                    knowledge/<id>.html   one page per published object (permanent ID URLs)
                    explore/<domain>.html one page per domain
                    sitemap.xml, robots.txt, .nojekyll
 ```
 
-- **The repository is the source of truth.** Pages about knowledge are generated from the object files; numbers, lists, graphs, the lifecycle and the product tiers are read at build time (`products/*/manifest.yaml` and `products/capabilities.yaml` for products, `commercial/release-management/roadmap.yaml` for the roadmap). Nothing is copied by hand.
-- **Commercial boundary.** Only objects whose `publication_tier` is in `publish_tiers` (default: `community`) get pages. Other objects appear at most as a title with a tier tag.
+- **The repository is the source of truth.** Pages about knowledge are generated from the object files; numbers, lists, graphs, the lifecycle and the roadmap (`00-system/roadmap.yaml`) are read at build time. Nothing is copied by hand.
+- **Published or not.** Only objects whose lifecycle status is in `publish_statuses` get pages. Other objects (`draft`, `rejected`, `retired`) appear at most as a title with a status tag, and the build fails if any of their text ends up in the output (`check_publication()`).
 - **Honest status.** Every object page shows its lifecycle status; unapproved objects carry a "Draft knowledge" notice. For the official launch, restrict `publish_statuses` in `site.config.yaml` to approved states.
 - **Graph drawings** are SVG computed at build time (deterministic force layout for the home page, radial layout for the example). They work without JavaScript and every node is a link.
 - **Private repository.** While `repository_public: false`, the site does not deep-link into repository files (visitors would get 404s); it shows file paths instead and labels the GitHub link "private".
@@ -40,7 +40,7 @@ repository (Markdown + YAML)          website/src/
 
 ## Search and feedback
 
-- **Search:** `search.html` searches a `search-index.json` generated at build time (published objects, domains, site pages) with ~100 lines of dependency-free JavaScript: every term must match; title, ID and phrase matches rank highest; results show type, domain, ID and a highlighted snippet. Without JavaScript the page points to Explore. Only published (community) content is indexed.
+- **Search:** `search.html` searches a `search-index.json` generated at build time (published objects, domains, site pages) with ~100 lines of dependency-free JavaScript: every term must match; title, ID and phrase matches rank highest; results show type, domain, ID and a highlighted snippet. Without JavaScript the page points to Explore. Only published content is indexed.
 - **Feedback:** a "Send feedback" link in the footer, "Give feedback on this page" on every knowledge page (prefilled with the object's ID and title) and a "tell us" link when a search finds nothing. The destination is `feedback_url` in `site.config.yaml` — currently a Tally form (https://tally.so/r/0QN1YP) that anyone can fill in without an account; responses are in the Tally dashboard. A `{page}` placeholder in the URL is replaced by the page's ID and title, which the form's hidden field `page` puts into its first question. A `mailto:` gets a subject and a structured body (page, kind of feedback, what should change, source); a GitHub issue-form URL is prefilled instead (`.github/ISSUE_TEMPLATE/feedback.yml`, kept for people with repository access); any other URL is used as-is. The build warns while the feedback URL points to issues of a private repository, which public visitors cannot open.
 
 ## Configuration — `site.config.yaml`
@@ -49,7 +49,6 @@ repository (Markdown + YAML)          website/src/
 |---|---|
 | `site_url` | Absolute URL of the published site (canonical links, Open Graph, sitemap): `https://archknowledge.github.io`. |
 | `repository_url`, `repository_public` | Repository link and whether deep links are safe. |
-| `publish_tiers` | Content tiers rendered as pages. |
 | `publish_statuses` | Lifecycle states rendered as pages. |
 | `feedback_url` | Destination of all feedback links: a form URL (`{page}` is replaced by the page reference), a GitHub issue form, `mailto:` or any URL. |
 | `featured_domains` | The domain cards on the Explore page. |
@@ -61,12 +60,11 @@ The knowledge repository stays **private**; GitHub Pages on the Free plan only s
 
 ```text
 private: ArchKnowledge/Architecture-Knowledge-Graph          public: ArchKnowledge/archknowledge.github.io
-  knowledge + tooling + paid content                           generated HTML/JSON only (community edition)
+  knowledge + engines + website source                         generated HTML/JSON only
         │  workflow publish-site (manual)                              │
-        └── build → link check → boundary check → push (token) ──────►│──► GitHub Pages → https://archknowledge.github.io
+        │  calls deploy-site.yml in ArchKnowledge/.github              │
+        └── validate → build → link and publication check → push ────►│──► GitHub Pages → https://archknowledge.github.io
 ```
-
-The build fails — and nothing is published — if any page, API document, search entry or text of an unpublished (paid) object would end up in the output (`check_boundary()` in `build.py`).
 
 ### One-time setup
 
@@ -88,19 +86,13 @@ The token can only read and write the public site repository.
 
 ### Publishing
 
-In the private repository: *Actions → publish-site → Run workflow* (branch `main`). The workflow validates the knowledge graph, builds the site, runs the link and boundary checks, and pushes the result; the site is live a few minutes later. Republishing an unchanged site is a no-op. A custom domain can be added later in the public repository's Pages settings (its `CNAME` file is preserved by the workflow).
+In the private repository: *Actions → publish-site → Run workflow* (branch `main`). The workflow validates the knowledge graph, builds the site, runs the link and publication checks, and pushes the result; the site is live a few minutes later. Republishing an unchanged site is a no-op. A custom domain can be added later in the public repository's Pages settings (its `CNAME` file is preserved by the workflow).
 
-The `Website` workflow builds and checks the site on every push and pull request without publishing.
+The `build` job of the `ci` workflow builds and checks the site on every pull request without publishing.
 
-## Evolving toward a platform
+## Next steps
 
-The site is deliberately a pure function of the repository. Later phases can add, without redesign:
-
-1. **Search** — a JSON index generated next to the pages (from `dakb.py export`).
-2. **API** — serve `graph.json` / per-object JSON from the same build; later from a graph store loaded from the export.
-3. **Interactive decision trees and assessments** — generated from decision-tree and assessment objects.
-4. **Authenticated tiers** — the same generator with a different `publish_tiers`, served behind authentication; the knowledge model does not change.
-5. **Incremental builds** — when the graph grows large, build only changed objects; object URLs are permanent IDs, so links remain stable.
+Interactive decision trees and assessments generated from the same objects, and incremental builds when the graph grows large. Object URLs are permanent IDs, so links remain stable. See the issues labelled `website`.
 
 ## Editing pages
 

@@ -2,7 +2,7 @@
 
 ## Change
 
-- **Type of change:** <!-- new object · content change · relationship change · status change · schema/taxonomy · governance · product/commercial · website/tooling -->
+- **Type of change:** <!-- new object · content change · relationship change · status change · schema/taxonomy · governance · decision logic · website/tooling -->
 - **Objects (IDs):** <!-- e.g. DA-PAT-0012 -->
 - **Governance levels affected:** <!-- semantic · information-model · data-architecture · technical (see the validation report) -->
 - **Summary:**
@@ -22,7 +22,7 @@
 
 ## Validation
 
-- [ ] I ran `python 00-system/validation/dakb.py index` and `validate` locally.
+- [ ] I ran `python 00-system/validation/dakb.py check` locally.
 - [ ] I acknowledge the validation warnings
 
 <!-- Tick the last box if the validation report lists warnings for the changed files; the governance-check workflow requires it (AR-007). -->

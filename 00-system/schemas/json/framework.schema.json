@@ -17,7 +17,6 @@
     "authority",
     "confidence",
     "epistemic_status",
-    "publication_tier",
     "created",
     "updated",
     "review_cycle",
@@ -155,15 +154,6 @@
         "verified-fact"
       ],
       "description": "Kind of knowledge: verified fact, external standard, common practice, interpretation, recommendation, hypothesis, experimental."
-    },
-    "publication_tier": {
-      "enum": [
-        "architect",
-        "community",
-        "organization",
-        "professional"
-      ],
-      "description": "Content tier / commercial boundary. Licence is derived from it."
     },
     "created": {
       "type": "string",

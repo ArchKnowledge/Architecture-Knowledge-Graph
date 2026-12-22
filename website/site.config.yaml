@@ -15,8 +15,6 @@ repository_public: false
 # form .github/ISSUE_TEMPLATE/feedback.yml); any other URL is used as-is.
 # The build warns if the target is the issues of a private repository.
 feedback_url: https://tally.so/r/0QN1YP?page={page}
-# Commercial boundary: only these content tiers are rendered as pages.
-publish_tiers: [community]
 # Lifecycle states rendered as pages. Early preview includes `proposed` (clearly labelled
 # as draft). For an official launch, restrict to [approved, published, implemented, deprecated].
 publish_statuses: [proposed, under-review, validated, approved, published, implemented, deprecated]

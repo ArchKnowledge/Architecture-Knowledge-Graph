@@ -14,7 +14,7 @@ states:
   under-review: {description: "Assigned reviewer is assessing content and relationships.", approved: false}
   validated:    {description: "Passed review and automated validation; awaiting approval decision.", approved: false}
   approved:     {description: "Approved by the approver with decision rights for its layer/domain.", approved: true}
-  published:    {description: "Approved and released as part of a knowledge product/release.", approved: true}
+  published:    {description: "Approved and released as part of a knowledge release.", approved: true}
   implemented:  {description: "Decision realized in an actual architecture. Only for decision-type objects.", approved: true}
   deprecated:   {description: "Still visible but no longer recommended; superseding object should exist.", approved: true}
   retired:      {description: "Withdrawn. Kept for traceability only. Terminal.", approved: false}

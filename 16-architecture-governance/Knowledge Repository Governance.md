@@ -9,7 +9,6 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: community
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
@@ -48,7 +47,7 @@ Machine-readable in `00-system/governance/roles.yaml` (repository roles and gove
 | Domain Owner | coherence of a domain | approve domain objects, assign reviewers, resolve conflicts |
 | Reviewer | content review | set validated / reviewed, reject |
 | Approver | governance decision | set approved, authoritative, approve deprecation |
-| Publisher | releases, products | set published, tag releases |
+| Publisher | releases | set published, tag releases |
 | Maintainer | `00-system`, tooling, CI | change schemas, vocabularies, validation |
 | LLM assistant | nothing | discover, extract, propose, classify, link, validate — **never** approve, publish or overwrite authoritative knowledge |
 
@@ -60,7 +59,7 @@ Every important object carries `owner`, `reviewer`, `version`, `created`, `updat
 Branch → Change → Automated validation (CI) → Review → Approval → Merge → Publication (tag)
 ```
 
-- Four workflows run on every pull request: validate-schema, validate-knowledge, validate-links and governance-check. BLOCKING ERRORs fail the build; WARNINGs must be acknowledged in the PR description.
+- Two workflows run on every pull request: ci (jobs schema, knowledge, links, build) and governance-check. BLOCKING ERRORs fail the build; WARNINGs must be acknowledged in the PR description.
 - Approval is established by an append-only governance record (`00-system/governance/records/`) with one decision per required governance level — see [[Status Change Requires Governance Record]] and [[Knowledge Change Review Process]].
 - Status transitions are checked against the lifecycle; ID changes are rejected.
 - Changes to objects with quality `authoritative` raise a warning that explicit approval must be recorded in the pull request.

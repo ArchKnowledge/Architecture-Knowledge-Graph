@@ -37,9 +37,6 @@
     "epistemic_status": {
       "@id": "akg:epistemicStatus"
     },
-    "publication_tier": {
-      "@id": "akg:publicationTier"
-    },
     "created": {
       "@id": "akg:created",
       "@type": "http://www.w3.org/2001/XMLSchema#date"

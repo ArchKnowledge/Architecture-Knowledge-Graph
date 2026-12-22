@@ -1,0 +1,94 @@
+name: ci
+# Everything a change must pass, except the pull-request gateway (governance-check.yml).
+# The job names schema, knowledge, links and build are required status checks in the
+# ruleset `protect-main`: renaming one blocks every merge until the ruleset is updated.
+# Locally: python 00-system/validation/dakb.py check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  DAKB: python 00-system/validation/dakb.py
+jobs:
+  schema:   # metamodel: YAML syntax, derived artifacts, validator tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.11", cache: pip, cache-dependency-path: website/requirements.txt}
+      - run: pip install -r website/requirements.txt
+      - name: YAML syntax (all YAML files)
+        run: |
+          python - <<'PY'
+          import pathlib, sys, yaml
+          bad = []
+          for p in pathlib.Path('.').rglob('*.y*ml'):
+              if '.git' in p.parts or 'node_modules' in p.parts:
+                  continue
+              try:
+                  yaml.safe_load(p.read_text(encoding='utf-8'))
+              except yaml.YAMLError as e:
+                  bad.append(f"{p}: {e}")
+          print("\n".join(bad) or "all YAML files parse")
+          sys.exit(1 if bad else 0)
+          PY
+      - name: Derived artifacts are up to date (ontology, JSON-LD context, JSON Schemas, templates)
+        run: $DAKB generate --check
+      - name: Tests (validator, engines, website)
+        run: python 00-system/validation/test_dakb.py
+
+  knowledge:   # all validation stages, architecture rules, generated text, change report
+    runs-on: ubuntu-latest
+    env:
+      BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.11", cache: pip, cache-dependency-path: website/requirements.txt}
+      - run: pip install -r website/requirements.txt
+      - name: Validate (all stages; lifecycle transitions and record immutability against base)
+        run: $DAKB validate ${BASE:+--base "$BASE"} --json validation-findings.json
+      - name: Architecture rules
+        run: $DAKB rules
+      - name: Generated navigation and decision-logic renderings are up to date
+        run: |
+          $DAKB index
+          git diff --exit-code -- '*.md' || (echo "Run: python 00-system/validation/dakb.py check" && exit 1)
+      - name: Change report
+        if: always()
+        run: |
+          $DAKB report ${BASE:+--base "$BASE"} --format markdown --out report.md || true
+          $DAKB report ${BASE:+--base "$BASE"} --format json --out validation-report.json || true
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: validation-report
+          path: |
+            validation-report.json
+            validation-findings.json
+            report.md
+
+  links:   # graph integrity: typed relationships, wikilinks, direction and cycle rules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.11", cache: pip, cache-dependency-path: website/requirements.txt}
+      - run: pip install -r website/requirements.txt
+      - run: $DAKB validate --stage relationships
+
+  build:   # website: internal links, anchors, nothing unpublished in the output
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.11", cache: pip, cache-dependency-path: website/requirements.txt}
+      - run: pip install -r website/requirements.txt
+      - run: python website/build.py

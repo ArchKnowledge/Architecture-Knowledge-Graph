@@ -8,30 +8,30 @@ The knowledge base's own architecture. Governed by the **maintainer** role (CODE
 |---|---|---|
 | `metadata/` | `metadata-schema.yaml`: canonical common fields — mandatory / optional / conditional, datatypes, allowed values, enforcing rule, mapping to alternative field names | source |
 | `schemas/` | one YAML schema per object type (type-specific fields and required sections); `json/` JSON Schemas | YAML source; JSON generated |
-| `ontology/` | `akg-ontology.ttl` (OWL/RDFS classes and properties, SKOS schemes for lifecycle, layers, domains, tiers, governance levels, quality), `context.jsonld` | generated |
-| `taxonomy/` | domains, object types and ID prefixes, architecture layers, epistemic status, content tiers, decision facts | source |
+| `ontology/` | `akg-ontology.ttl` (OWL/RDFS classes and properties, SKOS schemes for lifecycle, layers, domains, governance levels, quality), `context.jsonld` | generated |
+| `taxonomy/` | domains, object types and ID prefixes, architecture layers, epistemic status, decision facts | source |
 | `relationships/` | relationship vocabulary: inverses, categories, allowed source/target types, acyclic types | source |
 | `terminology/` | preferred, synonym and forbidden terms | source |
-| `governance/` | `lifecycle.yaml`, `roles.yaml`, `decision-rights.yaml`, `approval-rules.yaml`, `review-process.yaml`, `quality-model.yaml`, `records/` (append-only governance records), `branching-strategy.md` | source |
+| `governance/` | `lifecycle.yaml`, `roles.yaml`, `decision-rights.yaml`, `approval-rules.yaml`, `review-process.yaml`, `quality-model.yaml`, `records/` (append-only governance records), `branching-strategy.md`, `release-process.md`, `organisation-structure.md` | source |
 | `validation/` | engines and tests (below), `rules.yaml` (every rule code, level and stage) | source |
 | `templates/` | authoring template per type + governance record template | generated |
-| `PLATFORM-EVOLUTION.md` | how the repository becomes a platform | — |
+| `roadmap.yaml` | phases, rendered on the website | source |
+| `PLATFORM-EVOLUTION.md` | from knowledge graph to decision machine and MCP server | — |
 
 ## Engines (`validation/`)
 
-| Module | Future platform component | Commands |
+| Module | Component | Commands |
 |---|---|---|
-| `dakb.py` | Knowledge engine | `validate`, `index`, `export`, `stats` |
+| `dakb.py` | Knowledge engine | `check`, `validate`, `index`, `export`, `stats` |
 | `governance_engine.py` | Governance engine | `governance-check`; record checks in `validate` |
-| `decision_engine.py` | Decision engine | `decide`, `score`, `recommend` |
+| `decision_engine.py` | Decision engine | `decide`, `score`, `recommend` (each with `--json`) |
 | `rules_engine.py` | Validation engine (architecture rules) | `rules` |
-| `products.py` | Product/tenant views | `product` |
 | `generators.py` | Metamodel artifacts | `generate [--check]` |
 | `report.py` | Change reports | `report` |
 | `test_dakb.py` | Test suite | — |
 
 ## Changing the metamodel
 
-- Edit the YAML source, run `dakb.py generate` and `dakb.py index`, then `test_dakb.py`. CI fails if generated artifacts are stale.
+- Edit the YAML source, then run `dakb.py check`. CI fails if generated artifacts are stale.
 - Every new rule code must be documented in `validation/rules.yaml` (enforced by the test suite).
 - IDs are immutable; titles may change only by renaming file and links together.

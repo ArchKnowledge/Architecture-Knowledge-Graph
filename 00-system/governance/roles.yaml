@@ -8,8 +8,8 @@ version: 1.0.0
 
 repository_roles:
   repository-owner:
-    accountable_for: "The repository, its governance model and commercial IP decisions"
-    may: [assign-roles, change-governance-model, approve-commercial-ip, configure-branch-protection]
+    accountable_for: "The repository, its governance model and its licence"
+    may: [assign-roles, change-governance-model, decide-licence, configure-branch-protection]
     members: [DaLuSt]
   knowledge-owner:
     accountable_for: "Content of an object"
@@ -24,7 +24,7 @@ repository_roles:
     may: [set-status-validated, set-quality-reviewed, set-quality-validated, reject]
     members: []
   publisher:
-    accountable_for: "Releases and knowledge products"
+    accountable_for: "Releases"
     may: [set-status-published, tag-release]
     members: []
   maintainer:
@@ -34,7 +34,7 @@ repository_roles:
   ai-assistant:
     accountable_for: "Nothing - assists only (spec §33)"
     may: [discover, extract, propose, classify, link, validate]
-    may_not: [approve, publish, set-status-beyond-proposed, overwrite-authoritative, decide-commercial-ip]
+    may_not: [approve, publish, set-status-beyond-proposed, overwrite-authoritative, decide-licence]
     members: []
 
 # Governance roles map to role objects in 06-data-governance/roles/.

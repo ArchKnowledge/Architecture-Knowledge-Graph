@@ -7,7 +7,6 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: external-standard
-publication_tier: community
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed

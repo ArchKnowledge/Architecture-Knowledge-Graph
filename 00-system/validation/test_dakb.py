@@ -5,9 +5,10 @@ Run: python 00-system/validation/test_dakb.py
 
 1. Seeded-fault cases: each fixture must trigger the expected rule code.
 2. Clean cases: correct fixtures must NOT trigger the listed codes (guards against over-blocking).
-3. Engine tests against the real repository (decision engine, rules engine, products, governance gateway).
+3. Engine tests against the real repository (decision engine, rules engine, generators, website).
 4. Meta-test: every rule code the code can emit is documented in rules.yaml.
 """
+import json
 import os
 import re
 import shutil
@@ -15,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import textwrap
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
@@ -36,7 +38,6 @@ quality: {quality}
 confidence: high
 epistemic_status: common-practice
 maturity: 1
-publication_tier: {tier}
 owner: {owner}
 reviewer: {owner}
 authority: {authority}
@@ -62,10 +63,10 @@ x
 """
 
 
-def obj(title, id, status="proposed", quality="draft", owner="unassigned", extra="", body="x", tier="community",
+def obj(title, id, status="proposed", quality="draft", owner="unassigned", extra="", body="x",
         type="concept", layer="[conceptual]", authority="unreviewed", evidence="[]"):
     text = BASE.format(title=title, id=id, status=status, quality=quality, owner=owner, extra=extra, body=body,
-                       tier=tier, type=type, layer=layer, authority=authority, evidence=evidence)
+                       type=type, layer=layer, authority=authority, evidence=evidence)
     if type != "concept":
         text = text.replace("definition: A test concept.\n", "").replace("maturity: 1\n", "")
     else:
@@ -105,7 +106,6 @@ CASES = {
     "E028-invalid-value": [obj("A", "DA-CON-9001", status="done")],
     "E032-unknown-key": [obj("A", "DA-CON-9001", extra='relates: ["[[B]]"]'), obj("B", "DA-CON-9002")],
     "E026-title-filename": [("A", obj("Other", "DA-CON-9001")[1])],
-    "E034-organization-content": [obj("A", "DA-CON-9001", tier="organization")],
     "E031-sources-format": [obj("A", "DA-CON-9001", evidence="[{type: rumour}]")],
     # relationships
     "E048-relationship-direction": [obj("A", "DA-CON-9001", extra='owned-by: ["[[B]]"]'), obj("B", "DA-CON-9002")],
@@ -134,11 +134,6 @@ CASES = {
     "E102-scoring-model": [obj("S", "DA-SCM-9001", type="scoring-model", extra='scoring_model: {scale: {min: 1, max: 5}, criteria: [{id: c, name: C, weight: 1}], options: [{option: "[[B]]", scores: {}}]}\nassesses: ["[[B]]"]'), obj("B", "DA-CON-9002")],
     "E103-recommendation-rule": [obj("R", "DA-RRL-9001", type="recommendation-rule", extra='rule: {when: [{fact: nope, equals: true}], recommend: ["[[B]]"]}\nrecommends: ["[[B]]"]'), obj("B", "DA-CON-9002")],
     "W100-architecture-rule": [obj("R", "DA-ARL-9001", type="architecture-rule", extra='rule: {for_type: concept, assert: {relationship: implemented-by, min: 1}, severity: warning}\nrelated-to: ["[[B]]"]'), obj("B", "DA-CON-9002")],
-    # products
-    "E110-product-manifest": [("products/community/manifest.yaml", "product: community\n")],
-    "E111-product-availability": [("products", "planned-capability")],
-    "E112-offer": [("products", "planned-capability"),
-                   ("commercial/offers/community.yaml", "id: offer-community\nproduct: nope\n")],
 }
 
 CLEAN = {
@@ -147,19 +142,6 @@ CLEAN = {
     "valid decision tree": ([obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required")), obj("B", "DA-CON-9002")],
                             ["E101", "W101"]),
 }
-
-MANIFEST = """product: {p}
-name: {name}
-purpose: Learn
-audience: x
-availability: {av}
-inherits: {inh}
-content_tiers: []
-included_domains: all
-included_types: all
-capabilities: [{caps}]
-price: free
-"""
 
 
 def build_fixture(files) -> Path:
@@ -181,15 +163,6 @@ def build_fixture(files) -> Path:
             yaml.safe_dump(roles, open(tmp / "00-system/governance/roles.yaml", "w"))
         elif name.startswith("records/"):
             (tmp / "00-system/governance" / name).write_text(text)
-        elif name == "products":  # full set of manifests; community claims availability with a planned capability
-            (tmp / "products").mkdir()
-            (tmp / "products/capabilities.yaml").write_text("capabilities:\n  a: {name: A, availability: available}\n  b: {name: B, availability: planned}\n")
-            prev = "null"
-            for p in ["community", "professional", "architect", "team", "enterprise", "platform"]:
-                (tmp / "products" / p).mkdir()
-                caps = "a, b" if p == "community" else "a"
-                (tmp / "products" / p / "manifest.yaml").write_text(MANIFEST.format(p=p, name=p.title(), av="available", inh=prev, caps=caps))
-                prev = p
         elif "/" in name:
             (tmp / name).parent.mkdir(parents=True, exist_ok=True)
             (tmp / name).write_text(text)
@@ -213,8 +186,9 @@ def run_tool(*args) -> subprocess.CompletedProcess:
 
 def main():
     results = []
-    for code, files in CASES.items():
-        out = run_validate(files)
+    with ThreadPoolExecutor(max_workers=os.cpu_count() or 2) as pool:  # each case is an independent subprocess
+        outs = dict(zip(CASES, pool.map(run_validate, CASES.values())))
+    for code, out in outs.items():
         results.append((code in out, f"triggers {code}", out))
     for name, (files, forbidden) in CLEAN.items():
         out = run_validate(files)
@@ -228,6 +202,15 @@ def main():
     results.append((r.returncode == 0 and "Bitemporal Data Model" in r.stdout, "decision engine: bitemporal path", r.stdout + r.stderr))
     r = run_tool("decide", "DA-DTR-0002", "--answer", "q1=yes")
     results.append((r.returncode == 2 and "NEXT QUESTION" in r.stdout, "decision engine: asks next question", r.stdout + r.stderr))
+    r = run_tool("decide", "DA-DTR-0002", "--answer", "q1=yes", "--json")
+    q = json.loads(r.stdout)
+    results.append((r.returncode == 2 and not q["complete"] and q["next_question"]["question"], "decision engine: JSON next question", r.stdout + r.stderr))
+    r = run_tool("recommend", "--fact", "integration.cross_team=true", "--json")
+    recs = json.loads(r.stdout)["recommendations"]
+    results.append((bool(recs) and recs[0]["recommend"][0]["status"], "recommendations as JSON carry the object's status", r.stdout + r.stderr))
+    r = run_tool("score", "DA-SCM-0001", "--json")
+    ranking = [o["score"] for o in json.loads(r.stdout)["ranking"]]
+    results.append((ranking and ranking == sorted(ranking, reverse=True), "scoring model as JSON", r.stdout + r.stderr))
     r = run_tool("recommend", "--fact", "integration.cross_team=true")
     results.append(("Data Contract" in r.stdout, "recommendation rules fire", r.stdout + r.stderr))
     r = run_tool("score", "History Strategy Scoring Model", "--weight", "retroactive=5")
@@ -235,22 +218,18 @@ def main():
     results.append(("Bitemporal Data Model" in first, "scoring model re-ranks with weights", r.stdout + r.stderr))
     r = run_tool("rules")
     results.append((r.returncode == 0, "architecture rules pass on the graph", r.stdout + r.stderr))
-    r = run_tool("product", "community")
-    results.append(("PRODUCT VIEW" in r.stdout and r.returncode == 0, "product view computes", r.stdout + r.stderr))
-    r = run_tool("governance-check", "--branch", "professional/new-content")
-    results.append((r.returncode == 1 and "G01" in r.stdout, "governance gateway rejects product-tier branch", r.stdout + r.stderr))
     r = run_tool("generate", "--check")
     results.append((r.returncode == 0, "generated artifacts up to date", r.stdout + r.stderr))
 
     # website: search index covers only published pages that exist; feedback links present
     try:
-        import json as _json
         import markdown  # noqa: F401  (website dependency)
         r = subprocess.run([sys.executable, str(REPO / "website" / "build.py")], capture_output=True, text=True, cwd=REPO)
         dist = REPO / "website" / "dist"
-        idx = _json.loads((dist / "search-index.json").read_text())
+        idx = json.loads((dist / "search-index.json").read_text())
         missing_pages = [e["u"] for e in idx if not (dist / e["u"]).exists()]
-        closed = {d.meta["id"] for d in __import__("dakb").load_docs().docs if d.is_object and d.meta["publication_tier"] != "community"} \
+        publish = yaml.safe_load((REPO / "website" / "site.config.yaml").read_text())["publish_statuses"]
+        closed = {d.meta["id"] for d in __import__("dakb").load_docs().docs if d.is_object and d.meta["status"] not in publish} \
             if str(HERE.parent) in sys.path else set()
         leaked = [e["id"] for e in idx if e["id"] in closed]
         page_html = (dist / "knowledge" / "da-pat-0001.html").read_text()

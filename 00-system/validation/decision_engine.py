@@ -20,6 +20,7 @@ recommendation rule (`rule`)
 """
 from __future__ import annotations
 
+import json
 import sys
 
 import dakb
@@ -231,27 +232,54 @@ def run_tree(logic: dict, facts: dict, answers: dict):
     return path, recs, None
 
 
-def cmd_decide(args) -> int:
-    g = dakb.load_docs()
-    d = find_object(g, args.tree)
+def ref_record(g, name: str) -> dict:
+    """What a consumer needs to judge a referenced object, including how far it can be trusted."""
+    hits = g.by_stem.get(name.lower()) or []
+    if not hits or not hits[0].is_object:
+        return {"title": name}
+    m = hits[0].meta
+    return {k: m.get(k) for k in ("id", "title", "type", "status", "authority", "confidence")}
+
+
+def decide(g, key: str, facts: dict | None = None, answers: dict | None = None) -> dict:
+    """Walk a decision tree. The result is the contract for every consumer (CLI, site, API, MCP server)."""
+    d = find_object(g, key)
     logic = d.meta.get("decision_logic")
     if d.otype != "decision-tree" or not logic:
         raise SystemExit(f"{d.stem} has no machine-readable decision_logic")
     vocab = facts_vocabulary()
-    path, recs, missing = run_tree(logic, parse_pairs(args.fact), parse_pairs(args.answer))
-    print(f"DECISION TREE  {d.meta['title']} [{d.meta['id']}]")
-    for nid, node, key in path:
-        print(f"  {nid}: {vocab[node['fact']]['question']}  → {key}")
+    path, recs, missing = run_tree(logic, facts or {}, answers or {})
+    res = {"tree": ref_record(g, d.stem), "complete": missing is None,
+           "path": [{"node": n, "fact": node["fact"], "question": vocab[node["fact"]]["question"], "answer": a} for n, node, a in path],
+           "outcomes": [{"id": oid, "label": out["label"], "evaluate": [ref_record(g, n) for n in targets(out.get("recommends"))]}
+                        for oid, out in recs],
+           "next_question": None}
     if missing:
         nid, node = missing
-        print(f"\nNEXT QUESTION  {nid}: {vocab[node['fact']]['question']}")
-        print(f"  answer with --answer {nid}=<{'|'.join(answers_of(node))}>  or  --fact {node['fact']}=<true|false>")
+        res["next_question"] = {"node": nid, "fact": node["fact"], "question": vocab[node["fact"]]["question"],
+                                "answers": list(answers_of(node))}
+    return res
+
+
+def cmd_decide(args) -> int:
+    g = dakb.load_docs()
+    r = decide(g, args.tree, parse_pairs(args.fact), parse_pairs(args.answer))
+    if args.json:
+        print(json.dumps(r, indent=2, ensure_ascii=False, default=str))
+        return 0 if r["complete"] else 2
+    print(f"DECISION TREE  {r['tree']['title']} [{r['tree']['id']}]")
+    for step in r["path"]:
+        print(f"  {step['node']}: {step['question']}  → {step['answer']}")
+    if not r["complete"]:
+        q = r["next_question"]
+        print(f"\nNEXT QUESTION  {q['node']}: {q['question']}")
+        print(f"  answer with --answer {q['node']}=<{'|'.join(q['answers'])}>  or  --fact {q['fact']}=<true|false>")
         return 2
     print("\nOUTCOME")
-    for oid, out in recs:
+    for out in r["outcomes"]:
         print(f"  • {out['label']}")
-        for name in targets(out.get("recommends")):
-            print(f"      evaluate: {describe(g, name)}")
+        for o in out["evaluate"]:
+            print(f"      evaluate: {describe(g, o['title'])}")
     print("\nThe tree recommends options to evaluate; the decision itself is recorded as an architecture decision.")
     return 0
 
@@ -275,6 +303,12 @@ def cmd_score(args) -> int:
     if not model:
         raise SystemExit(f"{d.stem} has no scoring_model")
     weights = {k: float(v) for k, v in parse_pairs(args.weight).items()}
+    if args.json:
+        print(json.dumps({"model": ref_record(g, d.stem), "epistemic_status": d.meta.get("epistemic_status"),
+                          "weights": {c["id"]: weights.get(c["id"], c["weight"]) for c in model["criteria"]},
+                          "ranking": [{**ref_record(g, n), "score": pct} for n, pct in score(model, weights)]},
+                         indent=2, ensure_ascii=False, default=str))
+        return 0
     print(f"SCORING MODEL  {d.meta['title']} [{d.meta['id']}]  (confidence: {d.meta.get('confidence')}, {d.meta.get('epistemic_status')})")
     print("  weights: " + ", ".join(f"{c['id']}={weights.get(c['id'], c['weight'])}" for c in model["criteria"]))
     for name, pct in score(model, weights):
@@ -310,6 +344,12 @@ def cmd_recommend(args) -> int:
     if unknown:
         raise SystemExit(f"unknown facts: {sorted(unknown)} (see 00-system/taxonomy/decision-facts.yaml)")
     fired = evaluate_rules(g, facts)
+    if args.json:
+        print(json.dumps({"facts": facts, "recommendations": [
+            {"rule": ref_record(g, d.stem), "recommend": [ref_record(g, n) for n in targets(d.meta["rule"]["recommend"])],
+             "because": [ref_record(g, n) for n in targets(d.meta["rule"].get("because"))]} for d in fired]},
+            indent=2, ensure_ascii=False, default=str))
+        return 0
     print("RECOMMENDATIONS")
     if not fired:
         print("  no recommendation rule applies to these facts")

@@ -6,7 +6,7 @@ steps:
     action: "Open a pull request from a feature/fix/schema/taxonomy/governance branch using the PR template; disclose AI assistance."
   - id: validate
     actor: automation
-    action: "Workflows validate-schema, validate-knowledge, validate-links and governance-check run; the validation report is written to the job summary and uploaded as JSON."
+    action: "The workflows ci and governance-check run; the validation report is written to the job summary and uploaded as JSON."
     outcome: "BLOCKED (errors) | READY FOR ARCHITECT REVIEW (with or without acknowledged warnings)"
   - id: triage
     actor: domain-owner

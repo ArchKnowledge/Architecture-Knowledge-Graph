@@ -10,4 +10,3 @@ epistemic_status:
   hypothesis:             "Plausible but not yet tested."
   experimental:           "Under trial; do not rely on it for decisions."
 confidence: [high, medium, low]
-# publication tiers moved to publication-tiers.yaml

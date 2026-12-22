@@ -15,12 +15,12 @@ Object versions: PATCH = wording, MINOR = content or relationships added, MAJOR 
 
 ## Release steps
 
-1. `main` is green (all four validation workflows) and `dakb.py generate --check` passes.
+1. `main` is green and `dakb.py generate --check` passes.
 2. Publisher selects the objects to publish (status `approved`), creates publication records (`00-system/governance/records/`, kind `publication`) and moves them to `published` in one pull request.
 3. Tag the merge commit; generate release notes from the Git log and the governance records added since the previous tag.
-4. Build and deploy the website from the tag (manual `workflow_dispatch`).
-5. Export the graph (`dakb.py export`) and attach `graph.json`, `graph.ttl` and the per-product views (`dakb.py product <name>`) to the release.
+4. Build and deploy the website from the tag (workflow `publish-site`, manual).
+5. Export the graph (`dakb.py export`) and attach `graph.json` and `graph.ttl` to the release.
 
 ## Branches
 
-`main` is the validated/published knowledge base. Work happens on short-lived branches (`feature/<id>-<name>`, `fix/<id>-<name>`, `schema/…`, `taxonomy/…`, `governance/…`). Product tiers are never branches. See `00-system/governance/branching-strategy.md`.
+`main` is the validated/published knowledge base. Work happens on short-lived branches (`feature/<id>-<name>`, `fix/<id>-<name>`, `schema/…`, `taxonomy/…`, `governance/…`). See `00-system/governance/branching-strategy.md`.
