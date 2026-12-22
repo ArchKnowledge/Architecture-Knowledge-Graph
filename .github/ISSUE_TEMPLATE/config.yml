@@ -1,1 +1,8 @@
 blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/security/advisories/new
+    about: Report it privately, never in a public issue.
+  - name: Feedback without an issue
+    url: https://tally.so/r/0QN1YP
+    about: Send feedback through a form instead of a public issue. No GitHub account needed.

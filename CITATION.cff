@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. Name the object ID and its status when you cite a single object."
+title: "Architecture Knowledge Graph"
+type: dataset
+abstract: "A structured and governed knowledge graph for data, information and enterprise architecture, with a decision engine and validation tooling."
+authors:
+  - name: "DaLuSt and contributors to the Architecture Knowledge Graph"
+url: "https://archknowledge.github.io"
+repository-code: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph"
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+keywords:
+  - data architecture
+  - enterprise architecture
+  - knowledge graph
+  - data governance
+  - decision support

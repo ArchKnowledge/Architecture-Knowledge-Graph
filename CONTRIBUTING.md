@@ -2,6 +2,19 @@
 
 The repository is a **governed knowledge graph**. Every change — by a person or with AI assistance — is a pull request that passes automated validation and human governance. A pull request is *a proposed change to the governed Architecture Knowledge Graph*.
 
+## Ways to help
+
+You do not need to write knowledge objects to contribute:
+
+- **Report something** that is wrong, unclear or missing: [open an issue](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new/choose), or use the [feedback form](https://tally.so/r/0QN1YP) without a GitHub account.
+- **Add a verified source** to an object that has `sources: []`.
+- **Review a draft** in your field and comment on it.
+- **Pick an issue** labelled [`good first issue`](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/labels/good%20first%20issue) or [`help wanted`](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/labels/help%20wanted). For a larger change, open an issue first, so that nobody does the work twice.
+
+If you are not a member of the organisation, fork the repository and open the pull request from your fork.
+
+**Licence of your contribution.** Contributions are published under the licences in [`LICENSING.md`](LICENSING.md): CC BY 4.0 for knowledge and documentation, Apache 2.0 for code. By opening a pull request you confirm that you have the right to contribute the material on those terms. Do not copy text from standards, books or your employer; describe it in your own words and name the source.
+
 ## Before you start
 
 - Read *Knowledge Repository Governance* (`16-architecture-governance/`) and the *Governance Lifecycle*.
@@ -40,7 +53,7 @@ Maintainer review is required. Run `dakb.py generate` after schema or vocabulary
 
 Decisions about how the repository itself is run, with the reason behind each, so that later contributors (and AI sessions, which do not share memory) do not have to rediscover them. Recorded 2026-09-30; decided by the owner.
 
-- **Branch protection on `main`.** GitHub ruleset `protect-main` (Settings → Rules → Rulesets), active, with an empty bypass list. It restricts deletions, blocks force pushes, requires a pull request and requires the status checks `schema`, `knowledge`, `links`, `governance` and `build` to pass. These are job names in `ci.yml` and `governance-check.yml`; renaming a job blocks every merge until the ruleset is updated. Nobody, including admins, pushes to `main` directly. `CLAUDE.md` gives AI assistants the same rule, and they merge only when a human explicitly asks.
+- **Branch protection on `main`.** Nobody, including admins, pushes to `main` directly, and nothing is merged before the checks `schema`, `knowledge`, `links`, `governance` and `build` are green. The GitHub ruleset `protect-main` (Settings → Rules → Rulesets) is meant to enforce this: restrict deletions, block force pushes, require a pull request, require the five checks, empty bypass list. On the organisation's current plan GitHub enforces rulesets **only while the repository is public**; found on 2026-12-22, when `main` of the then private repository turned out to be unprotected. Check that the ruleset is active after every change of visibility or plan. The check names are job names in `ci.yml` and `governance-check.yml`: renaming one means updating the ruleset too. `CLAUDE.md` gives AI assistants the same rule, and they merge only when a human explicitly asks.
 - **Required approvals: 0, for now.** GitHub does not let anyone approve their own pull request. Pull requests opened with AI assistance are created under the owner's account, and the owner is currently the only code owner, so one required approval would block every merge. When a second reviewer joins, raise required approvals to 1 and turn on *Require review from Code Owners*. Until then the line "Code owners review every pull request" above is a policy, not a technical control.
 - **Publishing.** The website is published manually with the `publish-site` workflow, from `main` only. The deployment steps live in the reusable workflow `deploy-site.yml` in `ArchKnowledge/.github`. It pushes only the built site to the public repository `ArchKnowledge/archknowledge.github.io` (GitHub Pages, https://archknowledge.github.io) using the `SITE_TOKEN` secret. The build fails if an object whose lifecycle status is not published (`publish_statuses` in `website/site.config.yaml`) would end up in the output. The ruleset does not cover the site repository; every publish replaces its contents.
-- **Feedback goes to a Tally form, not e-mail.** `feedback_url` in `website/site.config.yaml` points to the Tally form *Feedback on the Architecture Knowledge Graph* (https://tally.so/r/0QN1YP). Anyone can respond without an account, whereas GitHub issues need a GitHub account and the knowledge repository is private. A `mailto:` link would publish a personal e-mail address. Each page's link prefills the page ID and title through the form's hidden field `page`. Responses are in the owner's Tally dashboard, and the owner gets an e-mail for each new response. Feedback is input to the review process, never a change by itself.
+- **Feedback goes to a Tally form, not e-mail.** `feedback_url` in `website/site.config.yaml` points to the Tally form *Feedback on the Architecture Knowledge Graph* (https://tally.so/r/0QN1YP). Anyone can respond without an account, whereas GitHub issues need a GitHub account. A `mailto:` link would publish a personal e-mail address. Each page's link prefills the page ID and title through the form's hidden field `page`. Responses are in the owner's Tally dashboard, and the owner gets an e-mail for each new response. Feedback is input to the review process, never a change by itself.
