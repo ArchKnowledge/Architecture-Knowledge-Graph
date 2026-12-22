@@ -11,7 +11,6 @@ quality: draft
 confidence: high
 epistemic_status: common-practice
 maturity: 3
-publication_tier: community
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed

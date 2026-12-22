@@ -7,7 +7,6 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: community
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
@@ -44,7 +43,7 @@ For every object of type `technology`: at least one `implements` relationship to
 
 ## Enforcement
 
-Warning during validation. Scope today: this knowledge graph. The same rule shape is intended for customer architectures (architecture-as-code).
+Warning during validation. Scope today: this knowledge graph. The same rule shape is intended for the architectures of an organisation (architecture-as-code).
 
 ## Exceptions
 

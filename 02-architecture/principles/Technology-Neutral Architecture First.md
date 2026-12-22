@@ -12,7 +12,6 @@ status: proposed
 quality: draft
 confidence: high
 epistemic_status: recommendation
-publication_tier: community
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed

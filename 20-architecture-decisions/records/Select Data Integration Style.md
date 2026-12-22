@@ -10,7 +10,6 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: professional
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed

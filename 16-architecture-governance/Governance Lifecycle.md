@@ -9,7 +9,6 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: community
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
@@ -55,7 +54,7 @@ draft ─▶ proposed ─▶ under-review ─▶ validated ─▶ approved ─�
 | under-review | reviewer assigned and reviewing | domain owner |
 | validated | review and automated validation passed | reviewer |
 | approved | approved by role with decision rights | approver ([[Decision Rights Model]]) |
-| published | released in a knowledge product/release | publisher |
+| published | released in a knowledge release | publisher |
 | implemented | decision realized in architecture | owner, with evidence |
 | deprecated | no longer recommended | approver |
 | retired | withdrawn, kept for traceability | approver |

@@ -13,7 +13,6 @@ reviewer: unassigned
 authority: unreviewed
 confidence: medium
 epistemic_status: expert-interpretation
-publication_tier: community
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 review_cycle: semiannual

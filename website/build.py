@@ -15,8 +15,8 @@ graph with blocking errors, and generates:
 - sitemap.xml, robots.txt, 404.html;
 - a link check over everything it wrote.
 
-Only objects whose content tier is in `publish_tiers` (site.config.yaml) are
-rendered; other objects appear at most as a title with their tier label.
+Only objects whose lifecycle status is in `publish_statuses` (site.config.yaml)
+are rendered; other objects appear at most as a title with their status.
 """
 from __future__ import annotations
 
@@ -69,10 +69,8 @@ TYPE_GROUP = {  # colour group used by CSS (.t-<group>) and the graph legend
 LEGEND = [("concept", "Concept"), ("principle", "Principle"), ("pattern", "Pattern"), ("anti", "Anti-pattern"),
           ("decision", "Decision / tree"), ("gov", "Governance"), ("standard", "Standard"),
           ("tech", "Technology"), ("refarch", "Reference architecture"), ("tool", "Assessment / template")]
-TIER_LABEL = {"community": "Community", "professional": "Professional", "architect": "Architect",
-              "organization": "Organization"}
 NAV = [("why.html", "Why"), ("knowledge-graph.html", "Knowledge Graph"), ("explore.html", "Explore"),
-       ("products.html", "Products"), ("governance.html", "Governance"), ("roadmap.html", "Roadmap"),
+       ("governance.html", "Governance"), ("roadmap.html", "Roadmap"),
        ("search.html", "Search")]
 
 
@@ -94,11 +92,7 @@ def slug(s: str) -> str:
 class Site:
     def __init__(self) -> None:
         self.cfg = yaml.safe_load((SITE / "site.config.yaml").read_text(encoding="utf-8"))
-        import products as product_engine  # 00-system/validation/products.py
-        manifests = product_engine.load_manifests()
-        self.capabilities = product_engine.load_capabilities()
-        self.products = [product_engine.resolved(manifests, n) for n in product_engine.ORDER if n in manifests]
-        self.phases = yaml.safe_load((REPO / "commercial" / "release-management" / "roadmap.yaml").read_text(encoding="utf-8"))["phases"]
+        self.phases = yaml.safe_load((REPO / "00-system" / "roadmap.yaml").read_text(encoding="utf-8"))["phases"]
         self.kcfg = dakb.Config()
         self.graph = dakb.load_docs()
         findings = dakb.Validator(self.kcfg, self.graph, None, dt.date.today()).run()
@@ -110,8 +104,7 @@ class Site:
         self.objects = [d for d in self.graph.docs if d.is_object]
         self.by_title = {d.meta["title"]: d for d in self.objects}
         self.published = {d.meta["title"] for d in self.objects
-                          if d.meta.get("publication_tier") in self.cfg["publish_tiers"]
-                          and d.meta.get("status") in self.cfg["publish_statuses"]}
+                          if d.meta.get("status") in self.cfg["publish_statuses"]}
         # normalised, de-duplicated edges in canonical direction
         seen = set()
         self.edges = []
@@ -175,8 +168,8 @@ class Site:
             return text
         if self.is_pub(d):
             return f'<a class="ref t-{TYPE_GROUP[d.otype]}" href="{self.obj_href(d, prefix)}">{text}</a>'
-        tier = TIER_LABEL.get(d.meta.get("publication_tier"), d.meta.get("publication_tier"))
-        return f'<span class="ref-locked" title="{E(tier)} tier — not published on this site">{text} <span class="tier-tag">{E(tier)}</span></span>'
+        status = E(d.meta.get("status"))
+        return f'<span class="ref-locked" title="Not published on this site (status: {status})">{text} <span class="status-tag">{status}</span></span>'
 
 
 # --------------------------------------------------------------------------- layout
@@ -274,7 +267,7 @@ def home_graph(site: Site, prefix: str) -> str:
             break
     out = [f'<svg class="kg" viewBox="0 0 {W} {H}" role="group" aria-labelledby="kg-title kg-desc">',
            '<title id="kg-title">Knowledge graph overview</title>',
-           f'<desc id="kg-desc">The {len(ids)} most connected open knowledge objects and the {len(edges)} typed '
+           f'<desc id="kg-desc">The {len(ids)} most connected knowledge objects and the {len(edges)} typed '
            'relationships between them, generated from the repository. Each node links to its page.</desc>',
            '<g class="kg-edges">']
     for a, b in edges:
@@ -347,7 +340,6 @@ def legend_html() -> str:
 def fragments(site: Site, prefix: str) -> dict:
     cfg, objs = site.cfg, site.objects
     counts = Counter(d.otype for d in objs)
-    tiers = Counter(d.meta.get("publication_tier") for d in objs)
     statuses = Counter(d.meta.get("status") for d in objs)
     f = {}
     f["n_objects"] = str(len(objs))
@@ -370,7 +362,6 @@ def fragments(site: Site, prefix: str) -> dict:
     f["type_stats"] = "".join(
         f'<li><span class="stat-n">{counts[t]}</span><span class="stat-l">{E(plural(TYPE_LABEL[t], counts[t]))}</span></li>'
         for t in order if counts[t])
-    f["tier_stats"] = " · ".join(f"{tiers[t]} {TIER_LABEL[t]}" for t in ("community", "professional", "architect") if tiers[t])
 
     # knowledge graph page
     ex = cfg["example_object"]
@@ -420,36 +411,6 @@ def fragments(site: Site, prefix: str) -> dict:
         f'<tr><td class="num">{E(d["code"])}</td><td><a href="{prefix}explore/{slug(d["name"])}.html">{E(d["name"])}</a></td>'
         f'<td class="num">{len(site.domain_members(d["name"]))}</td><td><code>{E(d["folder"])}/</code></td></tr>'
         for d in site.domains)
-
-    # products (from products/*/manifest.yaml)
-    av = {"available": "Available now", "planned": "Planned", "future": "Future"}
-    pcards = []
-    for p in site.products:
-        later = p["availability"] != "available"
-        badge = f'<span class="badge badge-{p["availability"]}">{E(av[p["availability"]])}</span>'
-        note = (f'<p class="availability-note">{E(p.get("availability_note", ""))}</p>' if p.get("availability_note")
-                else '<p class="availability-note">Coming later. Not available for purchase.</p>' if later else "")
-        own = p.get("capabilities") or []
-        caps = "".join(f'<li>{E(site.capabilities[c]["name"])} <span class="cap-{site.capabilities[c]["availability"]}">'
-                       f'{E(av[site.capabilities[c]["availability"]])}</span></li>' for c in own)
-        inherits = (f'<p class="inherits">Everything in {E(next(x["name"] for x in site.products if x["product"] == p["inherits"]))}, plus:</p>'
-                    if p.get("inherits") else "")
-        tiers = ", ".join(p["all_content_tiers"]) or "—"
-        price = "Free" if p["price"] == "free" else "Pricing announced at launch"
-        pcards.append(
-            f'<article class="card product{" later" if later else ""}" id="{E(p["product"])}">'
-            f'<p class="purpose">{E(p["purpose"])}</p><h3>{E(p["name"])}</h3>{badge}'
-            f'<p class="audience">{E(p["audience"])}</p>{inherits}<ul class="caps">{caps}</ul>'
-            f'<p class="tiers">Content tiers: {E(tiers)}</p>{note}'
-            f'<p class="price">{E(price)}</p></article>')
-    f["product_cards"] = "\n".join(pcards)
-    f["product_ladder"] = "".join(
-        f'<li class="{"now" if p["availability"] == "available" else "later"}"><span class="ladder-name">{E(p["name"])}</span>'
-        f'<span class="ladder-purpose">{E(p["purpose"])}</span></li>' for p in site.products)
-    f["capability_rows"] = "\n".join(
-        f'<tr><td>{E(c["name"])}</td><td><span class="badge badge-{c["availability"]}">{E(av[c["availability"]])}</span></td>'
-        f'<td>{E(", ".join(p["name"] for p in site.products if cid in (p.get("capabilities") or [])))}</td></tr>'
-        for cid, c in site.capabilities.items())
 
     # roadmap
     st_label = {"in-progress": "In progress", "planned": "Planned", "future": "Future"}
@@ -524,7 +485,7 @@ def object_page(site: Site, d) -> str:
           f'<a href="{prefix}explore/{slug(m["domain"])}.html">{E(m["domain"])}</a>'),
           ("Layer", E(layers)), ("Status", E(m["status"])), ("Quality", E(m["quality"])),
           ("Confidence", E(m["confidence"])), ("Epistemic status", E(m["epistemic_status"])),
-          ("Content tier", E(TIER_LABEL[m["publication_tier"]])), ("Version", E(str(m["version"]))),
+          ("Version", E(str(m["version"]))),
           ("Updated", E(str(m["updated"]))), ("Source file", site.repo_link(d.rel))]
     meta_html = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in dl)
     fb = site.feedback_link(f"{m['id']} {m['title']}", f"{m['id']} - {m['title']}")
@@ -561,7 +522,7 @@ def domain_page(site: Site, dom: dict) -> str:
     for t, label in TYPE_LABEL.items():
         if not groups.get(t):
             continue
-        def desc(d):  # summaries only for published objects: the commercial boundary covers them too
+        def desc(d):  # summaries only for published objects
             if not site.is_pub(d):
                 return ""
             text = " ".join(str(d.meta.get("definition") or d.meta.get("summary") or "").split())[:180]
@@ -576,9 +537,7 @@ def domain_page(site: Site, dom: dict) -> str:
   <p class="eyebrow"><a href="{prefix}explore.html">Explore</a> · Domain {E(dom['code'])}</p>
   <h1>{E(dom['name'])}</h1>
   <p class="lead">{E(dom['description'])}</p>
-  <p class="muted">{len(members)} objects. Linked titles are published on this site; titles marked
-  <span class="tier-tag">Professional</span> or <span class="tier-tag">Architect</span> belong to planned commercial tiers.
-  Repository folder: {site.repo_link(dom['folder'])}</p>
+  <p class="muted">{len(members)} objects. Repository folder: {site.repo_link(dom['folder'])}</p>
   {content}
 </div>"""
     return layout(site, title=f"{dom['name']} — domain", description=dom["description"], body=body,
@@ -659,7 +618,7 @@ def write_search_index(site: Site) -> None:
 
 # --------------------------------------------------------------------------- static API (phase-1 precursor of the Knowledge Graph API)
 def write_api(site: Site) -> list[str]:
-    """api/graph.json, api/objects/<id>.json and llms.txt - published tier only, same data as the pages."""
+    """api/graph.json, api/objects/<id>.json and llms.txt - published objects only, same data as the pages."""
     import governance_engine
     api = DIST / "api" / "objects"
     api.mkdir(parents=True)
@@ -696,8 +655,8 @@ def write_api(site: Site) -> list[str]:
     return []
 
 
-# --------------------------------------------------------------------------- commercial boundary check
-def check_boundary() -> int:
+# --------------------------------------------------------------------------- publication check
+def check_publication() -> int:
     """Fail if the output contains anything of an unpublished object (the output may be made public)."""
     site = Site()
     pub_ids = {d.meta["id"].lower() for d in site.objects if site.is_pub(d)}
@@ -723,11 +682,11 @@ def check_boundary() -> int:
         probes += [" ".join(par.split())[:80] for par in d.body.split("\n\n") if len(par.strip()) > 100][:5]
         for probe in probes:
             if len(probe) >= 40 and probe in corpus and probe not in public_src:  # text shared with published objects is not a leak
-                problems.append(f"content of unpublished {d.meta['id']} ({d.meta.get('publication_tier')}) found in output: '{probe[:50]}…'")
+                problems.append(f"content of unpublished {d.meta['id']} ({d.meta.get('status')}) found in output: '{probe[:50]}…'")
                 break
     for p in problems:
-        print("BOUNDARY", p)
-    print(f"boundary check: {len(problems)} problem(s); {len(pub_ids)} published objects, {len(site.objects) - len(pub_ids)} unpublished")
+        print("UNPUBLISHED", p)
+    print(f"publication check: {len(problems)} problem(s); {len(pub_ids)} published objects, {len(site.objects) - len(pub_ids)} unpublished")
     return 1 if problems else 0
 
 
@@ -775,7 +734,7 @@ def main() -> int:
     build()
     cfg = yaml.safe_load((SITE / "site.config.yaml").read_text(encoding="utf-8"))
     rc = check_links(cfg["site_url"].rstrip("/"))
-    rc |= check_boundary()
+    rc |= check_publication()
     if args.serve:
         handler = partial(http.server.SimpleHTTPRequestHandler, directory=str(DIST))
         print(f"serving on http://localhost:{args.port}")

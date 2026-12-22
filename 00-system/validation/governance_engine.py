@@ -22,7 +22,6 @@ RECORD_REQUIRED = ["id", "kind", "object", "object_version", "transition", "date
 DECISIONS = {"approved", "approved-with-conditions", "rejected", "not-applicable"}
 POSITIVE = {"approved", "approved-with-conditions"}
 BRANCH_OK = re.compile(r"^((feature|fix)/DA-[A-Z]{3}-\d{4}-[a-z0-9-]+|(schema|taxonomy|governance|release|website|docs|system)/[a-z0-9.-]+)$")
-PRODUCT_BRANCH = re.compile(r"^(community|professional|architect|team|enterprise|platform)(/|$)", re.I)
 ACK = re.compile(r"-\s*\[[xX]\]\s*I acknowledge the validation warnings")
 
 
@@ -222,12 +221,9 @@ def cmd_governance_check(args) -> int:
     pr = event.get("pull_request") or {}
     branch = args.branch or (pr.get("head") or {}).get("ref") or os.environ.get("GITHUB_HEAD_REF") or ""
 
-    # 1. branch conventions (product tiers are never branches)
-    if branch:
-        if PRODUCT_BRANCH.match(branch):
-            problems.append(f"G01 branch '{branch}' looks like a product tier; product tiers are manifests, not branches")
-        elif not BRANCH_OK.match(branch):
-            notes.append(f"G02 branch '{branch}' does not follow feature/<id>-<name>, fix/<id>-<name>, schema/, taxonomy/, governance/ (warning)")
+    # 1. branch conventions
+    if branch and not BRANCH_OK.match(branch):
+        notes.append(f"G02 branch '{branch}' does not follow feature/<id>-<name>, fix/<id>-<name>, schema/, taxonomy/, governance/ (warning)")
 
     # 2. CODEOWNERS present and covering changed files
     rules = codeowners()

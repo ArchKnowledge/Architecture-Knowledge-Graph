@@ -10,7 +10,6 @@ quality: draft
 confidence: medium
 epistemic_status: common-practice
 maturity: 2
-publication_tier: community
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed

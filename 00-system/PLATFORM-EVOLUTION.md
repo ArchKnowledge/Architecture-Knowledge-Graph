@@ -1,47 +1,63 @@
-# Platform evolution
+# From knowledge graph to decision machine
 
-How this repository evolves from a Git-based knowledge graph into a Knowledge Graph Platform, Governance Platform, Decision Intelligence Platform and Architecture Automation Platform — without replacing the knowledge model.
+How this repository grows into a system that answers architecture questions, without replacing the knowledge model.
 
 > Folders organize the knowledge. Metadata describes the knowledge. Relationships connect the knowledge. Governance controls the knowledge. Git controls changes to the knowledge. Automation validates the knowledge.
 
-## Today → target component map
+## Target
 
-| Target component | Implemented today by | Status |
+```text
+question or situation                                                          answer
+  "Do we need bitemporal history?"                                             options, reasons, trade-offs,
+        │                                                                      object IDs, trust level
+        ▼                                                                             ▲
+  AI assistant / website / CLI                                                        │
+        │                                                                             │
+        ▼                                                                             │
+  MCP server ──► search and read objects ─────────────► knowledge graph ──────────────┤
+        │                                                                             │
+        └──────► decision machine: facts → trees + rules + scoring → ranked options ──┘
+                       ▲        │
+                       └────────┘  asks for the facts it still needs
+```
+
+The language model turns a question into facts and an answer into prose. The decision logic itself stays data in this repository: reviewable, versioned and testable. A model never invents a recommendation that the graph does not hold.
+
+## What exists today
+
+| Component | Implemented by | Gap to the target |
 |---|---|---|
-| Architecture Portal | `website/` — static site generated from the graph | available (first version, not deployed) |
-| Knowledge Graph API | static JSON API in the site (`api/graph.json`, `api/objects/<id>.json`, `llms.txt`); `dakb.py export` (JSON, CSV, RDF, per-object JSON); `dakb.py product` (product views) | read-only precursor |
-| Knowledge Engine | `00-system/validation/dakb.py` — load, validate, index, export | available (CLI) |
-| Governance Engine | `governance_engine.py` — governance records, decision rights, approval rules, PR gateway | available (CLI + CI) |
-| Decision Engine | `decision_engine.py` — decision trees, scoring models, recommendation rules | available (CLI) |
-| Validation Engine | `dakb.py validate` (rules in `validation/rules.yaml`), `rules_engine.py` (architecture rules as data) | available for the knowledge graph itself; not yet for customer architectures |
-| Architecture Graph | Markdown + YAML in Git; ontology `00-system/ontology/akg-ontology.ttl`; JSON-LD context; JSON Schemas | available; RDF export loads into any triple store |
-| Automation / CI/CD | GitHub Actions: validate-schema, validate-knowledge, validate-links, governance-check, website | available |
-| Metadata Engine | metadata schema, harvesting pattern (knowledge only) | future |
-| Architecture-as-code | architecture rules shaped for customer graphs (`scope`) | future |
+| Knowledge engine | `validation/dakb.py`: load, validate, index, export (JSON, CSV, RDF, per-object JSON) | no search by meaning; the graph is parsed from files on every call |
+| Decision engine | `decision_engine.py`: `decide`, `score`, `recommend`, each with `--json` | the three run separately; facts are yes/no only; few decisions are covered |
+| Rules engine | `rules_engine.py`: architecture rules as data | evaluates this graph only, not an organisation's own architecture |
+| Governance engine | `governance_engine.py`: records, decision rights, pull request gateway | not yet exercised by real reviewers |
+| Read-only API | website: `api/graph.json`, `api/objects/<id>.json`, `llms.txt` | static; cannot run a decision |
+| MCP server | — | to be built on the engines above |
 
-## Invariants that make evolution possible
+## MCP server: starting point for the design
 
-1. **Stable identity.** IDs never change (E090); all exports and API documents key on IDs, so storage can change underneath.
-2. **One metamodel.** Types, fields, relationships, lifecycle and governance are defined once in YAML; ontology, JSON Schemas, templates and validation are derived or checked against it (`dakb.py generate --check`).
-3. **Governance as data.** Approvals are governance records, not UI state. A future governance engine reads and writes the same records.
-4. **Decision logic as data.** Trees, rules and scoring models are front-matter data executed by an engine, not prompts. A future service executes the same data.
-5. **Products as manifests.** Tiers are views computed from manifests; a SaaS applies the same manifests as authorization filters.
-6. **Portable formats.** Markdown, YAML, JSON, JSON-LD, RDF/OWL/SKOS, Git. No vendor-specific source of truth.
+A thin server over the existing engines, in this repository, reading a release of the graph. Read-only: it proposes, it never writes or approves (AR-010). Candidate tools:
 
-## Evolution path
-
-| Stage | Change | What stays |
+| Tool | Answers | Uses |
 |---|---|---|
-| 1. Knowledge graph (now) | Git is the system of record; CLI engines; static site | — |
-| 2. Graph store | Load `graph.ttl` + ontology into a triple store (or JSON into a property-graph database) on each merge; query with SPARQL/Cypher | Git remains the system of record; store is a derived read model |
-| 3. API | Serve the read model over HTTP (REST/GraphQL, JSON-LD); apply product manifests as authorization filters | same IDs, same documents as `api/objects/*.json` |
-| 4. Governance platform | Web workflow creates branches, pull requests and governance records on behalf of users; IAM maps people to roles in `roles.yaml` | records format, approval rules, lifecycle |
-| 5. Decision intelligence platform | Decision engine as a service; interactive trees and assessments; LLM assistance grounded in object documents and constrained to proposing | decision-logic data, facts vocabulary |
-| 6. Architecture automation | Customer architectures represented as graphs; architecture rules, controls and model validation run against them; artifact generation | rule format, ontology, validation codes |
+| `search_knowledge` | "What do you know about …?" | search index, later embeddings |
+| `get_object` | "What is …, and how is it related?" | per-object JSON |
+| `list_decisions` | "Which decisions can you help with?" | decision trees and their facts |
+| `decide` | "Which option fits our situation?" Returns the next question when a fact is missing | `decide --json`, `recommend --json` |
+| `compare_options` | "How do these options compare for us?" | `score --json` |
 
-At every stage an AI component may discover, extract, propose, classify, link and validate. It never approves (AR-010).
+Every answer carries object IDs, `status`, `authority` and `confidence`, so a client can say that an answer rests on unreviewed knowledge.
+
+## Invariants
+
+1. **Stable identity.** IDs never change (E090); exports and API documents key on IDs, so storage can change underneath.
+2. **One metamodel.** Types, fields, relationships, lifecycle and governance are defined once in YAML; ontology, JSON Schemas and templates are derived from it (`dakb.py generate --check`).
+3. **Decision logic as data.** Trees, rules and scoring models are data executed by an engine, not prompts.
+4. **Governance as data.** Approvals are governance records, not a field and not UI state.
+5. **Portable formats.** Markdown, YAML, JSON, JSON-LD, RDF and Git. Git stays the system of record; any index, graph store or embedding is a derived read model that can be rebuilt.
+6. **AI proposes, people approve** (AR-010).
 
 ## Scaling (100 → 100,000 objects)
 
-- **Holds:** IDs, schemas, typed relationships, manifests, governance records, generated artifacts and build-time exports are linear in the number of objects.
-- **Must change:** unique titles as file names will collide at scale — move to ID-based file names with titles in metadata (IDs already make this non-breaking for consumers); split into an open repository, private tier repositories and customer extension repositories sharing `00-system/`; incremental website builds; delegated domain ownership to keep human review from becoming the bottleneck; validation in the graph store instead of whole-repository passes.
+- **Holds:** IDs, schemas, typed relationships, governance records and build-time exports are linear in the number of objects.
+- **Must change:** titles as file names will collide, so move to ID-based file names; incremental website builds; delegated domain ownership, so human review does not become the bottleneck; validation in a graph store instead of whole-repository passes.

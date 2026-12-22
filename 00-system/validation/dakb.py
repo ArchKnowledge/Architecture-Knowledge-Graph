@@ -3,17 +3,17 @@
 
 Knowledge engine (this module): load, validate, export and index the graph.
 Engines (sibling modules): governance_engine, decision_engine, rules_engine,
-products, generators, report.
+generators, report.
 
 Usage (run `dakb.py -h` for all commands):
-    dakb.py validate [--base REF] [--stage S ...] [--json FILE] [--strict] [--public]
+    dakb.py validate [--base REF] [--stage S ...] [--json FILE] [--strict]
+    dakb.py check    [--base REF]        # regenerate, then everything CI checks
     dakb.py report   [--base REF] [--objects ID ...] [--format text|markdown|json]
     dakb.py governance-check [--base REF] [--event FILE]
-    dakb.py decide <decision tree> [--answer NODE=ANSWER ...]
-    dakb.py score <scoring model> [--weight CRITERION=W ...]
-    dakb.py recommend --fact KEY=VALUE ...
+    dakb.py decide <decision tree> [--answer NODE=ANSWER ...] [--json]
+    dakb.py score <scoring model> [--weight CRITERION=W ...] [--json]
+    dakb.py recommend --fact KEY=VALUE ... [--json]
     dakb.py rules
-    dakb.py product <name> [--out DIR]
     dakb.py generate [--check]          # ontology, JSON-LD context, JSON Schemas, templates
     dakb.py export [--out build] | index | stats
 
@@ -74,8 +74,6 @@ class Config:
         ep = load_yaml(tax / "epistemic-status.yaml")
         self.epistemic = set(ep["epistemic_status"])
         self.confidence = set(ep["confidence"])
-        self.tier_spec = load_yaml(tax / "publication-tiers.yaml")["tiers"]
-        self.tiers = set(self.tier_spec)
         self.terminology = load_yaml(SYSTEM / "terminology" / "terminology.yaml")["terms"]
         rels = load_yaml(SYSTEM / "relationships" / "relationship-types.yaml")["relationships"]
         self.relationships = {r["name"]: r for r in rels}
@@ -223,8 +221,8 @@ def as_date(v):
 
 # --------------------------------------------------------------------------- validation
 class Validator:
-    def __init__(self, cfg: Config, graph: Graph, base: str | None, today: dt.date, public: bool = False) -> None:
-        self.cfg, self.g, self.base, self.today, self.public = cfg, graph, base, today, public
+    def __init__(self, cfg: Config, graph: Graph, base: str | None, today: dt.date) -> None:
+        self.cfg, self.g, self.base, self.today = cfg, graph, base, today
         self.findings: list[Finding] = []
 
     def err(self, code, doc, msg):
@@ -266,12 +264,11 @@ class Validator:
         if self.base:
             self.check_transitions(objs)
         # engines (imported lazily: they import this module)
-        import decision_engine, governance_engine, products, rules_engine
+        import decision_engine, governance_engine, rules_engine
         knowledge = [d for d in objs if d.is_object]
         governance_engine.check(self, knowledge)
         decision_engine.check(self, knowledge)
         rules_engine.check(self)
-        products.check(self)
         return self.findings
 
     def check_relationship_constraints(self):
@@ -388,13 +385,6 @@ class Validator:
         for f, allowed in enum_checks:
             if f in m and m[f] not in allowed:
                 self.err("E028-invalid-value", d, f"{f} '{m[f]}' not in {sorted(allowed)}")
-        if "publication_tier" in m and m["publication_tier"] not in cfg.tiers:
-            self.err("E028-invalid-value", d, f"publication_tier '{m['publication_tier']}' invalid")
-        if self.public and m.get("publication_tier") in cfg.tier_spec \
-                and cfg.tier_spec[m["publication_tier"]]["visibility"] != "public":
-            self.err("E035-non-public-tier", d, f"tier '{m['publication_tier']}' may not be in a public repository (--public)")
-        if m.get("publication_tier") == "organization":
-            self.err("E034-organization-content", d, "organization-tier content must not be stored in this repository")
         for f, allowed in (cfg.schemas[t].get("enums") or {}).items():
             if f in m and m[f] not in allowed:
                 self.err("E028-invalid-value", d, f"{f} '{m[f]}' not in {allowed}")
@@ -603,7 +593,7 @@ class Validator:
 def cmd_validate(args) -> int:
     cfg, g = Config(), load_docs()
     today = dt.date.fromisoformat(args.today) if args.today else dt.date.today()
-    findings = Validator(cfg, g, args.base, today, public=args.public).run()
+    findings = Validator(cfg, g, args.base, today).run()
     if args.stage:
         findings = [f for f in findings if cfg.rule_stage.get(f.code, "unknown") in args.stage]
     if args.json:
@@ -633,7 +623,7 @@ def build_graph() -> tuple[Config, Graph]:
 def node_record(d: Doc) -> dict:
     m = d.meta
     keep = ["id", "type", "title", "domain", "layer", "status", "quality", "confidence",
-            "epistemic_status", "owner", "version", "publication_tier", "summary", "definition", "aliases"]
+            "epistemic_status", "owner", "version", "summary", "definition", "aliases"]
     rec = {k: m.get(k) for k in keep if m.get(k) is not None}
     rec["path"] = d.rel
     return json.loads(json.dumps(rec, default=str))
@@ -677,7 +667,6 @@ def cmd_export(args) -> int:
         for a in n.get("aliases") or []:
             lines.append(f"    skos:altLabel {lit(a)} ;")
         lines.append(f"    akg:status akg:LifecycleState-{pascal(n['status'])} ;")
-        lines.append(f"    akg:publicationTier akg:ContentTier-{pascal(n['publication_tier'])} ;")
         lines.append(f"    akg:domain akg:Domain-{pascal(n['domain'])} .")
     for e in edges:
         lines.append(f"kb:{e['source']} akg:{camel(e['type'])} kb:{e['target']} .")
@@ -777,7 +766,6 @@ def cmd_index(args) -> int:
     readme = ROOT / "README.md"
     if readme.exists() and GENERATED_BEGIN in readme.read_text(encoding="utf-8"):
         counts = Counter(d.otype for d in objs)
-        tiers = Counter(d.meta.get("publication_tier") for d in objs)
         statuses = Counter(d.meta.get("status") for d in objs)
         g2 = load_docs()
         Validator(cfg, g2, None, dt.date.today()).run()
@@ -786,7 +774,6 @@ def cmd_index(args) -> int:
         text = "\n".join(rows) + (
             f"\n\n**{len(objs)} knowledge objects · {len(g2.edges)} typed relationships · {len(cfg.relationships)} relationship types · "
             f"{len(cfg.domains)} domains · {n_rules} validation rules.** "
-            f"Content tiers: {', '.join(f'{n} {t}' for t, n in tiers.most_common())}. "
             f"Lifecycle: {', '.join(f'{n} {s}' for s, n in statuses.most_common())}.\n")
         if replace_generated(readme, text):
             updated += 1
@@ -807,6 +794,24 @@ def cmd_stats(args) -> int:
     return 0
 
 
+def cmd_check(args) -> int:
+    """Regenerate derived files, then run every check CI runs. Tests also build and check the website."""
+    me = [sys.executable, str(Path(__file__).resolve())]
+    steps = [("generate", me + ["generate"]), ("index", me + ["index"]),
+             ("validate", me + ["validate", "--base", args.base]), ("architecture rules", me + ["rules"]),
+             ("tests and website", [sys.executable, str(Path(__file__).resolve().parent / "test_dakb.py")])]
+    failed = []
+    for name, cmd in steps:
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        last = (r.stdout.strip().splitlines() or [""])[-1]
+        print(f"{'✓' if r.returncode == 0 else '✗'} {name}: {last}")
+        if r.returncode:
+            failed.append(name)
+            print(r.stdout[-4000:] + r.stderr[-2000:])
+    print("RESULT:", f"FAILED ({', '.join(failed)})" if failed else "READY FOR A PULL REQUEST")
+    return 1 if failed else 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -814,9 +819,8 @@ def main(argv=None) -> int:
     v.add_argument("--base", help="git ref to compare lifecycle transitions against (e.g. origin/main)")
     v.add_argument("--strict", action="store_true", help="treat warnings as failures")
     v.add_argument("--today", help="override today's date (ISO) for review-date checks")
-    v.add_argument("--public", action="store_true", help="public-repository mode: only public content tiers allowed")
     v.add_argument("--stage", action="append", choices=["structure", "metadata", "taxonomy", "relationships",
-                   "terminology", "governance", "quality", "decision-logic", "products"],
+                   "terminology", "governance", "quality", "decision-logic"],
                    help="only report findings of these stages (repeatable)")
     v.add_argument("--json", help="also write findings as JSON to this file")
     e = sub.add_parser("export", help="JSON, CSV, RDF and per-object JSON (LLM/API ready)")
@@ -841,19 +845,20 @@ def main(argv=None) -> int:
     sc.add_argument("--weight", action="append", help="CRITERION=WEIGHT")
     rc = sub.add_parser("recommend", help="evaluate recommendation rules against facts")
     rc.add_argument("--fact", action="append", required=True)
+    for p in (dcd, sc, rc):
+        p.add_argument("--json", action="store_true", help="structured result (for the site, an API or an MCP server)")
+    ck = sub.add_parser("check", help="everything a pull request needs: regenerate, validate, rules, tests, website")
+    ck.add_argument("--base", default="origin/main", help="git ref to compare lifecycle transitions against")
     sub.add_parser("rules", help="evaluate architecture rules against the graph")
-    pr = sub.add_parser("product", help="compute a product view from its manifest")
-    pr.add_argument("name")
-    pr.add_argument("--out")
     gn = sub.add_parser("generate", help="ontology, JSON-LD context, JSON Schemas, templates")
     gn.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    import decision_engine, generators, governance_engine, products, report, rules_engine
+    import decision_engine, generators, governance_engine, report, rules_engine
     cmds = {"validate": cmd_validate, "export": cmd_export, "index": cmd_index, "stats": cmd_stats,
             "report": report.cmd_report, "governance-check": governance_engine.cmd_governance_check,
             "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
-            "recommend": decision_engine.cmd_recommend, "rules": rules_engine.cmd_rules,
-            "product": products.cmd_product, "generate": generators.cmd_generate}
+            "recommend": decision_engine.cmd_recommend, "rules": rules_engine.cmd_rules, "check": cmd_check,
+            "generate": generators.cmd_generate}
     return cmds[args.cmd](args)
 
 

@@ -9,7 +9,7 @@
 
 <https://w3id.org/akg/ontology> a owl:Ontology ;
     rdfs:label "Architecture Knowledge Graph ontology"@en ;
-    owl:versionInfo "1.0.0" ;
+    owl:versionInfo "2.0.0" ;
     rdfs:comment "Metamodel of the Architecture Knowledge Graph: knowledge object types, relationship types, metadata and controlled vocabularies."@en .
 
 akg:KnowledgeObject a owl:Class ;
@@ -601,11 +601,6 @@ akg:epistemicStatus a owl:AnnotationProperty ;
     rdfs:comment "Kind of knowledge: verified fact, external standard, common practice, interpretation, recommendation, hypothesis, experimental."@en ;
     skos:note "requirement: mandatory" .
 
-akg:publicationTier a owl:AnnotationProperty ;
-    rdfs:label "publication_tier"@en ;
-    rdfs:comment "Content tier / commercial boundary. Licence is derived from it."@en ;
-    skos:note "requirement: mandatory" .
-
 akg:created a owl:DatatypeProperty ;
     rdfs:label "created"@en ;
     rdfs:comment "Creation date (ISO)."@en ;
@@ -703,7 +698,7 @@ akg:LifecycleState-Approved a skos:Concept ;
 akg:LifecycleState-Published a skos:Concept ;
     skos:inScheme akg:LifecycleStateScheme ;
     skos:prefLabel "published"@en ;
-    skos:definition "Approved and released as part of a knowledge product/release."@en .
+    skos:definition "Approved and released as part of a knowledge release."@en .
 
 akg:LifecycleState-Implemented a skos:Concept ;
     skos:inScheme akg:LifecycleStateScheme ;
@@ -895,29 +890,6 @@ akg:Domain-DecisionIntelligence a skos:Concept ;
     skos:inScheme akg:DomainScheme ;
     skos:prefLabel "Decision Intelligence"@en ;
     skos:definition "Machine-readable decision logic: decision trees, frameworks, scoring models, assessment models, recommendation and architecture rules."@en .
-
-akg:ContentTierScheme a skos:ConceptScheme ;
-    rdfs:label "ContentTier"@en .
-
-akg:ContentTier-Community a skos:Concept ;
-    skos:inScheme akg:ContentTierScheme ;
-    skos:prefLabel "community"@en ;
-    skos:definition "Learn. Foundational concepts, principles, generic patterns, terminology, selected decision trees, basic reference architectures and templates."@en .
-
-akg:ContentTier-Professional a skos:Concept ;
-    skos:inScheme akg:ContentTierScheme ;
-    skos:prefLabel "professional"@en ;
-    skos:definition "Apply. Decision archetypes, most decision trees, assessments, controls, professional templates, implementation guides."@en .
-
-akg:ContentTier-Architect a skos:Concept ;
-    skos:inScheme akg:ContentTierScheme ;
-    skos:prefLabel "architect"@en ;
-    skos:definition "Design. Advanced governance frameworks, decision rights models, advanced reference architectures, automation patterns."@en .
-
-akg:ContentTier-Organization a skos:Concept ;
-    skos:inScheme akg:ContentTierScheme ;
-    skos:prefLabel "organization"@en ;
-    skos:definition "Organisation-specific extensions (custom taxonomy, standards, controls) layered on the shared graph."@en .
 
 akg:GovernanceLevelScheme a skos:ConceptScheme ;
     rdfs:label "GovernanceLevel"@en .

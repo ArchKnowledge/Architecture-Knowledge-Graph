@@ -4,11 +4,8 @@ This repository and its contents (knowledge objects, schemas, templates,
 diagrams and tooling) may not be copied, modified, distributed or used
 commercially without prior written permission of the copyright holder.
 
-NOTE: This is a conservative placeholder. The knowledge base is intended to
-support different publication tiers (open, professional, premium, enterprise;
-see 00-system/taxonomy/epistemic-status.yaml). The final licensing model —
-for example a split between an open license for "open"-tier content and a
-proprietary license for other tiers — is an open decision for the owner.
+NOTE: This is a conservative placeholder. The final licence is an open
+decision for the owner.
 
 Third-party standards and regulations referenced in 24-standards-regulations/
 remain the property of their respective issuing organisations; this

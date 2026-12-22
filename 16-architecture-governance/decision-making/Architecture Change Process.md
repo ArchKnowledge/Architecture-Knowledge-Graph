@@ -9,7 +9,6 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: architect
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed

@@ -3,7 +3,7 @@
 # WARNING = non-blocking: reported, does not prevent publication.
 # Stages (used by `validate --stage` and by the GitHub workflows):
 #   structure -> metadata -> taxonomy -> relationships -> terminology -> governance
-#   -> quality -> decision-logic -> products
+#   -> quality -> decision-logic
 version: 0.1.0
 rules:
   # parser
@@ -21,14 +21,12 @@ rules:
   - {code: E025-empty-field,          level: ERROR,   stage: metadata,      rule: "Required metadata is empty (sources may be [])."}
   - {code: E026-title-filename,       level: ERROR,   stage: structure,      rule: "Title equals file name (Obsidian link resolution)."}
   - {code: E027-invalid-domain,       level: ERROR,   stage: taxonomy,      rule: "Domain is in the taxonomy."}
-  - {code: E028-invalid-value,        level: ERROR,   stage: metadata,      rule: "Controlled values (status, quality, confidence, epistemic_status, tier, enums, maturity, version) are valid.", spec: "§23 invalid lifecycle states"}
+  - {code: E028-invalid-value,        level: ERROR,   stage: metadata,      rule: "Controlled values (status, quality, confidence, epistemic_status, enums, maturity, version) are valid.", spec: "§23 invalid lifecycle states"}
   - {code: E029-invalid-layer,        level: ERROR,   stage: taxonomy,      rule: "Layer is in the layer taxonomy."}
   - {code: E030-invalid-date,         level: ERROR,   stage: metadata,      rule: "Dates are ISO; updated >= created."}
   - {code: E031-sources-format,       level: ERROR,   stage: metadata,      rule: "sources is a list."}
   - {code: E032-unknown-key,          level: ERROR,   stage: metadata,      rule: "Every key is a schema field or a relationship type (invalid relationship types).", spec: "§21"}
   - {code: E033-schema-ref,           level: ERROR,   stage: structure,      rule: "Practice templates reference an existing canonical schema or 'none'."}
-  - {code: E034-organization-content, level: ERROR,  stage: governance,      rule: "Organization-tier (customer) content is never stored in this repository.", spec: "commercial principle 9"}
-  - {code: E035-non-public-tier,     level: ERROR,   stage: governance,      rule: "With --public: only content tiers with visibility public (community) may be present.", spec: "commercial principle 9"}
   - {code: W020-missing-section,      level: WARNING, stage: metadata,      rule: "Required body section missing."}
   - {code: W030-review-overdue,       level: WARNING, stage: metadata,      rule: "review_date has passed (source/knowledge not reviewed recently).", spec: "§23"}
   # relationships
@@ -83,11 +81,7 @@ rules:
   - {code: E102-scoring-model,        level: ERROR,   stage: decision-logic, rule: "Scoring model well-formed: scale, unique weighted criteria, every option scores every criterion within scale."}
   - {code: E103-recommendation-rule,  level: ERROR,   stage: decision-logic, rule: "Recommendation rule uses declared facts, one operator per condition, resolvable recommendations."}
   - {code: E104-governance-rule-ref,  level: ERROR,   stage: governance,     rule: "governance-rule objects reference an existing rule id in approval-rules.yaml."}
-  - {code: E110-product-manifest,     level: ERROR,   stage: products,       rule: "Product manifests complete and consistent with taxonomy, tiers and capability vocabulary."}
-  - {code: E111-product-availability, level: ERROR,   stage: products,       rule: "A product is not declared more available than its least available capability."}
-  - {code: E112-offer,                level: ERROR,   stage: products,       rule: "Offers (commercial/offers) are complete and consistent with their product and the billing policy; every product has an offer."}
   # pull-request checks (dakb.py governance-check; not part of `validate`)
-  - {code: G01, level: ERROR,   stage: governance, rule: "Branch names never represent product tiers."}
   - {code: G02, level: WARNING, stage: governance, rule: "Branch naming: feature/<id>-<name>, fix/<id>-<name>, schema/, taxonomy/, governance/, release/, website/, docs/, system/."}
   - {code: G03, level: ERROR,   stage: governance, rule: ".github/CODEOWNERS exists."}
   - {code: G04, level: ERROR,   stage: governance, rule: "A status escalation is accompanied by a governance record added in the same pull request."}

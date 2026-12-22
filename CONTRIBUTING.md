@@ -13,18 +13,16 @@ The repository is a **governed knowledge graph**. Every change — by a person o
 branch → change → automated validation → review → governance decisions per level → record → merge → publication
 ```
 
-1. **Branch** from `main`: `feature/<id>-<name>`, `fix/<id>-<name>`, `schema/<change>`, `taxonomy/<change>` or `governance/<change>` (`00-system/governance/branching-strategy.md`). Never branch per product tier.
+1. **Branch** from `main`: `feature/<id>-<name>`, `fix/<id>-<name>`, `schema/<change>`, `taxonomy/<change>` or `governance/<change>` (`00-system/governance/branching-strategy.md`).
 2. **Create or edit** objects from `00-system/templates/` (remove `template_schema`/`template_for`). Name the file after the title; assign the next free ID for the type prefix; IDs are immutable.
-3. Fill every mandatory field of `00-system/metadata/metadata-schema.yaml`. Use `sources: []` and `evidence: []` if nothing is verified — **never invent sources**. Declare `layer`, `authority`, `confidence` and `epistemic_status` honestly and propose a `publication_tier` (the owner confirms tiers).
+3. Fill every mandatory field of `00-system/metadata/metadata-schema.yaml`. Use `sources: []` and `evidence: []` if nothing is verified — **never invent sources**. Declare `layer`, `authority`, `confidence` and `epistemic_status` honestly.
 4. **Link** with precise relationship types from `00-system/relationships/relationship-types.yaml`; store each fact once; avoid `related-to`. Use `[[Wikilinks]]` in the text for readers.
 5. **Machine-readable logic** (decision trees, scoring models, rules) goes in front matter; `dakb.py index` renders it into the text.
 6. **Check locally:**
    ```bash
    pip install pyyaml markdown
-   python 00-system/validation/dakb.py index
-   python 00-system/validation/dakb.py validate --base origin/main
-   python 00-system/validation/dakb.py report --base origin/main
-   python 00-system/validation/test_dakb.py
+   python 00-system/validation/dakb.py check                      # regenerates derived files, then runs everything CI checks
+   python 00-system/validation/dakb.py report --base origin/main  # the change report reviewers see
    ```
 7. **Open the pull request** with the template. Tick the acknowledgement box if the report lists warnings. Disclose AI assistance.
 
@@ -42,7 +40,7 @@ Maintainer review is required. Run `dakb.py generate` after schema or vocabulary
 
 Decisions about how the repository itself is run, with the reason behind each, so that later contributors (and AI sessions, which do not share memory) do not have to rediscover them. Recorded 2026-09-30; decided by the owner.
 
-- **Branch protection on `main`.** GitHub ruleset `protect-main` (Settings → Rules → Rulesets), active, with an empty bypass list. It restricts deletions, blocks force pushes, requires a pull request and requires the status checks `schema`, `knowledge`, `links`, `governance` and `build` to pass. Nobody, including admins, pushes to `main` directly. `CLAUDE.md` gives AI assistants the same rule, and they merge only when a human explicitly asks.
+- **Branch protection on `main`.** GitHub ruleset `protect-main` (Settings → Rules → Rulesets), active, with an empty bypass list. It restricts deletions, blocks force pushes, requires a pull request and requires the status checks `schema`, `knowledge`, `links`, `governance` and `build` to pass. These are job names in `ci.yml` and `governance-check.yml`; renaming a job blocks every merge until the ruleset is updated. Nobody, including admins, pushes to `main` directly. `CLAUDE.md` gives AI assistants the same rule, and they merge only when a human explicitly asks.
 - **Required approvals: 0, for now.** GitHub does not let anyone approve their own pull request. Pull requests opened with AI assistance are created under the owner's account, and the owner is currently the only code owner, so one required approval would block every merge. When a second reviewer joins, raise required approvals to 1 and turn on *Require review from Code Owners*. Until then the line "Code owners review every pull request" above is a policy, not a technical control.
-- **Publishing.** The website is published manually with the `publish-site` workflow, from `main` only. It pushes only the built site to the public repository `ArchKnowledge/archknowledge.github.io` (GitHub Pages, https://archknowledge.github.io) using the `SITE_TOKEN` secret. The build fails if unpublished (paid) content would end up in the output. The ruleset does not cover the site repository; every publish replaces its contents.
+- **Publishing.** The website is published manually with the `publish-site` workflow, from `main` only. The deployment steps live in the reusable workflow `deploy-site.yml` in `ArchKnowledge/.github`. It pushes only the built site to the public repository `ArchKnowledge/archknowledge.github.io` (GitHub Pages, https://archknowledge.github.io) using the `SITE_TOKEN` secret. The build fails if an object whose lifecycle status is not published (`publish_statuses` in `website/site.config.yaml`) would end up in the output. The ruleset does not cover the site repository; every publish replaces its contents.
 - **Feedback goes to a Tally form, not e-mail.** `feedback_url` in `website/site.config.yaml` points to the Tally form *Feedback on the Architecture Knowledge Graph* (https://tally.so/r/0QN1YP). Anyone can respond without an account, whereas GitHub issues need a GitHub account and the knowledge repository is private. A `mailto:` link would publish a personal e-mail address. Each page's link prefills the page ID and title through the form's hidden field `page`. Responses are in the owner's Tally dashboard, and the owner gets an e-mail for each new response. Feedback is input to the review process, never a change by itself.

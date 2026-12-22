@@ -12,8 +12,8 @@ An architecture rule (type `architecture-rule`) carries a `rule` block:
       severity: warning               # warning | error
 
 Today rules are evaluated against this knowledge graph itself. The same shape
-is intended for customer architectures once they are represented as graphs
-(architecture-as-code), which is the Platform phase of the roadmap.
+is intended for the architectures of an organisation once they are represented as graphs
+(architecture-as-code), the last phase of the roadmap.
 """
 from __future__ import annotations
 

@@ -9,7 +9,6 @@ status: proposed
 quality: draft
 confidence: medium
 epistemic_status: recommendation
-publication_tier: community
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
@@ -42,7 +41,7 @@ A pull request from a `feature/`, `fix/`, `schema/`, `taxonomy/` or `governance/
 ## Steps
 
 1. **Submit** — contributor opens the PR with the template; discloses AI assistance.
-2. **Validate** — workflows validate-schema, validate-knowledge, validate-links, governance-check; report in the job summary.
+2. **Validate** — workflows ci and governance-check; report in the job summary.
 3. **Triage** — domain owner assigns a reviewer, confirms required governance levels.
 4. **Content review** — reviewer applies the [[Knowledge Quality Model]].
 5. **Level decisions** — semantic → information model → data architecture → technical ([[Decision Rights Model]]).
