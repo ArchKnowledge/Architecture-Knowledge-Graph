@@ -76,6 +76,8 @@ relationships:
   - {name: violated-by,     inverse: violates,        category: causal,      description: "Target violates source."}
   - {name: recommends,      inverse: recommended-by,  category: decision,    description: "Source (decision tree, decision, assessment) recommends evaluating target.", source_types: [decision-tree, decision, assessment, assessment-criterion, recommendation-rule, scoring-model, framework]}
   - {name: recommended-by,  inverse: recommends,      category: decision,    description: "Target recommends source."}
+  - {name: warns-against,   inverse: warned-against-by, category: decision,  description: "Source (decision tree, decision, assessment) warns against target (anti-pattern). Never use `recommends` for an anti-pattern (E105).", source_types: [decision-tree, decision, assessment, assessment-criterion, recommendation-rule, scoring-model, framework], target_types: [anti-pattern]}
+  - {name: warned-against-by, inverse: warns-against, category: decision,    description: "Target warns against source."}
   - {name: applies-to,      inverse: applicable-to,   category: scope,       description: "Source (principle, control, standard) applies to target."}
   - {name: applicable-to,   inverse: applies-to,      category: scope,       description: "Target applies to source."}
   - {name: assesses,        inverse: assessed-by,     category: assessment,  description: "Source (assessment, criterion) assesses target.", source_types: [assessment, assessment-criterion, scoring-model, architecture-rule]}

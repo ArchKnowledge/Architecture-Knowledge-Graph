@@ -6,7 +6,7 @@ so it can be validated, executed, rendered and exported:
 decision tree (`decision_logic`)
     start: q1
     nodes:    {q1: {fact: history.required, answers: {yes: {next: q2}, no: {outcome: none}}}}
-    outcomes: {none: {label: ..., recommends: ["[[X]]"], next: q9?}}
+    outcomes: {none: {label: ..., recommends: ["[[X]]"], avoid: ["[[Anti-pattern]]"]?, next: q9?}}
 
 scoring model (`scoring_model`)
     scale: {min: 1, max: 5}
@@ -21,6 +21,7 @@ recommendation rule (`rule`)
 from __future__ import annotations
 
 import json
+import re
 import sys
 
 import dakb
@@ -62,6 +63,7 @@ def check(v, objs) -> None:
     facts = facts_vocabulary()
     for d in objs:
         m = d.meta
+        check_no_anti_pattern(v, d)
         if d.otype == "decision-tree" and m.get("decision_logic") is not None:
             check_tree(v, d, m["decision_logic"], facts)
         if d.otype == "scoring-model":
@@ -71,6 +73,22 @@ def check(v, objs) -> None:
         if d.otype == "framework" and m.get("stages") is not None:
             if not isinstance(m["stages"], list) or not all(isinstance(s, dict) and s.get("id") and s.get("name") for s in m["stages"]):
                 v.err("E101-decision-logic", d, "stages must be a list of {id, name, ...}")
+
+
+def check_no_anti_pattern(v, d) -> None:
+    """Software takes a recommendation as advice, so nothing may recommend an anti-pattern."""
+    m = d.meta
+    logic, rule, model = (m.get(k) if isinstance(m.get(k), dict) else {} for k in ("decision_logic", "rule", "scoring_model"))
+    places = [("`recommends`", m.get("recommends")), ("rule", rule.get("recommend")),
+              ("scoring model", [o.get("option") for o in model.get("options") or [] if isinstance(o, dict)])]
+    places += [(f"outcome '{oid}'", out.get("recommends")) for oid, out in (logic.get("outcomes") or {}).items() if isinstance(out, dict)]
+    for where, items in places:
+        for name in targets(items):
+            tgt = v.resolve(name)
+            if tgt is not None and tgt.is_object and tgt.otype == "anti-pattern":
+                v.err("E105-recommends-anti-pattern", d, f"{where} recommends the anti-pattern [[{name}]]; use `avoid` / `warns-against`")
+    if d.otype == "anti-pattern" and m.get("recommended-by"):
+        v.err("E105-recommends-anti-pattern", d, "an anti-pattern cannot be `recommended-by` anything; use `warned-against-by`")
 
 
 def check_tree(v, d, logic, facts) -> None:
@@ -102,17 +120,20 @@ def check_tree(v, d, logic, facts) -> None:
                     bad(f"node '{nid}' answer '{ans}': outcome '{tgt['outcome']}' does not exist")
                 succ.append(("o", tgt["outcome"]))
         edges[("n", nid)] = succ
-    linked = {t.lower() for t in targets(d.meta.get("recommends"))}
     for oid, out in outcomes.items():
         if not isinstance(out, dict) or not out.get("label"):
             bad(f"outcome '{oid}' needs a label")
             continue
-        for name in targets(out.get("recommends")):
-            tgt = v.resolve(name)
-            if tgt is None or not tgt.is_object:
-                bad(f"outcome '{oid}' recommends [[{name}]] which is not a knowledge object")
-            elif name.lower() not in linked:
-                v.warn("W101-logic-not-in-graph", d, f"outcome '{oid}' recommends [[{name}]] but the object has no `recommends` relationship to it")
+        for key, rel in (("recommends", "recommends"), ("avoid", "warns-against")):
+            linked = {t.lower() for t in targets(d.meta.get(rel))}
+            for name in targets(out.get(key)):
+                tgt = v.resolve(name)
+                if tgt is None or not tgt.is_object:
+                    bad(f"outcome '{oid}' {key} [[{name}]] which is not a knowledge object")
+                elif key == "avoid" and tgt.otype != "anti-pattern":
+                    bad(f"outcome '{oid}' avoid [[{name}]]: only anti-patterns can be avoided, not type '{tgt.otype}'")
+                elif name.lower() not in linked:
+                    v.warn("W101-logic-not-in-graph", d, f"outcome '{oid}' {key} [[{name}]] but the object has no `{rel}` relationship to it")
         if out.get("next"):
             if out["next"] not in nodes:
                 bad(f"outcome '{oid}': next node '{out['next']}' does not exist")
@@ -241,6 +262,33 @@ def ref_record(g, name: str) -> dict:
     return {k: m.get(k) for k in ("id", "title", "type", "status", "authority", "confidence")}
 
 
+def section_items(d, heading: str) -> list[str]:
+    """The bullet points of a `## heading` section as plain text (wikilinks become their label)."""
+    m = re.search(rf"^## {re.escape(heading)}[ \t]*\n(.*?)(?=^## |\Z)", d.body, re.M | re.S)
+    items = re.findall(r"^[-*] (.+)", m[1], re.M) if m else []
+    return [re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", i).strip() for i in items]
+
+
+# what an option costs or an anti-pattern causes: result key -> section of the object's text
+CONSEQUENCES = {"anti-pattern": {"consequences": "Consequences", "remediation": "Remediation"}}
+OPTION_CONSEQUENCES = {"disadvantages": "Disadvantages", "risks": "Risks"}
+
+
+def option_record(g, name: str) -> dict:
+    """ref_record plus the consequences of choosing (or, for an anti-pattern, of falling into) it."""
+    rec = ref_record(g, name)
+    hits = g.by_stem.get(name.lower()) or []
+    if not hits or not hits[0].is_object:
+        return rec
+    d = hits[0]
+    for key, heading in CONSEQUENCES.get(d.otype, OPTION_CONSEQUENCES).items():
+        rec[key] = section_items(d, heading)
+    mitigations = targets(d.meta.get("mitigated-by"))
+    mitigations += [o.stem for o in g.docs if o.is_object and d.stem.lower() in (t.lower() for t in targets(o.meta.get("mitigates")))]
+    rec["mitigated_by"] = [ref_record(g, n) for n in dict.fromkeys(mitigations)]
+    return rec
+
+
 def decide(g, key: str, facts: dict | None = None, answers: dict | None = None) -> dict:
     """Walk a decision tree. The result is the contract for every consumer (CLI, site, API, MCP server)."""
     d = find_object(g, key)
@@ -251,7 +299,8 @@ def decide(g, key: str, facts: dict | None = None, answers: dict | None = None) 
     path, recs, missing = run_tree(logic, facts or {}, answers or {})
     res = {"tree": ref_record(g, d.stem), "complete": missing is None,
            "path": [{"node": n, "fact": node["fact"], "question": vocab[node["fact"]]["question"], "answer": a} for n, node, a in path],
-           "outcomes": [{"id": oid, "label": out["label"], "evaluate": [ref_record(g, n) for n in targets(out.get("recommends"))]}
+           "outcomes": [{"id": oid, "label": out["label"], "evaluate": [option_record(g, n) for n in targets(out.get("recommends"))],
+                         "avoid": [option_record(g, n) for n in targets(out.get("avoid"))]}
                         for oid, out in recs],
            "next_question": None}
     if missing:
@@ -280,6 +329,13 @@ def cmd_decide(args) -> int:
         print(f"  • {out['label']}")
         for o in out["evaluate"]:
             print(f"      evaluate: {describe(g, o['title'])}")
+            for text in o.get("risks") or []:
+                print(f"        risk: {text}")
+        for o in out["avoid"]:
+            print(f"      avoid:    {describe(g, o['title'])}")
+            for label, key in (("leads to", "consequences"), ("instead", "remediation")):
+                for text in o.get(key) or []:
+                    print(f"        {label}: {text}")
     print("\nThe tree recommends options to evaluate; the decision itself is recorded as an architecture decision.")
     return 0
 
@@ -381,7 +437,9 @@ def render_markdown(d) -> str | None:
                         node_md(tgt["next"], level + 2, seen | {tgt["next"]})
                 else:
                     out = logic["outcomes"][tgt["outcome"]]
-                    recs = ", ".join(f"[[{n}]]" for n in targets(out.get("recommends"))) or "—"
+                    recs = ", ".join(f"[[{n}]]" for n in targets(out.get("recommends")))
+                    avoid = ", ".join(f"[[{n}]]" for n in targets(out.get("avoid")))
+                    recs = "; ".join(x for x in (recs, avoid and f"**avoid** {avoid}") if x) or "—"
                     lines.append(f"{ind}    - **{ans.upper()}** → {out['label']}: {recs}")
                     if out.get("next"):
                         lines.append(f"{ind}        - then:")

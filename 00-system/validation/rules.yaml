@@ -77,9 +77,10 @@ rules:
   - {code: E100-architecture-rule,    level: ERROR,   stage: quality,        rule: "Architecture rule (severity error) violated, or rule definition invalid."}
   - {code: W100-architecture-rule,    level: WARNING, stage: quality,        rule: "Architecture rule (severity warning) violated."}
   - {code: E101-decision-logic,       level: ERROR,   stage: decision-logic, rule: "Decision tree / framework logic well-formed: known facts, existing nodes and outcomes, reachable, acyclic, outcomes reference objects."}
-  - {code: W101-logic-not-in-graph,   level: WARNING, stage: decision-logic, rule: "Machine logic recommends an object that the human graph does not link with `recommends`."}
+  - {code: W101-logic-not-in-graph,   level: WARNING, stage: decision-logic, rule: "Machine logic recommends (or warns against) an object that the human graph does not link with `recommends` (or `warns-against`)."}
   - {code: E102-scoring-model,        level: ERROR,   stage: decision-logic, rule: "Scoring model well-formed: scale, unique weighted criteria, every option scores every criterion within scale."}
   - {code: E103-recommendation-rule,  level: ERROR,   stage: decision-logic, rule: "Recommendation rule uses declared facts, one operator per condition, resolvable recommendations."}
+  - {code: E105-recommends-anti-pattern, level: ERROR, stage: decision-logic, rule: "A decision tree, recommendation rule, scoring model or `recommends` relationship never recommends an anti-pattern; use `avoid` in the outcome and `warns-against` in the graph."}
   - {code: E104-governance-rule-ref,  level: ERROR,   stage: governance,     rule: "governance-rule objects reference an existing rule id in approval-rules.yaml."}
   # pull-request checks (dakb.py governance-check; not part of `validate`)
   - {code: G02, level: WARNING, stage: governance, rule: "Branch naming: feature/<id>-<name>, fix/<id>-<name>, schema/, taxonomy/, governance/, release/, website/, docs/, system/."}

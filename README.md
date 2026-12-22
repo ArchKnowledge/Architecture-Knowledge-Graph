@@ -86,7 +86,7 @@ python website/build.py --serve                                                 
 | requirement | 1 |
 | scoring-model | 1 |
 
-**155 knowledge objects · 388 typed relationships · 57 relationship types · 25 domains · 71 validation rules.** Lifecycle: 155 proposed.
+**155 knowledge objects · 388 typed relationships · 59 relationship types · 25 domains · 72 validation rules.** Lifecycle: 155 proposed.
 <!-- END GENERATED -->
 
 </details>

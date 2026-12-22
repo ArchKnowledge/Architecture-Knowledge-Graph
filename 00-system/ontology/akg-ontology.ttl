@@ -506,6 +506,20 @@ akg:recommendedBy a owl:ObjectProperty ;
     skos:note "category: decision" ;
     owl:inverseOf akg:recommends .
 
+akg:warnsAgainst a owl:ObjectProperty ;
+    rdfs:label "warns-against"@en ;
+    rdfs:comment "Source (decision tree, decision, assessment) warns against target (anti-pattern). Never use `recommends` for an anti-pattern (E105)."@en ;
+    skos:note "category: decision" ;
+    owl:inverseOf akg:warnedAgainstBy ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( akg:DecisionTree akg:Decision akg:Assessment akg:AssessmentCriterion akg:RecommendationRule akg:ScoringModel akg:Framework ) ] ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( akg:AntiPattern ) ] .
+
+akg:warnedAgainstBy a owl:ObjectProperty ;
+    rdfs:label "warned-against-by"@en ;
+    rdfs:comment "Target warns against source."@en ;
+    skos:note "category: decision" ;
+    owl:inverseOf akg:warnsAgainst .
+
 akg:appliesTo a owl:ObjectProperty ;
     rdfs:label "applies-to"@en ;
     rdfs:comment "Source (principle, control, standard) applies to target."@en ;

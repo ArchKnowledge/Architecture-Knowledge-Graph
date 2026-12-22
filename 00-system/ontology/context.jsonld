@@ -345,6 +345,16 @@
       "@type": "@id",
       "@container": "@set"
     },
+    "warns-against": {
+      "@id": "akg:warnsAgainst",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "warned-against-by": {
+      "@id": "akg:warnedAgainstBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
     "applies-to": {
       "@id": "akg:appliesTo",
       "@type": "@id",
