@@ -137,7 +137,7 @@ class Site:
             return f'<a href="{E(url)}">{E(label or path or "GitHub")}</a>'
         if path:
             return f"<code>{E(path)}</code>"
-        return f'<a href="{E(base)}">{E(label or "GitHub")}</a> <span class="muted">(private during phase 1)</span>'
+        return f'<a href="{E(base)}">{E(label or "GitHub")}</a> <span class="muted">(private)</span>'
 
     def feedback_link(self, subject: str = "", page_ref: str = "") -> str:
         """Feedback URL; GitHub issue-form URLs and {page} placeholders get the page prefilled, mailto: gets a subject."""
@@ -337,6 +337,13 @@ def legend_html() -> str:
 
 
 # --------------------------------------------------------------------------- fragments
+def privacy_html(site: Site) -> str:
+    """PRIVACY.md is the source of the website's privacy page; its links to repository files become repository links."""
+    text = (REPO / "PRIVACY.md").read_text(encoding="utf-8").split("\n", 1)[1]   # the page has its own h1
+    text = re.sub(r"\]\((?!https?://|#)([^)]+)\)", lambda m: f"]({site.cfg['repository_url']}/blob/HEAD/{m[1]})", text)
+    return markdown.markdown(text, extensions=["tables", "sane_lists"])
+
+
 def fragments(site: Site, prefix: str) -> dict:
     cfg, objs = site.cfg, site.objects
     counts = Counter(d.otype for d in objs)
@@ -352,6 +359,7 @@ def fragments(site: Site, prefix: str) -> dict:
     f["home_graph"] = home_graph(site, prefix)
     f["legend"] = legend_html()
     f["repo_link"] = site.repo_link(label="the source repository")
+    f["privacy"] = privacy_html(site)
     fb = site.feedback_link()
     f["feedback_link"] = E(fb) if fb else "roadmap.html#get-involved"
     order = ["concept", "principle", "pattern", "anti-pattern", "decision", "decision-tree",
@@ -586,6 +594,7 @@ def build() -> list[str]:
         + "".join(f"  <url><loc>{E(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
+    shutil.copy(REPO / "LICENSE", DIST / "LICENSE")
     fb = site.cfg.get("feedback_url") or ""
     if not site.cfg.get("repository_public") and site.cfg["repository_url"].split("//")[-1] in fb:
         print("WARNING: feedback_url points to the repository's issues, which public visitors cannot open while the repository is private")
@@ -644,11 +653,13 @@ def write_api(site: Site) -> list[str]:
     graph = {"nodes": [dakb.node_record(d) for d in pub],
              "edges": [{"source": s_.meta["id"], "type": r, "target": t.meta["id"]} for s_, r, t in site.edges
                        if s_.meta["id"] in pub_ids and t.meta["id"] in pub_ids],
-             "context": "https://w3id.org/akg/ontology#"}
+             "context": "https://w3id.org/akg/ontology#",
+             "license": "https://creativecommons.org/licenses/by/4.0/"}
     (DIST / "api" / "graph.json").write_text(json.dumps(graph, indent=2, default=str), encoding="utf-8")
     lines = [f"# {site.cfg['site_name']}", "",
              "> A structured and governed knowledge graph for data, information and enterprise architecture. "
              "All content is draft (status proposed) unless stated otherwise; check `status` and `authority` before relying on it.", "",
+             "Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit the Architecture Knowledge Graph and link to the source.", "",
              "## Machine-readable", "", "- [Graph (published objects and typed relationships)](api/graph.json)", ""]
     lines += ["## Objects", ""] + [f"- [{d.meta['title']}](api/objects/{d.meta['id'].lower()}.json): {d.meta['type']}, {d.meta['status']}" for d in pub]
     (DIST / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")

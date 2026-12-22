@@ -1,12 +1,61 @@
 # Architecture Knowledge Graph
 
-**A structured and governed knowledge graph for data, information and enterprise architecture, growing into a decision machine that answers architecture questions.**
+**Architecture knowledge you can read, query and check: concepts, patterns, principles, decisions, standards and controls for data, information and enterprise architecture, stored as connected objects instead of documents.**
 
-> **Status: phase 1, early preview.** All knowledge objects are drafts (`proposed`, authority `unreviewed`), created with AI assistance and awaiting human review. No object is approved; none can be without a governance record. The repository is private; the licence is pending an owner decision.
+[Website](https://archknowledge.github.io) · [Contribute](CONTRIBUTING.md) · [Open work](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues) · [Licences](LICENSING.md) · [Privacy](PRIVACY.md)
 
-> **Folders organize the knowledge. Metadata describes the knowledge. Relationships connect the knowledge. Governance controls the knowledge. Git controls changes to the knowledge. Automation validates the knowledge.**
+> **Early preview: everything is a draft.** The knowledge was written with AI assistance. No human architect has reviewed or approved it, and most objects have no verified source yet. Use it for ideas and discussion, not as an authority. Every object shows its own status, confidence and sources.
+
+## What it is for
+
+Architecture knowledge is usually spread over documents, diagrams, standards and people's heads. Here, each piece of knowledge is one Markdown file with a fixed ID, structured metadata and typed links to other pieces. That makes it possible to:
+
+- **Read and explore it** on the [website](https://archknowledge.github.io), or as an [Obsidian](https://obsidian.md) vault.
+- **Ask it questions.** Decision trees, scoring models and rules are data, so a program can walk through them and give its reasons.
+- **See how far to trust it.** Status, authority, confidence, sources and approvals are recorded per object.
+- **Check it automatically.** Every pull request is validated against the rules of the metamodel.
+
+It is meant for data, information and enterprise architects, data governance professionals, and developers who want structured architecture knowledge.
+
+## Try it
+
+You need Python 3.11 (the version the checks run on) or later.
+
+```bash
+git clone https://github.com/ArchKnowledge/Architecture-Knowledge-Graph.git
+cd Architecture-Knowledge-Graph
+pip install pyyaml
+python 00-system/validation/dakb.py recommend --fact history.retroactive_corrections=true --fact history.reproducibility_required=true
+```
+
+You tell it that corrections can apply to the past and that old reports must be reproducible. It answers with a recommendation, the reason, and the status of both:
+
+```text
+RECOMMENDATIONS
+  • Retroactive Corrections Call for Bitemporal History [DA-RRL-0001, status proposed]
+      recommend: Bitemporal Data Model [DA-PAT-0001, pattern, proposed]
+      because:   Historical Requirements Are Explicit [DA-PRI-0010, principle, proposed]
+```
+
+More commands:
+
+```bash
+D="python 00-system/validation/dakb.py"
+$D decide "Database History Pattern Decision Tree" --fact history.required=true   # walk a decision tree; asks the next question
+$D score "History Strategy Scoring Model" --weight retroactive=5                  # weighted comparison of options
+$D export                                                                        # JSON, CSV and RDF in build/
+$D check                                                                         # everything CI checks (needs: pip install markdown)
+python website/build.py --serve                                                  # the website on http://localhost:8000
+```
+
+`decide`, `score` and `recommend` accept `--json` for a structured result. To browse in Obsidian, open the folder as a vault and start at *Knowledge Graph Home*.
+
+**For programs and AI assistants:** the website serves the graph as [`api/graph.json`](https://archknowledge.github.io/api/graph.json), one JSON file per object, and [`llms.txt`](https://archknowledge.github.io/llms.txt). Check `status` and `authority` before relying on an object.
 
 ## What is in it
+
+<details>
+<summary>Number of objects per type</summary>
 
 <!-- BEGIN GENERATED -->
 | Type | Objects |
@@ -40,6 +89,35 @@
 **155 knowledge objects · 388 typed relationships · 57 relationship types · 25 domains · 71 validation rules.** Lifecycle: 155 proposed.
 <!-- END GENERATED -->
 
+</details>
+
+An object looks like this (shortened):
+
+```yaml
+id: DA-PAT-0001                 # never changes
+type: pattern
+title: Bitemporal Data Model
+domain: Data Modeling
+status: proposed                # where it is in the lifecycle
+authority: unreviewed           # who stands behind it
+confidence: high
+sources: []                     # empty until a source is verified; never invented
+realizes: ["[[Temporal Data Management]]"]        # typed relationships form the graph
+alternative-to: ["[[System-Versioned History Table]]"]
+```
+
+The text below the metadata explains the object to people. All fields are defined in [`metadata-schema.yaml`](00-system/metadata/metadata-schema.yaml), and all relationship types in [`relationship-types.yaml`](00-system/relationships/relationship-types.yaml).
+
+## How knowledge becomes trusted
+
+`proposed → under-review → validated → approved → published → implemented → deprecated → retired`
+
+- **People approve, AI does not.** AI assistance may draft and link objects, up to the status `proposed`.
+- **Approval is a record, not a field.** An object counts as approved only when a governance record shows who decided what, for that exact version. The validator rejects an approved object without one.
+- **Several views are needed.** Depending on the object, separate decisions are required on meaning, information model, data architecture and technical form.
+
+Details: [`00-system/governance/`](00-system/governance/) and the [governance page](https://archknowledge.github.io/governance.html).
+
 ## Where it is heading: a decision machine
 
 ```text
@@ -48,20 +126,22 @@ objects, relations   sources, review       facts → options      questions     
 and validation       and approval          with reasons         answered        architectures
 ```
 
-The graph is built so that software can use it: decision trees, scoring models and rules are data that an engine executes. The next steps turn that into a system that answers architecture questions, for people on the website and for AI assistants through an MCP server. Design: `00-system/PLATFORM-EVOLUTION.md`. Phases: `00-system/roadmap.yaml`. Work: [GitHub issues](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues).
+The project is in the first phase. The goal is a system that answers architecture questions with reasons and sources, for people on the website and for AI assistants through an MCP server. See the [design](00-system/PLATFORM-EVOLUTION.md), the [roadmap](https://archknowledge.github.io/roadmap.html) and the [issues](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues).
 
-## Three repositories
+## Contribute
 
-| Repository | Role |
-|---|---|
-| `Architecture-Knowledge-Graph` (this one) | The knowledge, its metamodel and the engines. The only place where content is written. |
-| [`archknowledge.github.io`](https://github.com/ArchKnowledge/archknowledge.github.io) | The published website. Generated; never edited by hand. |
-| [`.github`](https://github.com/ArchKnowledge/.github) | Deployment workflow, organisation profile and default community files. |
+The most useful help right now:
+
+- **Add a verified source** to an object that has none ([#16](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/16)).
+- **Review a draft** in your own field and say what is wrong or missing.
+- **Point out a contradiction** or an unclear definition.
+
+You can [open an issue](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new/choose), or use the [feedback form](https://tally.so/r/0QN1YP) if you have no GitHub account. To change something yourself, read [`CONTRIBUTING.md`](CONTRIBUTING.md) and open a pull request. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md), and report security problems as described in [`SECURITY.md`](SECURITY.md).
 
 ## Repository structure
 
 ```text
-├── README · LICENSE · CONTRIBUTING · CODE_OF_CONDUCT · SECURITY · CLAUDE.md · Knowledge Graph Home.md
+├── README · LICENSING · PRIVACY · CONTRIBUTING · CODE_OF_CONDUCT · SECURITY · CITATION.cff · CLAUDE.md · Knowledge Graph Home.md
 ├── .github/            workflows (ci, governance-check, publish-site), pull request and issue templates, CODEOWNERS
 ├── 00-system/          the metamodel and engines
 │   ├── metadata/       canonical metadata schema (mandatory / optional / conditional fields, allowed values, rules)
@@ -80,107 +160,11 @@ The graph is built so that software can use it: decision trees, scoring models a
 └── website/            static site generated from the graph (pages, static JSON API, llms.txt)
 ```
 
-## Knowledge object model
-
-27 object types, among them Concept, Principle, Pattern, AntiPattern, ArchitectureDecision (`decision`), DecisionTree, Standard, Technology, ReferenceArchitecture, Template, Assessment, GovernanceRule, Requirement, Control, Example, Method, Framework, Role, Process, Capability, ScoringModel, RecommendationRule and ArchitectureRule. Each is a Markdown file named after its title with YAML front matter:
-
-```yaml
-id: DA-PAT-0001                 # stable, immutable
-type: pattern
-title: Bitemporal Data Model
-domain: Data Modeling
-layer: [information, logical]   # determines which governance levels must approve it
-status: proposed                # lifecycle state - never sufficient for approval
-quality: draft
-authority: unreviewed           # who stands behind it
-confidence: high
-epistemic_status: common-practice
-owner: unassigned
-version: 0.1.0
-review_cycle: semiannual
-review_date: 2027-03-29
-sources: []                     # never invented
-evidence: []                    # required from `validated` onwards
-realizes: ["[[Temporal Data Management]]"]        # typed relationships = the graph
-alternative-to: ["[[System-Versioned History Table]]"]
-```
-
-The canonical field definitions are in `00-system/metadata/metadata-schema.yaml`; the instruction's field names (`modified`, `source`, `description`, `related`, `depends_on`, …) are mapped there.
-
-**Human graph and machine graph.** `[[Wikilinks]]` in the text give Obsidian its graph; typed relationship keys in front matter give software its graph. Both are validated.
-
-## Relationships
-
-57 controlled types (`realizes`, `implemented-by`, `governed-by`, `constrained-by`, `measured-by`, `supersedes`, …) with declared inverses, allowed source/target types and prohibited cycles. Each fact is stored once, in either direction; inverses are derived. The folder hierarchy never carries meaning.
-
-## Governance
-
-| Governance level | Question | Approvers |
-|---|---|---|
-| Semantic | What does this concept mean? | data owner |
-| Information model | Is it represented in our information model, and as which element? | information architect, data owner |
-| Data architecture | How does the data participate in the target architecture? | data architect, architecture board |
-| Technical / formal | How is the architecture formally and technically represented? | platform / solution architect |
-
-- **Lifecycle** `proposed → under-review → validated → approved → published → implemented → deprecated → retired` with explicit allowed transitions (`lifecycle.yaml`).
-- **Approval is a record, not a field.** An object may only be in an approved state when an append-only governance record in `00-system/governance/records/` establishes the transition for its exact version, with **one decision per required governance level**, taken by members of approver roles who are neither proposer nor owner. Editing `status: approved` alone fails validation (E092).
-- **Pull requests are governance gateways.** Every PR runs structural, relationship, taxonomy, governance and quality validation and produces a report:
-
-```text
-ARCHITECTURE KNOWLEDGE CHANGE
-────────────────────────────────────────────
-Change: DA-PAT-0001   Type: pattern   Title: Bitemporal Data Model
-STRUCTURE ✓ · METADATA ✓ · RELATIONSHIPS ✓ 10 valid, 0 broken · TAXONOMY ✓ · TERMINOLOGY ✓ · DECISION LOGIC ✓
-DUPLICATE CHECK ✓ No likely duplicate
-GOVERNANCE · required levels: information-model, data-architecture · code owners: @DaLuSt
-QUALITY · confidence high · ⚠ no evidence attached yet · ⚠ no verified sources
-RESULT: READY FOR ARCHITECT REVIEW
-```
-
-Blocking errors prevent merging; warnings must be acknowledged in the PR description. Git plus governance records answer who proposed, what changed, when, which rules ran with which results, who reviewed, who approved, what was decided, when it was published and what it superseded. Branching: `main` is validated knowledge; work happens on `feature/<id>-<name>`, `fix/…`, `schema/…`, `taxonomy/…`, `governance/…` branches (`00-system/governance/branching-strategy.md`).
-
-## Decision intelligence
-
-Decision logic is structured data, executed by an engine — not prose, not prompts:
-
-```bash
-D="python 00-system/validation/dakb.py"
-$D decide "Database History Pattern Decision Tree" --fact history.required=true ...   # walk a decision tree
-$D recommend --fact history.retroactive_corrections=true --fact history.reproducibility_required=true
-$D score "History Strategy Scoring Model" --weight retroactive=5                        # weighted comparison
-$D rules                                                                                 # architecture rules
-```
-
-Add `--json` to `decide`, `score` or `recommend` for a structured result: the options with their ID, status, authority and confidence, and the next question when a fact is missing. That result is the contract for the website, an API and the future MCP server.
-
-Question → criteria → conditions → alternatives → consequences → decision → evidence is modelled in the *Architecture Decision Framework*.
-
-## Working with it
-
-```bash
-pip install pyyaml                          # + markdown for the website
-D="python 00-system/validation/dakb.py"
-$D check                                                 # regenerate, then run everything CI checks
-$D validate [--base origin/main] [--stage governance]   # VALID | WARNING | BLOCKING ERROR
-$D report --base origin/main                             # per-object change report (text | markdown | json)
-$D governance-check --base origin/main                   # PR gateway
-$D index                                                 # regenerate maps, logic renderings, README statistics
-$D generate [--check]                                    # ontology, JSON-LD, JSON Schemas, templates
-$D export                                                # JSON, CSV, RDF, per-object JSON
-python 00-system/validation/test_dakb.py                 # test suite
-python website/build.py --serve                          # website on http://localhost:8000
-```
-
-Open the folder in Obsidian and start at *Knowledge Graph Home*.
-
-## LLM compatibility
-
-An LLM (or any program) can answer *what is this, what does it mean, what does it relate to, what governs it, what alternatives exist, what depends on it, what supports it, how authoritative it is, what its lifecycle state is and what changed* from structured metadata, controlled vocabularies, typed relationships, evidence, governance records and Git history. Machine entry points: `build/objects/<id>.json`, the site's `api/` and `llms.txt`, the ontology and JSON-LD context. AI contributions are limited to `proposed` (`CLAUDE.md`).
+The organisation has two more repositories: [`archknowledge.github.io`](https://github.com/ArchKnowledge/archknowledge.github.io) holds the generated website, and [`.github`](https://github.com/ArchKnowledge/.github) holds the deployment workflow and the organisation profile. How the metamodel and engines work is described in [`00-system/README.md`](00-system/README.md).
 
 ## Licence
 
-All rights reserved (`LICENSE`) until the owner decides on a licence.
+- **Knowledge and documentation:** [CC BY 4.0](LICENSE). Share and adapt it, also commercially, if you give credit.
+- **Code:** [Apache 2.0](LICENSE-CODE).
 
-## Status
-
-The metamodel, validation, governance gateway, decision engine and website work and are checked on every pull request. The knowledge itself is a draft: every object is `proposed`, none has been reviewed by a human architect, and most still lack a verified source. Open work is tracked in the [issues](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues).
+[`LICENSING.md`](LICENSING.md) says which files fall under which licence and how to give credit. Referenced standards belong to their issuing organisations. The content is general information, not professional advice.

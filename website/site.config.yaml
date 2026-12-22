@@ -5,9 +5,9 @@ site_name: Architecture Knowledge Graph
 # which receives only the built site (workflow publish-site.yml).
 site_url: https://archknowledge.github.io
 repository_url: https://github.com/ArchKnowledge/Architecture-Knowledge-Graph
-# The repository is private during phase 1. While false, the site says so next to every
+# Set to false if the repository is ever private: the site then says so next to every
 # repository link and does not deep-link into repository files (they would 404 for visitors).
-repository_public: false
+repository_public: true
 # Feedback: where the "Feedback" links go. A form URL may contain {page}, which is
 # replaced by the page's ID and title (Tally form "Feedback on the Architecture Knowledge
 # Graph", hidden field `page`; no account needed to respond). A mailto: address gets a

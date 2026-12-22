@@ -6,4 +6,4 @@ In short: be respectful, welcoming and constructive; critique ideas, not people;
 
 ## Reporting
 
-Report unacceptable behaviour privately to the repository owner via GitHub. Reports are handled confidentially. The repository owner decides on and enforces consequences in line with the Contributor Covenant enforcement guidelines.
+Report unacceptable behaviour through the [feedback form](https://tally.so/r/0QN1YP): choose *Other* and start your text with "Code of conduct". Only the maintainer sees the form's answers. Add a way to reach you if you want a reply. You can also [report content to GitHub](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam). Reports are handled confidentially. The repository owner decides on and enforces consequences in line with the Contributor Covenant enforcement guidelines.

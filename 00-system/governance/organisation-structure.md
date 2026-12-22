@@ -10,7 +10,7 @@ Three repositories, each with one job (decision of the owner):
 
 | Repository | Visibility | Job | Changed by |
 |---|---|---|---|
-| `Architecture-Knowledge-Graph` | private, public later | **Knowledge.** Objects, metamodel (`00-system/`), engines, website source. The future MCP server and decision machine are built here too, because they run on the same data and engines. | pull requests |
+| `Architecture-Knowledge-Graph` | public | **Knowledge.** Objects, metamodel (`00-system/`), engines, website source. The future MCP server and decision machine are built here too, because they run on the same data and engines. | pull requests |
 | `archknowledge.github.io` | public | **Site.** The generated website, served by GitHub Pages. | the deployment workflow only |
 | `.github` | public | **Deployment and organisation.** Reusable workflow `deploy-site.yml`, organisation profile, default community files. | pull requests |
 
@@ -22,7 +22,7 @@ Architecture-Knowledge-Graph                .github                         arch
 
 - A new repository needs a job that none of the three can do. Prefer a folder over a repository.
 - `SITE_TOKEN` can write to the site repository only. It is passed to `deploy-site.yml` on the `main` branch of `.github`, so `main` there must stay protected: a ruleset that requires a pull request and blocks deletions and force pushes. It must not require the checks of this repository (`schema`, `knowledge`, `links`, `governance`, `build`), because they do not run there and would block every merge.
-- `main` of this repository is not protected by GitHub while it is private (`CONTRIBUTING.md`, *Repository setup decisions*).
+- GitHub protects `main` of this repository only while it is public (`CONTRIBUTING.md`, *Repository setup decisions*).
 - The Claude GitHub App cannot create organisation repositories; the owner creates them.
 
 ### GitHub descriptions
@@ -42,4 +42,3 @@ None exist yet, and none are needed while one person maintains the organisation.
 ## Open questions
 
 - **Two lists of people.** GitHub team membership and the `members` in `roles.yaml` can drift apart. Proposal: teams are the source of truth for repository access, `roles.yaml` for governance decision rights. The repository owner decides.
-- **Security contact.** `SECURITY.md` in `.github` needs a reporting channel that does not publish a personal e-mail address.

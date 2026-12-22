@@ -4,6 +4,8 @@ name: governance-check
 on:
   pull_request:
     types: [opened, edited, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
 jobs:
   governance:
     runs-on: ubuntu-latest

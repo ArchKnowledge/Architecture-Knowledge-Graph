@@ -35,13 +35,17 @@ repository (Markdown + YAML)          website/src/
 - **Published or not.** Only objects whose lifecycle status is in `publish_statuses` get pages. Other objects (`draft`, `rejected`, `retired`) appear at most as a title with a status tag, and the build fails if any of their text ends up in the output (`check_publication()`).
 - **Honest status.** Every object page shows its lifecycle status; unapproved objects carry a "Draft knowledge" notice. For the official launch, restrict `publish_statuses` in `site.config.yaml` to approved states.
 - **Graph drawings** are SVG computed at build time (deterministic force layout for the home page, radial layout for the example). They work without JavaScript and every node is a link.
-- **Private repository.** While `repository_public: false`, the site does not deep-link into repository files (visitors would get 404s); it shows file paths instead and labels the GitHub link "private".
+- **Repository links.** The site links to files in the public repository. If the repository is ever private, set `repository_public: false`: the site then shows file paths instead of links (visitors would get 404s) and labels the GitHub link "private".
 - **Accessible and fast:** semantic HTML, skip link, visible focus, labelled SVGs, light/dark via `prefers-color-scheme`, system fonts (no third-party requests), a small static footprint.
 
 ## Search and feedback
 
 - **Search:** `search.html` searches a `search-index.json` generated at build time (published objects, domains, site pages) with ~100 lines of dependency-free JavaScript: every term must match; title, ID and phrase matches rank highest; results show type, domain, ID and a highlighted snippet. Without JavaScript the page points to Explore. Only published content is indexed.
-- **Feedback:** a "Send feedback" link in the footer, "Give feedback on this page" on every knowledge page (prefilled with the object's ID and title) and a "tell us" link when a search finds nothing. The destination is `feedback_url` in `site.config.yaml` — currently a Tally form (https://tally.so/r/0QN1YP) that anyone can fill in without an account; responses are in the Tally dashboard. A `{page}` placeholder in the URL is replaced by the page's ID and title, which the form's hidden field `page` puts into its first question. A `mailto:` gets a subject and a structured body (page, kind of feedback, what should change, source); a GitHub issue-form URL is prefilled instead (`.github/ISSUE_TEMPLATE/feedback.yml`, kept for people with repository access); any other URL is used as-is. The build warns while the feedback URL points to issues of a private repository, which public visitors cannot open.
+- **Feedback:** a "Send feedback" link in the footer, "Give feedback on this page" on every knowledge page (prefilled with the object's ID and title) and a "tell us" link when a search finds nothing. The destination is `feedback_url` in `site.config.yaml` — currently a Tally form (https://tally.so/r/0QN1YP) that anyone can fill in without an account; responses are in the Tally dashboard. A `{page}` placeholder in the URL is replaced by the page's ID and title, which the form's hidden field `page` puts into its first question. A `mailto:` gets a subject and a structured body (page, kind of feedback, what should change, source); a GitHub issue-form URL is prefilled instead (`.github/ISSUE_TEMPLATE/feedback.yml`); any other URL is used as-is. The build warns while the feedback URL points to issues of a private repository, which public visitors cannot open.
+
+## Privacy and licence
+
+The privacy page is generated from `PRIVACY.md` in the repository root, so there is one text to maintain. Update it when the site starts to use anything that touches visitors' data: another form, analytics, a font or script from another domain, an account. The footer, `llms.txt` and `api/graph.json` name the licence, and `LICENSE` is copied into the output.
 
 ## Configuration — `site.config.yaml`
 
@@ -56,10 +60,10 @@ repository (Markdown + YAML)          website/src/
 
 ## Publish on GitHub Pages
 
-The knowledge repository stays **private**; GitHub Pages on the Free plan only serves public repositories. So the built site — and only the built site — is pushed to a separate **public** repository, `ArchKnowledge/archknowledge.github.io`, which GitHub serves at **https://archknowledge.github.io**.
+The built site — and only the built site — is pushed to a separate repository, `ArchKnowledge/archknowledge.github.io`, which GitHub Pages serves at **https://archknowledge.github.io**. That keeps generated files out of the knowledge repository.
 
 ```text
-private: ArchKnowledge/Architecture-Knowledge-Graph          public: ArchKnowledge/archknowledge.github.io
+ArchKnowledge/Architecture-Knowledge-Graph                   ArchKnowledge/archknowledge.github.io
   knowledge + engines + website source                         generated HTML/JSON only
         │  workflow publish-site (manual)                              │
         │  calls deploy-site.yml in ArchKnowledge/.github              │
@@ -78,15 +82,15 @@ Everything below can be done in the GitHub website (also from a phone).
    - Permissions → Repository permissions → **Contents: Read and write** (nothing else)
    - Expiration: e.g. one year (note the date: publishing stops working when it expires)
 4. If the organisation requires approval for fine-grained tokens, approve it: *ArchKnowledge → Settings → Personal access tokens → Pending requests*.
-5. **Store the token** in the private repository: *Architecture-Knowledge-Graph → Settings → Secrets and variables → Actions → New repository secret*, name `SITE_TOKEN`, paste the token, save. Do not store it anywhere else.
+5. **Store the token** in the knowledge repository: *Architecture-Knowledge-Graph → Settings → Secrets and variables → Actions → New repository secret*, name `SITE_TOKEN`, paste the token, save. Do not store it anywhere else.
 
 The token can only read and write the public site repository.
 
-**Alternative: SSH deploy key.** Instead of steps 3–5, generate a key pair on a computer (`ssh-keygen -t ed25519 -C "publish-site" -f site_deploy_key -N ""`), add `site_deploy_key.pub` as a deploy key **with write access** in `archknowledge.github.io` (*Settings → Deploy keys*), store the contents of `site_deploy_key` as secret `SITE_DEPLOY_KEY` in the private repository, and delete both files. Deploy keys do not expire. If both secrets exist, `SITE_TOKEN` is used.
+**Alternative: SSH deploy key.** Instead of steps 3–5, generate a key pair on a computer (`ssh-keygen -t ed25519 -C "publish-site" -f site_deploy_key -N ""`), add `site_deploy_key.pub` as a deploy key **with write access** in `archknowledge.github.io` (*Settings → Deploy keys*), store the contents of `site_deploy_key` as secret `SITE_DEPLOY_KEY` in the knowledge repository, and delete both files. Deploy keys do not expire. If both secrets exist, `SITE_TOKEN` is used.
 
 ### Publishing
 
-In the private repository: *Actions → publish-site → Run workflow* (branch `main`). The workflow validates the knowledge graph, builds the site, runs the link and publication checks, and pushes the result; the site is live a few minutes later. Republishing an unchanged site is a no-op. A custom domain can be added later in the public repository's Pages settings (its `CNAME` file is preserved by the workflow).
+In the knowledge repository: *Actions → publish-site → Run workflow* (branch `main`). The workflow validates the knowledge graph, builds the site, runs the link and publication checks, and pushes the result; the site is live a few minutes later. Republishing an unchanged site is a no-op. A custom domain can be added later in the public repository's Pages settings (its `CNAME` file is preserved by the workflow).
 
 The `build` job of the `ci` workflow builds and checks the site on every pull request without publishing.
 
