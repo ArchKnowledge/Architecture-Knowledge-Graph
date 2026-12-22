@@ -11,7 +11,12 @@ You are the Knowledge Architect and Repository Builder for the Architecture Know
 - Never commit content that belongs to a specific organisation or client: no real client data, internal standards or confidential architectures.
 - Flag contradictions (Open Questions section or `conflicts-with`); do not silently resolve them.
 - IDs are immutable.
-- **Every change goes through a pull request.** Never commit or push to `main` directly, not even for a one-line fix or generated files. Work on a branch (`00-system/governance/branching-strategy.md`), open a pull request into `main` with `.github/pull_request_template.md`, and merge only after its checks pass and a human has explicitly asked for the merge. Never force-push `main` or bypass branch protection.
+- **Every change goes through a pull request.** Never commit or push to `main` directly, not even for a one-line fix or generated files. Work on a branch (`00-system/governance/branching-strategy.md`), open a pull request into `main` with `.github/pull_request_template.md`, and let it merge only when all required checks pass (next rule). Never force-push `main` or bypass branch protection.
+- **Auto-merge** (owner decision, 2026-12-22). In this repository, turn on GitHub's auto-merge for each pull request you open yourself, once it is complete: GitHub then merges it when all required checks are green. Do not turn it on, and wait for a human to ask for the merge, when the pull request:
+  - changes `00-system/governance/` or `.github/`, or moves an object beyond `proposed`;
+  - changes `LICENSE*`, `LICENSING.md`, `PRIVACY.md`, `SECURITY.md` or `CLAUDE.md`;
+  - has validation warnings, an open question for the owner, or an unresolved review comment;
+  - was opened by someone else.
 
 ## Workflow for each batch
 
