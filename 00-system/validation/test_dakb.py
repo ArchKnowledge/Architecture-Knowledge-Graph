@@ -131,6 +131,8 @@ CASES = {
     # decision logic
     "E101-decision-logic": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="no.such.fact")), obj("B", "DA-CON-9002")],
     "W101-logic-not-in-graph": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required").replace('recommends: ["[[B]]"]\n', "").rsplit("\n", 1)[0] + '\nrelated-to: ["[[B]]"]'), obj("B", "DA-CON-9002")],
+    "E105-recommends-anti-pattern": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required")), obj("B", "DA-APT-9002", type="anti-pattern")],
+    "only anti-patterns can be avoided": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required").replace("recommends: []", 'recommends: [], avoid: ["[[B]]"]')), obj("B", "DA-CON-9002")],
     "E102-scoring-model": [obj("S", "DA-SCM-9001", type="scoring-model", extra='scoring_model: {scale: {min: 1, max: 5}, criteria: [{id: c, name: C, weight: 1}], options: [{option: "[[B]]", scores: {}}]}\nassesses: ["[[B]]"]'), obj("B", "DA-CON-9002")],
     "E103-recommendation-rule": [obj("R", "DA-RRL-9001", type="recommendation-rule", extra='rule: {when: [{fact: nope, equals: true}], recommend: ["[[B]]"]}\nrecommends: ["[[B]]"]'), obj("B", "DA-CON-9002")],
     "W100-architecture-rule": [obj("R", "DA-ARL-9001", type="architecture-rule", extra='rule: {for_type: concept, assert: {relationship: implemented-by, min: 1}, severity: warning}\nrelated-to: ["[[B]]"]'), obj("B", "DA-CON-9002")],
@@ -140,7 +142,9 @@ CLEAN = {
     "valid approval record": ([obj("A", "DA-CON-9001", **APPROVED), record(), ROLES_WITH_BOB],
                               ["E092", "E093", "E094", "E095", "E096", "E097", "E099"]),
     "valid decision tree": ([obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required")), obj("B", "DA-CON-9002")],
-                            ["E101", "W101"]),
+                            ["E101", "E105", "W101"]),
+    "tree that warns against an anti-pattern": ([obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required").replace('recommends: ["[[B]]"]', 'avoid: ["[[B]]"]', 1).replace('\nrecommends:', '\nwarns-against:')), obj("B", "DA-APT-9002", type="anti-pattern")],
+                                                ["E048", "E101", "E105", "W101"]),
 }
 
 
@@ -205,6 +209,13 @@ def main():
     r = run_tool("decide", "DA-DTR-0002", "--answer", "q1=yes", "--json")
     q = json.loads(r.stdout)
     results.append((r.returncode == 2 and not q["complete"] and q["next_question"]["question"], "decision engine: JSON next question", r.stdout + r.stderr))
+    r = run_tool("decide", "DA-DTR-0004", "--fact", "migration.data_profiled=false", "--json")
+    out = json.loads(r.stdout)["outcomes"][0]
+    results.append((not out["evaluate"] and out["avoid"][0]["id"] == "DA-APT-0005" and out["avoid"][0]["remediation"] and out["avoid"][0]["mitigated_by"],
+                    "decision engine: warns against the anti-pattern instead of recommending it", r.stdout + r.stderr))
+    r = run_tool("decide", "DA-DTR-0004", "--fact", "migration.data_profiled=true", "--fact", "migration.downtime_tolerated=false", "--json")
+    opts = json.loads(r.stdout)["outcomes"][0]["evaluate"]
+    results.append((opts and all(o["disadvantages"] and o["risks"] for o in opts), "decision engine: options carry disadvantages and risks", r.stdout + r.stderr))
     r = run_tool("recommend", "--fact", "integration.cross_team=true", "--json")
     recs = json.loads(r.stdout)["recommendations"]
     results.append((bool(recs) and recs[0]["recommend"][0]["status"], "recommendations as JSON carry the object's status", r.stdout + r.stderr))

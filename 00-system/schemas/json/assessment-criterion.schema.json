@@ -684,6 +684,22 @@
       },
       "description": "Target recommends source."
     },
+    "warns-against": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Source (decision tree, decision, assessment) warns against target (anti-pattern). Never use `recommends` for an anti-pattern (E105)."
+    },
+    "warned-against-by": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\[\\[[^\\]]+\\]\\]$"
+      },
+      "description": "Target warns against source."
+    },
     "applies-to": {
       "type": "array",
       "items": {
