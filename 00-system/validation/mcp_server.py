@@ -9,10 +9,6 @@ that writes or approves anything (AR-010). stdout carries the protocol: never pr
 """
 from __future__ import annotations
 
-import functools
-import math
-import re
-import unicodedata
 from typing import Annotated, Any
 
 from mcp.server import MCPServer
@@ -23,6 +19,7 @@ from pydantic import Field
 import dakb
 from advisor import advisable, advise, linked_logic, logic_facts
 from decision_engine import ask, find_object, ref_record, score
+from search import graph, search
 
 INSTRUCTIONS = """\
 A knowledge graph for data, information and enterprise architecture, with decision logic that people can review.
@@ -39,37 +36,9 @@ that no person has reviewed the object yet.
 """
 SCORES_NOTE = ("Scores are expert judgement about the options in general. They do not take the user's situation into account and "
                "can rank an option high that does not meet a requirement. Use `decide` for advice.")
-SUFFIXES = ("ations", "ation", "ating", "ated", "ates", "ate", "ings", "ing", "ions", "ion", "ies", "ed", "es", "s", "e", "y")
-FIELD_WEIGHTS = {"title": 10, "aliases": 8, "summary": 3, "body": 1}
-STOPWORDS = set("a an and are as at be between by can could do does for from has have how i if in is it its me my need of on or our "
-                "should tell than that the their there this to us use vs was we what when where which who why will with would you your".split())
 
 mcp = MCPServer("Architecture Knowledge Graph", instructions=INSTRUCTIONS, website_url="https://archknowledge.github.io", log_level="WARNING")
 READ_ONLY = ToolAnnotations(read_only_hint=True, open_world_hint=False)
-
-
-def words(text: str) -> list[str]:
-    plain = "".join(c for c in unicodedata.normalize("NFD", text.lower()) if not unicodedata.combining(c))
-    return re.findall(r"[a-z0-9]+", plain)
-
-
-def stem(word: str) -> str:
-    """'models' and 'modeling' become 'model', 'integrate' and 'integration' become 'integr'."""
-    return next((word[:-len(s)] for s in SUFFIXES if word.endswith(s) and len(word) - len(s) >= 3), word)
-
-
-@functools.lru_cache(maxsize=1)
-def graph():
-    """The configuration, the graph and the word stems of every object; read once."""
-    cfg, g = dakb.build_graph()
-    index = []
-    for d in g.docs:
-        if d.is_object:
-            m = d.meta
-            text = {"title": d.stem, "aliases": " ".join(m.get("aliases") or []),
-                    "summary": f"{m.get('summary') or ''} {m.get('definition') or ''}", "body": d.body}
-            index.append((d, {field: {stem(w) for w in words(t)} for field, t in text.items()}))
-    return cfg, g, index
 
 
 def engine(fn, *args):
@@ -78,31 +47,6 @@ def engine(fn, *args):
         return fn(*args)
     except SystemExit as e:
         raise ToolError(str(e)) from None
-
-
-def search(query: str, type: str | None = None) -> tuple[list, list[str]]:
-    """Objects by relevance, and the words that occur nowhere in the graph. Rare words count for more."""
-    _, _, index = graph()
-    asked = list(dict.fromkeys(words(query)))
-    asked = [w for w in asked if w not in STOPWORDS] or asked
-    points, unknown = {}, []
-    for w in asked:
-        hits = {}
-        for i, (_, fields) in enumerate(index):
-            best = max((FIELD_WEIGHTS[f] for f, found in fields.items() if stem(w) in found), default=0)
-            if best:
-                hits[i] = best
-        if not hits:
-            unknown.append(w)
-        for i, best in hits.items():
-            points[i] = points.get(i, 0) + best * math.log(1 + len(index) / len(hits))
-    for i, (d, fields) in enumerate(index):
-        if query.strip().lower() in (d.meta["id"].lower(), d.stem.lower()):
-            points[i] = math.inf
-        elif i in points and fields["title"] <= {stem(w) for w in asked}:  # the whole title was asked for
-            points[i] *= 1.5
-    ranked = sorted(points, key=lambda i: (-points[i], index[i][0].stem))
-    return [index[i][0] for i in ranked if type in (None, index[i][0].otype)], unknown
 
 
 @mcp.tool(title="Search the architecture knowledge graph", annotations=READ_ONLY)
