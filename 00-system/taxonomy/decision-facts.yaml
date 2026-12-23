@@ -10,7 +10,7 @@
 #   {type: number, unit: minutes, min: 0, max: 1440, question: "..."}           min and max are optional
 # Every fact can also be answered `unknown`; the engine then explores each answer.
 # Trees and rules test numbers with at_least / at_most (see decision_engine.py).
-version: 1.4.0
+version: 1.5.0
 facts:
   history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
   history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}
@@ -46,6 +46,10 @@ facts:
   processing.max_delay_minutes:     {type: number, unit: minutes, min: 0, max: 10080, question: "How old may the result be at most?"}
   processing.acts_within_delay:     {type: boolean, question: "Does a person or system really act on the result within that time?"}
   processing.several_consumers:     {type: boolean, question: "Must several systems read the same events, or read them again later?"}
+  modeling.follows_paths:           {type: boolean, question: "Do the main questions follow connections of unknown length, such as who is linked to whom through others?"}
+  modeling.for_analysis:            {type: boolean, question: "Is the model mainly for reports and analysis?"}
+  modeling.many_changing_sources:   {type: boolean, question: "Does it combine many changing sources, and must you show later what each source delivered?"}
+  modeling.read_as_whole:           {type: boolean, question: "Is the data always read and saved as one whole, with a structure that differs per item?"}
   semantic.reasoning_required:      {type: boolean, question: "Must machines infer new facts or check logical consistency from the model?"}
   semantic.hierarchy_or_mappings:   {type: boolean, question: "Are hierarchy, synonyms or mappings to external vocabularies needed?"}
   semantic.represented_in_data_models: {type: boolean, question: "Will data models represent these concepts?"}
