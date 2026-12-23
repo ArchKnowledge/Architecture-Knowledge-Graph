@@ -1,0 +1,36 @@
+# How our own terms map to vocabularies that others already use (DA-ADR-0021).
+#
+# A mapping says: everything true with our term is also true with the other term (rdfs:subPropertyOf).
+# Only add one when the published definition of the other term holds for every use of ours.
+# `dakb.py generate` puts the mappings in the ontology; `dakb.py export` also writes the other term
+# in graph.ttl, so that a tool that knows only the standard vocabulary can read the graph.
+prefixes:
+  dcterms: "http://purl.org/dc/terms/"
+  skos: "http://www.w3.org/2004/02/skos/core#"
+  dcat: "http://www.w3.org/ns/dcat#"
+  adms: "http://www.w3.org/ns/adms#"
+relationships:
+  supersedes: dcterms:replaces
+  superseded-by: dcterms:isReplacedBy
+  part-of: dcterms:isPartOf
+  has-part: dcterms:hasPart
+  requires: dcterms:requires
+  required-by: dcterms:isRequiredBy
+  depends-on: dcterms:requires
+  dependency-of: dcterms:isRequiredBy
+  derived-from: dcterms:source
+  specializes: skos:broader          # "has a broader concept"
+  generalizes: skos:narrower
+  related-to: skos:related
+  equivalent-to: skos:exactMatch
+fields:
+  id: dcterms:identifier
+  title: dcterms:title
+  summary: dcterms:abstract
+  definition: skos:definition
+  aliases: skos:altLabel
+  tags: dcat:keyword
+  version: dcat:version
+  created: dcterms:created
+  updated: dcterms:modified
+  status: adms:status

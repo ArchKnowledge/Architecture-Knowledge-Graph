@@ -8,7 +8,7 @@ You do not need to write knowledge objects to contribute:
 
 - **Report something** that is wrong, unclear or missing: [open an issue](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new/choose), or use the [feedback form](https://tally.so/r/0QN1YP) without a GitHub account.
 - **Add a verified source** to an object that has `sources: []`, following the [source policy](00-system/governance/source-policy.md).
-- **Review a draft** in your field and comment on it.
+- **Review a draft** in your field and comment on it. `python 00-system/validation/dakb.py review-sheet "Bitemporal Data Model"` prints one page with everything to judge: the claims, the sources and, for a decision, example situations and scores. `dakb.py stats` shows what to review first.
 - **Pick an issue** labelled [`good first issue`](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/labels/good%20first%20issue) or [`help wanted`](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/labels/help%20wanted). For a larger change, open an issue first, so that nobody does the work twice.
 
 If you are not a member of the organisation, fork the repository and open the pull request from your fork.
