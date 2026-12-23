@@ -212,6 +212,9 @@ def body_links(body: str) -> list[str]:
     return [m.strip() for m in WIKILINK.findall(clean)]
 
 
+SUPPORT_NOTICE_DAYS = 365  # replacing a technology takes about a budget year
+
+
 def as_date(v):
     if isinstance(v, dt.date):
         return v
@@ -421,6 +424,16 @@ class Validator:
         months = {"quarterly": 3, "semiannual": 6, "annual": 12, "biennial": 24}.get(m.get("review_cycle"))
         if months and u and r and (r - u).days > months * 31 + 1:
             self.warn("W031-review-cycle", d, f"review_date {r} is more than one {m['review_cycle']} cycle after updated {u}")
+        if "support_ends" in m:
+            rows = m["support_ends"] if isinstance(m["support_ends"], list) else [None]
+            ends = [as_date(x.get("date")) if isinstance(x, dict) and set(x) == {"version", "date"} and x["version"] else None for x in rows]
+            if not ends or None in ends:
+                self.err("E107-support-dates", d, "support_ends must be a list of {version, date} with ISO dates; leave it out when the supplier gives none")
+            elif not m.get("sources"):
+                self.err("E107-support-dates", d, "support_ends needs the supplier's page in `sources`")
+            elif m.get("lifecycle_status") != "end-of-support" and (max(ends) - self.today).days <= SUPPORT_NOTICE_DAYS:
+                self.warn("W032-support-ending", d, f"support of the last listed version ends on {max(ends)}: "
+                          "look for a newer version, or set lifecycle_status to end-of-support")
         if "sources" in m and not isinstance(m["sources"], list):
             self.err("E031-sources-format", d, "sources must be a list ([] when unknown)")
         if t == "template":
