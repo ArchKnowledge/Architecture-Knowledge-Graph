@@ -365,7 +365,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, catalogue_tests, question_tests, advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, catalogue_tests, review_sheet_tests, question_tests, advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -567,6 +567,29 @@ def catalogue_tests() -> list:
     res.append((r.returncode == 0 and f"{covered} of {len(data['decisions'])} covered" in r.stdout and "PROBLEM" not in r.stdout,
                 "catalogue: readable list", r.stdout + r.stderr))
     return res
+
+
+def review_sheet_tests() -> list:
+    """Every object gets a sheet without wiki links, a decision comes with its logic, and an existing file is kept."""
+    import advisor
+    import dakb
+    import review_sheet
+    g = dakb.load_docs()
+    sheets = {d.stem: review_sheet.sheet(g, d) for d in g.docs if d.is_object}
+    bad = [t for t, text in sheets.items() if "[[" in text or "## Your judgement" not in text or "None." in text.split("## Sources")[0]]
+    thin = [d.stem for d in advisor.advisable(g) if any(h not in sheets[d.stem] for h in ("## Situations", "## Questions that lead", "## Scores"))]
+    hub = sheets["Select Master Data Hub Style"]
+    with tempfile.TemporaryDirectory() as tmp:
+        filled = Path(tmp) / "sheet.md"
+        filled.write_text("a finished review", encoding="utf-8")
+        r = run_tool("review-sheet", "DA-PAT-0001", "--out", str(filled))
+        kept = filled.read_text(encoding="utf-8")
+        new = run_tool("review-sheet", "DA-PAT-0001", "--out", str(Path(tmp) / "new.md"))
+        written = (Path(tmp) / "new.md").read_text(encoding="utf-8")
+    return [(not bad and len(sheets) > 100, "review sheet: every object has one that reads without the repository", str(bad)),
+            (not thin and "registry" in hub.split("## Situations")[1].split("## Questions")[0].lower(), "review sheet: a decision comes with situations, questions and scores", str(thin)),
+            (r.returncode == 1 and "exists already" in r.stderr and kept == "a finished review" and new.returncode == 0 and written.startswith("# Review sheet"),
+             "review sheet: never overwrites a finished review", r.stdout + r.stderr + new.stderr)]
 
 
 def advisor_tests() -> list:

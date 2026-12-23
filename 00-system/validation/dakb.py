@@ -857,6 +857,9 @@ def main(argv=None) -> int:
     scn.add_argument("--base", help="git ref to compare the advice with (e.g. origin/main)")
     qs = sub.add_parser("questions", help="measure how well the graph finds the knowledge a question needs")
     qs.add_argument("--answers", metavar="FILE", help="score the written answers in this JSON file instead of search")
+    rs = sub.add_parser("review-sheet", help="one page with which an expert can judge an object")
+    rs.add_argument("object", help="title or ID")
+    rs.add_argument("--out", metavar="FILE", help="write it to this new file")
     cat = sub.add_parser("catalogue", help="which architecture decisions the graph covers, and which come next")
     dcd = sub.add_parser("decide", help="run a decision tree")
     dcd.add_argument("tree")
@@ -875,11 +878,11 @@ def main(argv=None) -> int:
     gn = sub.add_parser("generate", help="ontology, JSON-LD context, JSON Schemas, templates")
     gn.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    import advisor, catalogue, coverage, decision_engine, generators, governance_engine, questions, report, rules_engine, scenarios
+    import advisor, catalogue, coverage, decision_engine, generators, governance_engine, questions, report, review_sheet, rules_engine, scenarios
     cmds = {"validate": cmd_validate, "export": cmd_export, "index": cmd_index, "stats": coverage.cmd_stats,
             "report": report.cmd_report, "governance-check": governance_engine.cmd_governance_check,
             "advise": advisor.cmd_advise, "scenarios": scenarios.cmd_scenarios, "questions": questions.cmd_questions,
-            "catalogue": catalogue.cmd_catalogue, "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
+            "review-sheet": review_sheet.cmd_review_sheet, "catalogue": catalogue.cmd_catalogue, "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
             "recommend": decision_engine.cmd_recommend, "rules": rules_engine.cmd_rules, "check": cmd_check,
             "generate": generators.cmd_generate}
     return cmds[args.cmd](args)
