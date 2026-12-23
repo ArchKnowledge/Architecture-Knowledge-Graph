@@ -31,7 +31,7 @@ The language model turns a question into facts and an answer into prose. The dec
 | Decision engine | `advisor.py`: `advise` combines trees, rules and scores into one explained answer; `decision_engine.py`: `decide`, `score`, `recommend` | all facts used so far are yes/no, although numbers and choices are supported; few decisions are covered |
 | Rules engine | `rules_engine.py`: architecture rules as data | evaluates this graph only, not an organisation's own architecture |
 | Governance engine | `governance_engine.py`: records, decision rights, pull request gateway | not yet exercised by real reviewers |
-| Read-only API | website: `api/graph.json`, `api/objects/<id>.json`, `llms.txt` | static; cannot run a decision |
+| Read-only API | website: `api/graph.json`, `api/objects/<id>.json`, `api/decisions/<id>.json`, `llms.txt` | static; the decision pages run the trees in the browser, without rules and scores |
 | MCP server | `mcp_server.py`: search, objects and advice over stdio, read-only | runs locally from a clone; no release, distribution or threat model yet (#37) |
 
 ## MCP server

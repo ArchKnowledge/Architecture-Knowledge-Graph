@@ -20,14 +20,16 @@ The build fails if the knowledge graph has blocking validation errors or if any 
 repository (Markdown + YAML)          website/src/
         │                              ├── layout.html        page shell (header, nav, footer, SEO meta)
         │ read via 00-system/          ├── pages/*.html       hand-written pages with {{ placeholders }}
-        │ validation/dakb.py           └── assets/            CSS, favicon, 20 lines of JS (mobile menu)
+        │ validation/dakb.py           └── assets/            CSS, favicon, small scripts (menu, search, decide)
         ▼                                      │
    website/build.py ───────────────────────────┘
         │
         ▼
-   website/dist/   index, why, knowledge-graph, explore, governance, roadmap, search, 404
+   website/dist/   index, why, knowledge-graph, explore, decide, governance, roadmap, search, 404
                    knowledge/<id>.html   one page per published object (permanent ID URLs)
                    explore/<domain>.html one page per domain
+                   decide/<id>.html      one interactive page per decision with a tree
+                   api/                  the same data as JSON (graph, objects, decisions)
                    sitemap.xml, robots.txt, .nojekyll
 ```
 
@@ -37,6 +39,10 @@ repository (Markdown + YAML)          website/src/
 - **Graph drawings** are SVG computed at build time (deterministic force layout for the home page, radial layout for the example). They work without JavaScript and every node is a link.
 - **Repository links.** The site links to files in the public repository. If the repository is ever private, set `repository_public: false`: the site then shows file paths instead of links (visitors would get 404s) and labels the GitHub link "private".
 - **Accessible and fast:** semantic HTML, skip link, visible focus, labelled SVGs, light/dark via `prefers-color-scheme`, system fonts (no third-party requests), a small static footprint.
+
+## Decision pages
+
+`decide/<id>.html` asks the questions of one decision tree and shows the options with their downsides and trust. `assets/decide.js` runs the tree in the browser from JSON that the build takes from the decision engine. A test runs the script (with Node) for every combination of answers and compares the result with `decision_engine.py`; if you change `explore` or `combine` in one, change the other too. The answers are in the address after `#`, so a result can be shared as a link and is never sent to the server. Without JavaScript the page shows the whole tree as text. The pages follow the tree only; rules and scoring models are applied by `dakb.py advise` and the MCP server.
 
 ## Search and feedback
 
@@ -96,7 +102,7 @@ The `build` job of the `ci` workflow builds and checks the site on every pull re
 
 ## Next steps
 
-Interactive decision trees and assessments generated from the same objects, and incremental builds when the graph grows large. Object URLs are permanent IDs, so links remain stable. See the issues labelled `website`.
+Interactive assessments generated from the same objects, and incremental builds when the graph grows large. Object URLs are permanent IDs, so links remain stable. See the issues labelled `website`.
 
 ## Editing pages
 

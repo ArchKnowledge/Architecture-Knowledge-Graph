@@ -12,6 +12,7 @@ graph with blocking errors, and generates:
   inserted at {{ placeholder }} markers;
 - one page per published knowledge object (knowledge/<id>.html);
 - one page per domain (explore/<slug>.html);
+- one interactive page per decision with a decision tree (decide/<id>.html);
 - sitemap.xml, robots.txt, 404.html;
 - a link check over everything it wrote.
 
@@ -43,7 +44,9 @@ REPO = SITE.parent
 SRC = SITE / "src"
 DIST = SITE / "dist"
 sys.path.insert(0, str(REPO / "00-system" / "validation"))
+import advisor  # noqa: E402
 import dakb  # noqa: E402
+import decision_engine  # noqa: E402
 
 E = html.escape
 
@@ -70,6 +73,7 @@ LEGEND = [("concept", "Concept"), ("principle", "Principle"), ("pattern", "Patte
           ("decision", "Decision / tree"), ("gov", "Governance"), ("standard", "Standard"),
           ("tech", "Technology"), ("refarch", "Reference architecture"), ("tool", "Assessment / template")]
 NAV = [("why.html", "Why"), ("knowledge-graph.html", "Knowledge Graph"), ("explore.html", "Explore"),
+       ("decide.html", "Decide"),
        ("governance.html", "Governance"), ("roadmap.html", "Roadmap"),
        ("search.html", "Search")]
 
@@ -117,6 +121,13 @@ class Site:
                 self.edges.append((s, r, t))
         self.domains = self.kcfg.domains
         self.folder_of = {d["name"]: d["folder"] for d in self.domains}
+        self.decisions = []  # (decision, its tree), both published
+        for d in advisor.advisable(self.graph):
+            trees = advisor.linked_logic(self.graph, d)["decision-tree"]
+            if len(trees) > 1:
+                raise SystemExit(f"{d.stem} has {len(trees)} decision trees; decide.js runs one per page")
+            if trees and self.is_pub(d) and self.is_pub(trees[0]):
+                self.decisions.append((d, trees[0]))
 
     # -- helpers
     def is_pub(self, d) -> bool:
@@ -420,6 +431,13 @@ def fragments(site: Site, prefix: str) -> dict:
         f'<td class="num">{len(site.domain_members(d["name"]))}</td><td><code>{E(d["folder"])}/</code></td></tr>'
         for d in site.domains)
 
+    # decide
+    f["repo_url"] = E(cfg["repository_url"])
+    f["decision_cards"] = "\n".join(
+        f'<article class="card"><h3><a href="{prefix}{decide_path(d)}">{E(d.meta["title"])}</a></h3>'
+        f'<p>{E(d.meta["summary"])}</p><p class="card-meta">Up to {decision_engine.longest_path(t.meta["decision_logic"])} questions</p></article>'
+        for d, t in site.decisions)
+
     # roadmap
     st_label = {"in-progress": "In progress", "planned": "Planned", "future": "Future"}
     f["phases"] = "\n".join(
@@ -486,6 +504,7 @@ def object_page(site: Site, d) -> str:
     if m.get("status") not in ("approved", "published", "implemented"):
         draft = (f'<p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>{E(m["status"])}</code>, '
                  f'quality <code>{E(m["quality"])}</code>. Not yet reviewed or approved by a human architect.</p>')
+    decide = "".join(f'<p><a class="btn btn-primary" href="{prefix}{decide_path(x)}">Answer the questions</a></p>' for x, t in site.decisions if d in (x, t))
     sources = m.get("sources") or []
     src_html = ("<ul>" + "".join(f"<li>{E(str(s))}</li>" for s in sources) + "</ul>") if sources else \
         '<p class="muted">No verified source attached yet.</p>'
@@ -504,6 +523,7 @@ def object_page(site: Site, d) -> str:
   <p class="eyebrow"><span class="dot t-{TYPE_GROUP[d.otype]}"></span>{E(TYPE_LABEL[d.otype])} · <a href="{prefix}explore/{slug(m['domain'])}.html">{E(m['domain'])}</a></p>
   <h1>{E(m['title'])}</h1>
   <p class="lead">{E(str(lead))}</p>
+  {decide}
   {draft}
   <div class="object-grid">
     <div class="object-body">{render_body(site, d.body, prefix)}</div>
@@ -518,6 +538,56 @@ def object_page(site: Site, d) -> str:
 </article>"""
     return layout(site, title=m["title"], description=str(lead)[:300], body=body,
                   path=f"knowledge/{m['id'].lower()}.html", prefix=prefix, active="explore.html")
+
+
+def decide_path(d) -> str:
+    return f"decide/{d.meta['id'].lower()}.html"
+
+
+def decision_data(site: Site, d, tree) -> dict:
+    """The tree of a decision with its options, for decide.js and api/decisions/. Links are relative to the site root."""
+    g = site.graph
+
+    def record(name: str) -> dict:
+        o = site.by_title[name]
+        rec = {"id": o.meta["id"], "title": name, "status": o.meta["status"]}
+        if site.is_pub(o):
+            more = decision_engine.option_record(g, name)
+            rec |= {"href": site.obj_href(o, ""), "summary": " ".join(str(o.meta.get("summary") or o.meta.get("definition") or "").split()),
+                    "trust": f"{TYPE_LABEL[o.otype]}, " + advisor.trust_text({"trust": advisor.trust([o, tree]), "sources": len(o.meta.get("sources") or [])}),
+                    **{k: more[k] for k in ("disadvantages", "risks", "consequences", "remediation") if more.get(k)}}
+        return rec
+    logic = tree.meta["decision_logic"]
+    data = decision_engine.portable_logic(logic)
+    for oid, out in logic["outcomes"].items():
+        data["outcomes"][oid] |= {"options": [record(n) for n in decision_engine.targets(out.get("recommends"))],
+                                  "avoid": [record(n) for n in decision_engine.targets(out.get("avoid"))]}
+    roles = " or ".join(f"the {n}" for n in decision_engine.targets(d.meta.get("decided-by"))) or "a person"
+    return {"decision": {"id": d.meta["id"], "title": d.stem}, "tree": {"id": tree.meta["id"], "title": tree.stem, "version": str(tree.meta["version"])},
+            "draft": not all(x.meta["status"] in advisor.APPROVED for x in (d, tree)), "decided_by": roles[0].upper() + roles[1:], **data}
+
+
+def decide_page(site: Site, d, tree) -> str:
+    prefix = "../"
+    data = json.dumps(decision_data(site, d, tree), ensure_ascii=False).replace("<", "\\u003c")
+    draft = "" if all(x.meta["status"] in advisor.APPROVED for x in (d, tree)) else "<strong>Draft knowledge.</strong> No architect has approved this advice yet. "
+    text = render_body(site, decision_engine.render_markdown(tree), prefix)
+    body = f"""
+<div class="page-narrow">
+  <p class="eyebrow"><a href="{prefix}decide.html">Decide</a></p>
+  <h1>{E(d.stem)}</h1>
+  <p class="lead">{E(d.meta["summary"])}</p>
+  <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
+  <div id="machine" hidden></div>
+  <p class="notice" role="note">{draft}Your answers stay in your browser.</p>
+  <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
+  {text}
+  </details>
+  <p class="muted">Based on {site.ref(tree.stem, prefix)}, version {E(str(tree.meta["version"]))}, and {site.ref(d.stem, prefix)}.</p>
+</div>
+<script type="application/json" id="decision-data">{data}</script>"""
+    return layout(site, title=f"{d.stem} — advice", description=f"Answer a few questions and get advice: {d.meta['summary']}"[:300], body=body, path=decide_path(d),
+                  prefix=prefix, active="decide.html", extra_head=f'<script src="{prefix}assets/decide.js" defer></script>')
 
 
 def domain_page(site: Site, dom: dict) -> str:
@@ -567,6 +637,7 @@ def build() -> list[str]:
         shutil.rmtree(DIST)
     (DIST / "knowledge").mkdir(parents=True)
     (DIST / "explore").mkdir()
+    (DIST / "decide").mkdir()
     shutil.copytree(SRC / "assets", DIST / "assets")
     written = []
     frag_root = fragments(site, "")
@@ -585,6 +656,9 @@ def build() -> list[str]:
         p = f"explore/{slug(dom['name'])}.html"
         (DIST / p).write_text(domain_page(site, dom), encoding="utf-8")
         written.append(p)
+    for d, tree in site.decisions:
+        (DIST / decide_path(d)).write_text(decide_page(site, d, tree), encoding="utf-8")
+        written.append(decide_path(d))
     written += write_api(site)
     write_search_index(site)
     base = site.cfg["site_url"].rstrip("/")
@@ -656,11 +730,17 @@ def write_api(site: Site) -> list[str]:
              "context": "https://w3id.org/akg/ontology#",
              "license": "https://creativecommons.org/licenses/by/4.0/"}
     (DIST / "api" / "graph.json").write_text(json.dumps(graph, indent=2, default=str), encoding="utf-8")
+    (DIST / "api" / "decisions").mkdir()
+    for d, tree in site.decisions:
+        (DIST / "api" / "decisions" / f"{d.meta['id'].lower()}.json").write_text(
+            json.dumps(decision_data(site, d, tree), indent=2, ensure_ascii=False), encoding="utf-8")
     lines = [f"# {site.cfg['site_name']}", "",
              "> A structured and governed knowledge graph for data, information and enterprise architecture. "
              "All content is draft (status proposed) unless stated otherwise; check `status` and `authority` before relying on it.", "",
              "Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit the Architecture Knowledge Graph and link to the source.", "",
              "## Machine-readable", "", "- [Graph (published objects and typed relationships)](api/graph.json)", ""]
+    lines += ["## Decisions", "", "Each file holds the questions, answers and options of one decision tree.", ""]
+    lines += [f"- [{d.stem}](api/decisions/{d.meta['id'].lower()}.json): {d.meta['summary']}" for d, _ in site.decisions] + [""]
     lines += ["## Objects", ""] + [f"- [{d.meta['title']}](api/objects/{d.meta['id'].lower()}.json): {d.meta['type']}, {d.meta['status']}" for d in pub]
     (DIST / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return []
