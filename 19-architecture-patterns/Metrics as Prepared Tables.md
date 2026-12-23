@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
 updated: 2026-12-23
 review_cycle: semiannual
@@ -76,7 +76,7 @@ Tables → calculation during loading → metric tables (per month, per region) 
 
 ## Alternatives
 
-[[Metrics in a Shared Semantic Layer]].
+[[Metrics in a Shared Semantic Layer]]. [[Metrics in the Reporting Tool]] if there is only one tool.
 
 ## Examples
 

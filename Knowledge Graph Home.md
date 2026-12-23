@@ -47,7 +47,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 01 | Foundations | 6 | [[Foundations Domain]] |
 | 02 | Architecture ★ | 16 | [[Architecture Domain]] |
 | 03 | Data Modeling ★ | 19 | [[Data Modeling Domain]] |
-| 04 | Semantic Architecture ★ | 13 | [[Semantic Architecture Domain]] |
+| 04 | Semantic Architecture ★ | 14 | [[Semantic Architecture Domain]] |
 | 05 | Metadata Management ★ | 8 | [[Metadata Management Domain]] |
 | 06 | Data Governance ★ | 29 | [[Data Governance Domain]] |
 | 07 | Data Quality ★ | 6 | [[Data Quality Domain]] |
@@ -63,12 +63,12 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 17 | Technologies | 3 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 3 | [[Reference Architectures Domain]] |
 | 19 | Architecture Patterns | 44 | [[Architecture Patterns Domain]] |
-| 20 | Architecture Decisions | 17 | [[Architecture Decisions Domain]] |
+| 20 | Architecture Decisions | 19 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
 | 23 | Examples & Case Studies | 2 | [[Examples & Case Studies Domain]] |
 | 24 | Standards & Regulations | 10 | [[Standards & Regulations Domain]] |
-| 25 | Decision Intelligence | 28 | [[Decision Intelligence Domain]] |
+| 25 | Decision Intelligence | 29 | [[Decision Intelligence Domain]] |
 
 | Type | Count |
 |---|---|
@@ -76,7 +76,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Principles | 10 |
 | Patterns | 37 |
 | Anti-Patterns | 7 |
-| Decisions | 17 |
+| Decisions | 19 |
 | Decision Trees | 11 |
 | Reference Architectures | 3 |
 | Technologys | 3 |
@@ -90,5 +90,5 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Templates | 4 |
 | Requirements | 1 |
 | Examples | 1 |
-| **Total knowledge objects** | **204** |
+| **Total knowledge objects** | **206** |
 <!-- END GENERATED -->

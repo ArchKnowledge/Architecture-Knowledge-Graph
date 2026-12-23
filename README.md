@@ -50,6 +50,8 @@ $D decide "Database History Pattern Decision Tree" --fact history.required=true 
 $D recommend --fact integration.cross_team=true                                   # recommendation rules that apply to these facts
 $D catalogue                                                                      # which decisions are covered, and which come next
 $D scenarios --base origin/main                                                   # test the advice; show what your change does to it
+$D suspects                                                                       # what may be outdated or contradictory
+$D review-sheet "Bitemporal Data Model" --out ../sheet.md                          # one page with which an expert can judge an object
 $D questions                                                                      # measure whether search finds what a question needs
 $D score "History Strategy Scoring Model" --weight retroactive=5                  # weighted comparison of options
 $D export                                                                        # JSON, CSV and RDF in build/
@@ -100,7 +102,7 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 |---|---|
 | pattern | 37 |
 | concept | 33 |
-| decision | 17 |
+| decision | 19 |
 | role | 15 |
 | decision-tree | 11 |
 | scoring-model | 11 |
@@ -124,7 +126,7 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 | process | 1 |
 | requirement | 1 |
 
-**204 knowledge objects · 538 typed relationships · 59 relationship types · 25 domains · 75 validation rules.** Lifecycle: 204 proposed.
+**206 knowledge objects · 542 typed relationships · 59 relationship types · 25 domains · 75 validation rules.** Lifecycle: 206 proposed.
 <!-- END GENERATED -->
 
 </details>

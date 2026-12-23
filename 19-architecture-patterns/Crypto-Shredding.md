@@ -13,16 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-22
 sources:
-  - "EDPB, Guidelines 02/2025 on processing of personal data through blockchain technologies, version for public consultation, 2025, https://www.edpb.europa.eu/system/files/2025-04/edpb_guidelines_202502_blockchain_en.pdf"
+  - "EDPB, Guidelines 02/2025 on processing of personal data through blockchain technologies, version 2.0, adopted on 7 July 2026, https://www.edpb.europa.eu/system/files/2026-07/edpb_guidelines_202502_blockchain_v2_en.pdf"
   - "NIST, Computer Security Resource Center Glossary, Cryptographic Erase (from SP 800-88 Rev. 2), https://csrc.nist.gov/glossary/term/cryptographic_erase"
 evidence:
-  - {type: source-check, ref: "EDPB Guidelines 02/2025, the paragraphs on encryption and hashing of personal data", date: 2026-12-23, note: "Grade B. Supports: when the key is deleted, encrypted data becomes unintelligible, unless the key leaked or the encryption is broken later; encrypted personal data is still personal data. Written about blockchains, in a consultation version that can still change. Checked by an AI assistant."}
+  - {type: source-check, ref: "EDPB Guidelines 02/2025, version 2.0, the paragraphs on encryption and hashing of personal data", date: 2026-12-23, note: "Grade B. Supports: when the key is deleted, encrypted data becomes unintelligible, unless the key leaked or the encryption is broken later; encrypted personal data is still personal data. Written about blockchains. The final text says the same on this as the draft. Checked by an AI assistant."}
   - {type: source-check, ref: "NIST glossary, Cryptographic Erase", date: 2026-12-23, note: "Grade B. Supports: destroying the keys as a technique to make encrypted data unrecoverable. Defined for cleaning storage media, not for single persons in an event store. Checked by an AI assistant."}
 summary: Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.
 aliases:

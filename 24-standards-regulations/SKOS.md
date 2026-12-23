@@ -10,14 +10,15 @@ epistemic_status: external-standard
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
 sources:
-- SKOS Simple Knowledge Organization System Reference, W3C Recommendation, https://www.w3.org/TR/skos-reference/
-evidence: []
+  - "W3C, SKOS Simple Knowledge Organization System Reference, Recommendation of 18 August 2009, https://www.w3.org/TR/skos-reference/"
+evidence:
+  - {type: source-check, ref: "SKOS Reference, status, sections 1, 5.4 and 10", date: 2026-12-23, note: "Grade A. Supports: the date, the scope, one prefLabel per language, and the mapping relations. Checked by an AI assistant."}
 summary: Simple Knowledge Organization System — a W3C data model for representing thesauri, taxonomies, classification schemes and other controlled vocabularies in RDF.
 aliases:
 - Simple Knowledge Organization System
@@ -52,4 +53,4 @@ Business glossaries, taxonomies, code-list semantics ([[Reference Data]]), mappi
 
 ## Verification Notes
 
-Date and URL reflect the author's knowledge; to be verified by the reviewer before approval.
+The date, the scope and the rule for `prefLabel` were read in the specification. W3C publishes errata separately; they were not read.
