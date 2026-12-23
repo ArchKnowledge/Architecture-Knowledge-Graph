@@ -365,7 +365,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, catalogue_tests, review_sheet_tests, question_tests, advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, catalogue_tests, suspect_tests, review_sheet_tests, question_tests, advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -567,6 +567,28 @@ def catalogue_tests() -> list:
     res.append((r.returncode == 0 and f"{covered} of {len(data['decisions'])} covered" in r.stdout and "PROBLEM" not in r.stdout,
                 "catalogue: readable list", r.stdout + r.stderr))
     return res
+
+
+def suspect_tests() -> list:
+    """Finds what calls itself provisional and alternatives that are named one way, and stays quiet about the rest."""
+    import suspects
+    body = "summary: s\nrealizes:\n- '[[Data Integration]]'\n---\n\n# X\n\n## Alternatives\n\n{}\n\n## Examples\n\n{}\n"
+
+    class Doc:
+        is_object, otype = True, "pattern"
+
+        def __init__(self, id_, stem, alternatives, text="", **meta):
+            self.stem, self.body, self.meta = stem, body.format(alternatives, text), {"id": id_, **meta}
+
+    class Graph:
+        docs = [Doc("1", "A", "[[B]], [[C|see]]"), Doc("2", "B", "None."), Doc("3", "C", "None.", "Compare [[A]]."),
+                Doc("4", "D", "None.", sources=["Guideline, version for public consultation"]), Doc("5", "E", "None.", standard_version="2 (to verify)")]
+
+    one_way, open_ends = suspects.one_way_alternatives(Graph), suspects.provisional(Graph)
+    r = run_tool("suspects")
+    return [([(x["title"], x["names"]) for x in one_way] == [("A", "B")], "suspects: an alternative that is named one way only", str(one_way)),
+            ([x["title"] for x in open_ends] == ["D", "E"], "suspects: a consultation version and an unchecked edition", str(open_ends)),
+            (r.returncode == 0 and "A person has to look" in r.stdout, "suspects: readable list", r.stdout + r.stderr)]
 
 
 def review_sheet_tests() -> list:

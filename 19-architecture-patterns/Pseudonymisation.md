@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
 updated: 2026-12-23
 review_cycle: semiannual
@@ -90,7 +90,7 @@ Source → replace identifiers → data with codes → analysts
 
 ## Alternatives
 
-[[Anonymisation]], [[Data Masking]].
+[[Anonymisation]], [[Data Masking]]. [[Crypto-Shredding]] when data must become unreadable in places where it cannot be deleted.
 
 ## Examples
 
