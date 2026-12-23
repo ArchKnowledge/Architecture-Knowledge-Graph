@@ -357,7 +357,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, question_tests, advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, catalogue_tests, question_tests, advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -537,6 +537,27 @@ def fact_type_tests() -> list:
         res.append((not said, "facts: wrong values are refused with the allowed ones", str(said)))
     finally:
         de.facts_vocabulary = original
+    return res
+
+
+def catalogue_tests() -> list:
+    """The catalogue is sound, knows every decision with a tree, and says so when it does not."""
+    import copy
+    import catalogue
+    import dakb
+    g = dakb.load_docs()
+    data = catalogue.load(g)
+    res = [(not catalogue.problems(g, data), "catalogue: sound, and every decision with a tree is in it", str(catalogue.problems(g, data)))]
+    bad = copy.deepcopy(data)
+    bad["decisions"] = [e for e in bad["decisions"] if e["decision"] != "Select Historical Data Strategy"]
+    bad["decisions"][0]["often"] = "daily"
+    found = " ".join(catalogue.problems(g, bad))
+    res.append(("has a decision tree but is not in the catalogue" in found and "often must be one of" in found and "comes after" in found,
+                "catalogue: notices a missing decision and an unknown level", found))
+    r = run_tool("catalogue")
+    covered = sum(e["covered"] for e in data["decisions"])
+    res.append((r.returncode == 0 and f"{covered} of {len(data['decisions'])} covered" in r.stdout and "PROBLEM" not in r.stdout,
+                "catalogue: readable list", r.stdout + r.stderr))
     return res
 
 

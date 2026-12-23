@@ -1,0 +1,56 @@
+# Decision catalogue: which architecture decisions the graph should be able to advise on.
+#
+# decision         title of the decision object, as it is or as it would be called
+# often            how often an architect meets it: often, sometimes, rarely
+# hard_to_reverse  what it costs to change later: hard, medium, easy
+# general_advice   does advice that knows nothing of the organisation help: yes, partly, no
+# guides           suppliers that publish a guide for (nearly) this choice, read on 2026-12-23:
+#                  azure = https://learn.microsoft.com/en-us/azure/architecture/ (pages named "choose", "options" and so on)
+#                  aws   = https://aws.amazon.com/getting-started/decision-guides/
+# after            decisions whose answer is needed first, or limits this one
+# issue            the issue that asks for it
+#
+# `often`, `hard_to_reverse`, `general_advice` and `after` are estimates, drafted with AI assistance. No architect has
+# reviewed them. Only `guides` was checked against the pages. A guide compares products of that supplier, so it shows that
+# people face the choice, not which answer is right.
+#
+# Whether a decision is covered is not written here: it is covered when the graph has it with a decision tree.
+#   python 00-system/validation/dakb.py catalogue
+status: proposed
+next_five:
+- Select Data Store
+- Select Identifier Strategy
+- Select Where Metrics Are Defined
+- Select How AI Answers Are Grounded
+- Select Interaction Style Between Systems
+decisions:
+- {decision: Select Historical Data Strategy, often: often, hard_to_reverse: hard, general_advice: "yes"}
+- {decision: Select Data Integration Style, often: often, hard_to_reverse: medium, general_advice: "yes", guides: [azure, aws]}
+- {decision: Select Master Data Hub Style, often: sometimes, hard_to_reverse: hard, general_advice: "yes", after: [Select Data Integration Style]}
+- {decision: Select Data Migration Approach, often: sometimes, hard_to_reverse: hard, general_advice: "yes", guides: [aws]}
+- {decision: Select Semantic Modeling Formalism, often: rarely, hard_to_reverse: medium, general_advice: "yes"}
+- {decision: Select Data Platform Architecture, often: sometimes, hard_to_reverse: hard, general_advice: "yes", guides: [azure, aws]}
+- {decision: Select Data Access Model, often: often, hard_to_reverse: medium, general_advice: "yes", guides: [aws]}
+- {decision: Select Personal Data Protection Technique, often: often, hard_to_reverse: hard, general_advice: partly, after: [Select Historical Data Strategy]}
+- {decision: Select Data Processing Style, often: often, hard_to_reverse: medium, general_advice: "yes", guides: [azure, aws], after: [Select Data Integration Style]}
+- {decision: Select Data Modeling Paradigm, often: often, hard_to_reverse: hard, general_advice: "yes", guides: [azure], after: [Select Data Platform Architecture]}
+- {decision: Select Data Ownership Model, often: rarely, hard_to_reverse: hard, general_advice: partly, issue: 28}
+- {decision: Select Data Store, often: often, hard_to_reverse: hard, general_advice: "yes", guides: [azure, aws], after: [Select Data Modeling Paradigm]}
+- {decision: Select Identifier Strategy, often: often, hard_to_reverse: hard, general_advice: "yes", after: [Select Data Modeling Paradigm]}
+- {decision: Select Where Metrics Are Defined, often: often, hard_to_reverse: medium, general_advice: "yes", after: [Select Data Modeling Paradigm], issue: 31}
+- {decision: Select How AI Answers Are Grounded, often: often, hard_to_reverse: medium, general_advice: "yes", guides: [azure, aws], after: [Select Data Access Model], issue: 32}
+- {decision: Select Interaction Style Between Systems, often: often, hard_to_reverse: medium, general_advice: "yes", guides: [azure, aws], after: [Select Data Integration Style]}
+- {decision: Select Schema Change Policy, often: often, hard_to_reverse: medium, general_advice: "yes", after: [Select Interaction Style Between Systems]}
+- {decision: Select Canonical Model or Direct Mappings, often: sometimes, hard_to_reverse: hard, general_advice: "yes", after: [Select Data Integration Style]}
+- {decision: Select Where Data Quality Is Checked, often: often, hard_to_reverse: easy, general_advice: "yes", after: [Select Data Ownership Model]}
+- {decision: Select Reference Data Management Style, often: sometimes, hard_to_reverse: medium, general_advice: "yes", after: [Select Master Data Hub Style]}
+- {decision: Select Record Matching Approach, often: sometimes, hard_to_reverse: medium, general_advice: "yes", after: [Select Master Data Hub Style]}
+- {decision: Select Vector Search Placement, often: sometimes, hard_to_reverse: easy, general_advice: "yes", guides: [azure, aws], after: [Select How AI Answers Are Grounded, Select Data Store]}
+- {decision: Select Pipeline Orchestration, often: sometimes, hard_to_reverse: medium, general_advice: partly, guides: [azure], after: [Select Data Processing Style]}
+- {decision: Select Metadata Catalogue Approach, often: sometimes, hard_to_reverse: medium, general_advice: partly, after: [Select Data Ownership Model]}
+- {decision: Select Data Sharing Between Organisations, often: sometimes, hard_to_reverse: hard, general_advice: partly, after: [Select Data Access Model]}
+- {decision: Select Retention and Archiving Approach, often: sometimes, hard_to_reverse: hard, general_advice: partly, after: [Select Historical Data Strategy, Select Personal Data Protection Technique]}
+- {decision: Select Encryption Key Management, often: sometimes, hard_to_reverse: medium, general_advice: partly, guides: [aws], after: [Select Personal Data Protection Technique]}
+- {decision: Select One Application or Separate Services, often: rarely, hard_to_reverse: hard, general_advice: partly, guides: [azure, aws]}
+- {decision: Select Build or Buy, often: sometimes, hard_to_reverse: hard, general_advice: partly}
+- {decision: Select Cloud or Own Data Centre, often: rarely, hard_to_reverse: hard, general_advice: "no", guides: [azure]}

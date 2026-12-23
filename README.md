@@ -48,6 +48,7 @@ More commands:
 D="python 00-system/validation/dakb.py"
 $D decide "Database History Pattern Decision Tree" --fact history.required=true   # walk a decision tree; asks the next question
 $D recommend --fact integration.cross_team=true                                   # recommendation rules that apply to these facts
+$D catalogue                                                                      # which decisions are covered, and which come next
 $D scenarios --base origin/main                                                   # test the advice; show what your change does to it
 $D questions                                                                      # measure whether search finds what a question needs
 $D score "History Strategy Scoring Model" --weight retroactive=5                  # weighted comparison of options
