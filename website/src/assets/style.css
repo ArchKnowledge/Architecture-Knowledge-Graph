@@ -314,6 +314,8 @@ button.btn { font-family: inherit; line-height: inherit; min-height: 48px; min-w
 .only-if { border-left: 3px solid var(--line); padding-left: 0.8rem; margin-bottom: 0.8rem; }
 .given ol { padding-left: 1.3rem; }
 .given li { margin-bottom: 0.5rem; }
+.given .turns { padding-left: 1.1rem; font-size: 0.92rem; }
+.given .turns li { margin-bottom: 0.15rem; }
 .link-button { font: inherit; background: none; border: 0; color: var(--link); text-decoration: underline; cursor: pointer; padding: 0.35rem 0.5rem; }
 .whole-tree { margin-top: 2.5rem; max-width: 900px; overflow-wrap: anywhere; }
 .whole-tree summary { cursor: pointer; font-weight: 600; padding: 0.4rem 0; }
