@@ -787,19 +787,6 @@ def cmd_index(args) -> int:
     return 0
 
 
-def cmd_stats(args) -> int:
-    cfg, g = build_graph()
-    objs = [d for d in g.docs if d.is_object]
-    print("objects by type:")
-    for t, n in Counter(d.otype for d in objs).most_common():
-        print(f"  {t:<24}{n}")
-    print("relationships by type:")
-    for r, n in Counter(r for _, r, _ in g.edges).most_common():
-        print(f"  {r:<24}{n}")
-    print(f"total objects={len(objs)} relationships={len(g.edges)}")
-    return 0
-
-
 def cmd_check(args) -> int:
     """Regenerate derived files, then run every check CI runs. Tests also build and check the website."""
     me = [sys.executable, str(Path(__file__).resolve())]
@@ -832,7 +819,7 @@ def main(argv=None) -> int:
     e = sub.add_parser("export", help="JSON, CSV, RDF and per-object JSON (LLM/API ready)")
     e.add_argument("--out", default="build")
     sub.add_parser("index", help="regenerate domain maps and rendered decision logic")
-    sub.add_parser("stats")
+    st = sub.add_parser("stats", help="where trust is missing: sources and reviews per domain and type")
     r = sub.add_parser("report", help="validation report per changed object")
     r.add_argument("--base")
     r.add_argument("--objects", nargs="*")
@@ -858,7 +845,7 @@ def main(argv=None) -> int:
     sc.add_argument("--weight", action="append", help="CRITERION=WEIGHT")
     rc = sub.add_parser("recommend", help="evaluate recommendation rules against facts")
     rc.add_argument("--fact", action="append", required=True)
-    for p in (av, scn, dcd, sc, rc):
+    for p in (st, av, scn, dcd, sc, rc):
         p.add_argument("--json", action="store_true", help="structured result (for the site, an API or an MCP server)")
     ck = sub.add_parser("check", help="everything a pull request needs: regenerate, validate, rules, tests, website")
     ck.add_argument("--base", default="origin/main", help="git ref to compare lifecycle transitions against")
@@ -866,8 +853,8 @@ def main(argv=None) -> int:
     gn = sub.add_parser("generate", help="ontology, JSON-LD context, JSON Schemas, templates")
     gn.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    import advisor, decision_engine, generators, governance_engine, report, rules_engine, scenarios
-    cmds = {"validate": cmd_validate, "export": cmd_export, "index": cmd_index, "stats": cmd_stats,
+    import advisor, coverage, decision_engine, generators, governance_engine, report, rules_engine, scenarios
+    cmds = {"validate": cmd_validate, "export": cmd_export, "index": cmd_index, "stats": coverage.cmd_stats,
             "report": report.cmd_report, "governance-check": governance_engine.cmd_governance_check,
             "advise": advisor.cmd_advise, "scenarios": scenarios.cmd_scenarios, "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
             "recommend": decision_engine.cmd_recommend, "rules": rules_engine.cmd_rules, "check": cmd_check,

@@ -285,6 +285,11 @@ def website_tests() -> list:
         feedback = "Give feedback on this page" in page_html and "DA-PAT-0001" in page_html.split("Give feedback on this page")[0].rsplit("<a ", 1)[-1]
         results.append((r.returncode == 0 and idx and not missing_pages and not leaked and feedback,
                         "website: search index and feedback links", r.stdout[-800:] + f" missing={missing_pages[:5]} leaked={leaked[:5]} feedback={feedback}"))
+        import coverage
+        import dakb
+        total, page = coverage.coverage(*dakb.build_graph())["total"], (dist / "governance.html").read_text(encoding="utf-8")
+        results.append((f'{total["have_source"]} of the {total["need_source"]} objects that need a source have one' in page and "Review these first" in page,
+                        "website: the governance page shows where trust is missing", str(total)))
         results += decide_page_tests(dist)
     except ImportError:
         print("SKIP website test (pip install markdown)")
@@ -333,7 +338,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -424,6 +429,26 @@ def decision_record_tests() -> list:
         res.append((again.returncode == 1 and "not overwritten" in again.stderr and "is public" in runs[0].stdout and "Claims" not in listed.stderr,
                     "adr: an existing file is kept, and a draft inside the graph comes with a warning", again.stderr + runs[0].stdout[:400] + listed.stderr))
     return res
+
+
+def coverage_tests() -> list:
+    """The trust overview counts every object once and follows the source policy."""
+    import datetime as dt
+    import coverage
+    import dakb
+    cfg, g = dakb.build_graph()
+    c = coverage.coverage(cfg, g)
+    keys = [k for k, _ in coverage.COLUMNS]
+    sums = all(sum(r[k] for r in c[part]) == c["total"][k] for part in ("domains", "types") for k in keys)
+    late = coverage.coverage(cfg, g, dt.date(2100, 1, 1))["total"]
+    rows = [r for r in (dakb.SYSTEM / "governance" / "source-policy.md").read_text(encoding="utf-8").splitlines() if r.startswith("| ")]
+    needs, free = (" ".join(r.split("|")[1].lower().replace(" ", "-") for r in rows if ("| None" in r) is none) for none in (False, True))
+    policy = all(t in needs and t not in free.split(",-") for t in coverage.NEED_SOURCE)
+    r = run_tool("stats", "--json")
+    return [(sums and c["total"]["objects"] == len([d for d in g.docs if d.is_object]) and late["overdue"] == late["objects"],
+             "stats: every object counts once per domain and per type, overdue reviews are found", str(c["total"]) + str(late)),
+            (policy, "stats: the types that need a source are those of the source policy", needs + " / " + free),
+            (r.returncode == 0 and json.loads(r.stdout)["total"] == c["total"], "stats: JSON output", r.stdout[:300] + r.stderr)]
 
 
 def fact_type_tests() -> list:

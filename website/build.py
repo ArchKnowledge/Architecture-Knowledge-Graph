@@ -45,6 +45,7 @@ SRC = SITE / "src"
 DIST = SITE / "dist"
 sys.path.insert(0, str(REPO / "00-system" / "validation"))
 import advisor  # noqa: E402
+import coverage  # noqa: E402
 import dakb  # noqa: E402
 import decision_engine  # noqa: E402
 
@@ -446,6 +447,18 @@ def fragments(site: Site, prefix: str) -> dict:
         f'<p>{E(ph["outcome"])}</p></li>' for ph in site.phases)
 
     # governance
+    cov = coverage.coverage(site.kcfg, site.graph)
+
+    def trust_rows(rows, name):
+        return "\n".join(f'<tr><th scope="row">{name(r["name"])}</th>' + "".join(f'<td class="num">{r[k]}</td>' for k, _ in coverage.COLUMNS) + "</tr>"
+                         for r in [*rows, {"name": "Total", **cov["total"]}])
+    f["trust_head"] = "".join(f'<th class="num">{E(label)}</th>' for _, label in coverage.COLUMNS)
+    f["trust_domains"] = trust_rows(cov["domains"], lambda n: E(n) if n == "Total" else f'<a href="{prefix}explore/{slug(n)}.html">{E(n)}</a>')
+    f["trust_types"] = trust_rows(cov["types"], lambda n: E(TYPE_LABEL.get(n, n)))
+    f["review_first"] = "".join(f'<li>{site.ref(o["title"], prefix)}{", no source yet" if o["lacks_source"] else ""}</li>' for o in cov["review_first"])
+    total = cov["total"]
+    f["trust_lead"] = (f'{total["have_source"]} of the {total["need_source"]} objects that need a source have one. '
+                       f'A person has reviewed {total["reviewed"]} of all {total["objects"]} objects. {total["overdue"]} reviews are overdue.')
     lc = site.kcfg.lifecycle
     main = ["draft", "proposed", "under-review", "validated", "approved", "published", "deprecated", "retired"]
     f["lifecycle_flow"] = "".join(
