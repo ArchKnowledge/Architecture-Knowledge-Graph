@@ -1,0 +1,86 @@
+---
+id: DA-ADR-0011
+type: decision
+title: Search by Keyword Before Adding Embeddings
+domain: Foundations
+layer:
+- technical
+status: proposed
+quality: draft
+confidence: medium
+epistemic_status: recommendation
+owner: unassigned
+reviewer: unassigned
+authority: unreviewed
+version: 0.1.0
+created: 2026-12-23
+updated: 2026-12-23
+review_cycle: annual
+review_date: 2027-12-20
+sources: []
+evidence: []
+summary: Let assistants search the knowledge graph by keyword, with a decision also findable by the words of its options, and add an embedding model only when a measurement shows that it is worth its cost.
+decision_status: proposed
+governed-by:
+- '[[Knowledge Repository Governance]]'
+depends-on:
+- '[[Use Markdown and Git as the Initial Knowledge Store]]'
+---
+
+# Search by Keyword Before Adding Embeddings
+
+## Context
+
+An AI assistant searches the graph through the MCP server. People ask questions in other words than the graph uses, so a search on words alone misses some of them.
+
+## Problem
+
+Which search method gives an assistant the objects it needs, at an acceptable cost?
+
+## Options
+
+1. Keyword search, as it was.
+2. Keyword search in which a decision is also found by the words of its options, and in which objects with more of the asked words go first.
+3. Option 2 combined with a small embedding model (all-MiniLM-L6-v2) that runs locally.
+
+BM25, a common ranking formula, and following relationships to neighbouring objects were also measured. Neither did better than option 2.
+
+## Evaluation Criteria
+
+Correct results on the question set, dependencies, start-up time, results that people can explain.
+
+## Trade-offs
+
+Measured on 23 December 2026 with the 70 questions of `question-set.yaml` that the graph covers. "Right" means that all objects a good answer must name are in the first five results, or that the right decision comes first.
+
+| Option | First 40 questions | 30 questions written later | Right | Cost |
+|---|---|---|---|---|
+| 1. Keyword, as it was | 31 | 18 | 49 of 70 | none |
+| 2. Keyword, improved | 32 | 24 | 56 of 70 | none |
+| 3. With embeddings | 36 | 23 | 59 of 70 | a 90 MB model, a runtime library and about 4 seconds of indexing |
+
+## Decision
+
+Proposed: option 2. Three more correct answers out of 70 do not yet justify the model, the library and results that are harder to explain.
+
+## Consequences
+
+- The tooling stays small, and a result can be traced to words.
+- Questions that share no words with the graph are still missed. Aliases that people really use help more than a new method.
+
+## Assumptions
+
+- The questions resemble real ones. They were written with AI assistance and the numbers are small, so a difference of a few questions can be chance.
+- The later questions helped to choose between the variants, so they are no longer an independent test.
+
+## Constraints
+
+- Search must work offline, without an external service.
+
+## Related Architecture
+
+- [[Use Markdown and Git as the Initial Knowledge Store]]
+
+## Open Questions
+
+- Measure again when there are real questions from users, or when the graph has grown to several hundred objects.

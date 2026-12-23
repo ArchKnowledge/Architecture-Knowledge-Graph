@@ -463,14 +463,19 @@ def question_tests() -> list:
     lazy = {q["id"]: {"not_covered": True} for q in qs}
     percent = lambda answers: [s["percent"] for s in questions.measure(qs, answers)["scores"].values()]  # noqa: E731
     r = run_tool("questions", "--json")
+    from search import search
+    first = search("registry or coexistence for our customer records?", "decision")[0][0].stem
+    words_first = [d.stem for d in search("history of a physical data model")[0][:3]]
     with tempfile.TemporaryDirectory() as tmp:
         wrong = Path(tmp) / "a.json"
         wrong.write_text('{"no-such-question": {}}', encoding="utf-8")
         bad = run_tool("questions", "--answers", str(wrong))
-    return [(not sound and len({q["id"] for q in qs}) == len(qs) >= 50, "questions: 50 sound questions that cite existing objects", str(sound)),
+    return [(not sound and len({q["id"] for q in qs}) == len(qs) >= 50, "questions: at least 50 sound questions that cite existing objects", str(sound)),
             (r.returncode == 0 and not json.loads(r.stdout)["below_minimum"], "questions: search does not score below the minimum", r.stdout[:600] + r.stderr),
             (percent(good) == [100, 100, 100] and percent({}) == [0, 0, 0] and percent(lazy) == [0, 0, 100],
              "questions: right, missing and always-not-covered answers get the score they deserve", str([percent(good), percent({}), percent(lazy)])),
+            (first == "Select Master Data Hub Style" and "Physical Data Model" in words_first,
+             "search: a decision is found by the words of its options, a full title still comes first", f"{first}; {words_first}"),
             (bad.returncode == 1 and "no-such-question" in bad.stderr, "questions: an answer to an unknown question is refused", bad.stdout + bad.stderr)]
 
 

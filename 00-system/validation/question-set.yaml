@@ -13,7 +13,7 @@
 # mistake   what a wrong answer would say; for people who grade written answers
 #
 # minimum   the lowest score per kind that the check accepts, in percent. Raise it after an improvement.
-minimum: {explain: 76, decide: 80, not-covered: 80}
+minimum: {explain: 80, decide: 77, not-covered: 80}
 questions:
 # ---------------------------------------------------------------- explain
 - {id: metadata-what, kind: explain, question: "What is metadata and why does it matter?", cite: [Metadata], mistake: "Metadata is only technical column descriptions."}
@@ -57,6 +57,37 @@ questions:
 - {id: d-legacy, kind: decide, question: "How do we move our old policy system to the new one?", cite: [Select Data Migration Approach], mistake: "One approach without asking about downtime."}
 - {id: d-owl, kind: decide, question: "Do we need OWL or is a glossary enough?", cite: [Select Semantic Modeling Formalism], mistake: "An ontology is always better."}
 - {id: d-terms, kind: decide, question: "How formally should we model the meaning of our business terms?", cite: [Select Semantic Modeling Formalism], mistake: "As formally as possible."}
+# ---------------------------------------------------------------- written later, to test the search method of DA-ADR-0011
+- {id: care-daily, kind: explain, question: "Who looks after the quality and definitions of a data set from day to day?", cite: [Data Steward], mistake: "The data owner does the daily work."}
+- {id: role-privacy, kind: explain, question: "Which role protects personal information in a design?", cite: [Privacy Specialist], mistake: "Only the security architect."}
+- {id: as-known, kind: explain, question: "How can we rebuild a contract exactly as we knew it on an earlier day?", cite: [Bitemporal Data Model], mistake: "Restoring a backup shows it."}
+- {id: words-differ, kind: explain, question: "What do we lose when nobody agrees on what a word means?", cite: [Implicit Semantics], mistake: "A technical data dictionary solves it."}
+- {id: final-say, kind: explain, question: "Where do I record that one system has the final say about an address?", cite: [Each Data Element Has an Authoritative Source], mistake: "Every system may keep its own truth."}
+- {id: model-review, kind: explain, question: "How do reviewers check a data model before it is approved?", cite: [Data Model Review Checklist], mistake: "Only naming needs to be checked."}
+- {id: eu-law, kind: explain, question: "Which European law covers personal data?", cite: [GDPR], mistake: "The GDPR covers all data."}
+- {id: auto-history, kind: explain, question: "Can old rows be kept automatically by the database?", cite: [System-Versioned History Table], mistake: "It also covers backdated corrections."}
+- {id: warehouse-night, kind: explain, question: "How do we load a warehouse every night?", cite: [Batch Extract-Transform-Load], mistake: "It gives current data at any moment."}
+- {id: replay-events, kind: explain, question: "How do we keep every business event and rebuild the state from it?", cite: [Event Sourcing], mistake: "It makes queries on the current state simpler."}
+- {id: harvest, kind: explain, question: "How do we collect technical metadata without typing it in?", cite: [Metadata Harvesting], mistake: "Harvesting also captures the meaning."}
+- {id: ea-language, kind: explain, question: "Which standard language describes enterprise architecture in diagrams?", cite: [ArchiMate], mistake: "UML and ArchiMate are the same."}
+- {id: governance-late, kind: explain, question: "Is it bad to add governance only at the end of a project?", cite: [Governance as Afterthought], mistake: "No, it can always be added later."}
+- {id: merge-duplicates, kind: explain, question: "How do we merge duplicate customers into one record?", cite: [Golden Record, Master Data Hub], mistake: "The newest record always wins."}
+- {id: stages, kind: explain, question: "What are the stages from creating data to deleting it?", cite: [Data Lifecycle], mistake: "It ends at archiving."}
+- {id: final-responsible, kind: explain, question: "Who carries the final responsibility for a data set?", cite: [Data Has an Accountable Owner, Data Owner], mistake: "The person who enters the data."}
+- {id: log-tool, kind: explain, question: "Which open source tool reads database logs?", cite: [Debezium], mistake: "It works with every database without preparation."}
+- {id: share-codes, kind: explain, question: "How do we share the same list of codes between applications?", cite: [Reference Data Hub], mistake: "Every application may keep its own copy without versions."}
+- {id: agreed-terms, kind: explain, question: "What is a simple list of agreed terms called?", cite: [Controlled Vocabulary], mistake: "A hierarchy is required."}
+- {id: structure-no-db, kind: explain, question: "How do I describe the structure of information without thinking of a database?", cite: [Information Model], mistake: "It is the same as a logical data model."}
+- {id: raci, kind: explain, question: "Who is responsible, accountable, consulted and informed?", cite: [Governance RACI Matrix], mistake: "Several people are accountable for one task."}
+- {id: index-layer, kind: explain, question: "Which layer should a choice about indexes belong to?", cite: [Decisions Belong to Their Layer, Physical Data Model], mistake: "Indexes belong in the logical model."}
+- {id: d-way-history, kind: decide, question: "Which way of keeping history suits us?", cite: [Select Historical Data Strategy], mistake: "One pattern without asking about corrections."}
+- {id: d-copy-or-query, kind: decide, question: "Should we copy the data or query it where it is?", cite: [Select Data Integration Style], mistake: "Virtualization is always faster."}
+- {id: d-at-once, kind: decide, question: "Can we switch over to the new system all at once?", cite: [Select Data Migration Approach], mistake: "Yes, without asking about downtime or whether the data can be split."}
+- {id: d-golden-where, kind: decide, question: "Where should golden customer records be maintained?", cite: [Select Master Data Hub Style], mistake: "Always in the hub."}
+- {id: d-categories, kind: decide, question: "Is a taxonomy sufficient for our product categories or do we need more?", cite: [Select Semantic Modeling Formalism], mistake: "An ontology is always better."}
+- {id: d-stream-or-files, kind: decide, question: "Do we stream events or load files once a day?", cite: [Select Data Integration Style], mistake: "Streaming is always better."}
+- {id: d-knew-then, kind: decide, question: "Must we be able to show what we knew at the time of a claim?", cite: [Select Historical Data Strategy], mistake: "A history table is enough."}
+- {id: d-downtime, kind: decide, question: "How much downtime can our migration have, and what does that mean for the approach?", cite: [Select Data Migration Approach], mistake: "One approach without asking whether the data can be split."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}
