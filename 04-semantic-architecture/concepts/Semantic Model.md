@@ -13,7 +13,7 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
@@ -56,6 +56,7 @@ Choosing the formality is supported by [[Semantic Modeling Approach Decision Tre
 
 ## Distinctions
 
+- A semantic model is not a [[Semantic Layer]]. The model says what things mean; the layer calculates metrics for reports. Power BI uses the name "semantic model" for the second.
 - Versus [[Conceptual Data Model]]: the conceptual model scopes data; the semantic model defines meaning, including concepts that never become data.
 - Semantic relationships (specializes, equivalent-to) are different from data relationships (foreign keys).
 

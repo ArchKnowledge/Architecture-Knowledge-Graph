@@ -108,6 +108,9 @@ questions:
 - {id: data-product, kind: explain, question: "What is a data product?", cite: [Data Product], mistake: "Any table that is shared."}
 - {id: owners-no-time, kind: explain, question: "Departments were told that they own their data, but they got no people for it. What goes wrong?", cite: [Ownership in Name Only], mistake: "Nothing, ownership is only a formality."}
 - {id: d-mesh, kind: decide, question: "How do we introduce data mesh in our company?", cite: [Select Data Ownership Model], mistake: "Buy a data mesh platform."}
+- {id: semantic-layer, kind: explain, question: "What is a semantic layer in reporting?", cite: [Semantic Layer], mistake: "It is the same as an ontology."}
+- {id: two-revenues, kind: explain, question: "Two reports show a different revenue for the same month. How do we prevent that?", cite: [Governed Metric Definition], mistake: "Pick the report that people like best."}
+- {id: d-metric-place, kind: decide, question: "Should we define our KPIs in Power BI or in a central place?", cite: [Select Where Metrics Are Defined], mistake: "Always in the reporting tool."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}

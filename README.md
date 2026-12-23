@@ -48,7 +48,10 @@ More commands:
 D="python 00-system/validation/dakb.py"
 $D decide "Database History Pattern Decision Tree" --fact history.required=true   # walk a decision tree; asks the next question
 $D recommend --fact integration.cross_team=true                                   # recommendation rules that apply to these facts
+$D catalogue                                                                      # which decisions are covered, and which come next
 $D scenarios --base origin/main                                                   # test the advice; show what your change does to it
+$D suspects                                                                       # what may be outdated or contradictory
+$D review-sheet "Bitemporal Data Model" --out ../sheet.md                          # one page with which an expert can judge an object
 $D questions                                                                      # measure whether search finds what a question needs
 $D score "History Strategy Scoring Model" --weight retroactive=5                  # weighted comparison of options
 $D export                                                                        # JSON, CSV and RDF in build/
@@ -90,12 +93,12 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 <!-- BEGIN GENERATED -->
 | Type | Objects |
 |---|---|
-| pattern | 35 |
-| concept | 32 |
-| decision | 17 |
+| pattern | 39 |
+| concept | 34 |
+| decision | 20 |
 | role | 15 |
-| decision-tree | 11 |
-| scoring-model | 11 |
+| decision-tree | 12 |
+| scoring-model | 12 |
 | assessment-criterion | 10 |
 | principle | 10 |
 | standard | 10 |
@@ -116,7 +119,7 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 | process | 1 |
 | requirement | 1 |
 
-**203 knowledge objects · 540 typed relationships · 59 relationship types · 25 domains · 73 validation rules.** Lifecycle: 203 proposed.
+**214 knowledge objects · 564 typed relationships · 59 relationship types · 25 domains · 75 validation rules.** Lifecycle: 214 proposed.
 <!-- END GENERATED -->
 
 </details>

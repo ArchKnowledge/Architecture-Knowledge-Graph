@@ -451,3 +451,34 @@ scenarios:
   facts: {}
   expect: {options: [], asks: ownership.central_bottleneck}
   because: "First find out which problem it should solve."
+# ---------------------------------------------------------------- where metrics are defined (DA-ADR-0018)
+- id: metrics-one-tool
+  decision: DA-ADR-0018
+  situation: "A municipality has one reporting tool, and no plans for another."
+  facts: {metrics.several_tools: false}
+  expect: {options: [Metrics in the Reporting Tool]}
+  because: "A separate layer would only add work."
+- id: metrics-annual-figures
+  decision: DA-ADR-0018
+  situation: "Fixed monthly figures go to a website, a spreadsheet and a printed report."
+  facts: {metrics.several_tools: true, metrics.free_grouping: false}
+  expect: {options: [Metrics as Prepared Tables]}
+  because: "The groupings are known, and every tool reads tables."
+- id: metrics-ai-assistant
+  decision: DA-ADR-0018
+  situation: "Two reporting tools and an AI assistant must give the same revenue, for any question. All can connect to a shared layer."
+  facts: {metrics.several_tools: true, metrics.free_grouping: true, metrics.tools_can_connect: true}
+  expect: {options: [Metrics in a Shared Semantic Layer]}
+  because: "One calculation for every tool and every grouping."
+- id: metrics-old-tool
+  decision: DA-ADR-0018
+  situation: "Analysts group freely in a new tool. An older tool can only read tables."
+  facts: {metrics.several_tools: true, metrics.free_grouping: true, metrics.tools_can_connect: false}
+  expect: {options: [Metrics in a Shared Semantic Layer]}
+  because: "The layer for whoever can connect, and tables from the same definition for the rest."
+- id: metrics-start
+  decision: DA-ADR-0018
+  situation: "Two managers argue about the right revenue."
+  facts: {}
+  expect: {options: [], asks: metrics.several_tools}
+  because: "First find out where the numbers are used."

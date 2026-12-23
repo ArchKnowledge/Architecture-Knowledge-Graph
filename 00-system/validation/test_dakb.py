@@ -74,6 +74,12 @@ def obj(title, id, status="proposed", quality="draft", owner="unassigned", extra
     return title, text
 
 
+def technology(support_ends):
+    title, text = obj("T", "DA-TEC-9001", type="technology", layer="[technical]",
+                      extra=f"vendor: X\ntechnology_version: '2'\nlifecycle_status: current\nsupport_ends: {support_ends}")
+    return title, text.replace("sources: []", "sources: [the supplier's page]")
+
+
 APPROVED = dict(status="approved", owner="carol", authority="domain-owner", evidence='[{type: review, ref: "PR 1"}]')
 
 
@@ -132,6 +138,8 @@ CASES = {
     "W050-forbidden-term": [obj("A", "DA-CON-9001", body="We call it meta-data here.")],
     "W011-label-collision": [obj("A", "DA-CON-9001", extra="aliases: [B]"), obj("B", "DA-CON-9002", extra='related-to: ["[[A]]"]')],
     "W012-likely-duplicate": [obj("Data Quality Rules", "DA-CON-9001", extra='related-to: ["[[Data Quality Rule]]"]'), obj("Data Quality Rule", "DA-CON-9002")],
+    "E107-support-dates": [technology("[{version: '1', date: soon}]")],
+    "W032-support-ending": [technology("[{version: '1', date: 2020-01-01}, {version: '2', date: 2021-01-01}]")],
     "W031-review-cycle": [("A", obj("A", "DA-CON-9001")[1].replace("review_cycle: semiannual", "review_cycle: quarterly"))],
     # governance
     "E060-no-owner": [obj("A", "DA-CON-9001", status="under-review")],
@@ -265,6 +273,14 @@ def engine_tests() -> list:
     results.append((ranking and ranking == sorted(ranking, reverse=True), "scoring model as JSON", r.stdout + r.stderr))
     r = run_tool("recommend", "--fact", "integration.cross_team=true")
     results.append(("Data Contract" in r.stdout, "recommendation rules fire", r.stdout + r.stderr))
+    import decision_engine as de
+    small = {"scale": {"min": 1, "max": 5}, "criteria": [{"id": "a", "name": "Cheap", "weight": 1}, {"id": "b", "name": "Safe", "weight": 1}],
+             "options": [{"option": "[[X]]", "scores": {"a": 5, "b": 1}}, {"option": "[[Y]]", "scores": {"a": 2, "b": 3}}]}
+    even, no_b = {"a": 1, "b": 1}, {"a": 1, "b": 0}
+    weak = [de.weak_on(small, o, w) for o, w in ((small["options"][0], even), (small["options"][1], even), (small["options"][0], no_b))]
+    firm = [de.first_place(small, w) for w in (even, no_b)]
+    results.append((weak == [["Safe"], [], []] and firm[0] == {"options": ["X"], "changes_if_doubled": [{"criterion": "Safe", "options": ["Y"]}]}
+                    and firm[1] == {"options": ["X"], "changes_if_doubled": []}, "score: names the weak points and what would change the first place", f"{weak} {firm}"))
     r = run_tool("score", "History Strategy Scoring Model", "--weight", "retroactive=5")
     first = next((l for l in r.stdout.splitlines() if "%" in l), "")
     results.append(("Bitemporal Data Model" in first, "scoring model re-ranks with weights", r.stdout + r.stderr))
@@ -349,7 +365,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, question_tests, advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, catalogue_tests, suspect_tests, review_sheet_tests, vocabulary_tests, question_tests, advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -532,6 +548,103 @@ def fact_type_tests() -> list:
     return res
 
 
+def catalogue_tests() -> list:
+    """The catalogue is sound, knows every decision with a tree, and says so when it does not."""
+    import copy
+    import catalogue
+    import dakb
+    g = dakb.load_docs()
+    data = catalogue.load(g)
+    res = [(not catalogue.problems(g, data), "catalogue: sound, and every decision with a tree is in it", str(catalogue.problems(g, data)))]
+    bad = copy.deepcopy(data)
+    bad["decisions"] = [e for e in bad["decisions"] if e["decision"] != "Select Historical Data Strategy"]
+    bad["decisions"][0]["often"] = "daily"
+    found = " ".join(catalogue.problems(g, bad))
+    res.append(("has a decision tree but is not in the catalogue" in found and "often must be one of" in found and "comes after" in found,
+                "catalogue: notices a missing decision and an unknown level", found))
+    r = run_tool("catalogue")
+    covered = sum(e["covered"] for e in data["decisions"])
+    res.append((r.returncode == 0 and f"{covered} of {len(data['decisions'])} covered" in r.stdout and "PROBLEM" not in r.stdout,
+                "catalogue: readable list", r.stdout + r.stderr))
+    return res
+
+
+def suspect_tests() -> list:
+    """Finds what calls itself provisional and alternatives that are named one way, and stays quiet about the rest."""
+    import suspects
+    body = "summary: s\nrealizes:\n- '[[Data Integration]]'\n---\n\n# X\n\n## Alternatives\n\n{}\n\n## Examples\n\n{}\n"
+
+    class Doc:
+        is_object, otype = True, "pattern"
+
+        def __init__(self, id_, stem, alternatives, text="", **meta):
+            self.stem, self.body, self.meta = stem, body.format(alternatives, text), {"id": id_, **meta}
+
+    class Graph:
+        docs = [Doc("1", "A", "[[B]], [[C|see]]"), Doc("2", "B", "None."), Doc("3", "C", "None.", "Compare [[A]]."),
+                Doc("4", "D", "None.", sources=["Guideline, version for public consultation"]), Doc("5", "E", "None.", standard_version="2 (to verify)")]
+
+    one_way, open_ends = suspects.one_way_alternatives(Graph), suspects.provisional(Graph)
+    r = run_tool("suspects")
+    return [([(x["title"], x["names"]) for x in one_way] == [("A", "B")], "suspects: an alternative that is named one way only", str(one_way)),
+            ([x["title"] for x in open_ends] == ["D", "E"], "suspects: a consultation version and an unchecked edition", str(open_ends)),
+            (r.returncode == 0 and "A person has to look" in r.stdout, "suspects: readable list", r.stdout + r.stderr)]
+
+
+def review_sheet_tests() -> list:
+    """Every object gets a sheet without wiki links, a decision comes with its logic, and an existing file is kept."""
+    import advisor
+    import dakb
+    import review_sheet
+    g = dakb.load_docs()
+    sheets = {d.stem: review_sheet.sheet(g, d) for d in g.docs if d.is_object}
+    bad = [t for t, text in sheets.items() if "[[" in text or "## Your judgement" not in text or "None." in text.split("## Sources")[0]]
+    thin = [d.stem for d in advisor.advisable(g) if any(h not in sheets[d.stem] for h in ("## Situations", "## Questions that lead", "## Scores"))]
+    hub = sheets["Select Master Data Hub Style"]
+    with tempfile.TemporaryDirectory() as tmp:
+        filled = Path(tmp) / "sheet.md"
+        filled.write_text("a finished review", encoding="utf-8")
+        r = run_tool("review-sheet", "DA-PAT-0001", "--out", str(filled))
+        kept = filled.read_text(encoding="utf-8")
+        new = run_tool("review-sheet", "DA-PAT-0001", "--out", str(Path(tmp) / "new.md"))
+        written = (Path(tmp) / "new.md").read_text(encoding="utf-8")
+    return [(not bad and len(sheets) > 100, "review sheet: every object has one that reads without the repository", str(bad)),
+            (not thin and "registry" in hub.split("## Situations")[1].split("## Questions")[0].lower(), "review sheet: a decision comes with situations, questions and scores", str(thin)),
+            (r.returncode == 1 and "exists already" in r.stderr and kept == "a finished review" and new.returncode == 0 and written.startswith("# Review sheet"),
+             "review sheet: never overwrites a finished review", r.stdout + r.stderr + new.stderr)]
+
+
+def vocabulary_tests() -> list:
+    """The ontology and the RDF export carry the published terms of mappings.yaml; unknown names are refused."""
+    import copy
+    import dakb
+    import generators
+    cfg = dakb.Config()
+    maps, onto = generators.mappings(cfg), generators.ontology(cfg)
+    terms = [*maps["relationships"].values(), *maps["fields"].values()]
+    ours = {"requires": "dcterms:requires", "partOf": "dcterms:isPartOf", "specializes": "skos:broader"}
+    blocks = {b.split(" ")[0]: b for b in onto.split("\n\n")}
+    linked = all(f"rdfs:subPropertyOf {t} ;" in blocks[f"akg:{o}"] for o, t in ours.items())
+    # an inverse pair is mapped on both sides or, if the vocabulary has no inverse, on the canonical side
+    lone = [n for n in maps["relationships"] if n not in cfg.canonical and cfg.relationships[n]["inverse"] not in maps["relationships"]]
+    broken = copy.copy(cfg)
+    broken.relationships = {k: v for k, v in cfg.relationships.items() if k != "requires"}
+    try:
+        generators.mappings(broken)
+        refused = False
+    except SystemExit as e:
+        refused = "requires" in str(e)
+    with tempfile.TemporaryDirectory() as tmp:
+        r = run_tool("export", "--out", tmp)
+        ttl = (Path(tmp) / "graph.ttl").read_text(encoding="utf-8")
+    pairs = [(m[0], m[1]) for m in re.findall(r"^kb:(\S+) akg:partOf kb:(\S+) \.", ttl, re.M)]
+    both = pairs and all(f"kb:{a} dcterms:isPartOf kb:{b} ." in ttl for a, b in pairs)
+    return [(linked and onto.count("rdfs:subPropertyOf") == len(terms) and not lone, "vocabulary: the ontology states every mapping", str(lone)),
+            (r.returncode == 0 and both and "adms:status akg:LifecycleState-Proposed" in ttl and "^^xsd:date" in ttl,
+             "vocabulary: the RDF export has the published terms next to ours", r.stderr[-300:]),
+            (refused, "vocabulary: a mapping for an unknown name is refused", "")]
+
+
 def advisor_tests() -> list:
     """`advise`: the history decision from start to finish, then every combination of facts for every decision."""
     import itertools
@@ -681,7 +794,7 @@ def mcp_tests() -> list:
                         "mcp: search finds the subject of a question", str(found)))
             _, listed, _ = await ask("list_decisions")
             history = next(d for d in listed["decisions"] if "history.required" in [f["fact"] for f in d["facts"]])
-            res.append((len(listed["decisions"]) == 11 and all(f["question"] for d in listed["decisions"] for f in d["facts"]) and graph_keys <= set(history),
+            res.append((len(listed["decisions"]) == len(advisor.advisable(dakb.load_docs())) and all(f["question"] for d in listed["decisions"] for f in d["facts"]) and graph_keys <= set(history),
                         "mcp: lists the decisions with their questions", str(listed)))
             told, asked = {}, []
             _, a, _ = await ask("decide", decision=history["id"])

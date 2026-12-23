@@ -6,7 +6,8 @@ required_fields:
 - vendor
 - technology_version
 - lifecycle_status
-optional_fields: []
+optional_fields:
+- support_ends  # list of {version, date}: the last day on which the supplier supports that version
 required_sections:
 - Purpose
 - Capabilities

@@ -10,14 +10,17 @@ epistemic_status: external-standard
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
 sources:
-- RDF 1.1 Concepts and Abstract Syntax, W3C Recommendation, https://www.w3.org/TR/rdf11-concepts/
-evidence: []
+  - "W3C, RDF 1.1 Concepts and Abstract Syntax, Recommendation of 25 February 2014, https://www.w3.org/TR/rdf11-concepts/"
+  - "W3C, RDF 1.2 Concepts and Abstract Data Model, Candidate Recommendation Draft of 16 November 2026, https://www.w3.org/TR/rdf12-concepts/"
+evidence:
+  - {type: source-check, ref: "RDF 1.1 Concepts, status and introduction", date: 2026-12-23, note: "Grade A. Supports: the date, triples, IRIs, literals, blank nodes and datasets. Checked by an AI assistant."}
+  - {type: source-check, ref: "RDF 1.2 Concepts, status and introduction", date: 2026-12-23, note: "Grade A for its own status on 16 November 2026. Supports: RDF 1.2 is an update that is not final yet, and adds triple terms. Checked by an AI assistant."}
 summary: Resource Description Framework 1.1 — the W3C graph data model of subject–predicate–object triples identified by IRIs, underlying SKOS and OWL.
 aliases:
 - Resource Description Framework
@@ -51,4 +54,4 @@ None.
 
 ## Verification Notes
 
-A successor (RDF 1.2) was in progress at W3C at the time of writing; status to be checked by the reviewer.
+RDF 1.1 is the current Recommendation. Its successor, RDF 1.2, was a Candidate Recommendation Draft on 16 November 2026. It lets a triple be part of another triple. Look again at the next review.

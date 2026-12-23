@@ -64,6 +64,8 @@ rules:
   # added in version 1.0 of the metamodel
   - {code: W012-likely-duplicate,     level: WARNING, stage: quality,        rule: "Title or alias very similar to another object's label (fuzzy match): likely duplicate concept."}
   - {code: W031-review-cycle,         level: WARNING, stage: quality,        rule: "review_date lies further from `updated` than the review_cycle allows."}
+  - {code: E107-support-dates,        level: ERROR,   stage: metadata,       rule: "support_ends of a technology lists a version and an ISO date per item, and has a source."}
+  - {code: W032-support-ending,       level: WARNING, stage: quality,        rule: "Support of every listed version of a technology has ended or ends within a year.", spec: "§23"}
   - {code: E048-relationship-direction, level: ERROR, stage: relationships,  rule: "Relationship source/target types allowed by the vocabulary (checked in canonical direction)."}
   - {code: E049-relationship-cycle,   level: ERROR,   stage: relationships,  rule: "No cycles through relationships declared acyclic (specializes, part-of, depends-on, requires, realizes, precedes, supersedes, derived-from)."}
   - {code: E092-unapproved-status,    level: ERROR,   stage: governance,     rule: "Approved/published/implemented/deprecated/retired status is established by a governance record for the current version (AR-001).", spec: "status alone is never approval"}
@@ -90,5 +92,4 @@ rules:
   - {code: G05, level: ERROR,   stage: governance, rule: "Validation warnings on changed files are acknowledged in the pull request description (AR-007)."}
 not_yet_automated:
   - "Published object has unresolved blocking validation errors (spec §23): implicit — CI blocks merge on any ERROR, so nothing with errors can be published."
-  - "Technology version approaching end of support (spec §23): needs lifecycle dates per technology; not modelled yet."
   - "Contradiction detection beyond explicit conflicts-with links."

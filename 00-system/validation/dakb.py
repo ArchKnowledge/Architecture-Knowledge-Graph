@@ -212,6 +212,9 @@ def body_links(body: str) -> list[str]:
     return [m.strip() for m in WIKILINK.findall(clean)]
 
 
+SUPPORT_NOTICE_DAYS = 365  # replacing a technology takes about a budget year
+
+
 def as_date(v):
     if isinstance(v, dt.date):
         return v
@@ -421,6 +424,16 @@ class Validator:
         months = {"quarterly": 3, "semiannual": 6, "annual": 12, "biennial": 24}.get(m.get("review_cycle"))
         if months and u and r and (r - u).days > months * 31 + 1:
             self.warn("W031-review-cycle", d, f"review_date {r} is more than one {m['review_cycle']} cycle after updated {u}")
+        if "support_ends" in m:
+            rows = m["support_ends"] if isinstance(m["support_ends"], list) else [None]
+            ends = [as_date(x.get("date")) if isinstance(x, dict) and set(x) == {"version", "date"} and x["version"] else None for x in rows]
+            if not ends or None in ends:
+                self.err("E107-support-dates", d, "support_ends must be a list of {version, date} with ISO dates; leave it out when the supplier gives none")
+            elif not m.get("sources"):
+                self.err("E107-support-dates", d, "support_ends needs the supplier's page in `sources`")
+            elif m.get("lifecycle_status") != "end-of-support" and (max(ends) - self.today).days <= SUPPORT_NOTICE_DAYS:
+                self.warn("W032-support-ending", d, f"support of the last listed version ends on {max(ends)}: "
+                          "look for a newer version, or set lifecycle_status to end-of-support")
         if "sources" in m and not isinstance(m["sources"], list):
             self.err("E031-sources-format", d, "sources must be a list ([] when unknown)")
         if t == "template":
@@ -625,7 +638,7 @@ def build_graph() -> tuple[Config, Graph]:
 def node_record(d: Doc) -> dict:
     m = d.meta
     keep = ["id", "type", "title", "domain", "layer", "status", "authority", "quality", "confidence",
-            "epistemic_status", "owner", "version", "summary", "definition", "aliases"]
+            "epistemic_status", "owner", "version", "created", "updated", "summary", "definition", "aliases", "tags"]
     rec = {k: m.get(k) for k in keep if m.get(k) is not None}
     rec["path"] = d.rel
     return json.loads(json.dumps(rec, default=str))
@@ -666,21 +679,25 @@ def cmd_export(args) -> int:
         for e in edges:
             w.writerow([e["source"], e["type"], e["target"]])
     # RDF/Turtle export in the vocabulary of 00-system/ontology/akg-ontology.ttl
-    from generators import KB, NS, camel, lit, pascal
+    from generators import KB, NS, camel, lit, mappings, pascal
+    maps = mappings(cfg)
     lines = [f"@prefix akg: <{NS}> .", f"@prefix kb: <{KB}> .",
              "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .",
-             "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .", ""]
+             "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
+             *(f"@prefix {p}: <{iri}> ." for p, iri in maps["prefixes"].items()), ""]
     for n in nodes:
         lines.append(f"kb:{n['id']} a akg:{pascal(n['type'])} ;")
         lines.append(f"    rdfs:label {lit(n['title'])} ;")
-        if n.get("definition"):
-            lines.append(f"    skos:definition {lit(n['definition'])} ;")
-        for a in n.get("aliases") or []:
-            lines.append(f"    skos:altLabel {lit(a)} ;")
+        for field, term in maps["fields"].items():
+            value = n.get(field)
+            for v in value if isinstance(value, list) else [value] if value else []:
+                is_date = cfg.metadata["fields"][field]["datatype"] == "date"
+                lines.append(f"    {term} " + (f"akg:LifecycleState-{pascal(v)}" if field == "status" else lit(v) + ("^^xsd:date" if is_date else "")) + " ;")
         lines.append(f"    akg:status akg:LifecycleState-{pascal(n['status'])} ;")
         lines.append(f"    akg:domain akg:Domain-{pascal(n['domain'])} .")
     for e in edges:
-        lines.append(f"kb:{e['source']} akg:{camel(e['type'])} kb:{e['target']} .")
+        also = maps["relationships"].get(e["type"])
+        lines.append(f"kb:{e['source']} akg:{camel(e['type'])} kb:{e['target']} ." + (f" kb:{e['source']} {also} kb:{e['target']} ." if also else ""))
     (out / "graph.ttl").write_text("\n".join(lines) + "\n", encoding="utf-8")
     # one JSON document per object: metadata, relationships both ways, body - for APIs and LLM retrieval
     objdir = out / "objects"
@@ -844,6 +861,11 @@ def main(argv=None) -> int:
     scn.add_argument("--base", help="git ref to compare the advice with (e.g. origin/main)")
     qs = sub.add_parser("questions", help="measure how well the graph finds the knowledge a question needs")
     qs.add_argument("--answers", metavar="FILE", help="score the written answers in this JSON file instead of search")
+    sus = sub.add_parser("suspects", help="what may be outdated or contradictory, for a person to look at")
+    rs = sub.add_parser("review-sheet", help="one page with which an expert can judge an object")
+    rs.add_argument("object", help="title or ID")
+    rs.add_argument("--out", metavar="FILE", help="write it to this new file")
+    cat = sub.add_parser("catalogue", help="which architecture decisions the graph covers, and which come next")
     dcd = sub.add_parser("decide", help="run a decision tree")
     dcd.add_argument("tree")
     dcd.add_argument("--answer", action="append", help="NODE=yes|no")
@@ -853,7 +875,7 @@ def main(argv=None) -> int:
     sc.add_argument("--weight", action="append", help="CRITERION=WEIGHT")
     rc = sub.add_parser("recommend", help="evaluate recommendation rules against facts")
     rc.add_argument("--fact", action="append", required=True)
-    for p in (st, av, scn, qs, dcd, sc, rc):
+    for p in (st, av, scn, qs, sus, cat, dcd, sc, rc):
         p.add_argument("--json", action="store_true", help="structured result (for the site, an API or an MCP server)")
     ck = sub.add_parser("check", help="everything a pull request needs: regenerate, validate, rules, tests, website")
     ck.add_argument("--base", default="origin/main", help="git ref to compare lifecycle transitions against")
@@ -861,11 +883,11 @@ def main(argv=None) -> int:
     gn = sub.add_parser("generate", help="ontology, JSON-LD context, JSON Schemas, templates")
     gn.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    import advisor, coverage, decision_engine, generators, governance_engine, questions, report, rules_engine, scenarios
+    import advisor, catalogue, coverage, decision_engine, generators, governance_engine, questions, report, review_sheet, rules_engine, scenarios, suspects
     cmds = {"validate": cmd_validate, "export": cmd_export, "index": cmd_index, "stats": coverage.cmd_stats,
             "report": report.cmd_report, "governance-check": governance_engine.cmd_governance_check,
-            "advise": advisor.cmd_advise, "scenarios": scenarios.cmd_scenarios, "questions": questions.cmd_questions,
-            "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
+            "advise": advisor.cmd_advise, "scenarios": scenarios.cmd_scenarios, "questions": questions.cmd_questions, "suspects": suspects.cmd_suspects,
+            "review-sheet": review_sheet.cmd_review_sheet, "catalogue": catalogue.cmd_catalogue, "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
             "recommend": decision_engine.cmd_recommend, "rules": rules_engine.cmd_rules, "check": cmd_check,
             "generate": generators.cmd_generate}
     return cmds[args.cmd](args)
