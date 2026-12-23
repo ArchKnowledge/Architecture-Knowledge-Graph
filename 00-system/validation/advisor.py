@@ -7,6 +7,7 @@ It combines the decision's own logic, found through the relationships `supported
 - recommendation rules add reasons, or an option of their own;
 - a fact may be unknown: the advisor then follows every answer still possible, says under which
   answers each option holds (`only_if`) and which open fact changes the advice most;
+- `would_change` says which single answer, if it were different, would lead to other advice;
 - scoring models compare options in general. They do not know the facts, so they never change
   the rank; when a model prefers another option, the result says so in `conflicts`.
 
@@ -21,7 +22,7 @@ import sys
 
 import dakb
 from decision_engine import (UNKNOWN, ask, candidates, combine, condition_text, conditions_on, describe, expected, explore, facts_vocabulary,
-                             find_object, first_place, first_place_text, option_label, option_record, parse_pairs, read_facts, ref_record, rule_applies, score, scored_option, targets, weak_on)
+                             find_object, first_place, first_place_text, option_label, option_record, parse_pairs, question, read_facts, ref_record, rule_applies, score, scored_option, targets, weak_on)
 
 LOGIC_TYPES = ("decision-tree", "recommendation-rule", "scoring-model")
 APPROVED = {"approved", "published", "implemented"}
@@ -81,6 +82,41 @@ def influence(logic: dict[str, list], facts: dict) -> dict[str, float]:
         changed = [len({outcome_of(logics, rules, {**facts, **dict(zip(others, s)), f: x}) for x in values[f]}) > 1 for s in situations]
         res[f] = round(sum(changed) / len(changed), 2)
     return res
+
+
+def turning_points(trees: list, facts: dict) -> list[dict]:
+    """For every answer the trees used: what they advise when only that answer is different.
+
+    Only the trees count, because they set the rank. An answer that is not listed does not matter here: the advice stays the same without it. `advice` holds the
+    labels of the new outcomes; `asks` holds the question that then comes up, if one has no answer yet. They all hold
+    when `together` is true; otherwise it depends on what is unknown.
+    """
+    res = []
+    for tree in trees:
+        logic = tree.meta["decision_logic"]
+        steps, outcomes, stops = combine(explore(logic, facts))
+        if stops:
+            continue
+        now, before = {o["id"] for o in outcomes}, {s["node"]: s for s in steps}
+        for fact in dict.fromkeys(s["fact"] for s in steps):
+            for x in candidates(fact, conditions_on(fact, [logic])):
+                routes = explore(logic, {**facts, fact: x})
+                new_steps, new, new_stops = combine(routes)
+                turn = next((s for s in new_steps if s["fact"] == fact and s["node"] in before and before[s["node"]]["answer"] != s["answer"]), None)
+                if not turn or (not new_stops and {o["id"] for o in new} == now):
+                    continue
+                open_nodes = [logic["nodes"][n] for n in new_stops]
+                entry = {"node": turn["node"], "fact": fact, "question": turn["question"], "answer": before[turn["node"]]["answer"], "other_answer": turn["answer"],
+                         "advice": [o["outcome"]["label"] for o in new], "asks": [question(n["fact"], n.get("test")) for n in open_nodes], "together": len(routes) == 1, "tree": tree.meta["id"]}
+                if entry not in res:
+                    res.append(entry)
+    return res
+
+
+def turning_text(t: dict) -> str:
+    """'<question> → no instead of yes: <new advice>'."""
+    then = (" and " if t["together"] else " or ").join([*t["advice"], *(f"one more question: {q}" for q in t["asks"])])
+    return f"{t['question']}  → {t['other_answer']} instead of {t['answer']}\n    {then}"
 
 
 def trust(docs) -> dict:
@@ -194,7 +230,7 @@ def advise(g, key: str, facts: dict | None = None, weights: dict | None = None) 
             "facts": facts, "advice": advice,
             "reasons": {"path": path, "rules": [ref_record(g, r.stem) for r in fired], "undetermined_rules": undetermined,
                         "principles": [ref_record(g, n) for n in principles]},
-            "comparison": comparison, "conflicts": conflicts,
+            "would_change": turning_points(logic["decision-tree"], facts), "comparison": comparison, "conflicts": conflicts,
             "missing_facts": missing_facts, "unknown_facts": unknown_facts,
             "unused_facts": sorted(set(facts) - used)}
 
@@ -248,6 +284,8 @@ def cmd_advise(args) -> int:
             for label, key in (("leads to", "consequences"), ("instead", "remediation")):
                 for text in o.get(key) or []:
                     print(f"       {label}: {text}")
+    if r["would_change"]:
+        print("\nWOULD CHANGE WITH ANOTHER ANSWER\n" + "\n".join(f"  {turning_text(t)}" for t in r["would_change"]))
     if r["reasons"]["principles"]:
         print("\nPRINCIPLES\n" + "\n".join(f"  {p['title']} [{p['id']}]" for p in r["reasons"]["principles"]))
     for c in r["comparison"] if r["advice"] else []:

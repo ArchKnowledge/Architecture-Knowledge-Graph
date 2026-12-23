@@ -56,6 +56,9 @@ facts:
   modeling.for_analysis:            {type: boolean, question: "Is the model mainly for reports and analysis?"}
   modeling.many_changing_sources:   {type: boolean, question: "Does it combine many changing sources, and must you show later what each source delivered?"}
   modeling.read_as_whole:           {type: boolean, question: "Is the data always read and saved as one whole, with a structure that differs per item?"}
+  ownership.central_bottleneck:     {type: boolean, question: "Do people wait too long because one central team does all data work?"}
+  ownership.capable_teams:          {type: boolean, question: "Are there several independent teams with people and time to build and maintain their own data?"}
+  ownership.shared_rules:           {type: boolean, question: "Are there shared rules for identifiers, descriptions, quality and access, and a platform that all teams can use?"}
   semantic.reasoning_required:      {type: boolean, question: "Must machines infer new facts or check logical consistency from the model?"}
   semantic.hierarchy_or_mappings:   {type: boolean, question: "Are hierarchy, synonyms or mappings to external vocabularies needed?"}
   semantic.represented_in_data_models: {type: boolean, question: "Will data models represent these concepts?"}

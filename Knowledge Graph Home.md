@@ -49,7 +49,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 03 | Data Modeling ★ | 19 | [[Data Modeling Domain]] |
 | 04 | Semantic Architecture ★ | 14 | [[Semantic Architecture Domain]] |
 | 05 | Metadata Management ★ | 8 | [[Metadata Management Domain]] |
-| 06 | Data Governance ★ | 29 | [[Data Governance Domain]] |
+| 06 | Data Governance ★ | 35 | [[Data Governance Domain]] |
 | 07 | Data Quality ★ | 6 | [[Data Quality Domain]] |
 | 08 | Data Platforms ★ | 17 | [[Data Platforms Domain]] |
 | 09 | Data Integration | 11 | [[Data Integration Domain]] |
@@ -62,22 +62,22 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 16 | Architecture Governance ★ | 27 | [[Architecture Governance Domain]] |
 | 17 | Technologies | 3 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 3 | [[Reference Architectures Domain]] |
-| 19 | Architecture Patterns | 50 | [[Architecture Patterns Domain]] |
-| 20 | Architecture Decisions | 20 | [[Architecture Decisions Domain]] |
+| 19 | Architecture Patterns | 54 | [[Architecture Patterns Domain]] |
+| 20 | Architecture Decisions | 21 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
 | 23 | Examples & Case Studies | 2 | [[Examples & Case Studies Domain]] |
 | 24 | Standards & Regulations | 10 | [[Standards & Regulations Domain]] |
-| 25 | Decision Intelligence | 31 | [[Decision Intelligence Domain]] |
+| 25 | Decision Intelligence | 33 | [[Decision Intelligence Domain]] |
 
 | Type | Count |
 |---|---|
-| Concepts | 34 |
+| Concepts | 35 |
 | Principles | 10 |
-| Patterns | 42 |
-| Anti-Patterns | 8 |
-| Decisions | 20 |
-| Decision Trees | 12 |
+| Patterns | 44 |
+| Anti-Patterns | 10 |
+| Decisions | 21 |
+| Decision Trees | 13 |
 | Reference Architectures | 3 |
 | Technologys | 3 |
 | Standards | 10 |
@@ -90,5 +90,5 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Templates | 4 |
 | Requirements | 1 |
 | Examples | 1 |
-| **Total knowledge objects** | **216** |
+| **Total knowledge objects** | **224** |
 <!-- END GENERATED -->

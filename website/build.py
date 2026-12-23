@@ -198,7 +198,7 @@ def layout(site: Site, *, title: str, description: str, body: str, path: str, pr
     tpl = (SRC / "layout.html").read_text(encoding="utf-8")
     values = {
         "title": E(full_title), "description": E(description), "canonical": E(canonical),
-        "og_title": E(title), "prefix": prefix, "nav": nav, "body": body, "extra_head": extra_head,
+        "og_title": E(title), "preview_image": E(f"{base}/assets/link-preview.png"), "prefix": prefix, "nav": nav, "body": body, "extra_head": extra_head,
         "repo_url": E(site.cfg["repository_url"]), "gh_note": gh_note, "year": str(dt.date.today().year),
         "footer_repo": site.repo_link(label="Source repository"),
         "n_objects": str(len(site.objects)), "n_edges": str(len(site.edges)),

@@ -19,11 +19,26 @@ Objects are listed if their `domain` is **Data Governance** or they live in `06-
 
 - [[Data Governance]] `DA-CON-0018` · proposed — The exercise of authority, control and shared decision-making over the management of data assets — who may decide what about data, on whi...
 - [[Data Ownership]] `DA-CON-0019` · proposed — The assignment of accountability for a defined set of data — its meaning, quality, access and lifecycle — to a business role with the aut...
+- [[Data Product]] `DA-CON-0032` · proposed — A set of data that a team offers to others and keeps working for them, with an owner, a description, agreed quality and everything needed...
 - [[Data Stewardship]] `DA-CON-0020` · proposed — The operational care for data on behalf of its owner — maintaining definitions, metadata, quality rules and issue resolution.
 
 ### Principles
 
 - [[Data Has an Accountable Owner]] `DA-PRI-0001` · proposed — Every governed data set, concept and architecture artifact has exactly one accountable owner with decision rights over it.
+
+### Patterns
+
+- [[Central Data Team]] `DA-PAT-0034` · proposed — One team collects, prepares and delivers data for the whole organisation, while business owners stay accountable for its meaning.
+- [[Federated Data Ownership]] `DA-PAT-0035` · proposed — Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared...
+
+### Anti-Patterns
+
+- [[Data Silos by Design]] `DA-APT-0009` · proposed — Every team builds its own data in its own way, without shared rules, so the data of two teams can no longer be combined.
+- [[Ownership in Name Only]] `DA-APT-0008` · proposed — Teams are declared owners of their data, but get no time, people or authority for it, so nothing changes except the words.
+
+### Decisions
+
+- [[Select Data Ownership Model]] `DA-ADR-0017` · proposed — Reusable decision record for choosing between one central data team and business teams that own their data products.
 
 ### Governance Models & Processes
 

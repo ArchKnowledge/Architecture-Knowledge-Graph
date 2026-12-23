@@ -14,13 +14,15 @@ maturity: 2
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "UK Government, Data ownership model, https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model"
+evidence:
+  - {type: source-check, ref: "UK Government, Data ownership model, data stewards", date: 2026-12-23, note: "Grade B. Supports: stewards do the day-to-day work that supports the decisions of data owners, including quality issues. Does not split business and technical stewardship; it has a separate data custodian for the systems. Checked by an AI assistant."}
 definition: The operational care for data on behalf of its owner — maintaining definitions, metadata, quality rules and issue resolution.
 part-of:
 - '[[Data Governance]]'
