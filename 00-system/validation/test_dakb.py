@@ -537,6 +537,7 @@ def advisor_tests() -> list:
     import itertools
     import advisor
     import dakb
+    import decision_engine as de
     res, hist = [], "Select Historical Data Strategy"
     known = ["history.required=yes", "history.retroactive_corrections=yes", "history.reproducibility_required=yes"]
     r = run_tool("advise", hist, "--json")
@@ -577,6 +578,14 @@ def advisor_tests() -> list:
         res.append((r.returncode == 1 and expect in r.stderr, f"advise: rejects an {name}", r.stdout + r.stderr))
     r = run_tool("advise", "Metadata")
     res.append((r.returncode == 1 and hist in r.stderr, "advise: names the decisions it can advise on", r.stdout + r.stderr))
+    r = run_tool("advise", "Select Data Processing Style", "--fact", "processing.max_delay_minutes=10", "--fact", "processing.acts_within_delay=yes")
+    res.append((r.returncode == 0 and r.stdout.count("→ 10 minutes") == 1 and "(at least" not in r.stdout and "Micro-Batch Processing" in r.stdout,
+                "advise: shows a number as it was given, once", r.stdout + r.stderr))
+
+    def possible_answers(logic: dict) -> dict:
+        """Every value that matters for each fact: yes and no, the words of a choice, or one number per range."""
+        trees, rules = [t.meta["decision_logic"] for t in logic["decision-tree"]], [r.meta["rule"] for r in logic["recommendation-rule"]]
+        return {f: de.candidates(f, de.conditions_on(f, trees, rules)) for f in advisor.logic_facts(logic)}
 
     g = dakb.load_docs()
     objs = [d for d in g.docs if d.is_object]
@@ -586,8 +595,8 @@ def advisor_tests() -> list:
         linked |= {o.stem for group in logic.values() for o in group}
         if not logic["decision-tree"]:
             continue
-        facts = advisor.logic_facts(logic)
-        for values in itertools.product((None, True, False), repeat=len(facts)):
+        facts, possible = advisor.logic_facts(logic), possible_answers(logic)
+        for values in itertools.product(*((None, *possible[f]) for f in facts)):
             given = {f: v for f, v in zip(facts, values) if v is not None}
             a = advisor.advise(g, d.stem, given)
             options = [o for x in a["advice"] for o in x["options"]]
@@ -605,10 +614,11 @@ def advisor_tests() -> list:
         logic = advisor.linked_logic(g, d)
         facts = advisor.logic_facts(logic)
         trees, rules = [t.meta["decision_logic"] for t in logic["decision-tree"]], [r.meta["rule"] for r in logic["recommendation-rule"]]
-        cases = list(itertools.product((True, False, "unknown"), repeat=len(facts)))
+        possible = possible_answers(logic)
+        cases = list(itertools.product(*((*possible[f], "unknown") for f in facts)))
         for values in pick.sample(cases, min(len(cases), 120)):
             given, unknown = dict(zip(facts, values)), [f for f, v in zip(facts, values) if v == "unknown"]
-            real = [advisor.outcome_of(trees, rules, {**given, **dict(zip(unknown, v))}) for v in itertools.product((True, False), repeat=len(unknown))]
+            real = [advisor.outcome_of(trees, rules, {**given, **dict(zip(unknown, v))}) for v in itertools.product(*(possible[f] for f in unknown))]
             ids_in = [{x[1] for x in r if isinstance(x, tuple)} for r in real]
             a = advisor.advise(g, d.stem, given)
             groups = {x["from"]["outcome"]: x["only_if"] for x in a["advice"] if "outcome" in x["from"]}
@@ -671,7 +681,7 @@ def mcp_tests() -> list:
                         "mcp: search finds the subject of a question", str(found)))
             _, listed, _ = await ask("list_decisions")
             history = next(d for d in listed["decisions"] if "history.required" in [f["fact"] for f in d["facts"]])
-            res.append((len(listed["decisions"]) == 8 and all(f["question"] for d in listed["decisions"] for f in d["facts"]) and graph_keys <= set(history),
+            res.append((len(listed["decisions"]) == 9 and all(f["question"] for d in listed["decisions"] for f in d["facts"]) and graph_keys <= set(history),
                         "mcp: lists the decisions with their questions", str(listed)))
             told, asked = {}, []
             _, a, _ = await ask("decide", decision=history["id"])

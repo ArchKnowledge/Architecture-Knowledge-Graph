@@ -15,7 +15,8 @@ decision tree (`decision_logic`)
 scoring model (`scoring_model`)
     scale: {min: 1, max: 5}
     criteria: [{id, name, weight}]
-    options:  [{option: "[[X]]", scores: {criterion-id: n}}]
+    options:  [{option: "[[X]]", scores: {criterion-id: n}, because: {criterion-id: "one line"}, label: ...?, outcome: ...?}]
+    `label` names a variant of an object, for example a style; `outcome` is the outcome of the tree that chooses it
 
 recommendation rule (`rule`)
     when:      [{fact: history.retroactive_corrections, equals: true}, ...]

@@ -221,8 +221,12 @@ def cmd_advise(args) -> int:
     print(f"DECISION  {r['decision']['title']} [{r['decision']['id']}]")
     if r["reasons"]["path"]:
         print("\nYOUR SITUATION")
+        lines = []
         for s in r["reasons"]["path"]:
-            print(f"  {s['question']}  → {s['answer']}")
+            spec, given = facts_vocabulary()[s["fact"]], r["facts"].get(s["fact"], UNKNOWN)
+            number = spec["type"] == "number" and given != UNKNOWN  # several steps may test one number: show it once
+            lines.append(f"  {spec['question']}  → {given:g} {spec['unit']}" if number else f"  {s['question']}  → {s['answer']}")
+        print("\n".join(dict.fromkeys(lines)))
     if r["advice"]:
         print("\nADVICE" + ("" if r["certain"] else "  (depends on what you do not know yet)" if r["complete"] else "  (provisional: a question is still open)"))
     for a in r["advice"]:
