@@ -117,7 +117,8 @@ def draft(g, a: dict, title: str, today: dt.date) -> str:
         ("Consequences", [f"{TO_DO} what the chosen option means for this situation. The downsides and risks under Trade-offs are a start._"]),
         ("Assumptions", [bullets([*(f"Still open: {f['question']}" + (f" The answer changes the advice in {f['changes_advice']:.0%} of the situations still possible." if f["changes_advice"] else "")
                                     for f in open_facts),
-                                  "The answers under Context are correct."]), *([x] if (x := section(archetype, "Assumptions")) else [])]),
+                                  "The answers under Context are correct.",
+                                  *(f"Look at this decision again if the answer to \"{t['question']}\" becomes {t['other_answer']}." for t in a["would_change"])]), *([x] if (x := section(archetype, "Assumptions")) else [])]),
         ("Constraints", [f"{TO_DO} what limits the choice, such as platform, budget, law or skills._", *(["", x] if (x := section(archetype, "Constraints")) else [])]),
         ("Related Architecture", [bullets([f"Decision this is a case of: [[{archetype.stem}]]", *(f"Principle: [[{p['title']}]]" for p in a["reasons"]["principles"])])]),
     ]
