@@ -451,3 +451,35 @@ scenarios:
   facts: {}
   expect: {options: [], asks: metrics.several_tools}
   because: "First find out where the numbers are used."
+
+# ---------------------------------------------------------------- identifiers (DA-ADR-0022)
+- id: ids-countries
+  decision: DA-ADR-0022
+  situation: "A new application needs a table of countries. Everyone uses the ISO codes."
+  facts: {identifier.recognised_code: true}
+  expect: {options: [Natural Identifier]}
+  because: "The code is recognised, complete and stable."
+- id: ids-offline-inspections
+  decision: DA-ADR-0022
+  situation: "Inspectors make reports on tablets without a connection. The reports are sent in later."
+  facts: {identifier.recognised_code: false, identifier.several_places: true}
+  expect: {options: [Time-Ordered UUID]}
+  because: "No tablet can wait for a number from the database."
+- id: ids-invoice-link
+  decision: DA-ADR-0022
+  situation: "Customers open their invoice with a link in an e-mail. One database stores the invoices."
+  facts: {identifier.recognised_code: false, identifier.several_places: false, identifier.seen_outside: true}
+  expect: {options: [Sequence Number]}
+  because: "A number inside, and a random identifier in the link."
+- id: ids-internal-log
+  decision: DA-ADR-0022
+  situation: "One internal application stores order lines. Nobody outside sees them."
+  facts: {identifier.recognised_code: false, identifier.several_places: false, identifier.seen_outside: false}
+  expect: {options: [Sequence Number]}
+  because: "The simplest option is enough."
+- id: ids-start
+  decision: DA-ADR-0022
+  situation: "A team wants to use the e-mail address as the key for customers."
+  facts: {}
+  expect: {options: [], asks: identifier.recognised_code}
+  because: "First check whether the value can change."

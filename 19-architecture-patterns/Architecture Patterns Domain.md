@@ -45,15 +45,19 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Metrics in a Shared Semantic Layer]] `DA-PAT-0038` · proposed — Define metrics once in a layer that all tools query, so that each tool gets the same number for any grouping.
 - [[Metrics in the Reporting Tool]] `DA-PAT-0037` · proposed — Define metrics in the data model of the one reporting tool that everybody uses.
 - [[Micro-Batch Processing]] `DA-PAT-0026` · proposed — Process new data in small groups every few minutes, with the tools and habits of batch processing.
+- [[Natural Identifier]] `DA-PAT-0045` · proposed — Use a number or code that already exists outside your systems, such as a country code.
 - [[Normalised Model]] `DA-PAT-0029` · proposed — Store every fact once, in the table where it belongs, so that a change is made in one place.
 - [[Phased Data Migration]] `DA-PAT-0015` · proposed — Migrate data in successive waves (by product, region or entity), with source and target coexisting and synchronised during the transition.
 - [[Property Graph Model]] `DA-PAT-0033` · proposed — Store things and the connections between them as equals, so that questions can follow a path of any length.
 - [[Pseudonymisation]] `DA-PAT-0022` · proposed — Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.
 - [[Reference Data Hub]] `DA-PAT-0013` · proposed — Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.
 - [[Role-Based Access Control]] `DA-PAT-0020` · proposed — Give permissions to roles that follow from a job, and give people roles instead of separate permissions.
+- [[Separate Public Identifier]] `DA-PAT-0048` · proposed — Keep a short number inside, and show outsiders a second, random identifier.
+- [[Sequence Number]] `DA-PAT-0046` · proposed — Let the database give each new record the next number.
 - [[Slowly Changing Dimension Type 2]] `DA-PAT-0003` · proposed — In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effectiv...
 - [[Stream Processing]] `DA-PAT-0027` · proposed — Process each record as it arrives, without waiting for a complete set of data.
 - [[System-Versioned History Table]] `DA-PAT-0002` · proposed — Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states ca...
+- [[Time-Ordered UUID]] `DA-PAT-0047` · proposed — Let every place create its own identifiers of 128 bits that start with the time, so that they do not clash and stay fast in a database.
 
 ### Anti-Patterns
 
