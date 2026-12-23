@@ -96,6 +96,22 @@ TREE = """decision_logic:
     b: {{label: B, recommends: []}}
 recommends: ["[[B]]"]"""
 
+TYPED_FACTS = """facts:
+  x.minutes: {type: number, unit: minutes, min: 0, max: 1440, question: "How old may the data be?"}
+  x.channel: {type: choice, question: "How is it delivered?", values: {files: Files, events: Events, api: An API}}
+"""
+TYPED_TREE = """decision_logic:
+  start: q1
+  nodes:
+    q1: {fact: x.minutes, test: {at_most: 15}, answers: {"yes": {next: q2}, "no": {next: q3}}}
+    q2: {fact: x.channel, answers: {files: {outcome: a}, events: {outcome: b}, api: {outcome: b}}}
+    q3: {fact: x.minutes, test: {at_most: 60}, answers: {"yes": {outcome: b}, "no": {outcome: c}}}
+  outcomes:
+    a: {label: A, recommends: ["[[B]]"]}
+    b: {label: B, recommends: []}
+    c: {label: C, recommends: []}
+recommends: ["[[B]]"]"""
+
 CASES = {
     # structure / metadata / taxonomy
     "E046-broken-link": [obj("A", "DA-CON-9001", body="see [[Nowhere]]")],
@@ -135,10 +151,15 @@ CASES = {
     "only anti-patterns can be avoided": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required").replace("recommends: []", 'recommends: [], avoid: ["[[B]]"]')), obj("B", "DA-CON-9002")],
     "E102-scoring-model": [obj("S", "DA-SCM-9001", type="scoring-model", extra='scoring_model: {scale: {min: 1, max: 5}, criteria: [{id: c, name: C, weight: 1}], options: [{option: "[[B]]", scores: {}}]}\nassesses: ["[[B]]"]'), obj("B", "DA-CON-9002")],
     "E103-recommendation-rule": [obj("R", "DA-RRL-9001", type="recommendation-rule", extra='rule: {when: [{fact: nope, equals: true}], recommend: ["[[B]]"]}\nrecommends: ["[[B]]"]'), obj("B", "DA-CON-9002")],
+    "must have exactly the answers": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required").replace(', "no": {outcome: b}', "")), obj("B", "DA-CON-9002")],
+    "at_least is for numbers only": [obj("R", "DA-RRL-9001", type="recommendation-rule", extra='rule: {when: [{fact: history.required, at_least: 3}], recommend: ["[[B]]"]}\nrecommends: ["[[B]]"]'), obj("B", "DA-CON-9002")],
+    "E106-decision-facts": [obj("A", "DA-CON-9001"), ("00-system/taxonomy/decision-facts.yaml", "facts: {x.speed: {type: number, question: 'How fast?'}}")],
+    "a number needs a test": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="x.minutes")), obj("B", "DA-CON-9002"), "TYPED_FACTS"],
     "W100-architecture-rule": [obj("R", "DA-ARL-9001", type="architecture-rule", extra='rule: {for_type: concept, assert: {relationship: implemented-by, min: 1}, severity: warning}\nrelated-to: ["[[B]]"]'), obj("B", "DA-CON-9002")],
 }
 
 CLEAN = {
+    "tree on a number and a choice": ([obj("T", "DA-DTR-9001", type="decision-tree", extra=TYPED_TREE), obj("B", "DA-CON-9002"), "TYPED_FACTS"], ["E101", "E106", "W101"]),
     "valid approval record": ([obj("A", "DA-CON-9001", **APPROVED), record(), ROLES_WITH_BOB],
                               ["E092", "E093", "E094", "E095", "E096", "E097", "E099"]),
     "valid decision tree": ([obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required")), obj("B", "DA-CON-9002")],
@@ -159,7 +180,7 @@ def build_fixture(files) -> Path:
         name = t["concept"].strip('"[]')
         (stubs / f"{name}.md").write_text(f"# {name}\n")
     (tmp / "fx").mkdir()
-    for name, text in files:
+    for name, text in [("00-system/taxonomy/decision-facts.yaml", TYPED_FACTS) if f == "TYPED_FACTS" else f for f in files]:
         if name == "roles":
             roles = yaml.safe_load(open(tmp / "00-system/governance/roles.yaml"))
             for role, members in text.items():
@@ -227,6 +248,7 @@ def main():
     r = run_tool("score", "History Strategy Scoring Model", "--weight", "retroactive=5")
     first = next((l for l in r.stdout.splitlines() if "%" in l), "")
     results.append(("Bitemporal Data Model" in first, "scoring model re-ranks with weights", r.stdout + r.stderr))
+    results += fact_type_tests()
     results += advisor_tests()
     results += mcp_tests()
     r = run_tool("rules")
@@ -275,6 +297,48 @@ def main():
     return 1 if failed else 0
 
 
+def fact_type_tests() -> list:
+    """Numbers and choices as facts, given and unknown, on a small tree with its own vocabulary."""
+    from types import SimpleNamespace
+    import advisor
+    import decision_engine as de
+    res, original = [], de.facts_vocabulary
+    vocab, logic = yaml.safe_load(TYPED_FACTS)["facts"], yaml.safe_load(TYPED_TREE)["decision_logic"]
+    rule = {"when": [{"fact": "x.minutes", "at_least": 600}], "recommend": ["[[Z]]"]}
+    doc = {"decision-tree": [SimpleNamespace(meta={"decision_logic": logic})], "recommendation-rule": [SimpleNamespace(meta={"rule": rule})]}
+    de.facts_vocabulary = lambda: vocab
+    try:
+        def outcomes(**facts):
+            path, found, stops = de.combine(de.explore(logic, de.read_facts({f"x.{k}": v for k, v in facts.items()})))
+            return {o["id"]: o["only_if"] for o in found}, [logic["nodes"][s]["fact"] for s in stops], path
+        res.append(((outcomes(minutes="15", channel="files")[0], outcomes(minutes=15.5)[0], outcomes(minutes=61)[0]) == ({"a": []}, {"b": []}, {"c": []}),
+                    "facts: numbers are tested against their limits", str(outcomes(minutes=15.5))))
+        res.append((outcomes(minutes=5)[1] == ["x.channel"] and "(at most 15 minutes)" in outcomes(minutes=5)[2][0]["question"],
+                    "facts: a tested number reads as a question", str(outcomes(minutes=5))))
+        found, _, _ = outcomes(minutes="unknown", channel="api")
+        conditions = {o: [[s["answer"] for s in needs] for needs in only_if] for o, only_if in found.items()}
+        res.append((conditions == {"c": [["no", "no"]], "b": [["no", "yes"], ["yes"]]} or conditions == {"b": [["yes"], ["no", "yes"]], "c": [["no", "no"]]},
+                    "facts: an unknown number gives only combinations that can happen", str(found)))
+        found, _, _ = outcomes(minutes=5, channel=None)
+        res.append((found["a"][0][0]["answer"] == "Files" and [n[0]["answer"] for n in found["b"]] == ["Events", "An API"],
+                    "facts: an unknown choice names the answers by their label", str(found)))
+        effect = advisor.influence(doc, {})
+        res.append((effect["x.minutes"] == 1 and 0 < effect["x.channel"] < 1 and advisor.influence(doc, {"x.minutes": 90}) == {"x.channel": 0},
+                    "facts: open facts are ranked by how much they change the advice", str(effect)))
+        said = []
+        for fact, value in (("x.minutes", "soon"), ("x.minutes", -1), ("x.minutes", True), ("x.minutes", "nan"), ("x.channel", "post"), ("x.channel", 3)):
+            try:
+                de.read_facts({fact: value})
+                said.append(f"accepted {fact}={value}")
+            except SystemExit as e:
+                if ("minutes from 0 to 1440" if fact == "x.minutes" else "files|events|api|unknown") not in str(e):
+                    said.append(str(e))
+        res.append((not said, "facts: wrong values are refused with the allowed ones", str(said)))
+    finally:
+        de.facts_vocabulary = original
+    return res
+
+
 def advisor_tests() -> list:
     """`advise`: the history decision from start to finish, then every combination of facts for every decision."""
     import itertools
@@ -302,7 +366,7 @@ def advisor_tests() -> list:
     res.append((not json.loads(r.stdout)["conflicts"], "advise: no disagreement when the weights agree with the tree", r.stdout + r.stderr))
     r = run_tool("advise", hist, *[x for f in known for x in ("--fact", f)])
     res.append((r.returncode == 0 and "DISAGREEMENT" in r.stdout and "DA-RRL-0001" in r.stdout, "advise: readable answer", r.stdout + r.stderr))
-    for name, args, expect in (("unknown fact", ["--fact", "history.typo=yes"], "unknown facts"), ("unclear answer", ["--fact", "history.required=maybe"], "yes or no"),
+    for name, args, expect in (("unknown fact", ["--fact", "history.typo=yes"], "unknown facts"), ("unclear answer", ["--fact", "history.required=maybe"], "yes|no|unknown"),
                                ("unknown criterion", ["--weight", "typo=2"], "unknown criteria")):
         r = run_tool("advise", hist, *args)
         res.append((r.returncode == 1 and expect in r.stderr, f"advise: rejects an {name}", r.stdout + r.stderr))
@@ -329,6 +393,28 @@ def advisor_tests() -> list:
                     and (not a["complete"] or differs == reported)):
                 bad.append((d.stem, given))
     res.append((not bad, "advise: every combination of facts names its objects and reports disagreement", str(bad[:3])))
+    # "I don't know": the result must equal working out every situation that is still possible
+    import random
+    bad, pick = [], random.Random(1)
+    for d in advisor.advisable(g):
+        logic = advisor.linked_logic(g, d)
+        facts = advisor.logic_facts(logic)
+        trees, rules = [t.meta["decision_logic"] for t in logic["decision-tree"]], [r.meta["rule"] for r in logic["recommendation-rule"]]
+        cases = list(itertools.product((True, False, "unknown"), repeat=len(facts)))
+        for values in pick.sample(cases, min(len(cases), 120)):
+            given, unknown = dict(zip(facts, values)), [f for f, v in zip(facts, values) if v == "unknown"]
+            real = [advisor.outcome_of(trees, rules, {**given, **dict(zip(unknown, v))}) for v in itertools.product((True, False), repeat=len(unknown))]
+            ids_in = [{x[1] for x in r if isinstance(x, tuple)} for r in real]
+            a = advisor.advise(g, d.stem, given)
+            groups = {x["from"]["outcome"]: x["only_if"] for x in a["advice"] if "outcome" in x["from"]}
+            shares = [f["changes_advice"] for f in a["unknown_facts"]]
+            if not (a["complete"] and set(groups) == set.union(*ids_in) and {o for o, c in groups.items() if not c} == set.intersection(*ids_in)
+                    and a["certain"] == (len(set(real)) == 1) and shares == sorted(shares, reverse=True)):
+                bad.append((d.stem, given))
+    res.append((not bad, "advise: unknown facts give exactly the options that are still possible", str(bad[:3])))
+    r = run_tool("advise", hist, "--fact", "history.required=yes", "--fact", "history.retroactive_corrections=unknown")
+    res.append((r.returncode == 2 and "only if" in r.stdout and "WORTH FINDING OUT" in r.stdout and "NOT DECIDED" in r.stdout and "NEXT QUESTION" in r.stdout,
+                "advise: goes on after 'unknown' and says what is worth finding out", r.stdout + r.stderr))
     loose = [d.stem for d in objs if d.otype in advisor.LOGIC_TYPES and d.stem not in linked]
     res.append((not loose, "every tree, rule and scoring model is linked to a decision", f"not linked (use `supports`): {loose}"))
     return res
@@ -396,6 +482,9 @@ def mcp_tests() -> list:
             same = json.loads(json.dumps(advisor.advise(dakb.load_docs(), history["id"], situation), default=str))
             res.append((a == same, "mcp: the advice is that of the engine", str(a)))
 
+            _, u, _ = await ask("decide", decision=history["id"], facts={**situation, "history.retroactive_corrections": "unknown"})
+            res.append((not u["complete"] and u["advice"][0]["only_if"] and u["unknown_facts"][0]["changes_advice"] > 0,
+                        "mcp: goes on when the user does not know an answer", str(u)))
             _, o, _ = await ask("get_object", id_or_title="da-pat-0001")
             targets = {(r["type"], r["target"]) for r in o["relationships"]}
             res.append((graph_keys <= set(o) and o["sources"] and "## Disadvantages" in o["body_markdown"] and ("alternative-to", "DA-PAT-0002") in targets,
@@ -409,7 +498,7 @@ def mcp_tests() -> list:
 
             for name, tool, args, expect in (
                     ("an unknown fact", "decide", {"decision": history["id"], "facts": {"history.typo": True}}, "unknown facts"),
-                    ("an unclear answer", "decide", {"decision": history["id"], "facts": {"history.required": "maybe"}}, "valid boolean"),
+                    ("an unclear answer", "decide", {"decision": history["id"], "facts": {"history.required": "maybe"}}, "yes|no|unknown"),
                     ("an unknown decision", "decide", {"decision": "Choose a colour"}, "Choose a colour"),
                     ("an object that is not a decision", "decide", {"decision": "Metadata"}, "Select Historical Data Strategy"),
                     ("a misspelled title", "get_object", {"id_or_title": "Bitemporal Data Modle"}, "DA-PAT-0001"),

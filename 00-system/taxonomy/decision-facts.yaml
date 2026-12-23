@@ -3,7 +3,14 @@
 # is bound to a fact, so answering a tree and evaluating rules use the same facts:
 #   dakb.py decide "Database History Pattern Decision Tree" --fact history.required=true ...
 #   dakb.py recommend --fact history.retroactive_corrections=true ...
-version: 1.0.0
+#
+# Types of facts (checked by rule E106):
+#   {type: boolean, question: "..."}                                            yes or no
+#   {type: choice, question: "...", values: {files: Files, api: An API}}        one of the values; key: label
+#   {type: number, unit: minutes, min: 0, max: 1440, question: "..."}           min and max are optional
+# Every fact can also be answered `unknown`; the engine then explores each answer.
+# Trees and rules test numbers with at_least / at_most (see decision_engine.py).
+version: 1.1.0
 facts:
   history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
   history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}

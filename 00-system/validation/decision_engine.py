@@ -8,6 +8,9 @@ decision tree (`decision_logic`)
     nodes:    {q1: {fact: history.required, answers: {yes: {next: q2}, no: {outcome: none}}}}
     outcomes: {none: {label: ..., recommends: ["[[X]]"], avoid: ["[[Anti-pattern]]"]?, next: q9?}}
     `recommends` lists the main option first; companions or alternatives follow (`advise` ranks in this order)
+    A node on a yes/no fact has the answers yes and no; on a choice, one answer per allowed value. A node on a
+    number needs a test and has the answers yes and no: {fact: x.minutes, test: {at_most: 15}, answers: {yes: ..., no: ...}}.
+    A test may also group the values of a choice: test: {in: [a, b]}.
 
 scoring model (`scoring_model`)
     scale: {min: 1, max: 5}
@@ -18,17 +21,25 @@ recommendation rule (`rule`)
     when:      [{fact: history.retroactive_corrections, equals: true}, ...]
     recommend: ["[[X]]"]
     because:   ["[[Principle]]"]
+    operators: equals, not_equals, in (any fact); at_least, at_most (numbers)
+
+Facts are declared in 00-system/taxonomy/decision-facts.yaml. Any fact may also be answered "unknown": the
+engine then follows every answer that is still possible and says what each one would lead to.
 """
 from __future__ import annotations
 
 import functools
 import json
+import math
 import re
 import sys
 
 import dakb
 
-OPERATORS = {"equals", "not_equals", "in"}
+OPERATORS = {"equals", "not_equals", "in", "at_least", "at_most"}
+NUMBER_OPERATORS = {"at_least", "at_most"}
+UNKNOWN = "unknown"
+FACTS_FILE = "00-system/taxonomy/decision-facts.yaml"
 
 
 @functools.lru_cache(maxsize=1)
@@ -61,9 +72,113 @@ def targets(items) -> list[str]:
     return [n for it in (items or []) for n in dakb.link_targets(it)]
 
 
+# --------------------------------------------------------------------------- facts
+def allowed_answers(spec: dict) -> list[str]:
+    """The answers to choose from; empty for a number."""
+    return ["yes", "no"] if spec["type"] == "boolean" else [str(k) for k in spec.get("values") or {}]
+
+
+def expected(spec: dict) -> str:
+    """What a valid value looks like, for messages and prompts."""
+    if spec["type"] != "number":
+        return "|".join([*allowed_answers(spec), UNKNOWN])
+    limits = [f"{word} {spec[k]}" for k, word in (("min", "from"), ("max", "to")) if k in spec]
+    return f"a number of {' '.join([spec['unit'], *limits])}|{UNKNOWN}"
+
+
+def read_value(fact: str, spec: dict, value):
+    """A value as the engine uses it: bool, number, one of the allowed values, or UNKNOWN."""
+    if value is None or str(value).strip().lower() == UNKNOWN:
+        return UNKNOWN
+    parsed = parse_value(value) if isinstance(value, str) else value
+    if spec["type"] == "boolean" and isinstance(parsed, bool):
+        return parsed
+    if spec["type"] == "number" and isinstance(parsed, (int, float)) and not isinstance(parsed, bool) and math.isfinite(parsed) \
+            and spec.get("min", parsed) <= parsed <= spec.get("max", parsed):
+        return parsed
+    if spec["type"] == "choice" and str(value).strip().lower() in allowed_answers(spec):
+        return str(value).strip().lower()
+    raise SystemExit(f"fact {fact} needs {expected(spec)}, not '{value}'")
+
+
+def read_facts(facts: dict | None) -> dict:
+    vocab = facts_vocabulary()
+    unknown = sorted(set(facts or {}) - set(vocab))
+    if unknown:
+        raise SystemExit(f"unknown facts: {unknown} (see {FACTS_FILE})")
+    return {k: read_value(k, vocab[k], val) for k, val in (facts or {}).items()}
+
+
+def holds(cond: dict, value) -> bool | None:
+    """Whether a condition holds for a value; None if the value is missing or unknown."""
+    if value is None or value == UNKNOWN:
+        return None
+    op = next(k for k in cond if k in OPERATORS)
+    return {"equals": lambda x: value == x, "not_equals": lambda x: value != x, "in": lambda x: value in x,
+            "at_least": lambda x: value >= x, "at_most": lambda x: value <= x}[op](cond[op])
+
+
+def question(fact: str, test: dict | None = None) -> str:
+    """The question to ask; with a test, the question a tree node asks about it: '... (at most 15 minutes)'."""
+    spec = facts_vocabulary()[fact]
+    if not test:
+        return spec["question"]
+    op = next(k for k in test if k in OPERATORS)
+    values = test[op] if isinstance(test[op], list) else [test[op]]
+    names = " or ".join(str((spec.get("values") or {}).get(x, answer_key(x))) for x in values)
+    return f"{spec['question']} ({'' if op in ('equals', 'in') else op.replace('_', ' ') + ' '}{names}{' ' + spec['unit'] if spec['type'] == 'number' else ''})"
+
+
+def answer_label(fact: str, test: dict | None, answer: str) -> str:
+    return answer if test else str((facts_vocabulary()[fact].get("values") or {}).get(answer, answer))
+
+
 # --------------------------------------------------------------------------- validation
+def check_vocabulary(v, facts: dict) -> None:
+    for name, spec in facts.items():
+        def bad(msg):
+            v.err("E106-decision-facts", FACTS_FILE, f"fact '{name}': {msg}")
+        kind = spec.get("type") if isinstance(spec, dict) else None
+        if kind not in ("boolean", "choice", "number"):
+            bad("type must be boolean, choice or number")
+            continue
+        if not spec.get("question"):
+            bad("needs a question")
+        if kind == "choice":
+            values = spec.get("values")
+            if not isinstance(values, dict) or len(values) < 2:
+                bad("a choice needs values: at least two, each with a label")
+            elif [k for k in values if not isinstance(k, str) or k != k.lower() or not isinstance(parse_value(k), str) or k == UNKNOWN]:
+                bad("the values of a choice are lower-case words, not yes, no, a number or unknown")
+        if kind == "number":
+            if not spec.get("unit"):
+                bad("a number needs a unit")
+            if not spec.get("min", -math.inf) < spec.get("max", math.inf):
+                bad("min must be below max")
+
+
+def check_condition(cond: dict, spec: dict) -> str | None:
+    """What is wrong with a condition on a declared fact, if anything."""
+    ops = OPERATORS & set(cond)
+    if len(ops) != 1:
+        return f"needs exactly one operator of {sorted(OPERATORS)}"
+    op = ops.pop()
+    if op in NUMBER_OPERATORS and spec["type"] != "number":
+        return f"{op} is for numbers only"
+    if (op == "in") != isinstance(cond[op], list):
+        return "`in` needs a list" if op == "in" else f"{op} needs one value"
+    for x in cond[op] if op == "in" else [cond[op]]:
+        fits = {"boolean": isinstance(x, bool), "choice": x in allowed_answers(spec),
+                "number": isinstance(x, (int, float)) and not isinstance(x, bool)}[spec["type"]]
+        if not fits:
+            return f"'{x}' is not a value of this fact"
+    return None
+
+
 def check(v, objs) -> None:
     facts = facts_vocabulary()
+    check_vocabulary(v, facts)
+    facts = {k: s for k, s in facts.items() if isinstance(s, dict) and s.get("type") in ("boolean", "choice", "number")}
     for d in objs:
         m = d.meta
         check_no_anti_pattern(v, d)
@@ -105,10 +220,18 @@ def check_tree(v, d, logic, facts) -> None:
     edges = {}
     for nid, node in nodes.items():
         if node.get("fact") not in facts:
-            bad(f"node '{nid}': fact '{node.get('fact')}' is not in 00-system/taxonomy/decision-facts.yaml")
+            bad(f"node '{nid}': fact '{node.get('fact')}' is not in {FACTS_FILE}")
         answers = answers_of(node)
         if not answers:
             bad(f"node '{nid}' has no answers")
+        elif node.get("fact") in facts:
+            spec, test = facts[node["fact"]], node.get("test")
+            wrong = check_condition(test, spec) if isinstance(test, dict) else "a number needs a test" if test or spec["type"] == "number" else None
+            if wrong:
+                bad(f"node '{nid}': {wrong}")
+            wanted = ["yes", "no"] if test else allowed_answers(spec)
+            if wanted and set(answers) != set(wanted):
+                bad(f"node '{nid}' must have exactly the answers {wanted}")
         succ = []
         for ans, tgt in answers.items():
             if not isinstance(tgt, dict) or len({"next", "outcome"} & set(tgt)) != 1:
@@ -198,8 +321,8 @@ def check_rule(v, d, rule, facts) -> None:
     for c in rule["when"]:
         if c.get("fact") not in facts:
             bad(f"condition fact '{c.get('fact')}' not in decision-facts.yaml")
-        if len(OPERATORS & set(c)) != 1:
-            bad(f"condition {c!r} needs exactly one operator of {sorted(OPERATORS)}")
+        elif wrong := check_condition(c, facts[c["fact"]]):
+            bad(f"condition {c!r}: {wrong}")
     for name in targets(rule["recommend"]) + targets(rule.get("because")):
         if v.resolve(name) is None:
             bad(f"[[{name}]] does not resolve")
@@ -230,30 +353,94 @@ def parse_pairs(pairs) -> dict:
     return out
 
 
-def run_tree(logic: dict, facts: dict, answers: dict):
-    """Walk the tree. Returns (path, recommendations, missing_node_or_None)."""
-    path, recs, node_id = [], [], logic["start"]
-    while node_id:
-        node = logic["nodes"][node_id]
-        if node_id in answers:
-            val = answers[node_id]
-        elif node["fact"] in facts:
-            val = facts[node["fact"]]
-        else:
-            return path, recs, (node_id, node)
-        key = answer_key(val)
-        options = answers_of(node)
-        if key not in options:
-            raise SystemExit(f"answer '{key}' not valid for {node_id}; options: {list(options)}")
-        path.append((node_id, node, key))
-        tgt = options[key]
-        if "next" in tgt:
-            node_id = tgt["next"]
-            continue
-        out = logic["outcomes"][tgt["outcome"]]
-        recs.append((tgt["outcome"], out))
-        node_id = out.get("next")
-    return path, recs, None
+def candidates(fact: str, conditions: list[dict]) -> list:
+    """Values that stand for everything a fact can be. For a number: one per range that the conditions tell apart."""
+    spec = facts_vocabulary()[fact]
+    if spec["type"] != "number":
+        return [True, False] if spec["type"] == "boolean" else allowed_answers(spec)
+    limits = sorted({x for c in conditions for op in OPERATORS & set(c) for x in (c[op] if isinstance(c[op], list) else [c[op]])})
+    if not limits:
+        return [spec.get("min", 0)]
+    points = [limits[0] - 1, *limits, *((a + b) / 2 for a, b in zip(limits, limits[1:])), limits[-1] + 1]
+    return sorted({min(max(p, spec.get("min", p)), spec.get("max", p)) for p in points})
+
+
+def conditions_on(fact: str, logics: list[dict], rules: list[dict] = ()) -> list[dict]:
+    return [n["test"] for logic in logics for n in logic["nodes"].values() if n["fact"] == fact and n.get("test")] \
+        + [c for r in rules for c in r["when"] if c["fact"] == fact]
+
+
+def explore(logic: dict, facts: dict, answers: dict | None = None) -> list[dict]:
+    """Walk the tree along every route the facts allow: one route, or more where a fact is unknown.
+
+    A route: path [{node, fact, test, answer, assumed}], outcomes [(id, outcome, steps before it)] and
+    stop: the node whose fact has not been given (None at the end of the tree).
+    """
+    def walk(node_id, facts, answers, assumed, path, found) -> list[dict]:
+        while node_id:
+            node = logic["nodes"][node_id]
+            fact, test = node["fact"], node.get("test")
+            value, given = facts.get(fact), answer_key(answers.get(node_id, ""))
+            if value == UNKNOWN and not given or given == UNKNOWN:
+                routes, rest = {}, {k: a for k, a in answers.items() if k != node_id}
+                for x in candidates(fact, conditions_on(fact, [logic])):
+                    for r in walk(node_id, {**facts, fact: x}, rest, assumed | {fact}, path, found):
+                        routes.setdefault(tuple((s["node"], s["answer"]) for s in r["path"]), r)
+                return list(routes.values())
+            if value is None and not given:
+                return [{"path": path, "outcomes": found, "stop": node_id}]
+            key, options = given or answer_key(holds(test, value) if test else value), answers_of(node)
+            if key not in options:
+                raise SystemExit(f"answer '{key}' not valid for {node_id}; options: {[*options, UNKNOWN]}")
+            path = [*path, {"node": node_id, "fact": fact, "test": test, "answer": key, "assumed": fact in assumed}]
+            node_id = options[key].get("next")
+            if "outcome" in options[key]:
+                out = logic["outcomes"][options[key]["outcome"]]
+                found = [*found, (options[key]["outcome"], out, len(path))]
+                node_id = out.get("next")
+        return [{"path": path, "outcomes": found, "stop": None}]
+
+    return walk(logic["start"], facts, answers or {}, frozenset(), [], [])
+
+
+def step_record(step: dict) -> dict:
+    return {"fact": step["fact"], "question": question(step["fact"], step["test"]), "answer": answer_label(step["fact"], step["test"], step["answer"])}
+
+
+def combine(routes: list[dict]) -> tuple[list[dict], list[dict], list[str]]:
+    """What the routes have in common: the given answers, the outcomes and the nodes that still need an answer.
+
+    `only_if` of an outcome is empty when it holds whatever the unknown facts are; otherwise it lists the
+    alternative sets of answers that lead to it.
+    """
+    path, outcomes = {}, {}
+    for r in routes:
+        for s in r["path"]:
+            if not s["assumed"]:
+                path.setdefault(s["node"], {"node": s["node"], **step_record(s)})
+        for oid, out, steps in r["outcomes"]:
+            o = outcomes.setdefault(oid, {"id": oid, "outcome": out, "routes": 0, "only_if": []})
+            o["routes"] += 1
+            needs = [step_record(s) for s in r["path"][:steps] if s["assumed"]]
+            if needs not in o["only_if"]:
+                o["only_if"].append(needs)
+    for o in outcomes.values():
+        if o.pop("routes") == len(routes):
+            o["only_if"] = []
+    return list(path.values()), list(outcomes.values()), list(dict.fromkeys(r["stop"] for r in routes if r["stop"]))
+
+
+def ask(fact: str, test: dict | None = None) -> dict:
+    """A fact as a question to put to the user."""
+    spec = facts_vocabulary()[fact]
+    return {"fact": fact, "question": spec["question"], "type": spec["type"],
+            **({k: spec[k] for k in ("unit", "min", "max") if k in spec} if spec["type"] == "number" else {"answers": allowed_answers(spec)}),
+            **({"values": spec["values"]} if spec["type"] == "choice" else {})}
+
+
+def condition_text(only_if: list[list[dict]]) -> list[str]:
+    """'only if ...' / 'or if ...' lines for an outcome that depends on unknown facts."""
+    return [("only if " if i == 0 else "or if ") + " and ".join(f"{s['question']} → {s['answer']}" for s in needs) for i, needs in enumerate(only_if)]
 
 
 def ref_record(g, name: str) -> dict:
@@ -298,19 +485,12 @@ def decide(g, key: str, facts: dict | None = None, answers: dict | None = None) 
     logic = d.meta.get("decision_logic")
     if d.otype != "decision-tree" or not logic:
         raise SystemExit(f"{d.stem} has no machine-readable decision_logic")
-    vocab = facts_vocabulary()
-    path, recs, missing = run_tree(logic, facts or {}, answers or {})
-    res = {"tree": ref_record(g, d.stem), "complete": missing is None,
-           "path": [{"node": n, "fact": node["fact"], "question": vocab[node["fact"]]["question"], "answer": a} for n, node, a in path],
-           "outcomes": [{"id": oid, "label": out["label"], "evaluate": [option_record(g, n) for n in targets(out.get("recommends"))],
-                         "avoid": [option_record(g, n) for n in targets(out.get("avoid"))]}
-                        for oid, out in recs],
-           "next_question": None}
-    if missing:
-        nid, node = missing
-        res["next_question"] = {"node": nid, "fact": node["fact"], "question": vocab[node["fact"]]["question"],
-                                "answers": list(answers_of(node))}
-    return res
+    path, outcomes, stops = combine(explore(logic, read_facts(facts), answers))
+    return {"tree": ref_record(g, d.stem), "complete": not stops, "path": path,
+            "outcomes": [{"id": o["id"], "label": o["outcome"]["label"], "only_if": o["only_if"],
+                          "evaluate": [option_record(g, n) for n in targets(o["outcome"].get("recommends"))],
+                          "avoid": [option_record(g, n) for n in targets(o["outcome"].get("avoid"))]} for o in outcomes],
+            "next_question": {"node": stops[0], **ask(logic["nodes"][stops[0]]["fact"])} if stops else None}
 
 
 def cmd_decide(args) -> int:
@@ -325,11 +505,13 @@ def cmd_decide(args) -> int:
     if not r["complete"]:
         q = r["next_question"]
         print(f"\nNEXT QUESTION  {q['node']}: {q['question']}")
-        print(f"  answer with --answer {q['node']}=<{'|'.join(q['answers'])}>  or  --fact {q['fact']}=<true|false>")
+        print(f"  answer with --fact {q['fact']}=<{expected(facts_vocabulary()[q['fact']])}>")
         return 2
     print("\nOUTCOME")
     for out in r["outcomes"]:
         print(f"  • {out['label']}")
+        for text in condition_text(out["only_if"]):
+            print(f"      {text}")
         for o in out["evaluate"]:
             print(f"      evaluate: {describe(g, o['title'])}")
             for text in o.get("risks") or []:
@@ -380,11 +562,10 @@ def rule_applies(rule: dict, facts: dict) -> bool | None:
     """True or False; None when no known condition fails but a fact is still missing."""
     res = True
     for c in rule.get("when") or []:
-        val = facts.get(c["fact"])
-        if val is None:
-            res = None
-        elif not (val == c["equals"] if "equals" in c else val != c["not_equals"] if "not_equals" in c else val in c["in"]):
+        ok = holds(c, facts.get(c["fact"]))
+        if ok is False:
             return False
+        res = res if ok else None
     return res
 
 
@@ -394,10 +575,7 @@ def evaluate_rules(g, facts: dict) -> list:
 
 def cmd_recommend(args) -> int:
     g = dakb.load_docs()
-    facts = parse_pairs(args.fact)
-    unknown = set(facts) - set(facts_vocabulary())
-    if unknown:
-        raise SystemExit(f"unknown facts: {sorted(unknown)} (see 00-system/taxonomy/decision-facts.yaml)")
+    facts = read_facts(parse_pairs(args.fact))
     fired = evaluate_rules(g, facts)
     if args.json:
         print(json.dumps({"facts": facts, "recommendations": [
@@ -421,17 +599,18 @@ def cmd_recommend(args) -> int:
 def render_markdown(d) -> str | None:
     """Human-readable rendering of machine-readable logic (inserted by `dakb.py index`)."""
     m = d.meta
-    vocab = facts_vocabulary()
     if d.otype == "decision-tree" and m.get("decision_logic"):
         logic = m["decision_logic"]
         lines = []
         def node_md(nid, level, seen):
             node = logic["nodes"][nid]
             ind = "    " * level  # 4 spaces per level: CommonMark / Python-Markdown / Obsidian nesting
-            lines.append(f"{ind}- **{nid}. {vocab[node['fact']]['question']}** `{node['fact']}`")
+            lines.append(f"{ind}- **{nid}. {question(node['fact'], node.get('test'))}** `{node['fact']}`")
             for ans, tgt in answers_of(node).items():
+                ans = answer_label(node["fact"], node.get("test"), ans)
+                ans = ans.upper() if ans in ("yes", "no") else ans
                 if "next" in tgt:
-                    lines.append(f"{ind}    - **{ans.upper()}** →")
+                    lines.append(f"{ind}    - **{ans}** →")
                     if tgt["next"] not in seen:
                         node_md(tgt["next"], level + 2, seen | {tgt["next"]})
                 else:
@@ -439,7 +618,7 @@ def render_markdown(d) -> str | None:
                     recs = ", ".join(f"[[{n}]]" for n in targets(out.get("recommends")))
                     avoid = ", ".join(f"[[{n}]]" for n in targets(out.get("avoid")))
                     recs = "; ".join(x for x in (recs, avoid and f"**avoid** {avoid}") if x) or "—"
-                    lines.append(f"{ind}    - **{ans.upper()}** → {out['label']}: {recs}")
+                    lines.append(f"{ind}    - **{ans}** → {out['label']}: {recs}")
                     if out.get("next"):
                         lines.append(f"{ind}        - then:")
                         node_md(out["next"], level + 3, seen | {out["next"]})
@@ -456,7 +635,7 @@ def render_markdown(d) -> str | None:
         return "\n".join([head, sep] + rows) + f"\n\nScale {model['scale']['min']}–{model['scale']['max']}. Weighted score = Σ(weight × score) / (Σ weights × max).\n"
     if d.otype == "recommendation-rule" and m.get("rule"):
         rule = m["rule"]
-        conds = "\n".join(f"  - `{c['fact']}` {next(k for k in OPERATORS if k in c).replace('_', ' ')} `{c.get('equals', c.get('not_equals', c.get('in')))}`" for c in rule["when"])
+        conds = "\n".join(f"  - `{c['fact']}` {op.replace('_', ' ')} `{c[op]}`" for c in rule["when"] for op in OPERATORS & set(c))
         recs = ", ".join(f"[[{n}]]" for n in targets(rule["recommend"]))
         because = ", ".join(f"[[{n}]]" for n in targets(rule.get("because"))) or "—"
         return f"- **IF** all of:\n{conds}\n- **THEN** recommend: {recs}\n- **BECAUSE**: {because}\n"

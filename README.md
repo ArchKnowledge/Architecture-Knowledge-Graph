@@ -40,7 +40,7 @@ ADVICE
        downside: Complex writes (period splitting) and queries.
 ```
 
-Leave the facts out and it asks the next question. If the parts of the knowledge base disagree, the answer says so under `DISAGREEMENT`.
+Leave a fact out and it asks the next question. Answer `unknown` and it goes on: it shows under which answers each option holds, and which open question is most worth finding out. If the parts of the knowledge base disagree, the answer says so under `DISAGREEMENT`.
 
 More commands:
 
@@ -112,7 +112,7 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 | requirement | 1 |
 | scoring-model | 1 |
 
-**155 knowledge objects · 390 typed relationships · 59 relationship types · 25 domains · 72 validation rules.** Lifecycle: 155 proposed.
+**155 knowledge objects · 390 typed relationships · 59 relationship types · 25 domains · 73 validation rules.** Lifecycle: 155 proposed.
 <!-- END GENERATED -->
 
 </details>
