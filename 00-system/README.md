@@ -26,6 +26,7 @@ The knowledge base's own architecture. Governed by the **maintainer** role (CODE
 | `governance_engine.py` | Governance engine | `governance-check`; record checks in `validate` |
 | `advisor.py` | Advisor: one explained answer per decision, from its trees, rules and scoring models | `advise` (with `--json`) |
 | `decision_engine.py` | Decision engine | `decide`, `score`, `recommend` (each with `--json`) |
+| `decision_record.py` | Draft decision record (Markdown) from advice; the decision itself stays open | `advise … --adr FILE` |
 | `scenarios.py` | Decision scenarios (`decision-scenarios.yaml`): tests the advice itself and shows which advice a change makes different | `scenarios [--base REF]`; also in `check` and the change report |
 | `mcp_server.py` | MCP server: search, objects and advice for AI assistants, read-only; needs `requirements-mcp.txt` | started by an MCP client (see the main README) |
 | `rules_engine.py` | Validation engine (architecture rules) | `rules` |

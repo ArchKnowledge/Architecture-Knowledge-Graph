@@ -846,6 +846,7 @@ def main(argv=None) -> int:
     av.add_argument("decision")
     av.add_argument("--fact", action="append", help="FACT=VALUE, or FACT=unknown (decision-facts.yaml)")
     av.add_argument("--weight", action="append", help="CRITERION=WEIGHT for the scoring model")
+    av.add_argument("--adr", metavar="FILE", help="also write a draft decision record to this new .md file; the file name becomes the title")
     scn = sub.add_parser("scenarios", help="test the advice with example situations; with --base, show which advice changed")
     scn.add_argument("--base", help="git ref to compare the advice with (e.g. origin/main)")
     dcd = sub.add_parser("decide", help="run a decision tree")

@@ -249,6 +249,7 @@ def main():
     first = next((l for l in r.stdout.splitlines() if "%" in l), "")
     results.append(("Bitemporal Data Model" in first, "scoring model re-ranks with weights", r.stdout + r.stderr))
     results += scenario_tests()
+    results += decision_record_tests()
     results += fact_type_tests()
     results += advisor_tests()
     results += mcp_tests()
@@ -331,6 +332,40 @@ def scenario_tests() -> list:
     res.append((before != after and same.returncode == 0 and "No advice changed" in same.stdout and changed.returncode == 1
                 and "Phased Data Migration (phased) → Big Bang Data Migration (phased)" in changed.stdout and "- migration-always-on-shop:" in changed.stdout,
                 "scenarios: a changed tree shows which advice and which scenarios changed", same.stdout[-500:] + same.stderr[-500:] + changed.stdout[-900:] + changed.stderr[-500:]))
+    return res
+
+
+def decision_record_tests() -> list:
+    """`advise --adr` writes drafts that are valid proposed decisions, whatever is known about the situation."""
+    import dakb
+    res = []
+    cases = [("DA-ADR-0006", "Keep Claims History", ["history.required=yes", "history.retroactive_corrections=yes"]),
+             ("DA-ADR-0007", "Connect Stock Levels", ["integration.copy_allowed=yes", "integration.low_latency=unknown", "integration.cross_team=yes"]),
+             ("DA-ADR-0008", "Manage Supplier Data", []),
+             ("DA-ADR-0009", "Move the Pension Records", ["migration.data_profiled=no"]),
+             ("DA-ADR-0010", "Describe Our Terms", ["semantic.reasoning_required=no", "semantic.hierarchy_or_mappings=no", "semantic.represented_in_data_models=yes"])]
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = Path(tmp) / "repo"
+        shutil.copytree(dakb.ROOT, repo, ignore=shutil.ignore_patterns(".git", "__pycache__", "build", ".venv", "venv"))
+        folder = repo / "20-architecture-decisions" / "records"
+
+        def tool(*args):
+            return subprocess.run([sys.executable, str(HERE.parent / "dakb.py"), *args], env={**os.environ, "DAKB_ROOT": str(repo)}, capture_output=True, text=True)
+        runs = [tool("advise", d, *(x for f in facts for x in ("--fact", f)), "--adr", str(folder / f"{title}.md")) for d, title, facts in cases]
+        texts = [(folder / f"{title}.md").read_text(encoding="utf-8") if (folder / f"{title}.md").exists() else "" for _, title, _ in cases]
+        valid, again = tool("validate", "--strict"), tool("advise", "DA-ADR-0008", "--adr", str(folder / "Manage Supplier Data.md"))
+        listed = tool("advise", "DA-PAT-0001")
+        metas = [yaml.safe_load(t.split("---")[1]) if t else {} for t in texts]
+        res.append((all(r.returncode in (0, 2) for r in runs) and valid.returncode == 0 and len({m.get("id") for m in metas}) == len(cases),
+                    "adr: drafts pass validation as decisions with their own id", "".join(r.stderr for r in runs) + valid.stdout[-1500:]))
+        res.append((all(m.get("status") == m.get("decision_status") == "proposed" and m.get("authority") == "unreviewed" and "decision_date" not in m
+                        and "deciders" not in m and "**Open.** To be decided by" in t for m, t in zip(metas, texts)),
+                    "adr: the decision and the approver stay open", str(metas)))
+        res.append(("**not known**" in texts[1] and "Still open: " in texts[1] and "only if" in texts[1] and "provisional" in texts[2]
+                    and "avoid [[Migration Without Data Profiling]]" in texts[3] and "&id" not in "".join(texts),
+                    "adr: the draft says what is unknown, what is missing and what to avoid", "\n".join(texts[1:4])))
+        res.append((again.returncode == 1 and "not overwritten" in again.stderr and "is public" in runs[0].stdout and "Claims" not in listed.stderr,
+                    "adr: an existing file is kept, and a draft inside the graph comes with a warning", again.stderr + runs[0].stdout[:400] + listed.stderr))
     return res
 
 
