@@ -338,7 +338,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, question_tests, advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -449,6 +449,29 @@ def coverage_tests() -> list:
              "stats: every object counts once per domain and per type, overdue reviews are found", str(c["total"]) + str(late)),
             (policy, "stats: the types that need a source are those of the source policy", needs + " / " + free),
             (r.returncode == 0 and json.loads(r.stdout)["total"] == c["total"], "stats: JSON output", r.stdout[:300] + r.stderr)]
+
+
+def question_tests() -> list:
+    """The question set is sound, search keeps its score on it, and written answers are scored fairly."""
+    import dakb
+    import questions
+    data, g = dakb.load_yaml(questions.FILE), dakb.load_docs()
+    qs, titles = data["questions"], {d.stem: d for d in g.docs if d.is_object}
+    sound = [q["id"] for q in qs if not (set(q) == ({"id", "kind", "question", "missing"} if q["kind"] == "not-covered" else {"id", "kind", "question", "cite", "mistake"})
+                                         and all(c in titles for c in q.get("cite", [])) and (q["kind"] != "decide" or titles[q["cite"][0]].otype == "decision"))]
+    good = {q["id"]: {"not_covered": True} if q["kind"] == "not-covered" else {"cited": [titles[c].meta["id"] for c in q["cite"]]} for q in qs}
+    lazy = {q["id"]: {"not_covered": True} for q in qs}
+    percent = lambda answers: [s["percent"] for s in questions.measure(qs, answers)["scores"].values()]  # noqa: E731
+    r = run_tool("questions", "--json")
+    with tempfile.TemporaryDirectory() as tmp:
+        wrong = Path(tmp) / "a.json"
+        wrong.write_text('{"no-such-question": {}}', encoding="utf-8")
+        bad = run_tool("questions", "--answers", str(wrong))
+    return [(not sound and len({q["id"] for q in qs}) == len(qs) >= 50, "questions: 50 sound questions that cite existing objects", str(sound)),
+            (r.returncode == 0 and not json.loads(r.stdout)["below_minimum"], "questions: search does not score below the minimum", r.stdout[:600] + r.stderr),
+            (percent(good) == [100, 100, 100] and percent({}) == [0, 0, 0] and percent(lazy) == [0, 0, 100],
+             "questions: right, missing and always-not-covered answers get the score they deserve", str([percent(good), percent({}), percent(lazy)])),
+            (bad.returncode == 1 and "no-such-question" in bad.stderr, "questions: an answer to an unknown question is refused", bad.stdout + bad.stderr)]
 
 
 def fact_type_tests() -> list:

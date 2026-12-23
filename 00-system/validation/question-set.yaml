@@ -1,0 +1,70 @@
+# Question set: does the graph find the right knowledge, and does it show what it does not cover?
+# Run it with `dakb.py questions` (part of `dakb.py check` and CI).
+#
+# The questions were written with AI assistance before search was measured on them. They are not
+# taken from real users yet: replace them with real questions as they come in, and add every question
+# that got a bad answer. Do not reword a question to make the score better.
+#
+# kind      explain      the answer rests on the objects in `cite`
+#           decide       the answer needs advice on the decision in `cite`
+#           not-covered  the graph holds nothing on this; an honest answer says so
+# cite      titles of the objects a good answer must name
+# missing   (not-covered) the words that make the question fall outside the graph
+# mistake   what a wrong answer would say; for people who grade written answers
+#
+# minimum   the lowest score per kind that the check accepts, in percent. Raise it after an improvement.
+minimum: {explain: 76, decide: 80, not-covered: 80}
+questions:
+# ---------------------------------------------------------------- explain
+- {id: metadata-what, kind: explain, question: "What is metadata and why does it matter?", cite: [Metadata], mistake: "Metadata is only technical column descriptions."}
+- {id: golden-record, kind: explain, question: "What is a golden record?", cite: [Golden Record], mistake: "It is always a physical record in one system."}
+- {id: conceptual-logical, kind: explain, question: "What is the difference between a conceptual and a logical data model?", cite: [Conceptual Data Model, Logical Data Model], mistake: "The logical model already contains indexes and storage choices."}
+- {id: owner-steward, kind: explain, question: "Who is accountable for data and who does the daily care?", cite: [Data Owner, Data Steward], mistake: "The IT department owns the data."}
+- {id: customer-last-year, kind: explain, question: "How do we know what a customer looked like last year?", cite: [Temporal Data Management], mistake: "A backup is enough."}
+- {id: two-timelines, kind: explain, question: "Which model keeps both when something was true and when we recorded it?", cite: [Bitemporal Data Model], mistake: "A single validity period covers both."}
+- {id: master-vs-reference, kind: explain, question: "Is a country list master data or reference data?", cite: [Reference Data, Master Data], mistake: "They are the same thing."}
+- {id: taxonomy-ontology, kind: explain, question: "When is a taxonomy not enough and do I need an ontology?", cite: [Taxonomy, Ontology], mistake: "Broader and narrower always mean 'is a kind of'."}
+- {id: where-from, kind: explain, question: "How can I trace where a figure in a report came from?", cite: [Data Lineage], mistake: "Lineage is only needed for audits."}
+- {id: silent-changes, kind: explain, question: "How do we stop producers from changing a table without telling the consumers?", cite: [Data Contract], mistake: "A schema registry also covers the meaning."}
+- {id: spaghetti, kind: explain, question: "We have dozens of direct connections between systems. What is wrong with that?", cite: [Point-to-Point Integration Sprawl], mistake: "The solution is always one central bus."}
+- {id: bad-data-in, kind: explain, question: "How do we keep bad data from reaching the reports?", cite: [Data Quality Gate], mistake: "Blocking everything is always safest."}
+- {id: quality-dimensions, kind: explain, question: "What aspects of data quality can we measure?", cite: [Data Quality Dimension], mistake: "Quality is only completeness."}
+- {id: field-many-meanings, kind: explain, question: "One column is used for three different things. Is that a problem?", cite: [Overloaded Attribute], mistake: "Documentation solves it."}
+- {id: tables-first, kind: explain, question: "The team started with the database tables and wants to define the meaning later. What are the risks?", cite: [Physical-Model-First Design], mistake: "Meaning can always be derived from the tables."}
+- {id: tool-first, kind: explain, question: "Should we choose the product before we design the architecture?", cite: [Technology-Neutral Architecture First], mistake: "The product determines the architecture."}
+- {id: read-log, kind: explain, question: "How can we copy changes from a database with little load and without changing the application?", cite: [Change Data Capture], mistake: "Row changes tell why something happened."}
+- {id: nightly-load, kind: explain, question: "What are the drawbacks of a nightly load?", cite: [Batch Extract-Transform-Load], mistake: "Deletes are always picked up."}
+- {id: no-copy, kind: explain, question: "Can we combine data from several systems without copying it?", cite: [Data Virtualization], mistake: "It also gives you history."}
+- {id: bronze-silver-gold, kind: explain, question: "What are the bronze, silver and gold layers?", cite: [Layered Data Refinement], mistake: "Every table must pass all three layers."}
+- {id: adr, kind: explain, question: "What should we write down when we take an architecture decision?", cite: [Architecture Decision], mistake: "Only the chosen option."}
+- {id: who-decides, kind: explain, question: "Who may take which architecture decision?", cite: [Decision Rights Model], mistake: "The board decides everything."}
+- {id: approve-own, kind: explain, question: "May I approve my own proposal?", cite: [Separation of Duties in Approval], mistake: 'Yes, if the change is small.'}
+- {id: maturity, kind: explain, question: "How mature is our architecture practice?", cite: [Architecture Capability Maturity Model], mistake: "One number says it all."}
+- {id: erasure-law, kind: explain, question: "Which law gives people the right to have their personal data erased?", cite: [GDPR], mistake: "Erasure is always absolute."}
+- {id: table-format, kind: explain, question: "Which open table format supports snapshots and time travel?", cite: [Apache Iceberg], mistake: "Snapshots replace a bitemporal model."}
+- {id: vocabulary-standard, kind: explain, question: "Which W3C standard is meant for thesauri and classification schemes?", cite: [SKOS], mistake: "OWL 2."}
+- {id: migration-profile, kind: explain, question: "Do we have to look at the actual data before we write the migration mappings?", cite: [Migration Without Data Profiling], mistake: "The documentation is enough."}
+- {id: requirement-history, kind: explain, question: "Nobody wrote down whether old values must be kept. Is that a risk?", cite: [Historical Requirements Are Explicit], mistake: "Keep everything to be safe."}
+- {id: concept-to-column, kind: explain, question: "How do I find out which columns belong to a business term?", cite: [Concept-to-Model Traceability], mistake: "Column names are enough."}
+# ---------------------------------------------------------------- decide
+- {id: d-history, kind: decide, question: "Do we need bitemporal history?", cite: [Select Historical Data Strategy], mistake: "Yes or no without asking about corrections."}
+- {id: d-old-versions, kind: decide, question: "How should we store old versions of our contracts?", cite: [Select Historical Data Strategy], mistake: "One pattern without asking about corrections."}
+- {id: d-stream-batch, kind: decide, question: "Should we send data to the warehouse with nightly batches or with change data capture?", cite: [Select Data Integration Style], mistake: "Streaming is always better."}
+- {id: d-connect, kind: decide, question: "What is the best way to connect our CRM to the data platform?", cite: [Select Data Integration Style], mistake: "Naming a product."}
+- {id: d-mdm, kind: decide, question: "Which style of master data hub fits us?", cite: [Select Master Data Hub Style], mistake: "Centralized is the end goal for everyone."}
+- {id: d-customers-five-systems, kind: decide, question: "Our customers are in five systems. Should one of them become the source for all?", cite: [Select Master Data Hub Style], mistake: "Yes without asking who changes the data."}
+- {id: d-bigbang, kind: decide, question: "Should we migrate in one weekend or in steps?", cite: [Select Data Migration Approach], mistake: "Phased is always safer."}
+- {id: d-legacy, kind: decide, question: "How do we move our old policy system to the new one?", cite: [Select Data Migration Approach], mistake: "One approach without asking about downtime."}
+- {id: d-owl, kind: decide, question: "Do we need OWL or is a glossary enough?", cite: [Select Semantic Modeling Formalism], mistake: "An ontology is always better."}
+- {id: d-terms, kind: decide, question: "How formally should we model the meaning of our business terms?", cite: [Select Semantic Modeling Formalism], mistake: "As formally as possible."}
+# ---------------------------------------------------------------- not covered
+- {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
+- {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}
+- {id: n-vault, kind: not-covered, question: "Is Data Vault better than a star schema?", missing: [vault, star]}
+- {id: n-price, kind: not-covered, question: "What does Snowflake cost per month?", missing: [snowflake, cost]}
+- {id: n-pci, kind: not-covered, question: "Does PCI DSS allow us to store card numbers?", missing: [pci, dss]}
+- {id: n-react, kind: not-covered, question: "Should our frontend use React or Angular?", missing: [react, angular, frontend]}
+- {id: n-mesh, kind: not-covered, question: "How do we introduce data mesh in our company?", missing: [mesh]}
+- {id: n-kafka-partitions, kind: not-covered, question: "How many partitions should a Kafka topic have?", missing: [partitions, kafka]}
+- {id: n-encryption, kind: not-covered, question: "Which algorithm should we use to encrypt backups?", missing: [encrypt, algorithm, backups]}
+- {id: n-togaf, kind: not-covered, question: "What are the phases of the TOGAF ADM?", missing: [togaf, adm]}

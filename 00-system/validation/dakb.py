@@ -37,6 +37,7 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import os
@@ -794,8 +795,13 @@ def cmd_check(args) -> int:
              ("validate", me + ["validate", "--base", args.base]), ("architecture rules", me + ["rules"]),
              ("tests and website", [sys.executable, str(Path(__file__).resolve().parent / "test_dakb.py")])]
     failed = []
-    for name, cmd in steps:
-        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+
+    def run(cmd):
+        return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    done = [run(cmd) for _, cmd in steps[:2]]  # these write files that the checks read
+    with ThreadPoolExecutor() as pool:
+        done += pool.map(run, [cmd for _, cmd in steps[2:]])
+    for (name, _), r in zip(steps, done):
         last = (r.stdout.strip().splitlines() or [""])[-1]
         print(f"{'✓' if r.returncode == 0 else '✗'} {name}: {last}")
         if r.returncode:
@@ -836,6 +842,8 @@ def main(argv=None) -> int:
     av.add_argument("--adr", metavar="FILE", help="also write a draft decision record to this new .md file; the file name becomes the title")
     scn = sub.add_parser("scenarios", help="test the advice with example situations; with --base, show which advice changed")
     scn.add_argument("--base", help="git ref to compare the advice with (e.g. origin/main)")
+    qs = sub.add_parser("questions", help="measure how well the graph finds the knowledge a question needs")
+    qs.add_argument("--answers", metavar="FILE", help="score the written answers in this JSON file instead of search")
     dcd = sub.add_parser("decide", help="run a decision tree")
     dcd.add_argument("tree")
     dcd.add_argument("--answer", action="append", help="NODE=yes|no")
@@ -845,7 +853,7 @@ def main(argv=None) -> int:
     sc.add_argument("--weight", action="append", help="CRITERION=WEIGHT")
     rc = sub.add_parser("recommend", help="evaluate recommendation rules against facts")
     rc.add_argument("--fact", action="append", required=True)
-    for p in (st, av, scn, dcd, sc, rc):
+    for p in (st, av, scn, qs, dcd, sc, rc):
         p.add_argument("--json", action="store_true", help="structured result (for the site, an API or an MCP server)")
     ck = sub.add_parser("check", help="everything a pull request needs: regenerate, validate, rules, tests, website")
     ck.add_argument("--base", default="origin/main", help="git ref to compare lifecycle transitions against")
@@ -853,10 +861,11 @@ def main(argv=None) -> int:
     gn = sub.add_parser("generate", help="ontology, JSON-LD context, JSON Schemas, templates")
     gn.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    import advisor, coverage, decision_engine, generators, governance_engine, report, rules_engine, scenarios
+    import advisor, coverage, decision_engine, generators, governance_engine, questions, report, rules_engine, scenarios
     cmds = {"validate": cmd_validate, "export": cmd_export, "index": cmd_index, "stats": coverage.cmd_stats,
             "report": report.cmd_report, "governance-check": governance_engine.cmd_governance_check,
-            "advise": advisor.cmd_advise, "scenarios": scenarios.cmd_scenarios, "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
+            "advise": advisor.cmd_advise, "scenarios": scenarios.cmd_scenarios, "questions": questions.cmd_questions,
+            "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
             "recommend": decision_engine.cmd_recommend, "rules": rules_engine.cmd_rules, "check": cmd_check,
             "generate": generators.cmd_generate}
     return cmds[args.cmd](args)
