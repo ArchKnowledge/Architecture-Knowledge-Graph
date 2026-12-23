@@ -18,7 +18,7 @@ version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: annual
-review_date: 2027-04-26
+review_date: 2027-05-03
 sources: []
 evidence: []
 definition: The data about core business entities — such as parties, products, locations and assets — that is shared across processes and systems and provides context to transactions.

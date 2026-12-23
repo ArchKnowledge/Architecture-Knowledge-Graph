@@ -17,7 +17,7 @@ version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
-review_date: 2027-02-15
+review_date: 2027-02-01
 sources:
   - "Gruber, Ontology, in: Encyclopedia of Database Systems, Springer, 2009, https://doi.org/10.1007/978-0-387-39940-9_1318"
   - "W3C, OWL 2 Web Ontology Language Document Overview (Second Edition), 2012, https://www.w3.org/TR/owl2-overview/"

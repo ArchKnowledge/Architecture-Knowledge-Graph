@@ -17,7 +17,7 @@ version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
 review_cycle: annual
-review_date: 2027-05-10
+review_date: 2027-05-17
 sources: []
 evidence: []
 summary: Reference architecture for managing business, technical, operational, semantic, governance, quality, security and lineage metadata in a governed repository with APIs and automation.

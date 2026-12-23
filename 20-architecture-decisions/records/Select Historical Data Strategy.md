@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-02-01
 sources: []
@@ -90,3 +90,4 @@ Depends on option; record retention and query patterns accordingly.
 ## Related Architecture
 
 - [[Governed Analytical Data Platform]]
+- [[Select Data Modeling Paradigm]]: the structure of the model limits which history patterns fit

@@ -16,7 +16,7 @@ version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
 review_cycle: annual
-review_date: 2027-05-24
+review_date: 2027-05-31
 sources: []
 evidence: []
 summary: The meaning of data exists only implicitly in column names, application code or people's heads, instead of in governed definitions.

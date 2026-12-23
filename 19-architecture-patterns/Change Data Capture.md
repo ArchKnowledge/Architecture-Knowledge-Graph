@@ -13,11 +13,11 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
-review_date: 2027-01-25
+review_date: 2027-01-18
 sources:
   - "Microsoft, What is change data capture (CDC)?, SQL Server documentation, page dated 2023-10-19, https://learn.microsoft.com/en-us/sql/relational-databases/track-changes/about-change-data-capture-sql-server"
   - "Debezium documentation, https://debezium.io/documentation/reference/stable/index.html"
@@ -79,12 +79,12 @@ Source DB log → CDC connector → change stream (topic/queue) → target appli
 
 ## When Not to Use
 
-- Consumers need business events → [[Event Sourcing]] / domain events.
+- Consumers need business events, not changed rows → [[Event-Driven Integration]].
 - Daily latency suffices → [[Batch Extract-Transform-Load]].
 
 ## Alternatives
 
-[[Batch Extract-Transform-Load]], [[Event Sourcing]], [[Data Virtualization]].
+[[Batch Extract-Transform-Load]], [[Event-Driven Integration]], [[Data Virtualization]].
 
 ## Examples
 

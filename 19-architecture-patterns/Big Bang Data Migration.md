@@ -17,7 +17,7 @@ version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
-review_date: 2027-03-29
+review_date: 2027-03-08
 sources: []
 evidence: []
 summary: Migrate all data in a single cut-over event after rehearsals, switching all users from source to target at once.

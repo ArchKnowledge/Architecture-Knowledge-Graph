@@ -13,11 +13,11 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
-review_date: 2027-03-29
+review_date: 2027-02-22
 sources:
   - "Halevy, Rajaraman & Ordille, Data Integration: The Teenage Years, VLDB 2006, https://www.cs.ubc.ca/~rap/teaching/534P/2011/readings/halevyVldb06.pdf"
 evidence:
@@ -77,7 +77,7 @@ Consumer → virtual view layer (semantic mapping, security) → source A / sour
 
 ## Alternatives
 
-[[Batch Extract-Transform-Load]], [[Change Data Capture]].
+[[Batch Extract-Transform-Load]], [[Change Data Capture]]. A [[Data Warehouse]] when people analyse much data or need history.
 
 ## Examples
 

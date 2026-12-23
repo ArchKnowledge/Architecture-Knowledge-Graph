@@ -19,7 +19,7 @@ version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: annual
-review_date: 2027-05-17
+review_date: 2027-05-24
 sources: []
 evidence: []
 definition: Sets of permissible values — codes and their meanings — used to classify or categorise other data, often defined by external bodies and shared across systems.

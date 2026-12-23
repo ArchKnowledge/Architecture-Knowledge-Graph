@@ -32,6 +32,8 @@ scoring_model:
   - option: '[[Pattern A]]'
     scores:
       c1: 3
+    because:
+      c1: One line that explains the score
 aliases: []
 ---
 

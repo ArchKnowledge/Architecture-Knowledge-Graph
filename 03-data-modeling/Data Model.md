@@ -20,7 +20,7 @@ version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: annual
-review_date: 2027-05-10
+review_date: 2027-05-17
 sources: []
 evidence: []
 definition: A structured representation of data — its entities, attributes, relationships and constraints — at a stated level of abstraction and for a stated purpose.

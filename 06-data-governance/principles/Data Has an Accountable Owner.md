@@ -16,7 +16,7 @@ version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
 review_cycle: annual
-review_date: 2027-07-12
+review_date: 2027-07-05
 sources: []
 evidence: []
 summary: Every governed data set, concept and architecture artifact has exactly one accountable owner with decision rights over it.

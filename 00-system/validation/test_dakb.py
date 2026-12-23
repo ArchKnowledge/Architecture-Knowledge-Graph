@@ -74,6 +74,12 @@ def obj(title, id, status="proposed", quality="draft", owner="unassigned", extra
     return title, text
 
 
+def technology(support_ends):
+    title, text = obj("T", "DA-TEC-9001", type="technology", layer="[technical]",
+                      extra=f"vendor: X\ntechnology_version: '2'\nlifecycle_status: current\nsupport_ends: {support_ends}")
+    return title, text.replace("sources: []", "sources: [the supplier's page]")
+
+
 APPROVED = dict(status="approved", owner="carol", authority="domain-owner", evidence='[{type: review, ref: "PR 1"}]')
 
 
@@ -132,6 +138,8 @@ CASES = {
     "W050-forbidden-term": [obj("A", "DA-CON-9001", body="We call it meta-data here.")],
     "W011-label-collision": [obj("A", "DA-CON-9001", extra="aliases: [B]"), obj("B", "DA-CON-9002", extra='related-to: ["[[A]]"]')],
     "W012-likely-duplicate": [obj("Data Quality Rules", "DA-CON-9001", extra='related-to: ["[[Data Quality Rule]]"]'), obj("Data Quality Rule", "DA-CON-9002")],
+    "E107-support-dates": [technology("[{version: '1', date: soon}]")],
+    "W032-support-ending": [technology("[{version: '1', date: 2020-01-01}, {version: '2', date: 2021-01-01}]")],
     "W031-review-cycle": [("A", obj("A", "DA-CON-9001")[1].replace("review_cycle: semiannual", "review_cycle: quarterly"))],
     # governance
     "E060-no-owner": [obj("A", "DA-CON-9001", status="under-review")],
@@ -150,6 +158,8 @@ CASES = {
     "E105-recommends-anti-pattern": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required")), obj("B", "DA-APT-9002", type="anti-pattern")],
     "only anti-patterns can be avoided": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required").replace("recommends: []", 'recommends: [], avoid: ["[[B]]"]')), obj("B", "DA-CON-9002")],
     "E102-scoring-model": [obj("S", "DA-SCM-9001", type="scoring-model", extra='scoring_model: {scale: {min: 1, max: 5}, criteria: [{id: c, name: C, weight: 1}], options: [{option: "[[B]]", scores: {}}]}\nassesses: ["[[B]]"]'), obj("B", "DA-CON-9002")],
+    "needs a reason in `because`": [obj("S", "DA-SCM-9001", type="scoring-model", extra='scoring_model: {scale: {min: 1, max: 5}, criteria: [{id: c, name: C, weight: 1}], options: [{option: "[[B]]", scores: {c: 3}}]}\nassesses: ["[[B]]"]'), obj("B", "DA-CON-9002")],
+    "need a different `label` each": [obj("S", "DA-SCM-9001", type="scoring-model", extra='scoring_model: {scale: {min: 1, max: 5}, criteria: [{id: c, name: C, weight: 1}], options: [{option: "[[B]]", scores: {c: 3}, because: {c: x}}, {option: "[[B]]", scores: {c: 2}, because: {c: y}}]}\nassesses: ["[[B]]"]'), obj("B", "DA-CON-9002")],
     "E103-recommendation-rule": [obj("R", "DA-RRL-9001", type="recommendation-rule", extra='rule: {when: [{fact: nope, equals: true}], recommend: ["[[B]]"]}\nrecommends: ["[[B]]"]'), obj("B", "DA-CON-9002")],
     "must have exactly the answers": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required").replace(', "no": {outcome: b}', "")), obj("B", "DA-CON-9002")],
     "at_least is for numbers only": [obj("R", "DA-RRL-9001", type="recommendation-rule", extra='rule: {when: [{fact: history.required, at_least: 3}], recommend: ["[[B]]"]}\nrecommends: ["[[B]]"]'), obj("B", "DA-CON-9002")],
@@ -249,11 +259,28 @@ def engine_tests() -> list:
     r = run_tool("recommend", "--fact", "integration.cross_team=true", "--json")
     recs = json.loads(r.stdout)["recommendations"]
     results.append((bool(recs) and recs[0]["recommend"][0]["status"], "recommendations as JSON carry the object's status", r.stdout + r.stderr))
+    import advisor
+    import dakb
+    g, gaps = dakb.load_docs(), []
+    for d in advisor.advisable(g):
+        logic = advisor.linked_logic(g, d)
+        outcomes = {o for t in logic["decision-tree"] for o in t.meta["decision_logic"]["outcomes"]}
+        gaps += [d.stem] if not logic["scoring-model"] else [f"{m.stem}: {o['label']}" for m in logic["scoring-model"]
+                                                             for o in m.meta["scoring_model"]["options"] if "label" in o and o.get("outcome") not in outcomes]
+    results.append((not gaps, "every decision with a tree has a scoring model, and labelled options belong to an outcome", str(gaps)))
     r = run_tool("score", "DA-SCM-0001", "--json")
     ranking = [o["score"] for o in json.loads(r.stdout)["ranking"]]
     results.append((ranking and ranking == sorted(ranking, reverse=True), "scoring model as JSON", r.stdout + r.stderr))
     r = run_tool("recommend", "--fact", "integration.cross_team=true")
     results.append(("Data Contract" in r.stdout, "recommendation rules fire", r.stdout + r.stderr))
+    import decision_engine as de
+    small = {"scale": {"min": 1, "max": 5}, "criteria": [{"id": "a", "name": "Cheap", "weight": 1}, {"id": "b", "name": "Safe", "weight": 1}],
+             "options": [{"option": "[[X]]", "scores": {"a": 5, "b": 1}}, {"option": "[[Y]]", "scores": {"a": 2, "b": 3}}]}
+    even, no_b = {"a": 1, "b": 1}, {"a": 1, "b": 0}
+    weak = [de.weak_on(small, o, w) for o, w in ((small["options"][0], even), (small["options"][1], even), (small["options"][0], no_b))]
+    firm = [de.first_place(small, w) for w in (even, no_b)]
+    results.append((weak == [["Safe"], [], []] and firm[0] == {"options": ["X"], "changes_if_doubled": [{"criterion": "Safe", "options": ["Y"]}]}
+                    and firm[1] == {"options": ["X"], "changes_if_doubled": []}, "score: names the weak points and what would change the first place", f"{weak} {firm}"))
     r = run_tool("score", "History Strategy Scoring Model", "--weight", "retroactive=5")
     first = next((l for l in r.stdout.splitlines() if "%" in l), "")
     results.append(("Bitemporal Data Model" in first, "scoring model re-ranks with weights", r.stdout + r.stderr))
@@ -338,7 +365,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, catalogue_tests, suspect_tests, review_sheet_tests, vocabulary_tests, question_tests, advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -451,6 +478,34 @@ def coverage_tests() -> list:
             (r.returncode == 0 and json.loads(r.stdout)["total"] == c["total"], "stats: JSON output", r.stdout[:300] + r.stderr)]
 
 
+def question_tests() -> list:
+    """The question set is sound, search keeps its score on it, and written answers are scored fairly."""
+    import dakb
+    import questions
+    data, g = dakb.load_yaml(questions.FILE), dakb.load_docs()
+    qs, titles = data["questions"], {d.stem: d for d in g.docs if d.is_object}
+    sound = [q["id"] for q in qs if not (set(q) == ({"id", "kind", "question", "missing"} if q["kind"] == "not-covered" else {"id", "kind", "question", "cite", "mistake"})
+                                         and all(c in titles for c in q.get("cite", [])) and (q["kind"] != "decide" or titles[q["cite"][0]].otype == "decision"))]
+    good = {q["id"]: {"not_covered": True} if q["kind"] == "not-covered" else {"cited": [titles[c].meta["id"] for c in q["cite"]]} for q in qs}
+    lazy = {q["id"]: {"not_covered": True} for q in qs}
+    percent = lambda answers: [s["percent"] for s in questions.measure(qs, answers)["scores"].values()]  # noqa: E731
+    r = run_tool("questions", "--json")
+    from search import search
+    first = search("registry or coexistence for our customer records?", "decision")[0][0].stem
+    words_first = [d.stem for d in search("history of a physical data model")[0][:3]]
+    with tempfile.TemporaryDirectory() as tmp:
+        wrong = Path(tmp) / "a.json"
+        wrong.write_text('{"no-such-question": {}}', encoding="utf-8")
+        bad = run_tool("questions", "--answers", str(wrong))
+    return [(not sound and len({q["id"] for q in qs}) == len(qs) >= 50, "questions: at least 50 sound questions that cite existing objects", str(sound)),
+            (r.returncode == 0 and not json.loads(r.stdout)["below_minimum"], "questions: search does not score below the minimum", r.stdout[:600] + r.stderr),
+            (percent(good) == [100, 100, 100] and percent({}) == [0, 0, 0] and percent(lazy) == [0, 0, 100],
+             "questions: right, missing and always-not-covered answers get the score they deserve", str([percent(good), percent({}), percent(lazy)])),
+            (first == "Select Master Data Hub Style" and "Physical Data Model" in words_first,
+             "search: a decision is found by the words of its options, a full title still comes first", f"{first}; {words_first}"),
+            (bad.returncode == 1 and "no-such-question" in bad.stderr, "questions: an answer to an unknown question is refused", bad.stdout + bad.stderr)]
+
+
 def fact_type_tests() -> list:
     """Numbers and choices as facts, given and unknown, on a small tree with its own vocabulary."""
     from types import SimpleNamespace
@@ -493,11 +548,109 @@ def fact_type_tests() -> list:
     return res
 
 
+def catalogue_tests() -> list:
+    """The catalogue is sound, knows every decision with a tree, and says so when it does not."""
+    import copy
+    import catalogue
+    import dakb
+    g = dakb.load_docs()
+    data = catalogue.load(g)
+    res = [(not catalogue.problems(g, data), "catalogue: sound, and every decision with a tree is in it", str(catalogue.problems(g, data)))]
+    bad = copy.deepcopy(data)
+    bad["decisions"] = [e for e in bad["decisions"] if e["decision"] != "Select Historical Data Strategy"]
+    bad["decisions"][0]["often"] = "daily"
+    found = " ".join(catalogue.problems(g, bad))
+    res.append(("has a decision tree but is not in the catalogue" in found and "often must be one of" in found and "comes after" in found,
+                "catalogue: notices a missing decision and an unknown level", found))
+    r = run_tool("catalogue")
+    covered = sum(e["covered"] for e in data["decisions"])
+    res.append((r.returncode == 0 and f"{covered} of {len(data['decisions'])} covered" in r.stdout and "PROBLEM" not in r.stdout,
+                "catalogue: readable list", r.stdout + r.stderr))
+    return res
+
+
+def suspect_tests() -> list:
+    """Finds what calls itself provisional and alternatives that are named one way, and stays quiet about the rest."""
+    import suspects
+    body = "summary: s\nrealizes:\n- '[[Data Integration]]'\n---\n\n# X\n\n## Alternatives\n\n{}\n\n## Examples\n\n{}\n"
+
+    class Doc:
+        is_object, otype = True, "pattern"
+
+        def __init__(self, id_, stem, alternatives, text="", **meta):
+            self.stem, self.body, self.meta = stem, body.format(alternatives, text), {"id": id_, **meta}
+
+    class Graph:
+        docs = [Doc("1", "A", "[[B]], [[C|see]]"), Doc("2", "B", "None."), Doc("3", "C", "None.", "Compare [[A]]."),
+                Doc("4", "D", "None.", sources=["Guideline, version for public consultation"]), Doc("5", "E", "None.", standard_version="2 (to verify)")]
+
+    one_way, open_ends = suspects.one_way_alternatives(Graph), suspects.provisional(Graph)
+    r = run_tool("suspects")
+    return [([(x["title"], x["names"]) for x in one_way] == [("A", "B")], "suspects: an alternative that is named one way only", str(one_way)),
+            ([x["title"] for x in open_ends] == ["D", "E"], "suspects: a consultation version and an unchecked edition", str(open_ends)),
+            (r.returncode == 0 and "A person has to look" in r.stdout, "suspects: readable list", r.stdout + r.stderr)]
+
+
+def review_sheet_tests() -> list:
+    """Every object gets a sheet without wiki links, a decision comes with its logic, and an existing file is kept."""
+    import advisor
+    import dakb
+    import review_sheet
+    g = dakb.load_docs()
+    sheets = {d.stem: review_sheet.sheet(g, d) for d in g.docs if d.is_object}
+    bad = [t for t, text in sheets.items() if "[[" in text or "## Your judgement" not in text or "None." in text.split("## Sources")[0]]
+    thin = [d.stem for d in advisor.advisable(g) if any(h not in sheets[d.stem] for h in ("## Situations", "## Questions that lead", "## Scores"))]
+    hub = sheets["Select Master Data Hub Style"]
+    with tempfile.TemporaryDirectory() as tmp:
+        filled = Path(tmp) / "sheet.md"
+        filled.write_text("a finished review", encoding="utf-8")
+        r = run_tool("review-sheet", "DA-PAT-0001", "--out", str(filled))
+        kept = filled.read_text(encoding="utf-8")
+        new = run_tool("review-sheet", "DA-PAT-0001", "--out", str(Path(tmp) / "new.md"))
+        written = (Path(tmp) / "new.md").read_text(encoding="utf-8")
+    return [(not bad and len(sheets) > 100, "review sheet: every object has one that reads without the repository", str(bad)),
+            (not thin and "registry" in hub.split("## Situations")[1].split("## Questions")[0].lower(), "review sheet: a decision comes with situations, questions and scores", str(thin)),
+            (r.returncode == 1 and "exists already" in r.stderr and kept == "a finished review" and new.returncode == 0 and written.startswith("# Review sheet"),
+             "review sheet: never overwrites a finished review", r.stdout + r.stderr + new.stderr)]
+
+
+def vocabulary_tests() -> list:
+    """The ontology and the RDF export carry the published terms of mappings.yaml; unknown names are refused."""
+    import copy
+    import dakb
+    import generators
+    cfg = dakb.Config()
+    maps, onto = generators.mappings(cfg), generators.ontology(cfg)
+    terms = [*maps["relationships"].values(), *maps["fields"].values()]
+    ours = {"requires": "dcterms:requires", "partOf": "dcterms:isPartOf", "specializes": "skos:broader"}
+    blocks = {b.split(" ")[0]: b for b in onto.split("\n\n")}
+    linked = all(f"rdfs:subPropertyOf {t} ;" in blocks[f"akg:{o}"] for o, t in ours.items())
+    # an inverse pair is mapped on both sides or, if the vocabulary has no inverse, on the canonical side
+    lone = [n for n in maps["relationships"] if n not in cfg.canonical and cfg.relationships[n]["inverse"] not in maps["relationships"]]
+    broken = copy.copy(cfg)
+    broken.relationships = {k: v for k, v in cfg.relationships.items() if k != "requires"}
+    try:
+        generators.mappings(broken)
+        refused = False
+    except SystemExit as e:
+        refused = "requires" in str(e)
+    with tempfile.TemporaryDirectory() as tmp:
+        r = run_tool("export", "--out", tmp)
+        ttl = (Path(tmp) / "graph.ttl").read_text(encoding="utf-8")
+    pairs = [(m[0], m[1]) for m in re.findall(r"^kb:(\S+) akg:partOf kb:(\S+) \.", ttl, re.M)]
+    both = pairs and all(f"kb:{a} dcterms:isPartOf kb:{b} ." in ttl for a, b in pairs)
+    return [(linked and onto.count("rdfs:subPropertyOf") == len(terms) and not lone, "vocabulary: the ontology states every mapping", str(lone)),
+            (r.returncode == 0 and both and "adms:status akg:LifecycleState-Proposed" in ttl and "^^xsd:date" in ttl,
+             "vocabulary: the RDF export has the published terms next to ours", r.stderr[-300:]),
+            (refused, "vocabulary: a mapping for an unknown name is refused", "")]
+
+
 def advisor_tests() -> list:
     """`advise`: the history decision from start to finish, then every combination of facts for every decision."""
     import itertools
     import advisor
     import dakb
+    import decision_engine as de
     res, hist = [], "Select Historical Data Strategy"
     known = ["history.required=yes", "history.retroactive_corrections=yes", "history.reproducibility_required=yes"]
     r = run_tool("advise", hist, "--json")
@@ -509,8 +662,20 @@ def advisor_tests() -> list:
     top = a["advice"][0]["options"][0]
     res.append((r.returncode == 0 and top["id"] == "DA-PAT-0001" and top["rests_on"] == ["DA-PAT-0001", "DA-DTR-0001", "DA-RRL-0001", "DA-PRI-0010"]
                 and top["disadvantages"] and not top["trust"]["reviewed"], "advise: history decision from start to finish", r.stdout + r.stderr))
-    res.append((any(c["between"] == ["DA-DTR-0001", "DA-SCM-0001"] for c in a["conflicts"]),
-                "advise: reports that tree and scoring model disagree", str(a["conflicts"])))
+    res.append((a["comparison"][0]["ranking"][0]["because"]["effort"] and not a["conflicts"],
+                "advise: scores come with reasons, and the default weights do not count as a disagreement", str(a["conflicts"])))
+    r = run_tool("advise", hist, *[x for f in known for x in ("--fact", f)], "--weight", "effort=9", "--json")
+    c = json.loads(r.stdout)["conflicts"]
+    res.append((len(c) == 1 and c[0]["between"] == ["DA-DTR-0001", "DA-SCM-0001"], "advise: reports that the user's weights and the tree disagree", str(c)))
+    mdm = [x for f in ("shared_entity=yes", "is_code_list=no", "operational_consistency=yes", "single_authoring_point=no", "sources_accept_updates=no") for x in ("--fact", f"mdm.{f}")]
+    r = run_tool("advise", "Select Master Data Hub Style", *mdm, "--weight", "control=9", "--json")
+    c = json.loads(r.stdout)["conflicts"]
+    res.append((len(c) == 1 and "puts Registry style first" in c[0]["text"] and "Centralized style" in c[0]["text"],
+                "advise: compares the styles of one pattern", r.stdout + r.stderr))
+    both = [x for f in ("platform.large_or_historical", "integration.copy_allowed", "platform.files_or_ml", "platform.trusted_reports", "platform.keep_warehouse") for x in ("--fact", f"{f}=yes")]
+    r = run_tool("advise", "Select Data Platform Architecture", *both, "--weight", "effort=9", "--json")
+    c = json.loads(r.stdout)["conflicts"]
+    res.append((len(c) == 1 and "puts Data lake with data warehouse first" in c[0]["text"], "advise: a labelled option goes before the plain option of the same object", r.stdout + r.stderr))
     # history that no operational system queries (e.g. a regulator's report) still needs both time dimensions
     r = run_tool("advise", hist, *[x for f in [*known, "history.operational_queries=no"] for x in ("--fact", f)], "--json")
     a = json.loads(r.stdout)
@@ -519,13 +684,21 @@ def advisor_tests() -> list:
     r = run_tool("advise", hist, *[x for f in known for x in ("--fact", f)], "--weight", "retroactive=9", "--json")
     res.append((not json.loads(r.stdout)["conflicts"], "advise: no disagreement when the weights agree with the tree", r.stdout + r.stderr))
     r = run_tool("advise", hist, *[x for f in known for x in ("--fact", f)])
-    res.append((r.returncode == 0 and "DISAGREEMENT" in r.stdout and "DA-RRL-0001" in r.stdout, "advise: readable answer", r.stdout + r.stderr))
+    res.append((r.returncode == 0 and "SCORES" in r.stdout and "DA-RRL-0001" in r.stdout, "advise: readable answer", r.stdout + r.stderr))
     for name, args, expect in (("unknown fact", ["--fact", "history.typo=yes"], "unknown facts"), ("unclear answer", ["--fact", "history.required=maybe"], "yes|no|unknown"),
                                ("unknown criterion", ["--weight", "typo=2"], "unknown criteria")):
         r = run_tool("advise", hist, *args)
         res.append((r.returncode == 1 and expect in r.stderr, f"advise: rejects an {name}", r.stdout + r.stderr))
     r = run_tool("advise", "Metadata")
     res.append((r.returncode == 1 and hist in r.stderr, "advise: names the decisions it can advise on", r.stdout + r.stderr))
+    r = run_tool("advise", "Select Data Processing Style", "--fact", "processing.max_delay_minutes=10", "--fact", "processing.acts_within_delay=yes")
+    res.append((r.returncode == 0 and r.stdout.count("→ 10 minutes") == 1 and "(at least" not in r.stdout and "Micro-Batch Processing" in r.stdout,
+                "advise: shows a number as it was given, once", r.stdout + r.stderr))
+
+    def possible_answers(logic: dict) -> dict:
+        """Every value that matters for each fact: yes and no, the words of a choice, or one number per range."""
+        trees, rules = [t.meta["decision_logic"] for t in logic["decision-tree"]], [r.meta["rule"] for r in logic["recommendation-rule"]]
+        return {f: de.candidates(f, de.conditions_on(f, trees, rules)) for f in advisor.logic_facts(logic)}
 
     g = dakb.load_docs()
     objs = [d for d in g.docs if d.is_object]
@@ -535,8 +708,8 @@ def advisor_tests() -> list:
         linked |= {o.stem for group in logic.values() for o in group}
         if not logic["decision-tree"]:
             continue
-        facts = advisor.logic_facts(logic)
-        for values in itertools.product((None, True, False), repeat=len(facts)):
+        facts, possible = advisor.logic_facts(logic), possible_answers(logic)
+        for values in itertools.product(*((None, *possible[f]) for f in facts)):
             given = {f: v for f, v in zip(facts, values) if v is not None}
             a = advisor.advise(g, d.stem, given)
             options = [o for x in a["advice"] for o in x["options"]]
@@ -554,10 +727,11 @@ def advisor_tests() -> list:
         logic = advisor.linked_logic(g, d)
         facts = advisor.logic_facts(logic)
         trees, rules = [t.meta["decision_logic"] for t in logic["decision-tree"]], [r.meta["rule"] for r in logic["recommendation-rule"]]
-        cases = list(itertools.product((True, False, "unknown"), repeat=len(facts)))
+        possible = possible_answers(logic)
+        cases = list(itertools.product(*((*possible[f], "unknown") for f in facts)))
         for values in pick.sample(cases, min(len(cases), 120)):
             given, unknown = dict(zip(facts, values)), [f for f, v in zip(facts, values) if v == "unknown"]
-            real = [advisor.outcome_of(trees, rules, {**given, **dict(zip(unknown, v))}) for v in itertools.product((True, False), repeat=len(unknown))]
+            real = [advisor.outcome_of(trees, rules, {**given, **dict(zip(unknown, v))}) for v in itertools.product(*(possible[f] for f in unknown))]
             ids_in = [{x[1] for x in r if isinstance(x, tuple)} for r in real]
             a = advisor.advise(g, d.stem, given)
             groups = {x["from"]["outcome"]: x["only_if"] for x in a["advice"] if "outcome" in x["from"]}
@@ -620,7 +794,7 @@ def mcp_tests() -> list:
                         "mcp: search finds the subject of a question", str(found)))
             _, listed, _ = await ask("list_decisions")
             history = next(d for d in listed["decisions"] if "history.required" in [f["fact"] for f in d["facts"]])
-            res.append((len(listed["decisions"]) == 5 and all(f["question"] for d in listed["decisions"] for f in d["facts"]) and graph_keys <= set(history),
+            res.append((len(listed["decisions"]) == len(advisor.advisable(dakb.load_docs())) and all(f["question"] for d in listed["decisions"] for f in d["facts"]) and graph_keys <= set(history),
                         "mcp: lists the decisions with their questions", str(listed)))
             told, asked = {}, []
             _, a, _ = await ask("decide", decision=history["id"])
@@ -657,7 +831,7 @@ def mcp_tests() -> list:
                     ("an object that is not a decision", "decide", {"decision": "Metadata"}, "Select Historical Data Strategy"),
                     ("a misspelled title", "get_object", {"id_or_title": "Bitemporal Data Modle"}, "DA-PAT-0001"),
                     ("an unknown type", "search_knowledge", {"query": "x", "type": "typo"}, "anti-pattern"),
-                    ("a decision without scores", "compare_options", {"decision": "DA-ADR-0007"}, "DA-ADR-0006"),
+                    ("a decision without scores", "compare_options", {"decision": "DA-ADR-0001"}, "DA-ADR-0006"),
                     ("an unknown criterion", "compare_options", {"decision": history["id"], "weights": {"typo": 1}}, "retroactive"),
                     ("a negative weight", "compare_options", {"decision": history["id"], "weights": {"query": -1}}, "greater than or equal")):
                 error, _, text = await ask(tool, **args)

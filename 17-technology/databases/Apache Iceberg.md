@@ -10,11 +10,11 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: annual
-review_date: 2027-09-13
+review_date: 2027-08-23
 sources: []
 evidence: []
 summary: Open table format for large analytic datasets providing snapshots, time travel, schema evolution and hidden partitioning on file/object storage.
@@ -23,6 +23,7 @@ technology_version: not pinned
 lifecycle_status: current
 implements:
 - '[[Layered Data Refinement]]'
+- '[[Data Lakehouse]]'
 ---
 
 # Apache Iceberg
@@ -49,7 +50,7 @@ Storage/table layer of a [[Data Platform]]; physical layer of [[Layered Data Ref
 
 ## Applicable Patterns
 
-[[Layered Data Refinement]], [[Change Data Capture]] targets, [[Slowly Changing Dimension Type 2]] tables.
+[[Data Lakehouse]], [[Layered Data Refinement]], [[Change Data Capture]] targets, [[Slowly Changing Dimension Type 2]] tables.
 
 ## Alternatives
 

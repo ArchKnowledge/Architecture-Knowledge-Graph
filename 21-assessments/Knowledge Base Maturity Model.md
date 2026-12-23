@@ -14,7 +14,7 @@ version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
 review_cycle: annual
-review_date: 2027-05-24
+review_date: 2027-05-31
 sources: []
 evidence: []
 summary: Five-level maturity model for an architecture knowledge base, from fragmented to executable, with observable indicators and automatable checks per level.

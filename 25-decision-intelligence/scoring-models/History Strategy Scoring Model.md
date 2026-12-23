@@ -10,11 +10,11 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
-review_date: 2027-02-08
+review_date: 2027-02-01
 sources: []
 evidence: []
 summary: Weighted comparison of history patterns against criteria such as retroactive corrections, query simplicity, change intent, effort and tool support.
@@ -46,6 +46,12 @@ scoring_model:
       intent: 2
       effort: 1
       tooling: 2
+    because:
+      retroactive: "Keeps what was true and what was known, so a backdated correction is a new version."
+      query: "Every query has to deal with two time periods."
+      intent: "Shows when a value changed, not why."
+      effort: "Two time dimensions affect tables, keys and applications."
+      tooling: "Few databases support both periods directly."
   - option: '[[System-Versioned History Table]]'
     scores:
       retroactive: 2
@@ -53,6 +59,12 @@ scoring_model:
       intent: 1
       effort: 5
       tooling: 4
+    because:
+      retroactive: "Keeps the old and the new record, but not from when a correction applies."
+      query: "The current state is a normal query; earlier states use 'as of'."
+      intent: "Records states, not reasons."
+      effort: "The database keeps the versions by itself."
+      tooling: "Several databases have it, each in its own way."
   - option: '[[Slowly Changing Dimension Type 2]]'
     scores:
       retroactive: 2
@@ -60,6 +72,12 @@ scoring_model:
       intent: 1
       effort: 4
       tooling: 5
+    because:
+      retroactive: "Has one period per row, so corrections in the past are awkward."
+      query: "A fact joins to the right version by its key."
+      intent: "Records the new value, not the reason."
+      effort: "A well-known way of loading a dimension."
+      tooling: "Widely supported by tools for data warehouses."
   - option: '[[Event Sourcing]]'
     scores:
       retroactive: 4
@@ -67,6 +85,12 @@ scoring_model:
       intent: 5
       effort: 1
       tooling: 2
+    because:
+      retroactive: "A correction is a new event, and states can be rebuilt."
+      query: "The current state has to be built from events first."
+      intent: "Every event says what happened and why."
+      effort: "The application has to be designed around events and their versions."
+      tooling: "Needs an event store and its own projections."
 assesses:
 - '[[Bitemporal Data Model]]'
 - '[[System-Versioned History Table]]'
@@ -93,6 +117,33 @@ Compare history patterns once the [[Database History Pattern Decision Tree]] has
 | [[System-Versioned History Table]] | 2 | 4 | 1 | 5 | 4 | 64.4% |
 | [[Slowly Changing Dimension Type 2]] | 2 | 4 | 1 | 4 | 5 | 62.2% |
 | [[Event Sourcing]] | 4 | 2 | 5 | 1 | 2 | 55.6% |
+
+Why these scores:
+
+- **[[Bitemporal Data Model]]**
+    - Retroactive corrections, 5: Keeps what was true and what was known, so a backdated correction is a new version.
+    - Query simplicity, 2: Every query has to deal with two time periods.
+    - Change intent captured, 2: Shows when a value changed, not why.
+    - Low implementation effort, 1: Two time dimensions affect tables, keys and applications.
+    - Tool and platform support, 2: Few databases support both periods directly.
+- **[[System-Versioned History Table]]**
+    - Retroactive corrections, 2: Keeps the old and the new record, but not from when a correction applies.
+    - Query simplicity, 4: The current state is a normal query; earlier states use 'as of'.
+    - Change intent captured, 1: Records states, not reasons.
+    - Low implementation effort, 5: The database keeps the versions by itself.
+    - Tool and platform support, 4: Several databases have it, each in its own way.
+- **[[Slowly Changing Dimension Type 2]]**
+    - Retroactive corrections, 2: Has one period per row, so corrections in the past are awkward.
+    - Query simplicity, 4: A fact joins to the right version by its key.
+    - Change intent captured, 1: Records the new value, not the reason.
+    - Low implementation effort, 4: A well-known way of loading a dimension.
+    - Tool and platform support, 5: Widely supported by tools for data warehouses.
+- **[[Event Sourcing]]**
+    - Retroactive corrections, 4: A correction is a new event, and states can be rebuilt.
+    - Query simplicity, 2: The current state has to be built from events first.
+    - Change intent captured, 5: Every event says what happened and why.
+    - Low implementation effort, 1: The application has to be designed around events and their versions.
+    - Tool and platform support, 2: Needs an event store and its own projections.
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->

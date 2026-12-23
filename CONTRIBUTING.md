@@ -8,7 +8,7 @@ You do not need to write knowledge objects to contribute:
 
 - **Report something** that is wrong, unclear or missing: [open an issue](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new/choose), or use the [feedback form](https://tally.so/r/0QN1YP) without a GitHub account.
 - **Add a verified source** to an object that has `sources: []`, following the [source policy](00-system/governance/source-policy.md).
-- **Review a draft** in your field and comment on it.
+- **Review a draft** in your field and comment on it. `python 00-system/validation/dakb.py review-sheet "Bitemporal Data Model"` prints one page with everything to judge: the claims, the sources and, for a decision, example situations and scores. `dakb.py stats` shows what to review first.
 - **Pick an issue** labelled [`good first issue`](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/labels/good%20first%20issue) or [`help wanted`](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/labels/help%20wanted). For a larger change, open an issue first, so that nobody does the work twice.
 
 If you are not a member of the organisation, fork the repository and open the pull request from your fork.
@@ -30,7 +30,7 @@ branch → change → automated validation → review → governance decisions p
 2. **Create or edit** objects from `00-system/templates/` (remove `template_schema`/`template_for`). Name the file after the title; assign the next free ID for the type prefix; IDs are immutable.
 3. Fill every mandatory field of `00-system/metadata/metadata-schema.yaml`. Use `sources: []` and `evidence: []` if nothing is verified — **never invent sources**. What counts as verified: `00-system/governance/source-policy.md`. Declare `layer`, `authority`, `confidence` and `epistemic_status` honestly.
 4. **Link** with precise relationship types from `00-system/relationships/relationship-types.yaml`; store each fact once; avoid `related-to`. Use `[[Wikilinks]]` in the text for readers.
-5. **Machine-readable logic** (decision trees, scoring models, rules) goes in front matter; `dakb.py index` renders it into the text. If you change it, add or adjust a situation in `00-system/validation/decision-scenarios.yaml`; `dakb.py scenarios --base origin/main` shows which advice changes.
+5. **Machine-readable logic** (decision trees, scoring models, rules) goes in front matter; `dakb.py index` renders it into the text. Give every score its reason in `because`. If you change the logic, add or adjust a situation in `00-system/validation/decision-scenarios.yaml`; `dakb.py scenarios --base origin/main` shows which advice changes.
 6. **Check locally:**
    ```bash
    pip install -r website/requirements.txt -r 00-system/validation/requirements-mcp.txt

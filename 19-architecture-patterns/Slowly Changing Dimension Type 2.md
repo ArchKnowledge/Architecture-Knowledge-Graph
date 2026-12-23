@@ -12,11 +12,11 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
-review_date: 2027-03-01
+review_date: 2027-02-08
 sources:
   - "Kimball Group, Type 2: Add New Row, Dimensional Modeling Techniques, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-2/"
 evidence:
@@ -39,7 +39,7 @@ Analytical facts must be reported against the dimension attributes that were val
 
 ## Context
 
-Dimensional data warehouses and marts.
+Data warehouses and marts that use a [[Dimensional Model]].
 
 ## Forces
 
@@ -71,6 +71,7 @@ fact_sales(customer_sk → dim_customer.sk, date_sk, amount)
 
 - Tracking too many attributes explodes dimension size.
 - Late-arriving facts can bind to the wrong version.
+- Old versions keep personal data. A request for erasure (article 17 of the [[GDPR]]) can also concern them, so plan how to delete or change old versions.
 
 ## When to Use
 

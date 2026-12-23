@@ -18,7 +18,7 @@ version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: annual
-review_date: 2027-05-24
+review_date: 2027-05-31
 sources: []
 evidence: []
 definition: The sequence of stages data passes through — creation or acquisition, storage, use, change, sharing, archiving and disposal — together with the rules governing each transition.

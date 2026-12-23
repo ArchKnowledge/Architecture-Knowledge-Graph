@@ -13,11 +13,11 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: annual
-review_date: 2027-05-17
+review_date: 2027-04-12
 sources: []
 evidence: []
 definition: A data model that structures information in a chosen data paradigm (e.g. relational, dimensional, graph, document) with keys, relationships and constraints, independent of a specific product.
@@ -42,7 +42,7 @@ Decisions at this layer include normalization level, identifier strategy, the te
 ## Distinctions
 
 - Not product-specific: data types are logical (e.g. "date", "amount"), not `DATETIME2(7)`.
-- Not paradigm-independent: that is the [[Information Model]].
+- Not paradigm-independent: that is the [[Information Model]]. [[Select Data Modeling Paradigm]] helps to choose one.
 
 ## Examples
 

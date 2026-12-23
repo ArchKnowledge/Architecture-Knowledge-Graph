@@ -10,13 +10,15 @@ epistemic_status: external-standard
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: annual
 review_date: 2027-07-19
-sources: []
-evidence: []
+sources:
+  - "Kulkarni & Michels, Temporal features in SQL:2011, SIGMOD Record 41(3), 2012, https://sigmodrecord.org/publications/sigmodRecord/1209/pdfs/07.industry.kulkarni.pdf"
+evidence:
+  - {type: source-check, ref: "Kulkarni & Michels 2012, sections 1 and 2", date: 2026-12-23, note: "Grade B. Supports: SQL:2011 appeared in December 2011, with periods, application-time period tables for valid time, system-versioned tables for transaction time, and queries with FOR SYSTEM_TIME AS OF. Does not cover later editions. Checked by an AI assistant."}
 summary: Temporal features of the SQL standard (ISO/IEC 9075), introduced in SQL:2011 — application-time period tables and system-versioned tables.
 aliases:
 - SQL:2011 temporal
@@ -50,4 +52,4 @@ None.
 
 ## Verification Notes
 
-Feature details paraphrased from general knowledge; verify against the standard or authoritative secondary literature.
+The features were read in an article by two people from IBM who describe the standard, not in the standard itself. Later editions of SQL were not checked.

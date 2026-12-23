@@ -13,11 +13,11 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
-review_date: 2027-03-15
+review_date: 2027-01-25
 sources:
   - "Vassiliadis, A Survey of Extract-Transform-Load Technology, International Journal of Data Warehousing and Mining 5(3), 2009, pp. 1-27, https://doi.org/10.4018/jdwm.2009070101"
 evidence:
@@ -76,7 +76,8 @@ Sources → extract (full/incremental) → staging → transform → target → 
 
 ## When Not to Use
 
-- Near-real-time requirements → [[Change Data Capture]].
+- Results may be at most some minutes old → [[Micro-Batch Processing]].
+- Near-real-time requirements → [[Change Data Capture]] to collect the changes, [[Stream Processing]] to process them.
 
 ## Alternatives
 
@@ -89,3 +90,4 @@ Sources → extract (full/incremental) → staging → transform → target → 
 ## Related Decisions
 
 - [[Select Data Integration Style]]
+- [[Select Data Processing Style]]

@@ -16,7 +16,7 @@ version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
 review_cycle: annual
-review_date: 2027-05-03
+review_date: 2027-04-05
 sources: []
 evidence: []
 summary: A structured, machine-readable sequence for taking architecture decisions - question, criteria, conditions, alternatives, consequences, decision, evidence - that links each stage to knowledge objects.

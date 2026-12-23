@@ -17,7 +17,7 @@ version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: annual
-review_date: 2027-04-05
+review_date: 2027-04-12
 sources:
   - "Riley, Understanding Metadata: What Is Metadata, and What Is It For?, NISO Primer, 2017, https://groups.niso.org/higherlogic/ws/public/download/17446/Understanding%20Metadata.pdf"
 evidence:

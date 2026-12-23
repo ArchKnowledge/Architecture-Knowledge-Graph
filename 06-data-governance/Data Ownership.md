@@ -17,7 +17,7 @@ version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: annual
-review_date: 2027-05-17
+review_date: 2027-05-10
 sources: []
 evidence: []
 definition: The assignment of accountability for a defined set of data — its meaning, quality, access and lifecycle — to a business role with the authority to make decisions about it.

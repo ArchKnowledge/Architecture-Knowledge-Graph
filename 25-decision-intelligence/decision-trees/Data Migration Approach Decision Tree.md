@@ -17,7 +17,7 @@ version: 0.3.0
 created: 2026-09-29
 updated: 2026-12-22
 review_cycle: semiannual
-review_date: 2027-02-15
+review_date: 2027-02-08
 sources: []
 evidence: []
 summary: Guides the choice between big-bang and phased migration and the history scope to migrate.

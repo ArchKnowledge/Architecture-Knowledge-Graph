@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
@@ -78,6 +78,7 @@ Queries filter on both periods ("as of valid date V, as known at T"). The inform
 
 - Incorrect period maintenance creates gaps or overlaps; needs constraints and tests.
 - Uniform application to all entities over-engineers the model.
+- Old versions keep personal data. A request for erasure (article 17 of the [[GDPR]]) can also concern them, so plan how to delete or change old versions.
 
 ## When to Use
 

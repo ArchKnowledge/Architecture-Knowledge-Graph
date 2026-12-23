@@ -16,7 +16,7 @@ version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
 review_cycle: annual
-review_date: 2027-04-26
+review_date: 2027-05-03
 sources: []
 evidence: []
 summary: Defines the governance decision hierarchy — semantic, information model, data architecture, technical/formal governance — and the decision rights, approvers and evidence per level.

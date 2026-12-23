@@ -1,0 +1,95 @@
+"""Keyword search over the knowledge objects, used by the MCP server and measured by `dakb.py questions`.
+
+A decision is also found by the words of its options. Why there are no embeddings: see the decision
+"Search by Keyword Before Adding Embeddings" (DA-ADR-0011).
+"""
+from __future__ import annotations
+
+import collections
+import functools
+import math
+import re
+import unicodedata
+
+import dakb
+from advisor import advisable, linked_logic
+from decision_engine import targets
+
+SUFFIXES = ("ations", "ation", "ating", "ated", "ates", "ate", "ings", "ing", "ions", "ion", "ies", "ed", "es", "s", "e", "y")
+GENERATED = re.compile(r"<!-- BEGIN GENERATED -->.*?<!-- END GENERATED -->", re.S)  # repeats what other fields and objects say
+LENGTH_EFFECT = 0.75  # how much a word counts less in a long body; the usual value in BM25
+REPEAT_LIMIT = 1.2  # how soon it stops counting that a word is repeated in a body; the usual value in BM25
+FIELD_WEIGHTS = {"title": 10, "aliases": 8, "summary": 3, "logic": 3, "body": 1}
+STOPWORDS = set("a an and are as at be between by can could do does for from has have how i if in is it its me my need of on or our "
+                "should tell than that the their there this to us use vs was we what when where which who why will with would you your".split())
+
+
+def words(text: str) -> list[str]:
+    plain = "".join(c for c in unicodedata.normalize("NFD", text.lower()) if not unicodedata.combining(c))
+    return re.findall(r"[a-z0-9]+", plain)
+
+
+def stem(word: str) -> str:
+    """'models' and 'modeling' become 'model', 'integrate' and 'integration' become 'integr', 'historical' and 'history' become 'histor'."""
+    if word.endswith("ical") and len(word) >= 9:
+        return word[:-4]
+    return next((word[:-len(s)] for s in SUFFIXES if word.endswith(s) and len(word) - len(s) >= 3), word)
+
+
+def logic_text(g, d) -> str:
+    """What a decision is about in other words: the names of its trees, and the options that they and its rules name."""
+    logic = linked_logic(g, d)
+    trees = [t.meta["decision_logic"] for t in logic["decision-tree"]]
+    names = [n for t in trees for out in t["outcomes"].values() for n in targets(out.get("recommends"))]
+    names += [n for r in logic["recommendation-rule"] for n in targets(r.meta["rule"]["recommend"])]
+    options = [o for n in dict.fromkeys(names) for o in g.by_stem.get(n.lower(), [])[:1]]
+    return " ".join([t.stem for t in logic["decision-tree"]] + [f"{o.stem} {' '.join(o.meta.get('aliases') or [])} {o.meta.get('summary') or ''}" for o in options])
+
+
+@functools.lru_cache(maxsize=1)
+def graph():
+    """The configuration, the graph and the word stems of every object; read once."""
+    cfg, g = dakb.build_graph()
+    index, decisions = [], {d.meta["id"] for d in advisable(g)}
+    for d in g.docs:
+        if d.is_object:
+            m = d.meta
+            text = {"title": d.stem, "aliases": " ".join(m.get("aliases") or []),
+                    "summary": f"{m.get('summary') or ''} {m.get('definition') or ''}", "body": GENERATED.sub("", d.body),
+                    "logic": logic_text(g, d) if m["id"] in decisions else ""}
+            index.append((d, {field: (collections.Counter if field == "body" else set)(stem(w) for w in words(t)) for field, t in text.items()}))
+    return cfg, g, index
+
+
+def search(query: str, type: str | None = None) -> tuple[list, list[str]]:
+    """Objects by relevance, and the words that occur nowhere in the graph. Rare words count for more."""
+    _, _, index = graph()
+    asked = list(dict.fromkeys(words(query)))
+    asked = [w for w in asked if w not in STOPWORDS] or asked
+    lengths = [fields["body"].total() for _, fields in index]
+    limits = [REPEAT_LIMIT * (1 - LENGTH_EFFECT + LENGTH_EFFECT * n * len(index) / sum(lengths)) for n in lengths]
+    points, matched, unknown = {}, {}, []
+    for w in asked:
+        hits = {}
+        for i, (_, fields) in enumerate(index):
+            times = fields["body"][stem(w)]
+            best = max([FIELD_WEIGHTS["body"] * times * (REPEAT_LIMIT + 1) / (times + limits[i])]
+                       + [FIELD_WEIGHTS[f] for f, found in fields.items() if f != "body" and stem(w) in found])
+            if best:
+                hits[i] = best
+        if not hits:
+            unknown.append(w)
+        for i, best in hits.items():
+            points[i] = points.get(i, 0) + best * math.log(1 + len(index) / len(hits))
+            matched[i] = matched.get(i, 0) + 1
+    for i in points:  # an object that has more of the words goes before one that has a single word in its title
+        points[i] *= math.sqrt(matched[i] / len(asked))
+    for i, (d, fields) in enumerate(index):
+        if query.strip().lower() in (d.meta["id"].lower(), d.stem.lower()):
+            points[i] = math.inf
+        elif i in points and fields["title"] <= {stem(w) for w in asked}:  # the whole title was asked for
+            points[i] *= 1.5
+    ranked = sorted(points, key=lambda i: (-points[i], index[i][0].stem))
+    # a scoring model repeats the words of its decision and options: show it only when it was asked for
+    shown = [i for i in ranked if type == index[i][0].otype or (type is None and (index[i][0].otype != "scoring-model" or points[i] == math.inf))]
+    return [index[i][0] for i in shown], unknown

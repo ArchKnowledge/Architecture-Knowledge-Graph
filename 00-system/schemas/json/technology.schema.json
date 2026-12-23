@@ -265,6 +265,9 @@
     "lifecycle_status": {
       "description": "type-specific field of technology"
     },
+    "support_ends": {
+      "description": "type-specific field of technology"
+    },
     "related-to": {
       "type": "array",
       "items": {
