@@ -14,13 +14,15 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: annual
 review_date: 2027-05-03
-sources: []
-evidence: []
+sources:
+  - "IBM, What is master data management (MDM)?, https://www.ibm.com/think/topics/master-data-management"
+evidence:
+  - {type: source-check, ref: "IBM, What is master data management", date: 2026-12-23, note: "Grade B. Supports: core data that describes key business entities such as customers, products and locations, shared by several systems. Does not mention the context for transactions. Checked by an AI assistant."}
 definition: The data about core business entities — such as parties, products, locations and assets — that is shared across processes and systems and provides context to transactions.
 distinct-from:
 - '[[Reference Data]]'

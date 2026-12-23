@@ -15,13 +15,15 @@ maturity: 2
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: annual
 review_date: 2027-05-24
-sources: []
-evidence: []
+sources:
+  - "IBM, What is master data management (MDM)?, https://www.ibm.com/think/topics/master-data-management"
+evidence:
+  - {type: source-check, ref: "IBM, What is master data management", date: 2026-12-23, note: "Grade B. Supports: data used to classify or categorise other data, such as country and currency codes. Treats it as a kind of data next to master data. Does not cover versions of codes. Checked by an AI assistant."}
 definition: Sets of permissible values — codes and their meanings — used to classify or categorise other data, often defined by external bodies and shared across systems.
 aliases:
 - Code List
