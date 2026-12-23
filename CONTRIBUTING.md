@@ -7,7 +7,7 @@ The repository is a **governed knowledge graph**. Every change — by a person o
 You do not need to write knowledge objects to contribute:
 
 - **Report something** that is wrong, unclear or missing: [open an issue](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/new/choose), or use the [feedback form](https://tally.so/r/0QN1YP) without a GitHub account.
-- **Add a verified source** to an object that has `sources: []`.
+- **Add a verified source** to an object that has `sources: []`, following the [source policy](00-system/governance/source-policy.md).
 - **Review a draft** in your field and comment on it.
 - **Pick an issue** labelled [`good first issue`](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/labels/good%20first%20issue) or [`help wanted`](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/labels/help%20wanted). For a larger change, open an issue first, so that nobody does the work twice.
 
@@ -28,7 +28,7 @@ branch → change → automated validation → review → governance decisions p
 
 1. **Branch** from `main`: `feature/<id>-<name>`, `fix/<id>-<name>`, `schema/<change>`, `taxonomy/<change>` or `governance/<change>` (`00-system/governance/branching-strategy.md`).
 2. **Create or edit** objects from `00-system/templates/` (remove `template_schema`/`template_for`). Name the file after the title; assign the next free ID for the type prefix; IDs are immutable.
-3. Fill every mandatory field of `00-system/metadata/metadata-schema.yaml`. Use `sources: []` and `evidence: []` if nothing is verified — **never invent sources**. Declare `layer`, `authority`, `confidence` and `epistemic_status` honestly.
+3. Fill every mandatory field of `00-system/metadata/metadata-schema.yaml`. Use `sources: []` and `evidence: []` if nothing is verified — **never invent sources**. What counts as verified: `00-system/governance/source-policy.md`. Declare `layer`, `authority`, `confidence` and `epistemic_status` honestly.
 4. **Link** with precise relationship types from `00-system/relationships/relationship-types.yaml`; store each fact once; avoid `related-to`. Use `[[Wikilinks]]` in the text for readers.
 5. **Machine-readable logic** (decision trees, scoring models, rules) goes in front matter; `dakb.py index` renders it into the text.
 6. **Check locally:**

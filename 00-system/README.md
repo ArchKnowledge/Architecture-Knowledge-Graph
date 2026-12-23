@@ -12,7 +12,7 @@ The knowledge base's own architecture. Governed by the **maintainer** role (CODE
 | `taxonomy/` | domains, object types and ID prefixes, architecture layers, epistemic status, decision facts | source |
 | `relationships/` | relationship vocabulary: inverses, categories, allowed source/target types, acyclic types | source |
 | `terminology/` | preferred, synonym and forbidden terms | source |
-| `governance/` | `lifecycle.yaml`, `roles.yaml`, `decision-rights.yaml`, `approval-rules.yaml`, `review-process.yaml`, `quality-model.yaml`, `records/` (append-only governance records), `branching-strategy.md`, `release-process.md`, `organisation-structure.md` | source |
+| `governance/` | `lifecycle.yaml`, `roles.yaml`, `decision-rights.yaml`, `approval-rules.yaml`, `review-process.yaml`, `quality-model.yaml`, `source-policy.md`, `records/` (append-only governance records), `branching-strategy.md`, `release-process.md`, `organisation-structure.md` | source |
 | `validation/` | engines and tests (below), `rules.yaml` (every rule code, level and stage) | source |
 | `templates/` | authoring template per type + governance record template | generated |
 | `roadmap.yaml` | phases, rendered on the website | source |
