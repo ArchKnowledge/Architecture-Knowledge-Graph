@@ -26,11 +26,10 @@ git clone https://github.com/ArchKnowledge/Architecture-Knowledge-Graph.git
 cd Architecture-Knowledge-Graph
 pip install pyyaml
 python 00-system/validation/dakb.py advise "Select Historical Data Strategy" \
-  --fact history.required=yes --fact history.analytical_attributes_only=no --fact history.operational_queries=yes \
-  --fact history.retroactive_corrections=yes --fact history.reproducibility_required=yes
+  --fact history.required=yes --fact history.retroactive_corrections=yes --fact history.reproducibility_required=yes
 ```
 
-You name a decision and describe your situation: among other things, corrections can apply to the past and old reports must be reproducible. It answers with ranked options, the reasons and how far to trust them (shortened here):
+You name a decision and describe your situation: history is needed, corrections can apply to the past and old reports must be reproducible. It answers with ranked options, the reasons and how far to trust them (shortened here):
 
 ```text
 ADVICE

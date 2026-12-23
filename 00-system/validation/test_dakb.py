@@ -280,8 +280,7 @@ def advisor_tests() -> list:
     import advisor
     import dakb
     res, hist = [], "Select Historical Data Strategy"
-    known = ["history.required=yes", "history.analytical_attributes_only=no", "history.operational_queries=yes",
-             "history.retroactive_corrections=yes", "history.reproducibility_required=yes"]
+    known = ["history.required=yes", "history.retroactive_corrections=yes", "history.reproducibility_required=yes"]
     r = run_tool("advise", hist, "--json")
     a = json.loads(r.stdout)
     res.append((r.returncode == 2 and not a["complete"] and not a["advice"] and a["missing_facts"][0]["fact"] == "history.required",
@@ -293,6 +292,11 @@ def advisor_tests() -> list:
                 and top["disadvantages"] and not top["trust"]["reviewed"], "advise: history decision from start to finish", r.stdout + r.stderr))
     res.append((any(c["between"] == ["DA-DTR-0001", "DA-SCM-0001"] for c in a["conflicts"]),
                 "advise: reports that tree and scoring model disagree", str(a["conflicts"])))
+    # history that no operational system queries (e.g. a regulator's report) still needs both time dimensions
+    r = run_tool("advise", hist, *[x for f in [*known, "history.operational_queries=no"] for x in ("--fact", f)], "--json")
+    a = json.loads(r.stdout)
+    res.append((a["complete"] and a["advice"][0]["options"][0]["id"] == "DA-PAT-0001" and not any("DA-RRL-0001" in c["between"] for c in a["conflicts"]),
+                "advise: tree and rule agree on backdated corrections", r.stdout + r.stderr))
     r = run_tool("advise", hist, *[x for f in known for x in ("--fact", f)], "--weight", "retroactive=9", "--json")
     res.append((not json.loads(r.stdout)["conflicts"], "advise: no disagreement when the weights agree with the tree", r.stdout + r.stderr))
     r = run_tool("advise", hist, *[x for f in known for x in ("--fact", f)])
