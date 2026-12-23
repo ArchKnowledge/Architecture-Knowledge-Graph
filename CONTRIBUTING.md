@@ -33,7 +33,7 @@ branch → change → automated validation → review → governance decisions p
 5. **Machine-readable logic** (decision trees, scoring models, rules) goes in front matter; `dakb.py index` renders it into the text.
 6. **Check locally:**
    ```bash
-   pip install pyyaml markdown
+   pip install -r website/requirements.txt -r 00-system/validation/requirements-mcp.txt
    python 00-system/validation/dakb.py check                      # regenerates derived files, then runs everything CI checks
    python 00-system/validation/dakb.py report --base origin/main  # the change report reviewers see
    ```

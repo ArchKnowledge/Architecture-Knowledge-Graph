@@ -27,24 +27,24 @@ The language model turns a question into facts and an answer into prose. The dec
 
 | Component | Implemented by | Gap to the target |
 |---|---|---|
-| Knowledge engine | `validation/dakb.py`: load, validate, index, export (JSON, CSV, RDF, per-object JSON) | no search by meaning; the graph is parsed from files on every call |
-| Decision engine | `decision_engine.py`: `decide`, `score`, `recommend`, each with `--json` | the three run separately; facts are yes/no only; few decisions are covered |
+| Knowledge engine | `validation/dakb.py`: load, validate, index, export (JSON, CSV, RDF, per-object JSON) | no search by meaning; the command line parses the files on every call |
+| Decision engine | `advisor.py`: `advise` combines trees, rules and scores into one explained answer; `decision_engine.py`: `decide`, `score`, `recommend` | facts are yes/no only; few decisions are covered |
 | Rules engine | `rules_engine.py`: architecture rules as data | evaluates this graph only, not an organisation's own architecture |
 | Governance engine | `governance_engine.py`: records, decision rights, pull request gateway | not yet exercised by real reviewers |
 | Read-only API | website: `api/graph.json`, `api/objects/<id>.json`, `llms.txt` | static; cannot run a decision |
-| MCP server | — | to be built on the engines above |
+| MCP server | `mcp_server.py`: search, objects and advice over stdio, read-only | runs locally from a clone; no release, distribution or threat model yet (#37) |
 
-## MCP server: starting point for the design
+## MCP server
 
-A thin server over the existing engines, in this repository, reading a release of the graph. Read-only: it proposes, it never writes or approves (AR-010). Candidate tools:
+A thin server over the existing engines, in this repository. Read-only: it proposes, it never writes or approves (AR-010). It reads the graph once, when it starts. The tools of the first version:
 
 | Tool | Answers | Uses |
 |---|---|---|
-| `search_knowledge` | "What do you know about …?" | search index, later embeddings |
-| `get_object` | "What is …, and how is it related?" | per-object JSON |
+| `search_knowledge` | "What do you know about …?" | words in title, aliases, summary and text; later embeddings |
+| `get_object` | "What is …, and how is it related?" | the same record as the per-object JSON of `export` |
 | `list_decisions` | "Which decisions can you help with?" | decision trees and their facts |
-| `decide` | "Which option fits our situation?" Returns the next question when a fact is missing | `decide --json`, `recommend --json` |
-| `compare_options` | "How do these options compare for us?" | `score --json` |
+| `decide` | "Which option fits our situation?" Returns the next question when a fact is missing | `advise` |
+| `compare_options` | "How do these options compare for us?" | the scoring model of the decision, with the user's weights |
 
 Every answer carries object IDs, `status`, `authority` and `confidence`, so a client can say that an answer rests on unreviewed knowledge.
 

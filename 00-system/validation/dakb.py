@@ -45,7 +45,7 @@ import yaml
 
 ROOT = Path(os.environ.get("DAKB_ROOT") or Path(__file__).resolve().parents[2]).resolve()
 SYSTEM = ROOT / "00-system"
-SKIP_DIRS = {".git", ".obsidian", ".github", "build", "node_modules"}
+SKIP_DIRS = {".git", ".obsidian", ".github", "build", "node_modules", ".venv", "venv"}
 SKIP_PATHS = {SYSTEM / "templates"}
 
 WIKILINK = re.compile(r"\[\[([^\]\|#]+)(?:#[^\]\|]*)?(?:\|[^\]]*)?\]\]")
@@ -623,10 +623,19 @@ def build_graph() -> tuple[Config, Graph]:
 
 def node_record(d: Doc) -> dict:
     m = d.meta
-    keep = ["id", "type", "title", "domain", "layer", "status", "quality", "confidence",
+    keep = ["id", "type", "title", "domain", "layer", "status", "authority", "quality", "confidence",
             "epistemic_status", "owner", "version", "summary", "definition", "aliases"]
     rec = {k: m.get(k) for k in keep if m.get(k) is not None}
     rec["path"] = d.rel
+    return json.loads(json.dumps(rec, default=str))
+
+
+def object_record(cfg: Config, g: Graph, d: Doc) -> dict:
+    """One object as a self-contained document: metadata, relationships both ways, sources and text."""
+    rec = node_record(d)
+    rec["relationships"] = [{"type": r, "target": t.meta["id"], "title": t.meta["title"]} for s_, r, t in g.edges if s_ is d] + \
+        [{"type": cfg.relationships[r]["inverse"], "target": s_.meta["id"], "title": s_.meta["title"]} for s_, r, t in g.edges if t is d]
+    rec["sources"], rec["evidence"], rec["body_markdown"] = d.meta.get("sources") or [], d.meta.get("evidence") or [], d.body
     return json.loads(json.dumps(rec, default=str))
 
 
@@ -676,11 +685,7 @@ def cmd_export(args) -> int:
     objdir = out / "objects"
     objdir.mkdir(exist_ok=True)
     for d in (x for x in g.docs if x.is_object):
-        rec = node_record(d)
-        rec["relationships"] = [{"type": r, "target": t.meta["id"], "title": t.meta["title"]} for s_, r, t in g.edges if s_ is d] + \
-            [{"type": cfg.relationships[r]["inverse"], "target": s_.meta["id"], "title": s_.meta["title"]} for s_, r, t in g.edges if t is d]
-        rec["sources"], rec["evidence"], rec["body_markdown"] = d.meta.get("sources") or [], d.meta.get("evidence") or [], d.body
-        (objdir / f"{d.meta['id']}.json").write_text(json.dumps(rec, indent=2, default=str), encoding="utf-8")
+        (objdir / f"{d.meta['id']}.json").write_text(json.dumps(object_record(cfg, g, d), indent=2), encoding="utf-8")
     print(f"exported {len(nodes)} nodes, {len(edges)} edges to {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}/ (+ objects/*.json)")
     return 0
 

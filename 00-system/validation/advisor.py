@@ -37,6 +37,18 @@ def linked_logic(g, decision) -> dict[str, list]:
     return {t: [d for d in found if d.otype == t] for t in LOGIC_TYPES}
 
 
+def advisable(g) -> list:
+    """The decisions with a decision tree, by title."""
+    return sorted((d for d in g.docs if d.is_object and d.otype == "decision" and linked_logic(g, d)["decision-tree"]), key=lambda d: d.stem)
+
+
+def logic_facts(logic: dict[str, list]) -> list[str]:
+    """Every fact the trees and rules of a decision use, in the order the trees ask them."""
+    facts = [n["fact"] for t in logic["decision-tree"] for n in t.meta["decision_logic"]["nodes"].values()]
+    facts += [c["fact"] for r in logic["recommendation-rule"] for c in r.meta["rule"]["when"]]
+    return list(dict.fromkeys(facts))
+
+
 def check_facts(facts: dict, vocab: dict) -> None:
     unknown = sorted(set(facts) - set(vocab))
     if unknown:
@@ -88,8 +100,7 @@ def advise(g, key: str, facts: dict | None = None, weights: dict | None = None) 
     d = find_object(g, key)
     logic = linked_logic(g, d)
     if d.otype != "decision" or not (logic["decision-tree"] or logic["recommendation-rule"]):
-        able = [o.stem for o in g.docs if o.is_object and o.otype == "decision" and linked_logic(g, o)["decision-tree"]]
-        raise SystemExit(f"{d.stem} is not a decision with a decision tree or rules. Choose one of: " + "; ".join(sorted(able)))
+        raise SystemExit(f"{d.stem} is not a decision with a decision tree or rules. Choose one of: " + "; ".join(o.stem for o in advisable(g)))
     check_facts(facts, vocab)
     criteria = {c["id"] for m in logic["scoring-model"] for c in m.meta["scoring_model"]["criteria"]}
     if set(weights) - criteria:
