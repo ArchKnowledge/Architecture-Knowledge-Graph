@@ -25,30 +25,37 @@ You need Python 3.11 (the version the checks run on) or later.
 git clone https://github.com/ArchKnowledge/Architecture-Knowledge-Graph.git
 cd Architecture-Knowledge-Graph
 pip install pyyaml
-python 00-system/validation/dakb.py recommend --fact history.retroactive_corrections=true --fact history.reproducibility_required=true
+python 00-system/validation/dakb.py advise "Select Historical Data Strategy" \
+  --fact history.required=yes --fact history.analytical_attributes_only=no --fact history.operational_queries=yes \
+  --fact history.retroactive_corrections=yes --fact history.reproducibility_required=yes
 ```
 
-You tell it that corrections can apply to the past and that old reports must be reproducible. It answers with a recommendation, the reason, and the status of both:
+You name a decision and describe your situation: among other things, corrections can apply to the past and old reports must be reproducible. It answers with ranked options, the reasons and how far to trust them (shortened here):
 
 ```text
-RECOMMENDATIONS
-  • Retroactive Corrections Call for Bitemporal History [DA-RRL-0001, status proposed]
-      recommend: Bitemporal Data Model [DA-PAT-0001, pattern, proposed]
-      because:   Historical Requirements Are Explicit [DA-PRI-0010, principle, proposed]
+ADVICE
+  Bitemporal history (transaction time may be realized by system versioning)
+    1. Bitemporal Data Model [DA-PAT-0001, pattern, proposed]
+       because:  Database History Pattern Decision Tree [DA-DTR-0001]; Retroactive Corrections Call for Bitemporal History [DA-RRL-0001]; Historical Requirements Are Explicit [DA-PRI-0010]
+       trust:    medium confidence, not reviewed yet, 1 source
+       downside: Complex writes (period splitting) and queries.
 ```
+
+Leave the facts out and it asks the next question. If the parts of the knowledge base disagree, the answer says so under `DISAGREEMENT`.
 
 More commands:
 
 ```bash
 D="python 00-system/validation/dakb.py"
 $D decide "Database History Pattern Decision Tree" --fact history.required=true   # walk a decision tree; asks the next question
+$D recommend --fact integration.cross_team=true                                   # recommendation rules that apply to these facts
 $D score "History Strategy Scoring Model" --weight retroactive=5                  # weighted comparison of options
 $D export                                                                        # JSON, CSV and RDF in build/
 $D check                                                                         # everything CI checks (needs: pip install markdown)
 python website/build.py --serve                                                  # the website on http://localhost:8000
 ```
 
-`decide`, `score` and `recommend` accept `--json` for a structured result. To browse in Obsidian, open the folder as a vault and start at *Knowledge Graph Home*.
+`advise`, `decide`, `score` and `recommend` accept `--json` for a structured result. To browse in Obsidian, open the folder as a vault and start at *Knowledge Graph Home*.
 
 **For programs and AI assistants:** the website serves the graph as [`api/graph.json`](https://archknowledge.github.io/api/graph.json), one JSON file per object, and [`llms.txt`](https://archknowledge.github.io/llms.txt). Check `status` and `authority` before relying on an object.
 
@@ -86,7 +93,7 @@ python website/build.py --serve                                                 
 | requirement | 1 |
 | scoring-model | 1 |
 
-**155 knowledge objects · 388 typed relationships · 59 relationship types · 25 domains · 72 validation rules.** Lifecycle: 155 proposed.
+**155 knowledge objects · 390 typed relationships · 59 relationship types · 25 domains · 72 validation rules.** Lifecycle: 155 proposed.
 <!-- END GENERATED -->
 
 </details>

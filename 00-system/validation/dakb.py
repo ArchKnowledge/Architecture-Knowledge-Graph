@@ -10,6 +10,7 @@ Usage (run `dakb.py -h` for all commands):
     dakb.py check    [--base REF]        # regenerate, then everything CI checks
     dakb.py report   [--base REF] [--objects ID ...] [--format text|markdown|json]
     dakb.py governance-check [--base REF] [--event FILE]
+    dakb.py advise <decision> [--fact KEY=VALUE ...] [--weight CRITERION=W ...] [--json]
     dakb.py decide <decision tree> [--answer NODE=ANSWER ...] [--json]
     dakb.py score <scoring model> [--weight CRITERION=W ...] [--json]
     dakb.py recommend --fact KEY=VALUE ... [--json]
@@ -836,6 +837,10 @@ def main(argv=None) -> int:
     gc.add_argument("--base")
     gc.add_argument("--event", help="GitHub event JSON (default: $GITHUB_EVENT_PATH)")
     gc.add_argument("--branch")
+    av = sub.add_parser("advise", help="one explained answer for an architecture decision: tree, rules and scores combined")
+    av.add_argument("decision")
+    av.add_argument("--fact", action="append", help="FACT=yes|no (decision-facts.yaml)")
+    av.add_argument("--weight", action="append", help="CRITERION=WEIGHT for the scoring model")
     dcd = sub.add_parser("decide", help="run a decision tree")
     dcd.add_argument("tree")
     dcd.add_argument("--answer", action="append", help="NODE=yes|no")
@@ -845,7 +850,7 @@ def main(argv=None) -> int:
     sc.add_argument("--weight", action="append", help="CRITERION=WEIGHT")
     rc = sub.add_parser("recommend", help="evaluate recommendation rules against facts")
     rc.add_argument("--fact", action="append", required=True)
-    for p in (dcd, sc, rc):
+    for p in (av, dcd, sc, rc):
         p.add_argument("--json", action="store_true", help="structured result (for the site, an API or an MCP server)")
     ck = sub.add_parser("check", help="everything a pull request needs: regenerate, validate, rules, tests, website")
     ck.add_argument("--base", default="origin/main", help="git ref to compare lifecycle transitions against")
@@ -853,10 +858,10 @@ def main(argv=None) -> int:
     gn = sub.add_parser("generate", help="ontology, JSON-LD context, JSON Schemas, templates")
     gn.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    import decision_engine, generators, governance_engine, report, rules_engine
+    import advisor, decision_engine, generators, governance_engine, report, rules_engine
     cmds = {"validate": cmd_validate, "export": cmd_export, "index": cmd_index, "stats": cmd_stats,
             "report": report.cmd_report, "governance-check": governance_engine.cmd_governance_check,
-            "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
+            "advise": advisor.cmd_advise, "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
             "recommend": decision_engine.cmd_recommend, "rules": rules_engine.cmd_rules, "check": cmd_check,
             "generate": generators.cmd_generate}
     return cmds[args.cmd](args)

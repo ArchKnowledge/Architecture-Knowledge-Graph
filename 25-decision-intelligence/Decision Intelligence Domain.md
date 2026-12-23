@@ -8,7 +8,7 @@ description: Map of content for the Decision Intelligence domain.
 
 # Decision Intelligence Domain
 
-Machine-readable decision logic: decision trees, frameworks, scoring models, assessment models, recommendation rules and architecture rules. Decision logic lives in structured front matter (not in prompts) and is executed by `00-system/validation/dakb.py decide | score | recommend | rules`.
+Machine-readable decision logic: decision trees, frameworks, scoring models, assessment models, recommendation rules and architecture rules. Decision logic lives in structured front matter (not in prompts) and is executed by `00-system/validation/dakb.py advise | decide | score | recommend | rules`.
 
 Back to [[Knowledge Graph Home]].
 

@@ -7,6 +7,7 @@ decision tree (`decision_logic`)
     start: q1
     nodes:    {q1: {fact: history.required, answers: {yes: {next: q2}, no: {outcome: none}}}}
     outcomes: {none: {label: ..., recommends: ["[[X]]"], avoid: ["[[Anti-pattern]]"]?, next: q9?}}
+    `recommends` lists the main option first; companions or alternatives follow (`advise` ranks in this order)
 
 scoring model (`scoring_model`)
     scale: {min: 1, max: 5}
@@ -373,24 +374,20 @@ def cmd_score(args) -> int:
     return 0
 
 
+def rule_applies(rule: dict, facts: dict) -> bool | None:
+    """True or False; None when no known condition fails but a fact is still missing."""
+    res = True
+    for c in rule.get("when") or []:
+        val = facts.get(c["fact"])
+        if val is None:
+            res = None
+        elif not (val == c["equals"] if "equals" in c else val != c["not_equals"] if "not_equals" in c else val in c["in"]):
+            return False
+    return res
+
+
 def evaluate_rules(g, facts: dict) -> list:
-    fired = []
-    for d in g.docs:
-        if not (d.is_object and d.otype == "recommendation-rule"):
-            continue
-        rule = d.meta.get("rule") or {}
-        ok = True
-        for c in rule.get("when") or []:
-            val = facts.get(c["fact"])
-            if "equals" in c:
-                ok &= val == c["equals"]
-            elif "not_equals" in c:
-                ok &= val is not None and val != c["not_equals"]
-            elif "in" in c:
-                ok &= val in c["in"]
-        if ok:
-            fired.append(d)
-    return fired
+    return [d for d in g.docs if d.is_object and d.otype == "recommendation-rule" and rule_applies(d.meta.get("rule") or {}, facts)]
 
 
 def cmd_recommend(args) -> int:
@@ -471,4 +468,4 @@ def render_markdown(d) -> str | None:
 
 
 if __name__ == "__main__":
-    sys.exit("use dakb.py decide | score | recommend")
+    sys.exit("use dakb.py advise | decide | score | recommend")
