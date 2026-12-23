@@ -190,7 +190,7 @@ EXAMPLES = {
     "decision_logic": {"start": "q1", "nodes": {"q1": {"fact": "history.required", "answers": {"yes": {"outcome": "o1"}, "no": {"outcome": "o2"}}}},
                        "outcomes": {"o1": {"label": "Evaluate pattern A", "recommends": ["[[Pattern A]]"]}, "o2": {"label": "No action", "recommends": []}}},
     "scoring_model": {"scale": {"min": 1, "max": 5}, "criteria": [{"id": "c1", "name": "Criterion", "weight": 1}],
-                      "options": [{"option": "[[Pattern A]]", "scores": {"c1": 3}}]},
+                      "options": [{"option": "[[Pattern A]]", "scores": {"c1": 3}, "because": {"c1": "One line that explains the score"}}]},
     "rule": {"when": [{"fact": "history.required", "equals": True}], "recommend": ["[[Pattern A]]"], "because": ["[[Principle A]]"]},
 }
 

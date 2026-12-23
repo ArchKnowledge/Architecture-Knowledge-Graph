@@ -18,7 +18,7 @@ from pydantic import Field
 
 import dakb
 from advisor import advisable, advise, linked_logic, logic_facts
-from decision_engine import ask, find_object, ref_record, score
+from decision_engine import ask, find_object, ref_record, score, scored_option
 from search import graph, search
 
 INSTRUCTIONS = """\
@@ -120,7 +120,10 @@ def compare_options(
     weights: Annotated[dict[str, Annotated[float, Field(ge=0, le=100, allow_inf_nan=False)]] | None,
                        Field(description="How much each criterion matters to the user, by criterion id; the rest keep their default")] = None,
 ) -> dict[str, Any]:
-    """Score the options of a decision on criteria such as cost and complexity, to discuss trade-offs. Not advice: see `note`."""
+    """Score the options of a decision on criteria such as cost and complexity, to discuss trade-offs. Not advice: see `note`.
+
+    `because` gives the reason for each score: use the reasons rather than the totals.
+    """
     _, g, _ = graph()
     d = engine(find_object, g, decision.strip())
     models = linked_logic(g, d)["scoring-model"]
@@ -136,10 +139,9 @@ def compare_options(
         used = {c["id"]: (weights or {}).get(c["id"], c["weight"]) for c in model["criteria"]}
         if not any(used.values()):
             raise ToolError("at least one criterion needs a weight above 0")
-        per_option = {dakb.link_targets(o["option"])[0]: o["scores"] for o in model["options"]}
         comparisons.append({"model": object_ref(m), "scale": model["scale"],
                             "criteria": [{**c, "weight": used[c["id"]]} for c in model["criteria"]],
-                            "ranking": [{**ref_record(g, n), "score_percent": s, "scores": per_option[n]} for n, s in score(model, used)]})
+                            "ranking": [{**scored_option(g, o), "score_percent": s} for o, s in score(model, used)]})
     return {"decision": object_ref(d), "note": SCORES_NOTE, "comparisons": comparisons}
 
 

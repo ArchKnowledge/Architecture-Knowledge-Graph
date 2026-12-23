@@ -150,6 +150,8 @@ CASES = {
     "E105-recommends-anti-pattern": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required")), obj("B", "DA-APT-9002", type="anti-pattern")],
     "only anti-patterns can be avoided": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required").replace("recommends: []", 'recommends: [], avoid: ["[[B]]"]')), obj("B", "DA-CON-9002")],
     "E102-scoring-model": [obj("S", "DA-SCM-9001", type="scoring-model", extra='scoring_model: {scale: {min: 1, max: 5}, criteria: [{id: c, name: C, weight: 1}], options: [{option: "[[B]]", scores: {}}]}\nassesses: ["[[B]]"]'), obj("B", "DA-CON-9002")],
+    "needs a reason in `because`": [obj("S", "DA-SCM-9001", type="scoring-model", extra='scoring_model: {scale: {min: 1, max: 5}, criteria: [{id: c, name: C, weight: 1}], options: [{option: "[[B]]", scores: {c: 3}}]}\nassesses: ["[[B]]"]'), obj("B", "DA-CON-9002")],
+    "need a different `label` each": [obj("S", "DA-SCM-9001", type="scoring-model", extra='scoring_model: {scale: {min: 1, max: 5}, criteria: [{id: c, name: C, weight: 1}], options: [{option: "[[B]]", scores: {c: 3}, because: {c: x}}, {option: "[[B]]", scores: {c: 2}, because: {c: y}}]}\nassesses: ["[[B]]"]'), obj("B", "DA-CON-9002")],
     "E103-recommendation-rule": [obj("R", "DA-RRL-9001", type="recommendation-rule", extra='rule: {when: [{fact: nope, equals: true}], recommend: ["[[B]]"]}\nrecommends: ["[[B]]"]'), obj("B", "DA-CON-9002")],
     "must have exactly the answers": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required").replace(', "no": {outcome: b}', "")), obj("B", "DA-CON-9002")],
     "at_least is for numbers only": [obj("R", "DA-RRL-9001", type="recommendation-rule", extra='rule: {when: [{fact: history.required, at_least: 3}], recommend: ["[[B]]"]}\nrecommends: ["[[B]]"]'), obj("B", "DA-CON-9002")],
@@ -249,6 +251,15 @@ def engine_tests() -> list:
     r = run_tool("recommend", "--fact", "integration.cross_team=true", "--json")
     recs = json.loads(r.stdout)["recommendations"]
     results.append((bool(recs) and recs[0]["recommend"][0]["status"], "recommendations as JSON carry the object's status", r.stdout + r.stderr))
+    import advisor
+    import dakb
+    g, gaps = dakb.load_docs(), []
+    for d in advisor.advisable(g):
+        logic = advisor.linked_logic(g, d)
+        outcomes = {o for t in logic["decision-tree"] for o in t.meta["decision_logic"]["outcomes"]}
+        gaps += [d.stem] if not logic["scoring-model"] else [f"{m.stem}: {o['label']}" for m in logic["scoring-model"]
+                                                             for o in m.meta["scoring_model"]["options"] if "label" in o and o.get("outcome") not in outcomes]
+    results.append((not gaps, "every decision with a tree has a scoring model, and labelled options belong to an outcome", str(gaps)))
     r = run_tool("score", "DA-SCM-0001", "--json")
     ranking = [o["score"] for o in json.loads(r.stdout)["ranking"]]
     results.append((ranking and ranking == sorted(ranking, reverse=True), "scoring model as JSON", r.stdout + r.stderr))
@@ -537,8 +548,16 @@ def advisor_tests() -> list:
     top = a["advice"][0]["options"][0]
     res.append((r.returncode == 0 and top["id"] == "DA-PAT-0001" and top["rests_on"] == ["DA-PAT-0001", "DA-DTR-0001", "DA-RRL-0001", "DA-PRI-0010"]
                 and top["disadvantages"] and not top["trust"]["reviewed"], "advise: history decision from start to finish", r.stdout + r.stderr))
-    res.append((any(c["between"] == ["DA-DTR-0001", "DA-SCM-0001"] for c in a["conflicts"]),
-                "advise: reports that tree and scoring model disagree", str(a["conflicts"])))
+    res.append((a["comparison"][0]["ranking"][0]["because"]["effort"] and not a["conflicts"],
+                "advise: scores come with reasons, and the default weights do not count as a disagreement", str(a["conflicts"])))
+    r = run_tool("advise", hist, *[x for f in known for x in ("--fact", f)], "--weight", "effort=9", "--json")
+    c = json.loads(r.stdout)["conflicts"]
+    res.append((len(c) == 1 and c[0]["between"] == ["DA-DTR-0001", "DA-SCM-0001"], "advise: reports that the user's weights and the tree disagree", str(c)))
+    mdm = [x for f in ("shared_entity=yes", "is_code_list=no", "operational_consistency=yes", "single_authoring_point=no", "sources_accept_updates=no") for x in ("--fact", f"mdm.{f}")]
+    r = run_tool("advise", "Select Master Data Hub Style", *mdm, "--weight", "control=9", "--json")
+    c = json.loads(r.stdout)["conflicts"]
+    res.append((len(c) == 1 and "puts Registry style first" in c[0]["text"] and "Centralized style" in c[0]["text"],
+                "advise: compares the styles of one pattern", r.stdout + r.stderr))
     # history that no operational system queries (e.g. a regulator's report) still needs both time dimensions
     r = run_tool("advise", hist, *[x for f in [*known, "history.operational_queries=no"] for x in ("--fact", f)], "--json")
     a = json.loads(r.stdout)
@@ -547,7 +566,7 @@ def advisor_tests() -> list:
     r = run_tool("advise", hist, *[x for f in known for x in ("--fact", f)], "--weight", "retroactive=9", "--json")
     res.append((not json.loads(r.stdout)["conflicts"], "advise: no disagreement when the weights agree with the tree", r.stdout + r.stderr))
     r = run_tool("advise", hist, *[x for f in known for x in ("--fact", f)])
-    res.append((r.returncode == 0 and "DISAGREEMENT" in r.stdout and "DA-RRL-0001" in r.stdout, "advise: readable answer", r.stdout + r.stderr))
+    res.append((r.returncode == 0 and "SCORES" in r.stdout and "DA-RRL-0001" in r.stdout, "advise: readable answer", r.stdout + r.stderr))
     for name, args, expect in (("unknown fact", ["--fact", "history.typo=yes"], "unknown facts"), ("unclear answer", ["--fact", "history.required=maybe"], "yes|no|unknown"),
                                ("unknown criterion", ["--weight", "typo=2"], "unknown criteria")):
         r = run_tool("advise", hist, *args)
@@ -685,7 +704,7 @@ def mcp_tests() -> list:
                     ("an object that is not a decision", "decide", {"decision": "Metadata"}, "Select Historical Data Strategy"),
                     ("a misspelled title", "get_object", {"id_or_title": "Bitemporal Data Modle"}, "DA-PAT-0001"),
                     ("an unknown type", "search_knowledge", {"query": "x", "type": "typo"}, "anti-pattern"),
-                    ("a decision without scores", "compare_options", {"decision": "DA-ADR-0007"}, "DA-ADR-0006"),
+                    ("a decision without scores", "compare_options", {"decision": "DA-ADR-0001"}, "DA-ADR-0006"),
                     ("an unknown criterion", "compare_options", {"decision": history["id"], "weights": {"typo": 1}}, "retroactive"),
                     ("a negative weight", "compare_options", {"decision": history["id"], "weights": {"query": -1}}, "greater than or equal")):
                 error, _, text = await ask(tool, **args)

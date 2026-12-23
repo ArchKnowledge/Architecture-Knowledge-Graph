@@ -95,7 +95,7 @@ def draft(g, a: dict, title: str, today: dt.date) -> str:
         trade_offs += [bullets([*(f"Downside: {x}" for x in o.get("disadvantages") or []), *(f"Risk: {x}" for x in o.get("risks") or [])]) or "- No downsides recorded.", ""]
     for c in a["comparison"]:
         trade_offs += [f"Scores from [[{c['model']['title']}]] ({c['model']['confidence']} confidence): "
-                       + ", ".join(f"[[{r['title']}]] {r['score']}%" for r in c["ranking"]) + ".", ""]
+                       + ", ".join((f"{r['label']} " if r.get("label") else f"[[{r['title']}]] ") + f"{r['score']}%" for r in c["ranking"]) + ".", ""]
     if a["conflicts"]:
         trade_offs += ["The parts of the knowledge graph do not fully agree:", "", bullets(c["text"] for c in a["conflicts"]), ""]
 
