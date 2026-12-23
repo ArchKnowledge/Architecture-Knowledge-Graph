@@ -357,7 +357,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, catalogue_tests, question_tests, advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, catalogue_tests, question_tests, meaning_tests, advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -496,6 +496,41 @@ def question_tests() -> list:
             (first == "Select Master Data Hub Style" and "Physical Data Model" in words_first,
              "search: a decision is found by the words of its options, a full title still comes first", f"{first}; {words_first}"),
             (bad.returncode == 1 and "no-such-question" in bad.stderr, "questions: an answer to an unknown question is refused", bad.stdout + bad.stderr)]
+
+
+def meaning_tests() -> list:
+    """Search by meaning, with a stand-in for the model: CI does not download it."""
+    import contextlib
+    import io
+    from unittest import mock
+    import embeddings
+    import search
+    place = {d.stem: i for i, (d, _) in enumerate(search.graph()[2])}
+
+    def find(query, **close):
+        level = [0.1] * len(place)
+        for title, value in close.items():
+            level[place[title.replace("_", " ")]] = value
+        with mock.patch.object(embeddings, "similarities", lambda q: level):
+            return [d.stem for d in search.search(query, by_meaning=True)[0]]
+
+    other_words = find("sourdough", Golden_Record=0.6, Metadata=0.4)
+    both = find("golden record", Data_Lineage=0.9)
+    with tempfile.TemporaryDirectory() as tmp:
+        with mock.patch.object(embeddings, "FOLDER", Path(tmp)), mock.patch("urllib.request.urlopen", lambda *a, **k: io.BytesIO(b"something else")):
+            absent = embeddings.ready()
+            refused = ""
+            with contextlib.suppress(SystemExit):
+                try:
+                    embeddings.download()
+                except SystemExit as e:
+                    refused = str(e)
+        saved = list(Path(tmp).iterdir())
+    r = run_tool("questions", "--by-meaning") if not embeddings.ready() else None
+    return [(other_words == ["Golden Record", "Metadata"], "meaning: finds objects without a shared word, nearest first, and leaves out what is not similar", str(other_words)),
+            (both[0] == "Golden Record" and "Data Lineage" in both[:3], "meaning: an exact title stays first", str(both[:5])),
+            (not absent and "not the file that was expected" in refused and not saved, "meaning: a download with another checksum is refused and not saved", f"{refused} {saved}"),
+            (r is None or r.returncode == 1 and "not installed" in r.stderr, "meaning: says so when the model is not installed", str(r))]
 
 
 def fact_type_tests() -> list:
@@ -667,6 +702,7 @@ def advisor_tests() -> list:
 def mcp_tests() -> list:
     """The MCP server through a real client: every tool, an assistant that asks for facts, wrong input, and no writes."""
     import asyncio
+    from unittest import mock
     try:
         from mcp import Client, StdioServerParameters, stdio_client
     except ImportError:
@@ -737,6 +773,11 @@ def mcp_tests() -> list:
             _, y, _ = await ask("compare_options", decision=history["id"])
             first = [z["comparisons"][0]["ranking"][0]["id"] for z in (x, y)]
             res.append((first == ["DA-PAT-0001", "DA-PAT-0002"] and "decide" in x["note"], "mcp: compares options, weights change the ranking", str((x, y))))
+            with mock.patch.object(mcp_server.embeddings, "ready", lambda: True), \
+                    mock.patch.object(mcp_server.embeddings, "similarities", side_effect=RuntimeError("broken")):
+                _, broken, _ = await ask("search_knowledge", query="golden record")
+            res.append((broken["results"][0]["title"] == "Golden Record" and "broken" in broken["searched_by"],
+                        "mcp: a broken model does not stop search, and the answer says so", str(broken)[:400]))
             _, none, _ = await ask("search_knowledge", query="bread recipes")
             res.append((none["found"] == 0 and none["words_not_in_graph"] == ["bread", "recipes"], "mcp: says when the graph has nothing", str(none)))
 
