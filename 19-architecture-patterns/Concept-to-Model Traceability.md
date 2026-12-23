@@ -15,13 +15,15 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "W3C, Semantic Annotations for WSDL and XML Schema (SAWSDL), Recommendation of 28 August 2007, https://www.w3.org/TR/sawsdl/"
+evidence:
+  - {type: source-check, ref: "SAWSDL, the modelReference attribute", date: 2026-12-23, note: "Grade A for the mechanism. Supports: a schema element can carry links to concepts in a semantic model. Only for XML Schema and WSDL, and only the link to the concept, not the chain through information, logical and physical models. Checked by an AI assistant."}
 summary: Link every model element at each layer to the governed concept it represents and to the model element it realizes, so meaning and impact can be traced across layers.
 realizes:
 - '[[Meaning Before Representation]]'
