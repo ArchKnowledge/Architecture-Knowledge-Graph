@@ -1,0 +1,225 @@
+# Decision scenarios: situations with the advice an experienced architect would expect.
+# They test the advice itself; run them with `dakb.py scenarios` (part of `dakb.py check` and CI).
+#
+# All situations are fictitious. The expectations were drafted with AI assistance from the text of
+# the patterns ("When to Use" / "When Not to Use"), not copied from the output of the engine. No
+# architect has reviewed them yet; corrections are welcome.
+#
+# expect.options   the main option of each part of the advice, in order ([] = no option)
+# expect.outcomes  outcomes of the tree, where the options alone do not tell them apart
+# expect.avoid     anti-patterns the advice must warn against
+# expect.asks      the next question, when the facts are not complete
+# known_gap        the machine does not give the expected advice yet, and why. The scenario then counts as
+#                  a gap, not a failure. Remove the line once the advice is right (the check says so).
+scenarios:
+# ---------------------------------------------------------------- Select Historical Data Strategy
+- id: history-insurance-policy
+  decision: DA-ADR-0006
+  situation: An insurer corrects policies backwards in time. Staff look up old versions, and a claim decision must be explainable with what was known then.
+  facts: {history.required: true, history.retroactive_corrections: true, history.analytical_attributes_only: false, history.operational_queries: true, history.change_intent_required: false, history.reproducibility_required: true}
+  expect: {options: [Bitemporal Data Model]}
+  because: Backdated corrections and reproducible past knowledge need both time dimensions (Insurance Policy History Example).
+- id: history-regulator-report
+  decision: DA-ADR-0006
+  situation: A quarterly report to a regulator is sometimes corrected later. Both the original and the corrected figures must be reproducible. No operational system reads the history.
+  facts: {history.required: true, history.retroactive_corrections: true, history.analytical_attributes_only: false, history.operational_queries: false, history.change_intent_required: false, history.reproducibility_required: true}
+  expect: {options: [Bitemporal Data Model]}
+  because: The need follows from the corrections, not from who reads the history.
+- id: history-customer-segment
+  decision: DA-ADR-0006
+  situation: Sales must be analysed by the segment a customer had when the sale took place.
+  facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: true, history.operational_queries: false, history.change_intent_required: false, history.reproducibility_required: false}
+  expect: {options: [Slowly Changing Dimension Type 2]}
+  because: This is analytical history of a descriptive attribute.
+- id: history-support-desk
+  decision: DA-ADR-0006
+  situation: Support staff want to see in the application what a customer record said last month. Corrections are never backdated.
+  facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: false, history.operational_queries: true, history.change_intent_required: false, history.reproducibility_required: false}
+  expect: {options: [System-Versioned History Table]}
+  because: The key question is what the database said at a certain time.
+- id: history-loan-reasons
+  decision: DA-ADR-0006
+  situation: For every change to a loan application it must be clear which business event caused it and why. The history is replayed for audits, not used in daily work.
+  facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: false, history.operational_queries: false, history.change_intent_required: true, history.reproducibility_required: false}
+  expect: {options: [Event Sourcing]}
+  because: Audit with intent requires the events themselves.
+- id: history-audit-trail
+  decision: DA-ADR-0006
+  situation: Auditors ask a few times a year what changed in the supplier data and when. The reason is not needed.
+  facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: false, history.operational_queries: false, history.change_intent_required: false, history.reproducibility_required: false}
+  expect: {options: [System-Versioned History Table]}
+  because: A record of past states is enough; two time dimensions would be over-engineered.
+- id: history-not-needed
+  decision: DA-ADR-0006
+  situation: A list of meeting rooms. Nobody needs to know what it looked like before.
+  facts: {history.required: false}
+  expect: {options: [], outcomes: [current-state]}
+  because: Without a requirement there is no reason to keep history.
+- id: history-first-question
+  decision: DA-ADR-0006
+  situation: Somebody asks "do we need history?" and has not said anything else yet.
+  facts: {}
+  expect: {options: [], asks: history.required}
+  because: The requirement comes before the mechanism.
+- id: history-reasons-in-daily-work
+  decision: DA-ADR-0006
+  situation: Case workers see the history of a permit in the application every day, including the reason for each change.
+  facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: false, history.operational_queries: true, history.change_intent_required: true, history.reproducibility_required: false}
+  expect: {options: [Event Sourcing]}
+  because: A system-versioned table records that something changed, not why.
+  known_gap: The tree asks about the reason for changes only when no operational system reads the history.
+- id: history-legal-report
+  decision: DA-ADR-0006
+  situation: A yearly statutory report uses only descriptive attributes from the warehouse. It must be reproducible exactly. Corrections are not backdated.
+  facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: true, history.operational_queries: false, history.change_intent_required: false, history.reproducibility_required: true}
+  expect: {options: [Bitemporal Data Model]}
+  because: Slowly Changing Dimension Type 2 says not to use it for legal reproducibility and refers to the bitemporal model.
+  known_gap: The tree does not ask about reproducibility, and the rule DA-RRL-0001 applies only together with backdated corrections.
+
+# ---------------------------------------------------------------- Select Data Integration Style
+- id: integration-patient-data
+  decision: DA-ADR-0007
+  situation: A hospital team wants a combined view of patient data from two systems. The data may not be copied.
+  facts: {integration.copy_allowed: false, integration.low_latency: false, integration.business_events_needed: false, integration.cross_team: false}
+  expect: {options: [Data Virtualization]}
+  because: The data must stay where it is.
+- id: integration-nightly-ledger
+  decision: DA-ADR-0007
+  situation: One finance team loads its own ledger into its own reporting database every night.
+  facts: {integration.copy_allowed: true, integration.low_latency: false, integration.business_events_needed: false, integration.cross_team: false}
+  expect: {options: [Batch Extract-Transform-Load]}
+  because: A delay of hours is fine, and one team needs no contract with itself.
+- id: integration-nightly-shared
+  decision: DA-ADR-0007
+  situation: The same nightly load, but five departments build reports on the result.
+  facts: {integration.copy_allowed: true, integration.low_latency: false, integration.business_events_needed: false, integration.cross_team: true}
+  expect: {options: [Batch Extract-Transform-Load, Data Contract]}
+  because: Several consumers depend on structure and meaning, whatever the transport.
+- id: integration-stock-levels
+  decision: DA-ADR-0007
+  situation: The web shop team shows stock levels from the warehouse system of another team, at most a few seconds old. Only the current numbers matter.
+  facts: {integration.copy_allowed: true, integration.low_latency: true, integration.business_events_needed: false, integration.cross_team: true}
+  expect: {options: [Change Data Capture, Data Contract]}
+  because: Low-latency replication of row changes, across teams.
+- id: integration-order-events
+  decision: DA-ADR-0007
+  situation: Shipping, billing and marketing must react at once when an order is placed or cancelled, and must know which of the two happened.
+  facts: {integration.copy_allowed: true, integration.low_latency: true, integration.business_events_needed: true, integration.cross_team: true}
+  expect: {options: [Event Sourcing, Data Contract]}
+  because: Consumers need business events, not row changes. Publishing events without event sourcing would also fit, but the graph has no object for that yet.
+- id: integration-daily-events
+  decision: DA-ADR-0007
+  situation: Once a day another team processes contract changes. It must know why each contract changed (moved, cancelled, corrected).
+  facts: {integration.copy_allowed: true, integration.low_latency: false, integration.business_events_needed: true, integration.cross_team: true}
+  expect: {options: [Event Sourcing, Data Contract]}
+  because: A nightly copy of rows does not contain the reason, however long the delay may be.
+  known_gap: The tree asks about business events only when low latency is required.
+- id: integration-latency-open
+  decision: DA-ADR-0007
+  situation: The data may be copied. How fresh it must be has not been discussed.
+  facts: {integration.copy_allowed: true}
+  expect: {options: [], asks: integration.low_latency}
+  because: Freshness separates batch from streaming.
+
+# ---------------------------------------------------------------- Select Master Data Hub Style
+- id: master-data-local
+  decision: DA-ADR-0008
+  situation: Only the fleet system uses vehicle data.
+  facts: {mdm.shared_entity: false}
+  expect: {options: [Each Data Element Has an Authoritative Source]}
+  because: A hub is not for entities that one system uses.
+- id: master-data-country-codes
+  decision: DA-ADR-0008
+  situation: Twelve applications each keep their own list of country codes, and the lists differ.
+  facts: {mdm.shared_entity: true, mdm.is_code_list: true}
+  expect: {options: [Reference Data Hub]}
+  because: This is a shared code list, not a business entity.
+- id: master-data-reporting-only
+  decision: DA-ADR-0008
+  situation: Customers exist in four systems. Only the management report needs one consistent view.
+  facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.operational_consistency: false}
+  expect: {options: [Master Data Hub], outcomes: [consolidation]}
+  because: Consolidation gives the view without touching the sources.
+- id: master-data-one-place
+  decision: DA-ADR-0008
+  situation: All departments agree to create and change suppliers in one application, and every system must use the same data.
+  facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.operational_consistency: true, mdm.single_authoring_point: true}
+  expect: {options: [Master Data Hub], outcomes: [centralized]}
+  because: Authoring can move to one place, which gives the most control.
+- id: master-data-two-way
+  decision: DA-ADR-0008
+  situation: Branches keep entering customers in their own systems. Those systems can accept corrections from a hub.
+  facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.operational_consistency: true, mdm.single_authoring_point: false, mdm.sources_accept_updates: true}
+  expect: {options: [Master Data Hub], outcomes: [coexistence]}
+  because: Authoring stays spread out and the hub writes back.
+- id: master-data-closed-packages
+  decision: DA-ADR-0008
+  situation: The same, but the systems are packages that cannot take updates from outside.
+  facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.operational_consistency: true, mdm.single_authoring_point: false, mdm.sources_accept_updates: false}
+  expect: {options: [Master Data Hub], outcomes: [registry]}
+  because: A registry links the records without changing the sources.
+
+# ---------------------------------------------------------------- Select Data Migration Approach
+- id: migration-unprofiled
+  decision: DA-ADR-0009
+  situation: The project wants to pick a cut-over date. Nobody has looked at the quality of the old data.
+  facts: {migration.data_profiled: false}
+  expect: {options: [], avoid: [Migration Without Data Profiling]}
+  because: The approach depends on what is in the data.
+- id: migration-always-on-shop
+  decision: DA-ADR-0009
+  situation: A web shop that is open day and night moves to a new platform. Its data can be moved per country.
+  facts: {migration.data_profiled: true, migration.downtime_tolerated: false, migration.partitionable: true, migration.single_event_risk_acceptable: false}
+  expect: {options: [Phased Data Migration]}
+  because: Limited downtime and separable data.
+- id: migration-payroll
+  decision: DA-ADR-0009
+  situation: A payroll system is replaced between two pay runs. All data belongs together, and there are three rehearsals.
+  facts: {migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: false, migration.single_event_risk_acceptable: true}
+  expect: {options: [Big Bang Data Migration]}
+  because: The data cannot be split, downtime is available and rehearsals are possible.
+- id: migration-risk-averse
+  decision: DA-ADR-0009
+  situation: A pension administrator could stop for a weekend and could move per fund, but does not accept that everything goes over at one moment.
+  facts: {migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: true, migration.single_event_risk_acceptable: false}
+  expect: {options: [Phased Data Migration]}
+  because: High risk and separable data.
+- id: migration-small-archive
+  decision: DA-ADR-0009
+  situation: A small archive could move in parts, but one quiet weekend with a rehearsal is acceptable to everyone.
+  facts: {migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: true, migration.single_event_risk_acceptable: true}
+  expect: {options: [Big Bang Data Migration]}
+  because: Coexistence costs effort and brings no benefit for a small volume.
+- id: migration-always-on-inseparable
+  decision: DA-ADR-0009
+  situation: A payment system may not stop, and its data cannot be split into independent parts.
+  facts: {migration.data_profiled: true, migration.downtime_tolerated: false, migration.partitionable: false, migration.single_event_risk_acceptable: false}
+  expect: {options: []}
+  because: Phased Data Migration says not to use it for data that cannot be partitioned, and Big Bang Data Migration not without tolerance for downtime. The advice should say that the requirements conflict.
+  known_gap: The tree advises a phased migration as soon as downtime is not tolerated, without asking whether the data can be split.
+
+# ---------------------------------------------------------------- Select Semantic Modeling Formalism
+- id: semantic-inference
+  decision: DA-ADR-0010
+  situation: Software must derive which products fall under a rule from the definitions, and data models use the same concepts.
+  facts: {semantic.reasoning_required: true, semantic.hierarchy_or_mappings: true, semantic.represented_in_data_models: true}
+  expect: {options: [Ontology, Concept-to-Model Traceability]}
+  because: Drawing conclusions needs formal semantics.
+- id: semantic-search-terms
+  decision: DA-ADR-0010
+  situation: A library wants to search with broader terms and synonyms, linked to an external subject list. No data model uses the terms.
+  facts: {semantic.reasoning_required: false, semantic.hierarchy_or_mappings: true, semantic.represented_in_data_models: false}
+  expect: {options: [Taxonomy], outcomes: [taxonomy, standalone]}
+  because: Hierarchy, synonyms and mappings, without reasoning.
+- id: semantic-word-list
+  decision: DA-ADR-0010
+  situation: A project wants everyone to use the same ten terms.
+  facts: {semantic.reasoning_required: false, semantic.hierarchy_or_mappings: false, semantic.represented_in_data_models: false}
+  expect: {options: [Controlled Vocabulary], outcomes: [vocabulary, standalone]}
+  because: The lightest form that does the job.
+- id: semantic-glossary-in-models
+  decision: DA-ADR-0010
+  situation: A business glossary without hierarchy. The data models must show which term each attribute stands for.
+  facts: {semantic.reasoning_required: false, semantic.hierarchy_or_mappings: false, semantic.represented_in_data_models: true}
+  expect: {options: [Controlled Vocabulary, Concept-to-Model Traceability]}
+  because: A word list is enough, and the link to the models makes it useful.

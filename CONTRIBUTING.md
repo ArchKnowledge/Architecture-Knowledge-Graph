@@ -30,7 +30,7 @@ branch → change → automated validation → review → governance decisions p
 2. **Create or edit** objects from `00-system/templates/` (remove `template_schema`/`template_for`). Name the file after the title; assign the next free ID for the type prefix; IDs are immutable.
 3. Fill every mandatory field of `00-system/metadata/metadata-schema.yaml`. Use `sources: []` and `evidence: []` if nothing is verified — **never invent sources**. What counts as verified: `00-system/governance/source-policy.md`. Declare `layer`, `authority`, `confidence` and `epistemic_status` honestly.
 4. **Link** with precise relationship types from `00-system/relationships/relationship-types.yaml`; store each fact once; avoid `related-to`. Use `[[Wikilinks]]` in the text for readers.
-5. **Machine-readable logic** (decision trees, scoring models, rules) goes in front matter; `dakb.py index` renders it into the text.
+5. **Machine-readable logic** (decision trees, scoring models, rules) goes in front matter; `dakb.py index` renders it into the text. If you change it, add or adjust a situation in `00-system/validation/decision-scenarios.yaml`; `dakb.py scenarios --base origin/main` shows which advice changes.
 6. **Check locally:**
    ```bash
    pip install -r website/requirements.txt -r 00-system/validation/requirements-mcp.txt

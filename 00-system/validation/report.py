@@ -6,6 +6,7 @@
 
 Result per object: BLOCKED (errors) | READY FOR ARCHITECT REVIEW — WARNINGS REQUIRE
 ACKNOWLEDGEMENT | READY FOR ARCHITECT REVIEW. Exit code 1 if anything is BLOCKED.
+With --base the report also shows which architecture advice the change makes different (scenarios.py).
 """
 from __future__ import annotations
 
@@ -15,6 +16,7 @@ from pathlib import Path
 
 import dakb
 import governance_engine
+import scenarios
 
 SECTIONS = [("STRUCTURE", {"structure"}), ("METADATA", {"metadata"}), ("RELATIONSHIPS", {"relationships"}),
             ("TAXONOMY", {"taxonomy"}), ("TERMINOLOGY", {"terminology"}), ("DECISION LOGIC", {"decision-logic"}),
@@ -72,6 +74,15 @@ def object_report(v, d, findings, nb, cfg) -> dict:
             "sections": sec, "errors": errors, "warnings": warnings, "result": result}
 
 
+def advice_changes(base: str | None) -> dict | None:
+    if not base:
+        return None
+    try:
+        return scenarios.compare(base)
+    except (RuntimeError, OSError, subprocess.CalledProcessError) as e:
+        return {"error": str(e)}
+
+
 def build(base: str | None, ids: list[str] | None) -> dict:
     cfg, g = dakb.Config(), dakb.load_docs()
     v = dakb.Validator(cfg, g, base, dakb.dt.date.today())
@@ -83,7 +94,7 @@ def build(base: str | None, ids: list[str] | None) -> dict:
     obj_paths = {d.rel for d in g.docs if d.is_object}
     repo = [f for f in findings if f.path not in obj_paths]
     return {"generated": dakb.dt.datetime.now(dakb.dt.timezone.utc).isoformat(timespec="seconds"), "base": base,
-            "rules_run": sorted(cfg.rule_ids), "objects": reports,
+            "rules_run": sorted(cfg.rule_ids), "objects": reports, "advice": advice_changes(base),
             "repository": {"errors": [f"{f.code} {f.path}: {f.message}" for f in repo if f.level == "ERROR"],
                            "warnings": [f"{f.code} {f.path}: {f.message}" for f in repo if f.level == "WARNING"]},
             "totals": {"objects_in_graph": len(obj_paths), "relationships": len(g.edges),
@@ -112,6 +123,8 @@ def render_text(rep: dict, md: bool = False) -> str:
         out.append(f"```text\n{block}\n```\n" if md else block)
     if not rep["objects"]:
         out.append("No knowledge objects changed.\n")
+    if rep["advice"]:
+        out.append(f"The advice could not be compared: {rep['advice']['error']}\n" if "error" in rep["advice"] else scenarios.render(rep["advice"], md))
     r = rep["repository"]
     if r["errors"] or r["warnings"]:
         out.append("REPOSITORY-LEVEL FINDINGS" + ("\n" if not md else "\n\n"))

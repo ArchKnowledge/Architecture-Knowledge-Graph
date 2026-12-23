@@ -846,6 +846,8 @@ def main(argv=None) -> int:
     av.add_argument("decision")
     av.add_argument("--fact", action="append", help="FACT=VALUE, or FACT=unknown (decision-facts.yaml)")
     av.add_argument("--weight", action="append", help="CRITERION=WEIGHT for the scoring model")
+    scn = sub.add_parser("scenarios", help="test the advice with example situations; with --base, show which advice changed")
+    scn.add_argument("--base", help="git ref to compare the advice with (e.g. origin/main)")
     dcd = sub.add_parser("decide", help="run a decision tree")
     dcd.add_argument("tree")
     dcd.add_argument("--answer", action="append", help="NODE=yes|no")
@@ -855,7 +857,7 @@ def main(argv=None) -> int:
     sc.add_argument("--weight", action="append", help="CRITERION=WEIGHT")
     rc = sub.add_parser("recommend", help="evaluate recommendation rules against facts")
     rc.add_argument("--fact", action="append", required=True)
-    for p in (av, dcd, sc, rc):
+    for p in (av, scn, dcd, sc, rc):
         p.add_argument("--json", action="store_true", help="structured result (for the site, an API or an MCP server)")
     ck = sub.add_parser("check", help="everything a pull request needs: regenerate, validate, rules, tests, website")
     ck.add_argument("--base", default="origin/main", help="git ref to compare lifecycle transitions against")
@@ -863,10 +865,10 @@ def main(argv=None) -> int:
     gn = sub.add_parser("generate", help="ontology, JSON-LD context, JSON Schemas, templates")
     gn.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    import advisor, decision_engine, generators, governance_engine, report, rules_engine
+    import advisor, decision_engine, generators, governance_engine, report, rules_engine, scenarios
     cmds = {"validate": cmd_validate, "export": cmd_export, "index": cmd_index, "stats": cmd_stats,
             "report": report.cmd_report, "governance-check": governance_engine.cmd_governance_check,
-            "advise": advisor.cmd_advise, "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
+            "advise": advisor.cmd_advise, "scenarios": scenarios.cmd_scenarios, "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
             "recommend": decision_engine.cmd_recommend, "rules": rules_engine.cmd_rules, "check": cmd_check,
             "generate": generators.cmd_generate}
     return cmds[args.cmd](args)
