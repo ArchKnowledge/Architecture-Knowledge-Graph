@@ -273,6 +273,14 @@ def engine_tests() -> list:
     results.append((ranking and ranking == sorted(ranking, reverse=True), "scoring model as JSON", r.stdout + r.stderr))
     r = run_tool("recommend", "--fact", "integration.cross_team=true")
     results.append(("Data Contract" in r.stdout, "recommendation rules fire", r.stdout + r.stderr))
+    import decision_engine as de
+    small = {"scale": {"min": 1, "max": 5}, "criteria": [{"id": "a", "name": "Cheap", "weight": 1}, {"id": "b", "name": "Safe", "weight": 1}],
+             "options": [{"option": "[[X]]", "scores": {"a": 5, "b": 1}}, {"option": "[[Y]]", "scores": {"a": 2, "b": 3}}]}
+    even, no_b = {"a": 1, "b": 1}, {"a": 1, "b": 0}
+    weak = [de.weak_on(small, o, w) for o, w in ((small["options"][0], even), (small["options"][1], even), (small["options"][0], no_b))]
+    firm = [de.first_place(small, w) for w in (even, no_b)]
+    results.append((weak == [["Safe"], [], []] and firm[0] == {"options": ["X"], "changes_if_doubled": [{"criterion": "Safe", "options": ["Y"]}]}
+                    and firm[1] == {"options": ["X"], "changes_if_doubled": []}, "score: names the weak points and what would change the first place", f"{weak} {firm}"))
     r = run_tool("score", "History Strategy Scoring Model", "--weight", "retroactive=5")
     first = next((l for l in r.stdout.splitlines() if "%" in l), "")
     results.append(("Bitemporal Data Model" in first, "scoring model re-ranks with weights", r.stdout + r.stderr))
