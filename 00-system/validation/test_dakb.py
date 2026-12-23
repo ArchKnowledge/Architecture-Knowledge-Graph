@@ -248,6 +248,7 @@ def main():
     r = run_tool("score", "History Strategy Scoring Model", "--weight", "retroactive=5")
     first = next((l for l in r.stdout.splitlines() if "%" in l), "")
     results.append(("Bitemporal Data Model" in first, "scoring model re-ranks with weights", r.stdout + r.stderr))
+    results += scenario_tests()
     results += fact_type_tests()
     results += advisor_tests()
     results += mcp_tests()
@@ -295,6 +296,42 @@ def main():
             print(textwrap.indent(out[-3000:], "    "))
     print(f"\n{len(results) - failed} passed, {failed} failed")
     return 1 if failed else 0
+
+
+def scenario_tests() -> list:
+    """The advice matches the scenarios, they reach every outcome, and a changed tree shows up in the comparison."""
+    import advisor
+    import dakb
+    import scenarios
+    res, g = [], dakb.load_docs()
+    listed = dakb.load_yaml(scenarios.FILE)["scenarios"]
+    ran = scenarios.run(g, listed)
+    wrong = [f"{s['id']}: expected {s['expect']}, got {s['got']}" for s in ran if s["state"] == "failed"] \
+        + [f"{s['id']}: the advice is right now, remove known_gap" for s in ran if s["state"] == "closed"]
+    res.append((not wrong, "scenarios: the advice is what the scenarios expect", "\n".join(wrong)))
+    reached = {(s["decision"], o) for s in ran for o in s["got"]["outcomes"]}
+    missed = [(d.stem, o) for d in advisor.advisable(g) for t in advisor.linked_logic(g, d)["decision-tree"]
+              for o in t.meta["decision_logic"]["outcomes"] if (d.meta["id"], o) not in reached]
+    res.append((not missed and len({s["id"] for s in listed}) == len(listed), "scenarios: every outcome of every tree is reached, ids are unique", str(missed)))
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = Path(tmp)
+        for p in ("00-system", "20-architecture-decisions", "25-decision-intelligence"):
+            shutil.copytree(dakb.ROOT / p, repo / p, ignore=shutil.ignore_patterns("__pycache__"))
+        git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
+        for cmd in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "base"]):
+            subprocess.run([*git, *cmd], cwd=repo, check=True, capture_output=True)
+        tree = next(repo.rglob("Data Migration Approach Decision Tree.md"))
+        before = tree.read_text(encoding="utf-8")
+        head, logic = before.split("decision_logic:", 1)
+        after = head + "decision_logic:" + logic.replace("[[Phased Data Migration]]", "[[Big Bang Data Migration]]", 1)
+        tool = [sys.executable, str(repo / "00-system" / "validation" / "dakb.py"), "scenarios", "--base", "HEAD"]
+        same = subprocess.run(tool, env={**os.environ, "DAKB_ROOT": tmp}, capture_output=True, text=True)
+        tree.write_text(after, encoding="utf-8")
+        changed = subprocess.run(tool, env={**os.environ, "DAKB_ROOT": tmp}, capture_output=True, text=True)
+    res.append((before != after and same.returncode == 0 and "No advice changed" in same.stdout and changed.returncode == 1
+                and "Phased Data Migration (phased) → Big Bang Data Migration (phased)" in changed.stdout and "- migration-always-on-shop:" in changed.stdout,
+                "scenarios: a changed tree shows which advice and which scenarios changed", same.stdout[-500:] + same.stderr[-500:] + changed.stdout[-900:] + changed.stderr[-500:]))
+    return res
 
 
 def fact_type_tests() -> list:
