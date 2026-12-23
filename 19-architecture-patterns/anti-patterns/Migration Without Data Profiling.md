@@ -13,13 +13,17 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-08
-sources: []
-evidence: []
+sources:
+  - "Microsoft, Suggested workflow for a complex data migration, https://learn.microsoft.com/en-us/power-platform/architecture/key-concepts/data-migration/workflow-complex-data-migration"
+  - "The National Archives (UK), Migrating information between records management systems, 2017, https://cdn.nationalarchives.gov.uk/documents/information-management/edrms.pdf"
+evidence:
+  - {type: source-check, ref: "Microsoft, complex data migration, data analysis", date: 2026-12-23, note: "Grade B. Supports: many migrations become complex because the data was not analysed first; run queries on the source to see which columns are really used. Checked by an AI assistant."}
+  - {type: source-check, ref: "The National Archives 2017, questions about data quality", date: 2026-12-23, note: "Grade B. Supports: ask before the migration whether the source has quality problems. Neither source describes the damage to history that this object names. Checked by an AI assistant."}
 summary: Migration mappings are designed from documentation and schema only, without profiling the actual source data.
 causes:
 - '[[Overloaded Attribute]]'

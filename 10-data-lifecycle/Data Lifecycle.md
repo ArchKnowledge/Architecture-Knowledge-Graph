@@ -14,13 +14,15 @@ maturity: 2
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: annual
 review_date: 2027-05-31
-sources: []
-evidence: []
+sources:
+  - "UK Government, The Government Data Quality Framework, 2020, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework"
+evidence:
+  - {type: source-check, ref: "UK Government 2020, the data lifecycle", date: 2026-12-23, note: "Grade B. Supports: the stages that data goes through, from collection to archiving or destruction. Its stages are plan, collect, prepare, use, share, and archive or destroy, and it calls them an illustration, not a rule. Does not cover the rules for each transition. Checked by an AI assistant."}
 definition: The sequence of stages data passes through — creation or acquisition, storage, use, change, sharing, archiving and disposal — together with the rules governing each transition.
 governed-by:
 - '[[Data Governance]]'

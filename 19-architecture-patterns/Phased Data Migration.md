@@ -13,13 +13,15 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-02-08
-sources: []
-evidence: []
+sources:
+  - "AWS Prescriptive Guidance, Best practices for cutting over network traffic during a migration, Cutover stage, https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practices-migration-cutover/cutover-stage.html"
+evidence:
+  - {type: source-check, ref: "AWS, Cutover stage, phased approach", date: 2026-12-23, note: "Grade B. Supports: moving in steps lowers the risk, affects fewer users and is easier to roll back. Written about moving traffic of whole applications, not about waves of data or keeping source and target in sync. Checked by an AI assistant."}
 summary: Migrate data in successive waves (by product, region or entity), with source and target coexisting and synchronised during the transition.
 aliases:
 - Incremental Migration

@@ -10,13 +10,17 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: annual
 review_date: 2027-08-23
-sources: []
-evidence: []
+sources:
+  - "Apache Iceberg documentation, version 1.12.0, https://iceberg.apache.org/docs/latest/"
+  - "Apache Iceberg, Table Spec, https://iceberg.apache.org/spec/"
+evidence:
+  - {type: source-check, ref: "Apache Iceberg documentation, introduction", date: 2026-12-23, note: "Grade A. Supports: open table format for several engines, time travel, schema evolution, hidden partitioning and changing the partitioning. The page describes version 1.12.0. Checked by an AI assistant."}
+  - {type: source-check, ref: "Apache Iceberg, Table Spec, overview", date: 2026-12-23, note: "Grade A. Supports: a change replaces the metadata file in one atomic step, and a snapshot is the state of the table at some time. The limitations in this object were not checked. Checked by an AI assistant."}
 summary: Open table format for large analytic datasets providing snapshots, time travel, schema evolution and hidden partitioning on file/object storage.
 vendor: Apache Software Foundation (open source)
 technology_version: not pinned

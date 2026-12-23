@@ -13,13 +13,17 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: annual
 review_date: 2027-05-10
-sources: []
-evidence: []
+sources:
+  - "OpenLineage, About OpenLineage, https://openlineage.io/docs/"
+  - "W3C, PROV-Overview, 2013, https://www.w3.org/TR/prov-overview/"
+evidence:
+  - {type: source-check, ref: "OpenLineage, Design", date: 2026-12-23, note: "Grade B. Supports runtime lineage only: metadata about jobs, their runs and the data sets they use, recorded during execution. Checked by an AI assistant."}
+  - {type: source-check, ref: "W3C, PROV-Overview, abstract", date: 2026-12-23, note: "Grade A for provenance. Supports the distinction: provenance is about the entities, activities and people that produced a piece of data. Neither source gives the definition of lineage used here. Checked by an AI assistant."}
 definition: Metadata describing the origin of data and the path, transformations and dependencies through which it flows from source to consumption.
 aliases:
 - Lineage
