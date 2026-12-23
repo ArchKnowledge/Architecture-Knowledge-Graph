@@ -419,3 +419,35 @@ scenarios:
   facts: {}
   expect: {options: [], asks: modeling.follows_paths}
   because: "The type of question comes first."
+
+# ---------------------------------------------------------------- data ownership (DA-ADR-0017)
+- id: ownership-small
+  decision: DA-ADR-0017
+  situation: "A company of 80 people has one data analyst. Reports are ready within a day."
+  facts: {ownership.central_bottleneck: false}
+  expect: {options: [Central Data Team]}
+  because: "There is no bottleneck to solve."
+- id: ownership-no-people
+  decision: DA-ADR-0017
+  situation: "Requests take months. The departments have nobody who can build reports or data flows."
+  facts: {ownership.central_bottleneck: true, ownership.capable_teams: false}
+  expect: {options: [Central Data Team], avoid: [Ownership in Name Only]}
+  because: "Responsibility without people changes nothing."
+- id: ownership-own-numbers
+  decision: DA-ADR-0017
+  situation: "Requests take months. Five departments have engineers, and each uses its own customer numbers and tools."
+  facts: {ownership.central_bottleneck: true, ownership.capable_teams: true, ownership.shared_rules: false}
+  expect: {options: [Central Data Team], avoid: [Data Silos by Design]}
+  because: "Without shared rules the data will not fit together."
+- id: ownership-bank
+  decision: DA-ADR-0017
+  situation: "A bank has engineers in every business area, a shared platform and agreed customer numbers. The central team has a waiting list."
+  facts: {ownership.central_bottleneck: true, ownership.capable_teams: true, ownership.shared_rules: true}
+  expect: {options: [Federated Data Ownership]}
+  because: "All conditions are met."
+- id: ownership-fashion
+  decision: DA-ADR-0017
+  situation: "A director wants data mesh because competitors do it."
+  facts: {}
+  expect: {options: [], asks: ownership.central_bottleneck}
+  because: "First find out which problem it should solve."
