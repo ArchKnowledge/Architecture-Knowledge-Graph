@@ -527,6 +527,8 @@ def object_page(site: Site, d) -> str:
           ("Confidence", E(m["confidence"])), ("Epistemic status", E(m["epistemic_status"])),
           ("Version", E(str(m["version"]))),
           ("Updated", E(str(m["updated"]))), ("Source file", site.repo_link(d.rel))]
+    if m.get("support_ends"):
+        dl.insert(-1, ("Support ends", "<br>".join(E(f"{x['version']}: {x['date']}") for x in m["support_ends"])))
     meta_html = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in dl)
     fb = site.feedback_link(f"{m['id']} {m['title']}", f"{m['id']} - {m['title']}")
     feedback_html = (f'<h2>Feedback</h2><p><a href="{E(fb)}">Give feedback on this page</a> — report an error, '
