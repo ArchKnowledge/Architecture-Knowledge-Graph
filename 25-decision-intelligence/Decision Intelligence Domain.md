@@ -19,6 +19,7 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 
 - [[Data Integration Pattern Decision Tree]] `DA-DTR-0002` · proposed — Guides the choice of an integration style based on copy permission, latency and the need for business intent.
 - [[Data Migration Approach Decision Tree]] `DA-DTR-0004` · proposed — Guides the choice between big-bang and phased migration and the history scope to migrate.
+- [[Data Platform Architecture Decision Tree]] `DA-DTR-0006` · proposed — Guides the choice between a warehouse, a lakehouse, a lake, a lake with a warehouse, and leaving the data in the sources.
 - [[Database History Pattern Decision Tree]] `DA-DTR-0001` · proposed — Guides the choice of a history mechanism from explicit reconstruction requirements.
 - [[Master Data Architecture Decision Tree]] `DA-DTR-0003` · proposed — Guides the choice between no MDM, reference data hub and the four master data hub styles.
 - [[Semantic Modeling Approach Decision Tree]] `DA-DTR-0005` · proposed — Guides the choice of semantic model formality — controlled vocabulary, SKOS taxonomy/thesaurus or OWL ontology.

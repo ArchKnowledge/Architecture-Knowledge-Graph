@@ -15,6 +15,8 @@ from advisor import advisable, linked_logic
 from decision_engine import targets
 
 SUFFIXES = ("ations", "ation", "ating", "ated", "ates", "ate", "ings", "ing", "ions", "ion", "ies", "ed", "es", "s", "e", "y")
+GENERATED = re.compile(r"<!-- BEGIN GENERATED -->.*?<!-- END GENERATED -->", re.S)  # repeats what other fields and objects say
+LENGTH_EFFECT = 0.75  # how much a word counts less in a long body; the usual value in BM25
 FIELD_WEIGHTS = {"title": 10, "aliases": 8, "summary": 3, "logic": 3, "body": 1}
 STOPWORDS = set("a an and are as at be between by can could do does for from has have how i if in is it its me my need of on or our "
                 "should tell than that the their there this to us use vs was we what when where which who why will with would you your".split())
@@ -26,7 +28,9 @@ def words(text: str) -> list[str]:
 
 
 def stem(word: str) -> str:
-    """'models' and 'modeling' become 'model', 'integrate' and 'integration' become 'integr'."""
+    """'models' and 'modeling' become 'model', 'integrate' and 'integration' become 'integr', 'historical' and 'history' become 'histor'."""
+    if word.endswith("ical") and len(word) >= 9:
+        return word[:-4]
     return next((word[:-len(s)] for s in SUFFIXES if word.endswith(s) and len(word) - len(s) >= 3), word)
 
 
@@ -49,7 +53,7 @@ def graph():
         if d.is_object:
             m = d.meta
             text = {"title": d.stem, "aliases": " ".join(m.get("aliases") or []),
-                    "summary": f"{m.get('summary') or ''} {m.get('definition') or ''}", "body": d.body,
+                    "summary": f"{m.get('summary') or ''} {m.get('definition') or ''}", "body": GENERATED.sub("", d.body),
                     "logic": logic_text(g, d) if m["id"] in decisions else ""}
             index.append((d, {field: {stem(w) for w in words(t)} for field, t in text.items()}))
     return cfg, g, index
@@ -60,11 +64,13 @@ def search(query: str, type: str | None = None) -> tuple[list, list[str]]:
     _, _, index = graph()
     asked = list(dict.fromkeys(words(query)))
     asked = [w for w in asked if w not in STOPWORDS] or asked
+    average = sum(len(fields["body"]) for _, fields in index) / len(index)
+    weights = [{**FIELD_WEIGHTS, "body": FIELD_WEIGHTS["body"] / (1 - LENGTH_EFFECT + LENGTH_EFFECT * len(fields["body"]) / average)} for _, fields in index]
     points, matched, unknown = {}, {}, []
     for w in asked:
         hits = {}
         for i, (_, fields) in enumerate(index):
-            best = max((FIELD_WEIGHTS[f] for f, found in fields.items() if stem(w) in found), default=0)
+            best = max((weights[i][f] for f, found in fields.items() if stem(w) in found), default=0)
             if best:
                 hits[i] = best
         if not hits:

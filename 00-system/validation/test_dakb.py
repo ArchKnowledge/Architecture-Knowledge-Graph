@@ -558,6 +558,10 @@ def advisor_tests() -> list:
     c = json.loads(r.stdout)["conflicts"]
     res.append((len(c) == 1 and "puts Registry style first" in c[0]["text"] and "Centralized style" in c[0]["text"],
                 "advise: compares the styles of one pattern", r.stdout + r.stderr))
+    both = [x for f in ("platform.large_or_historical", "integration.copy_allowed", "platform.files_or_ml", "platform.trusted_reports", "platform.keep_warehouse") for x in ("--fact", f"{f}=yes")]
+    r = run_tool("advise", "Select Data Platform Architecture", *both, "--weight", "effort=9", "--json")
+    c = json.loads(r.stdout)["conflicts"]
+    res.append((len(c) == 1 and "puts Data lake with data warehouse first" in c[0]["text"], "advise: a labelled option goes before the plain option of the same object", r.stdout + r.stderr))
     # history that no operational system queries (e.g. a regulator's report) still needs both time dimensions
     r = run_tool("advise", hist, *[x for f in [*known, "history.operational_queries=no"] for x in ("--fact", f)], "--json")
     a = json.loads(r.stdout)
@@ -667,7 +671,7 @@ def mcp_tests() -> list:
                         "mcp: search finds the subject of a question", str(found)))
             _, listed, _ = await ask("list_decisions")
             history = next(d for d in listed["decisions"] if "history.required" in [f["fact"] for f in d["facts"]])
-            res.append((len(listed["decisions"]) == 5 and all(f["question"] for d in listed["decisions"] for f in d["facts"]) and graph_keys <= set(history),
+            res.append((len(listed["decisions"]) == 6 and all(f["question"] for d in listed["decisions"] for f in d["facts"]) and graph_keys <= set(history),
                         "mcp: lists the decisions with their questions", str(listed)))
             told, asked = {}, []
             _, a, _ = await ask("decide", decision=history["id"])
