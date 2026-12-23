@@ -332,6 +332,8 @@ def website_tests() -> list:
 def decide_page_tests(dist: Path) -> list:
     """The logic in the browser (assets/decide.js) gives the same result as the Python engine for every combination of answers."""
     import itertools
+    from types import SimpleNamespace
+    import advisor
     import dakb
     import decision_engine as de
     node = shutil.which("node")
@@ -354,17 +356,23 @@ def decide_page_tests(dist: Path) -> list:
             jobs.append({"logic": portable, "given": given})
             for facts in given:
                 _, outcomes, stops = de.combine(de.explore(logic, facts))
-                expected.append((name, facts, {"outcomes": [{"id": o["id"], "only_if": o["only_if"]} for o in outcomes], "stops": stops}))
+                expected.append((name, facts, {"outcomes": [{"id": o["id"], "only_if": o["only_if"]} for o in outcomes], "stops": stops},
+                                 [(t["node"], t["fact"], t["other_answer"], sorted(t["advice"]), sorted(t["asks"]), t["together"])
+                                  for t in advisor.turning_points([SimpleNamespace(meta={"id": name, "decision_logic": logic})], facts)], portable))
     finally:
         de.facts_vocabulary = original
     script = ("const d = require(process.argv[1]), jobs = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
-              "console.log(JSON.stringify(jobs.flatMap(j => j.given.map(f => d.combine(d.explore(j.logic, f))))));")
+              "console.log(JSON.stringify(jobs.flatMap(j => j.given.map(f => [d.combine(d.explore(j.logic, f)), d.turningPoints(j.logic, f)]))));")
     r = subprocess.run([node, "-e", script, str(dist / "assets" / "decide.js")], input=json.dumps(jobs), capture_output=True, text=True)
     got = json.loads(r.stdout) if r.returncode == 0 else []
-    wrong = [(name, facts, want, have) for (name, facts, want), have in zip(expected, got) if want != have]
+    wrong = [(name, facts, want, have) for (name, facts, want, _, _), (have, _) in zip(expected, got) if want != have]
+    turns = lambda points, p: [(t["node"], t["fact"], t["other_answer"], sorted(p["outcomes"][o]["label"] for o in t["outcomes"]),
+                                sorted(p["nodes"][n]["question"] for n in t["stops"]), t["together"]) for t in points]
+    wrong_turns = [(name, facts, want, turns(have, p)) for (name, facts, _, want, p), (_, have) in zip(expected, got) if want != turns(have, p)]
     linked = [o.get("href") for p in pages.values() for out in p["outcomes"].values() for o in out["options"] + out["avoid"]]
     html_ok = all((dist / "decide" / f"{i}.html").exists() and "The whole decision tree as text" in (dist / "decide" / f"{i}.html").read_text(encoding="utf-8") for i in pages)
     return [(len(got) == len(expected) > 2000 and not wrong, "website: decision pages agree with the engine", r.stderr[-500:] + str(wrong[:2])),
+            (len(got) == len(expected) and not wrong_turns, "website: decision pages name the same answers that would change the advice", str(wrong_turns[:2])),
             (html_ok and set(trees) == {p["tree"]["id"] for p in pages.values()} and all(h and (dist / h).exists() for h in linked),
              "website: every decision tree has a page with a text version, and its options have pages", str(linked))]
 
@@ -762,7 +770,7 @@ def advisor_tests() -> list:
                 bad.append((d.stem, given, listed ^ real))
     res.append((not bad, "advise: names exactly the answers that would change the advice", str(bad[:2])))
     r = run_tool("advise", hist, "--fact", "history.required=yes", "--fact", "history.retroactive_corrections=yes")
-    res.append(("WOULD CHANGE WITH ANOTHER ANSWER" in r.stdout and "first answer: Is history needed only" in r.stdout,
+    res.append(("WOULD CHANGE WITH ANOTHER ANSWER" in r.stdout and "one more question: Is history needed only" in r.stdout,
                 "advise: shows what would change the advice, also when that needs one more answer", r.stdout + r.stderr))
     r = run_tool("advise", hist, "--fact", "history.required=yes", "--fact", "history.retroactive_corrections=unknown")
     res.append((r.returncode == 2 and "only if" in r.stdout and "WORTH FINDING OUT" in r.stdout and "NOT DECIDED" in r.stdout and "NEXT QUESTION" in r.stdout,
