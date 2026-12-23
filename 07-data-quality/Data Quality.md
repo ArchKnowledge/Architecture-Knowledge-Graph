@@ -7,19 +7,21 @@ layer:
 - cross-layer
 status: proposed
 quality: draft
-confidence: medium
+confidence: high
 epistemic_status: common-practice
 maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "Wang & Strong, Beyond Accuracy: What Data Quality Means to Data Consumers, Journal of Management Information Systems 12(4), 1996, pp. 5-33, https://doi.org/10.1080/07421222.1996.11518099"
+evidence:
+  - {type: source-check, ref: "Wang & Strong 1996, section Related Research, read in the copy at web.mit.edu/tdqm", date: 2026-12-23, note: "Grade B. Supports: data quality as fitness for use by data consumers, divided into dimensions, and judged in the context of the task. Not covered: assessment against explicit requirements. Checked by an AI assistant."}
 definition: The degree to which data is fit for its intended uses, assessed against explicit requirements along defined quality dimensions.
 aliases:
 - DQ

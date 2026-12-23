@@ -14,13 +14,15 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "CNSSI 4009 (2022), definition of data governance, as quoted in the NIST CSRC Glossary, https://csrc.nist.gov/glossary/term/data_governance"
+evidence:
+  - {type: source-check, ref: "NIST CSRC Glossary, data governance", date: 2026-12-23, note: "Grade B. Supports in part: formal management of data assets, and authority and decision-making over data. Not covered: shared decision-making and compliance. The original CNSSI 4009 was not opened. No archived copy saved yet. Checked by an AI assistant."}
 definition: The exercise of authority, control and shared decision-making over the management of data assets — who may decide what about data, on which basis, and how compliance is ensured.
 governs:
 - '[[Metadata]]'

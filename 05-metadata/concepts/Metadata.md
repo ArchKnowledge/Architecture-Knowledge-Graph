@@ -7,19 +7,21 @@ layer:
 - cross-layer
 status: proposed
 quality: draft
-confidence: medium
+confidence: high
 epistemic_status: common-practice
 maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "Riley, Understanding Metadata: What Is Metadata, and What Is It For?, NISO Primer, 2017, https://groups.niso.org/higherlogic/ws/public/download/17446/Understanding%20Metadata.pdf"
+evidence:
+  - {type: source-check, ref: "Riley 2017, Introduction and Types of Metadata", date: 2026-12-23, note: "Grade B. Supports the general definition: information created to describe things. Does not support the nine categories. No archived copy saved yet. Checked by an AI assistant."}
 definition: Data that describes other data or data-related assets — their meaning, structure, origin, quality, ownership, usage, security and processing.
 supports:
 - '[[Data Quality]]'
@@ -62,3 +64,7 @@ Architectural concerns: metadata **ownership**, **lifecycle** (metadata also goe
 ## Examples
 
 - A column's business definition, its classification "confidential" and its lineage from a source system.
+
+## Open Questions
+
+- The nine categories are this knowledge base's own. The NISO primer *Understanding Metadata* (2017) uses four types: descriptive, administrative (technical, preservation, rights), structural, and markup languages. A mapping is an open task.

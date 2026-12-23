@@ -13,13 +13,17 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "W3C, SKOS Primer, Working Group Note, 2009, https://www.w3.org/TR/2009/NOTE-skos-primer-20090818/"
+  - "W3C, OWL 2 Web Ontology Language Document Overview (Second Edition), Recommendation, 2012, https://www.w3.org/TR/2012/REC-owl2-overview-20121211/"
+evidence:
+  - {type: source-check, ref: "SKOS Primer, abstract", date: 2026-12-23, note: "Grade A. Supports the table of forms: SKOS covers taxonomies and thesauri. Does not support the definition. Checked by an AI assistant."}
+  - {type: source-check, ref: "OWL 2 Overview, abstract", date: 2026-12-23, note: "Grade A. Supports the table of forms: ontologies in OWL 2, exchanged as RDF. Does not support the definition. Checked by an AI assistant."}
 definition: An explicit, governed representation of meaning — concepts, their definitions, identity criteria and semantic relationships such as specialization, generalization, part-whole and equivalence.
 represented-by:
 - '[[Information Model]]'
@@ -58,3 +62,7 @@ Choosing the formality is supported by [[Semantic Modeling Approach Decision Tre
 ## Examples
 
 - "Natural Person" specializes "Party"; "Client" is equivalent to "Customer" in the sales vocabulary.
+
+## Open Questions
+
+- Database research uses "semantic model" for something else: a data model with richer constructs than the relational model, used to specify database schemas (Hull & King, *Semantic Database Modeling*, ACM Computing Surveys 19(3), 1987, https://doi.org/10.1145/45072.45073). That is closer to what this knowledge base calls a [[Conceptual Data Model]]. No source for the definition used here has been verified.

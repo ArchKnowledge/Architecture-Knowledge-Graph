@@ -13,13 +13,15 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "Society of American Archivists, Dictionary of Archives Terminology, data architecture (quotes US GAO 2002), https://dictionary.archivists.org/entry/data-architecture.html"
+evidence:
+  - {type: source-check, ref: "SAA Dictionary, data architecture", date: 2026-12-23, note: "Grade C: no evidence found of review by others. Supports in part: the description of data and its relationships in support of the organisation's goals, and as a basis for system design. Not covered: integration, governance and realization. The GAO publication was not opened. No archived copy saved yet. Checked by an AI assistant."}
 definition: The discipline and resulting structures that define how an organisation's data is described, organised, integrated, governed and realized across systems, from business meaning to technical implementation.
 aliases:
 - DA
