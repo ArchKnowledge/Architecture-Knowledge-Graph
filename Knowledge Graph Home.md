@@ -44,7 +44,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 <!-- BEGIN GENERATED -->
 | # | Domain | Objects | Map |
 |---|---|---|---|
-| 01 | Foundations | 5 | [[Foundations Domain]] |
+| 01 | Foundations | 6 | [[Foundations Domain]] |
 | 02 | Architecture ★ | 16 | [[Architecture Domain]] |
 | 03 | Data Modeling ★ | 13 | [[Data Modeling Domain]] |
 | 04 | Semantic Architecture ★ | 13 | [[Semantic Architecture Domain]] |
@@ -63,7 +63,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 17 | Technologies | 3 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 3 | [[Reference Architectures Domain]] |
 | 19 | Architecture Patterns | 22 | [[Architecture Patterns Domain]] |
-| 20 | Architecture Decisions | 10 | [[Architecture Decisions Domain]] |
+| 20 | Architecture Decisions | 11 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
 | 23 | Examples & Case Studies | 2 | [[Examples & Case Studies Domain]] |
@@ -76,7 +76,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Principles | 10 |
 | Patterns | 16 |
 | Anti-Patterns | 6 |
-| Decisions | 10 |
+| Decisions | 11 |
 | Decision Trees | 5 |
 | Reference Architectures | 3 |
 | Technologys | 3 |
@@ -90,5 +90,5 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Templates | 4 |
 | Requirements | 1 |
 | Examples | 1 |
-| **Total knowledge objects** | **155** |
+| **Total knowledge objects** | **156** |
 <!-- END GENERATED -->
