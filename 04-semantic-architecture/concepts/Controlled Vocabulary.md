@@ -7,19 +7,21 @@ layer:
 - semantic
 status: proposed
 quality: draft
-confidence: medium
+confidence: high
 epistemic_status: common-practice
 maturity: 2
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "ANSI/NISO Z39.19-2005 (R2010), Guidelines for the Construction, Format, and Management of Monolingual Controlled Vocabularies, https://groups.niso.org/higherlogic/ws/public/download/12591/z39-19-2005r2010.pdf"
+evidence:
+  - {type: source-check, ref: "ANSI/NISO Z39.19-2005 (R2010), section 4, controlled vocabulary", date: 2026-12-23, note: "Grade A for the standard's own term. Supports: an explicit list of terms, controlled by an authority, each with an unambiguous definition, to describe content consistently. The standard adds that the definitions are a design goal that practice may not reach. No archived copy saved yet. Checked by an AI assistant."}
 definition: A governed list of approved terms, each with a defined meaning, used to label and classify information consistently.
 specializes:
 - '[[Semantic Model]]'

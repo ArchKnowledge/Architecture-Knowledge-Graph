@@ -8,18 +8,22 @@ layer:
 - technical
 status: proposed
 quality: draft
-confidence: medium
+confidence: high
 epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "Microsoft, What is change data capture (CDC)?, SQL Server documentation, page dated 2023-10-19, https://learn.microsoft.com/en-us/sql/relational-databases/track-changes/about-change-data-capture-sql-server"
+  - "Debezium documentation, https://debezium.io/documentation/reference/stable/index.html"
+evidence:
+  - {type: source-check, ref: "Microsoft, What is change data capture, data flow", date: 2026-12-23, note: "Grade A for SQL Server, C for the pattern. Supports: inserts, updates and deletes are read from the transaction log and offered to consumers such as ETL. No archived copy saved yet. Checked by an AI assistant."}
+  - {type: source-check, ref: "Debezium documentation, introduction and architecture page", date: 2026-12-23, note: "Grade A for Debezium, C for the pattern. Supports: row-level changes per table are published as an ordered change event stream. No archived copy saved yet. Checked by an AI assistant."}
 summary: Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to targets.
 aliases:
 - CDC

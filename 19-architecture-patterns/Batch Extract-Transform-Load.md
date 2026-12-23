@@ -8,18 +8,20 @@ layer:
 - technical
 status: proposed
 quality: draft
-confidence: medium
+confidence: high
 epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "Vassiliadis, A Survey of Extract-Transform-Load Technology, International Journal of Data Warehousing and Mining 5(3), 2009, pp. 1-27, https://doi.org/10.4018/jdwm.2009070101"
+evidence:
+  - {type: source-check, ref: "Vassiliadis 2009, abstract and the sections on loading and near-real-time ETL", date: 2026-12-23, note: "Grade B, read in the author's copy. Supports: extract, transform and load to refresh a warehouse periodically, traditionally in a nightly window, later every few hours or minutes. Not covered: transforming after loading (ELT). Checked by an AI assistant."}
 summary: Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).
 aliases:
 - ETL

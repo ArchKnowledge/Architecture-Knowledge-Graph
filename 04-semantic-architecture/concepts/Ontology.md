@@ -13,13 +13,17 @@ maturity: 2
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "Gruber, Ontology, in: Encyclopedia of Database Systems, Springer, 2009, https://doi.org/10.1007/978-0-387-39940-9_1318"
+  - "W3C, OWL 2 Web Ontology Language Document Overview (Second Edition), 2012, https://www.w3.org/TR/owl2-overview/"
+evidence:
+  - {type: source-check, ref: "Gruber 2009, Definition and Historical Background", date: 2026-12-23, note: "Grade B, read in the author's copy. Supports: an explicit specification of the concepts and relationships of a domain, with formal constraints on their use. Not covered: that machines must be able to reason over it. Checked by an AI assistant."}
+  - {type: source-check, ref: "OWL 2 Overview, sections 1 and 2", date: 2026-12-23, note: "Grade A for OWL 2. Supports: ontologies with formally defined meaning that tools can reason over. Checked by an AI assistant."}
 definition: A formal, explicit specification of concepts in a domain, their properties and relationships, and logical axioms, expressed so that machines can reason over it.
 specializes:
 - '[[Semantic Model]]'
@@ -49,3 +53,7 @@ Ontologies are the most formal form of [[Semantic Model]]. On the web-standards 
 ## Examples
 
 - A domain ontology stating that every Vehicle Registration relates to exactly one Vehicle and that Natural Person and Legal Person are disjoint.
+
+## Open Questions
+
+- Gruber (2009) uses the word more widely: even a glossary of terms can act as an ontology. The definition here is narrower, because it requires logical axioms and machine reasoning.
