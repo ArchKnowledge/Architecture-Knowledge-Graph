@@ -312,6 +312,12 @@ def website_tests() -> list:
         feedback = "Give feedback on this page" in page_html and "DA-PAT-0001" in page_html.split("Give feedback on this page")[0].rsplit("<a ", 1)[-1]
         results.append((r.returncode == 0 and idx and not missing_pages and not leaked and feedback,
                         "website: search index and feedback links", r.stdout[-800:] + f" missing={missing_pages[:5]} leaked={leaked[:5]} feedback={feedback}"))
+        # sites that show a preview of a shared link need a full address, a real PNG and its true size
+        size = dict(re.findall(r'og:image:(width|height)" content="(\d+)"', page_html))
+        image = re.search(r'og:image" content="(https://[^"]+)"', page_html)
+        png = (dist / "assets" / image[1].rsplit("/", 1)[-1]).read_bytes() if image else b""
+        results.append((png[1:4] == b"PNG" and [int.from_bytes(png[i:i + 4], "big") for i in (16, 20)] == [int(size["width"]), int(size["height"])],
+                        "website: a shared link has a preview image", str((image and image[1], size))))
         import coverage
         import dakb
         total, page = coverage.coverage(*dakb.build_graph())["total"], (dist / "governance.html").read_text(encoding="utf-8")
@@ -692,7 +698,7 @@ def advisor_tests() -> list:
     r = run_tool("advise", "Metadata")
     res.append((r.returncode == 1 and hist in r.stderr, "advise: names the decisions it can advise on", r.stdout + r.stderr))
     r = run_tool("advise", "Select Data Processing Style", "--fact", "processing.max_delay_minutes=10", "--fact", "processing.acts_within_delay=yes")
-    res.append((r.returncode == 0 and r.stdout.count("→ 10 minutes") == 1 and "(at least" not in r.stdout and "Micro-Batch Processing" in r.stdout,
+    res.append((r.returncode == 0 and r.stdout.count("→ 10 minutes") == 1 and "(at least" not in r.stdout.split("\nADVICE")[0] and "Micro-Batch Processing" in r.stdout,
                 "advise: shows a number as it was given, once", r.stdout + r.stderr))
 
     def possible_answers(logic: dict) -> dict:
@@ -740,6 +746,24 @@ def advisor_tests() -> list:
                     and a["certain"] == (len(set(real)) == 1) and shares == sorted(shares, reverse=True)):
                 bad.append((d.stem, given))
     res.append((not bad, "advise: unknown facts give exactly the options that are still possible", str(bad[:3])))
+    # "would change": exactly the answers that lead to another outcome when only that answer is different
+    bad = []
+    for d in advisor.advisable(g):
+        logic = advisor.linked_logic(g, d)
+        possible = {f: de.candidates(f, de.conditions_on(f, [t.meta["decision_logic"] for t in logic["decision-tree"]]))
+                    for t in logic["decision-tree"] for f in [n["fact"] for n in t.meta["decision_logic"]["nodes"].values()]}
+        cases = list(itertools.product(*possible.values()))
+        labels = lambda given: {o["outcome"]["label"] for t in logic["decision-tree"] for o in de.combine(de.explore(t.meta["decision_logic"], given))[1]}
+        for values in pick.sample(cases, min(len(cases), 60)):
+            given = dict(zip(possible, values))
+            listed = {(t["fact"], frozenset(t["advice"])) for t in advisor.turning_points(logic["decision-tree"], given)}
+            real = {(f, frozenset(new)) for f in possible for x in possible[f] if (new := labels({**given, f: x})) != labels(given)}
+            if len(logic["decision-tree"]) == 1 and listed != real:
+                bad.append((d.stem, given, listed ^ real))
+    res.append((not bad, "advise: names exactly the answers that would change the advice", str(bad[:2])))
+    r = run_tool("advise", hist, "--fact", "history.required=yes", "--fact", "history.retroactive_corrections=yes")
+    res.append(("WOULD CHANGE WITH ANOTHER ANSWER" in r.stdout and "first answer: Is history needed only" in r.stdout,
+                "advise: shows what would change the advice, also when that needs one more answer", r.stdout + r.stderr))
     r = run_tool("advise", hist, "--fact", "history.required=yes", "--fact", "history.retroactive_corrections=unknown")
     res.append((r.returncode == 2 and "only if" in r.stdout and "WORTH FINDING OUT" in r.stdout and "NOT DECIDED" in r.stdout and "NEXT QUESTION" in r.stdout,
                 "advise: goes on after 'unknown' and says what is worth finding out", r.stdout + r.stderr))

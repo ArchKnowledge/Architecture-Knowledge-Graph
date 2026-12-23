@@ -40,7 +40,7 @@ ADVICE
        downside: Complex writes (period splitting) and queries.
 ```
 
-Leave a fact out and it asks the next question. Answer `unknown` and it goes on: it shows under which answers each option holds, and which open question is most worth finding out. If the parts of the knowledge base disagree, the answer says so under `DISAGREEMENT`.
+Leave a fact out and it asks the next question. Answer `unknown` and it goes on: it shows under which answers each option holds, and which open question is most worth finding out. Under `WOULD CHANGE WITH ANOTHER ANSWER` you see which of your answers decide the outcome, and what the advice would be otherwise. If the parts of the knowledge base disagree, the answer says so under `DISAGREEMENT`.
 
 More commands:
 

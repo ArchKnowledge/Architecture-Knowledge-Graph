@@ -13,13 +13,17 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-23
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-22
-sources: []
-evidence: []
+sources:
+  - "Kimball Group, Additive, Semi-Additive, and Non-Additive Facts, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/"
+  - "Kimball Group, Kimball Dimensional Modeling Techniques, 2013, https://www.kimballgroup.com/wp-content/uploads/2013/08/2013.09-Kimball-Dimensional-Modeling-Techniques11.pdf"
+evidence:
+  - {type: source-check, ref: "Kimball Group, non-additive facts", date: 2026-12-23, note: "Grade B. Supports: ratios cannot be added up, so store their parts and calculate the ratio at the end. Does not mention counts of unique customers. Checked by an AI assistant."}
+  - {type: source-check, ref: "Kimball Group, aggregate fact tables", date: 2026-12-23, note: "Grade B. Supports: tables with totals make queries faster. It offers them next to the detailed tables, not instead of them. Checked by an AI assistant."}
 summary: Calculate metrics beforehand and store them in tables that every tool can read.
 aliases:
 - Precomputed Metrics
