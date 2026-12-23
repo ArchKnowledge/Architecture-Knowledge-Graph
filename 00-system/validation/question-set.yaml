@@ -99,6 +99,9 @@ questions:
 - {id: who-sees-region, kind: explain, question: "How do we let staff see only the records of their own region?", cite: [Attribute-Based Access Control], mistake: "One role for every region is always enough."}
 - {id: d-access-model, kind: decide, question: "Should we give access by role or by attributes?", cite: [Select Data Access Model], mistake: "Attributes are always better."}
 - {id: d-personal-analysts, kind: decide, question: "How should we protect personal data that we give to analysts?", cite: [Select Personal Data Protection Technique], mistake: "Removing the names makes it anonymous."}
+- {id: events-many, kind: explain, question: "How can several systems react when an order is cancelled, without the order system knowing them?", cite: [Event-Driven Integration], mistake: "The order system calls each system."}
+- {id: late-events, kind: explain, question: "What do we do with events that arrive late when results are needed within seconds?", cite: [Stream Processing], mistake: "Late events can be ignored."}
+- {id: d-realtime, kind: decide, question: "Do we need real-time processing or is a nightly batch enough?", cite: [Select Data Processing Style], mistake: "Real-time is always better."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}

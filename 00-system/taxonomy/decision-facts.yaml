@@ -10,7 +10,7 @@
 #   {type: number, unit: minutes, min: 0, max: 1440, question: "..."}           min and max are optional
 # Every fact can also be answered `unknown`; the engine then explores each answer.
 # Trees and rules test numbers with at_least / at_most (see decision_engine.py).
-version: 1.3.0
+version: 1.4.0
 facts:
   history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
   history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}
@@ -43,6 +43,9 @@ facts:
   privacy.identity_needed:          {type: boolean, question: "Must the user know who the person is, for example to contact them?"}
   privacy.all_fields_needed:        {type: boolean, question: "Does every user need all sensitive fields of the record?"}
   privacy.cannot_delete_records:    {type: boolean, question: "Will the data be stored where single records cannot be deleted, such as an event store?"}
+  processing.max_delay_minutes:     {type: number, unit: minutes, min: 0, max: 10080, question: "How old may the result be at most?"}
+  processing.acts_within_delay:     {type: boolean, question: "Does a person or system really act on the result within that time?"}
+  processing.several_consumers:     {type: boolean, question: "Must several systems read the same events, or read them again later?"}
   semantic.reasoning_required:      {type: boolean, question: "Must machines infer new facts or check logical consistency from the model?"}
   semantic.hierarchy_or_mappings:   {type: boolean, question: "Are hierarchy, synonyms or mappings to external vocabularies needed?"}
   semantic.represented_in_data_models: {type: boolean, question: "Will data models represent these concepts?"}

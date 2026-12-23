@@ -25,6 +25,9 @@ Objects are listed if their `domain` is **Data Integration** or they live in `09
 - [[Change Data Capture]] `DA-PAT-0005` · proposed — Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to ta...
 - [[Data Contract]] `DA-PAT-0008` · proposed — Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality...
 - [[Data Virtualization]] `DA-PAT-0007` · proposed — Provide an integrated, queryable view over multiple sources at query time without physically copying the data.
+- [[Event-Driven Integration]] `DA-PAT-0028` · proposed — Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.
+- [[Micro-Batch Processing]] `DA-PAT-0026` · proposed — Process new data in small groups every few minutes, with the tools and habits of batch processing.
+- [[Stream Processing]] `DA-PAT-0027` · proposed — Process each record as it arrives, without waiting for a complete set of data.
 
 ### Anti-Patterns
 
@@ -33,4 +36,5 @@ Objects are listed if their `domain` is **Data Integration** or they live in `09
 ### Decisions
 
 - [[Select Data Integration Style]] `DA-ADR-0007` · proposed — Reusable decision record for choosing between batch ETL/ELT, change data capture, event-based integration and data virtualization for a d...
+- [[Select Data Processing Style]] `DA-ADR-0015` · proposed — Reusable decision record for choosing between batch, small batches and streaming, and for deciding whether an event log is needed.
 <!-- END GENERATED -->

@@ -337,3 +337,47 @@ scenarios:
   facts: {privacy.records_per_person: true}
   expect: {options: [], asks: privacy.identity_needed}
   because: "The identity is the largest risk, so that question comes first."
+
+# ---------------------------------------------------------------- processing style (DA-ADR-0015)
+- id: processing-monthly-close
+  decision: DA-ADR-0015
+  situation: "Finance needs yesterday's bookings every morning."
+  facts: {processing.max_delay_minutes: 1440}
+  expect: {options: [Batch Extract-Transform-Load]}
+  because: "A day old is fine."
+- id: processing-call-centre
+  decision: DA-ADR-0015
+  situation: "A call centre moves staff between queues, based on figures of at most ten minutes old."
+  facts: {processing.max_delay_minutes: 10, processing.acts_within_delay: true}
+  expect: {options: [Micro-Batch Processing]}
+  because: "Minutes are enough, and someone acts on it."
+- id: processing-fraud
+  decision: DA-ADR-0015
+  situation: "A bank blocks suspicious card payments within a second. Three other systems use the same payment events."
+  facts: {processing.max_delay_minutes: 0, processing.acts_within_delay: true, processing.several_consumers: true}
+  expect: {options: [Stream Processing, Event-Driven Integration]}
+  because: "The payment waits for the answer, and several systems need the events."
+- id: processing-one-machine
+  decision: DA-ADR-0015
+  situation: "One control room gets an alert within seconds when a machine overheats. Nothing else uses the readings."
+  facts: {processing.max_delay_minutes: 0.2, processing.acts_within_delay: true, processing.several_consumers: false}
+  expect: {options: [Stream Processing]}
+  because: "One consumer needs no shared log."
+- id: processing-wish
+  decision: DA-ADR-0015
+  situation: "Managers ask for a real-time dashboard. They look at it in the weekly meeting."
+  facts: {processing.max_delay_minutes: 1, processing.acts_within_delay: false}
+  expect: {options: [Batch Extract-Transform-Load]}
+  because: "Nobody acts on faster results, so the extra cost brings nothing."
+- id: processing-limit
+  decision: DA-ADR-0015
+  situation: "Reports may be exactly one hour old."
+  facts: {processing.max_delay_minutes: 60}
+  expect: {options: [Batch Extract-Transform-Load]}
+  because: "The limit of 60 minutes itself still counts as batch."
+- id: processing-delay-open
+  decision: DA-ADR-0015
+  situation: "A team wants to know when an order is late. Nobody has said how fast."
+  facts: {}
+  expect: {options: [], asks: processing.max_delay_minutes}
+  because: "The oldest acceptable result decides almost everything."
