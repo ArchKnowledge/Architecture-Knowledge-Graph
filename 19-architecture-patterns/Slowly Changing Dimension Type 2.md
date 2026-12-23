@@ -7,18 +7,20 @@ layer:
 - logical
 status: proposed
 quality: draft
-confidence: medium
+confidence: high
 epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-01
-sources: []
-evidence: []
+sources:
+  - "Kimball Group, Type 2: Add New Row, Dimensional Modeling Techniques, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-2/"
+evidence:
+  - {type: source-check, ref: "Kimball Group, Type 2", date: 2026-12-23, note: "Grade A: the makers of the method. Supports: a new row per change with a new surrogate key, facts that use the key valid at that time, effective and expiration dates and a current-row indicator. No archived copy saved yet. Checked by an AI assistant."}
 summary: In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effective period for each change.
 aliases:
 - SCD2

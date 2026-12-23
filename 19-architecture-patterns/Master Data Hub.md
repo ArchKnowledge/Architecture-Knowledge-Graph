@@ -13,13 +13,17 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-02-08
-sources: []
-evidence: []
+sources:
+  - "Vaughan & Stedman, What is master data management (MDM)?, TechTarget, 2024-07-05, https://www.techtarget.com/searchdatamanagement/definition/master-data-management"
+  - "Wolter, Choosing MDM Hub styles, Microsoft Learn archive, 2008-05-27, https://learn.microsoft.com/en-us/archive/blogs/rogerwolterblog/choosing-mdm-hub-styles"
+evidence:
+  - {type: source-check, ref: "Vaughan & Stedman 2024, list of architectures", date: 2026-12-23, note: "Grade C. Supports: the four styles registry, consolidation, coexistence and transaction (centralized), and matching and merging duplicate records. No archived copy saved yet. Checked by an AI assistant."}
+  - {type: source-check, ref: "Wolter 2008", date: 2026-12-23, note: "Grade C. Supports: registry (links only), a hub that holds all master data, and a hybrid; the effort rises in that order. Uses other names and has no consolidation style. No archived copy saved yet. Checked by an AI assistant."}
 summary: Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distributes master data, in registry, consolidation, coexistence or centralized style.
 aliases:
 - MDM Hub
@@ -95,3 +99,7 @@ Per-attribute authoritative sources with plain integration; [[Reference Data Hub
 ## Related Decisions
 
 - [[Select Master Data Hub Style]]
+
+## Open Questions
+
+- The names and number of hub styles differ per source: four in Vaughan & Stedman (2024), three in Wolter (2008), who calls them registry, repository and hybrid. No source of grade A or B has been found yet.

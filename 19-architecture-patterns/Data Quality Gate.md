@@ -13,13 +13,15 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-01-25
-sources: []
-evidence: []
+sources:
+  - "Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, https://doi.org/10.14778/3229863.3229867"
+evidence:
+  - {type: source-check, ref: "Schelter et al. 2018, sections 3.1 and 6, listing 1", date: 2026-12-23, note: "Grade B. Supports in part: declared checks with a level (error or warning) that run in ingestion pipelines, and producers that stop publishing when data fails. Not covered: quarantine and routing issues to a steward. Checked by an AI assistant."}
 summary: Validate data against explicit quality rules at defined points in a data flow and block, quarantine or flag data that fails, with evidence recorded.
 aliases:
 - Quality Firewall

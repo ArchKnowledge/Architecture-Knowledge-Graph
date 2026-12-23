@@ -8,18 +8,22 @@ layer:
 - technical
 status: proposed
 quality: draft
-confidence: medium
+confidence: high
 epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-01-18
-sources: []
-evidence: []
+sources:
+  - "Microsoft, Event Sourcing pattern, Azure Architecture Center, page dated 2026-03-27, https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing"
+  - "Fowler, Event Sourcing, 2005, https://martinfowler.com/eaaDev/EventSourcing.html"
+evidence:
+  - {type: source-check, ref: "Microsoft, Event Sourcing pattern, sections Solution, Issues and considerations, When to use", date: 2026-12-23, note: "Grade C. Supports: immutable events in an append-only store, current state derived by replay, use when the reason for a change matters, conflict with erasure duties. No archived copy saved yet. Checked by an AI assistant."}
+  - {type: source-check, ref: "Fowler 2005, introduction and How it Works", date: 2026-12-23, note: "Grade C; the author calls it a draft. Supports: every change stored as a sequence of events, past states rebuilt from the log. No archived copy saved yet. Checked by an AI assistant."}
 summary: Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.
 realizes:
 - '[[Temporal Data Management]]'

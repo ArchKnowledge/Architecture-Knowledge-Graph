@@ -8,18 +8,22 @@ layer:
 - logical
 status: proposed
 quality: draft
-confidence: medium
+confidence: high
 epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-02-22
-sources: []
-evidence: []
+sources:
+  - "Harrer & Wider, Data Contracts, martinfowler.com, 2026-11-18, https://martinfowler.com/articles/data-contracts.html"
+  - "Bitol, Open Data Contract Standard v3.2.0, https://bitol-io.github.io/open-data-contract-standard/latest/"
+evidence:
+  - {type: source-check, ref: "Harrer & Wider 2026, What's in a Data Contract and Automate All The Things", date: 2026-12-23, note: "Grade C; one author helps to steer the standard below. Supports: schema, semantics, quality guarantees and terms of use in a versioned document that tools check automatically and that the provider owns. No archived copy saved yet. Checked by an AI assistant."}
+  - {type: source-check, ref: "Open Data Contract Standard v3.2.0, sections Fundamentals, Schema, Data Quality, Team, Service-Level Agreement", date: 2026-12-23, note: "Grade A for the standard, C for the pattern. Supports: a contract has a version, schema, quality rules, team and service levels. No archived copy saved yet. Checked by an AI assistant."}
 summary: Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality and service levels, and enforce it automatically.
 realizes:
 - '[[Quality Is Managed at the Source]]'
@@ -85,3 +89,7 @@ Schema registry only (weaker), shared canonical model.
 ## Related Decisions
 
 - [[Select Data Integration Style]]
+
+## Open Questions
+
+- The definition here calls a contract an agreement between producer and consumers. Harrer & Wider (2026) describe it as published one-sidedly by the provider, and use a separate access agreement for each consumer. Which of the two this knowledge base means is undecided.

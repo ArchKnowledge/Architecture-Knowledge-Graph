@@ -8,18 +8,20 @@ layer:
 - technical
 status: proposed
 quality: draft
-confidence: medium
+confidence: high
 epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "Halevy, Rajaraman & Ordille, Data Integration: The Teenage Years, VLDB 2006, https://www.cs.ubc.ca/~rap/teaching/534P/2011/readings/halevyVldb06.pdf"
+evidence:
+  - {type: source-check, ref: "Halevy et al. 2006, section 4", date: 2026-12-23, note: "Grade B. Supports, under the name Enterprise Information Integration: queries on a virtual schema are rewritten into queries on the sources, without first loading the data into a warehouse; performance and load on the sources are the main difficulties. Not covered: caching. No archived copy saved yet. Checked by an AI assistant."}
 summary: Provide an integrated, queryable view over multiple sources at query time without physically copying the data.
 aliases:
 - Data Federation
