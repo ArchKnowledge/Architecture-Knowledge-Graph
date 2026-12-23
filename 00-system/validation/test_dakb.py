@@ -241,7 +241,7 @@ def engine_tests() -> list:
     """The commands on the real repository."""
     results = []
     r = run_tool("decide", "Database History Pattern Decision Tree", "--fact", "history.required=true",
-                 "--fact", "history.analytical_attributes_only=false", "--fact", "history.operational_queries=true",
+                 "--fact", "history.analytical_attributes_only=false", "--fact", "history.change_intent_required=false", "--fact", "history.operational_queries=true",
                  "--fact", "history.retroactive_corrections=true")
     results.append((r.returncode == 0 and "Bitemporal Data Model" in r.stdout, "decision engine: bitemporal path", r.stdout + r.stderr))
     r = run_tool("decide", "DA-DTR-0002", "--answer", "q1=yes")
@@ -253,7 +253,8 @@ def engine_tests() -> list:
     out = json.loads(r.stdout)["outcomes"][0]
     results.append((not out["evaluate"] and out["avoid"][0]["id"] == "DA-APT-0005" and out["avoid"][0]["remediation"] and out["avoid"][0]["mitigated_by"],
                     "decision engine: warns against the anti-pattern instead of recommending it", r.stdout + r.stderr))
-    r = run_tool("decide", "DA-DTR-0004", "--fact", "migration.data_profiled=true", "--fact", "migration.downtime_tolerated=false", "--json")
+    r = run_tool("decide", "DA-DTR-0004", "--fact", "migration.data_profiled=true", "--fact", "migration.downtime_tolerated=false",
+                 "--fact", "migration.partitionable=true", "--json")
     opts = json.loads(r.stdout)["outcomes"][0]["evaluate"]
     results.append((opts and all(o["disadvantages"] and o["risks"] for o in opts), "decision engine: options carry disadvantages and risks", r.stdout + r.stderr))
     r = run_tool("recommend", "--fact", "integration.cross_team=true", "--json")
@@ -443,7 +444,7 @@ def decision_record_tests() -> list:
     import dakb
     res = []
     cases = [("DA-ADR-0006", "Keep Claims History", ["history.required=yes", "history.retroactive_corrections=yes"]),
-             ("DA-ADR-0007", "Connect Stock Levels", ["integration.copy_allowed=yes", "integration.low_latency=unknown", "integration.cross_team=yes"]),
+             ("DA-ADR-0007", "Connect Stock Levels", ["integration.copy_allowed=yes", "integration.business_events_needed=no", "integration.low_latency=unknown", "integration.cross_team=yes"]),
              ("DA-ADR-0008", "Manage Supplier Data", []),
              ("DA-ADR-0009", "Move the Pension Records", ["migration.data_profiled=no"]),
              ("DA-ADR-0010", "Describe Our Terms", ["semantic.reasoning_required=no", "semantic.hierarchy_or_mappings=no", "semantic.represented_in_data_models=yes"])]
