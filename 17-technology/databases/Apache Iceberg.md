@@ -10,9 +10,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
@@ -23,6 +23,7 @@ technology_version: not pinned
 lifecycle_status: current
 implements:
 - '[[Layered Data Refinement]]'
+- '[[Data Lakehouse]]'
 ---
 
 # Apache Iceberg
@@ -49,7 +50,7 @@ Storage/table layer of a [[Data Platform]]; physical layer of [[Layered Data Ref
 
 ## Applicable Patterns
 
-[[Layered Data Refinement]], [[Change Data Capture]] targets, [[Slowly Changing Dimension Type 2]] tables.
+[[Data Lakehouse]], [[Layered Data Refinement]], [[Change Data Capture]] targets, [[Slowly Changing Dimension Type 2]] tables.
 
 ## Alternatives
 

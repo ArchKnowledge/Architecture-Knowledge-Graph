@@ -15,7 +15,8 @@ decision tree (`decision_logic`)
 scoring model (`scoring_model`)
     scale: {min: 1, max: 5}
     criteria: [{id, name, weight}]
-    options:  [{option: "[[X]]", scores: {criterion-id: n}}]
+    options:  [{option: "[[X]]", scores: {criterion-id: n}, because: {criterion-id: "one line"}, label: ...?, outcome: ...?}]
+    `label` names a variant of an object, for example a style; `outcome` is the outcome of the tree that chooses it
 
 recommendation rule (`rule`)
     when:      [{fact: history.retroactive_corrections, equals: true}, ...]
@@ -569,6 +570,26 @@ def score(model: dict, weights: dict | None = None) -> list[tuple[dict, float]]:
     return sorted(res, key=lambda x: -x[1])
 
 
+def weak_on(model: dict, o: dict, weights: dict) -> list[str]:
+    """Criteria that count and on which the option has the lowest score there is. A total hides these."""
+    return [c["name"] for c in model["criteria"] if o["scores"][c["id"]] == model["scale"]["min"] and weights[c["id"]] > 0]
+
+
+def first_place(model: dict, weights: dict) -> dict:
+    """Which options come first, and which criteria would change that if they counted twice as much."""
+    def first(w: dict) -> list[str]:
+        ranking = score(model, w)
+        return sorted(option_label(o) for o, s in ranking if s == ranking[0][1])
+    now = first(weights)
+    doubled = {c["name"]: first({**weights, c["id"]: 2 * weights[c["id"]]}) for c in model["criteria"]}
+    return {"options": now, "changes_if_doubled": [{"criterion": n, "options": f} for n, f in doubled.items() if f != now]}
+
+
+def first_place_text(f: dict) -> str:
+    changes = "; ".join(f"{' and '.join(c['options'])} if '{c['criterion']}' counts double" for c in f["changes_if_doubled"])
+    return f"First: {' and '.join(f['options'])}." + (f" This changes to: {changes}." if changes else " Doubling any one criterion does not change this.")
+
+
 def scored_option(g, o: dict) -> dict:
     """What a consumer needs to know about a scored option, including why it got its scores."""
     return {**ref_record(g, targets([o["option"]])[0]), **({"label": o["label"]} if o.get("label") else {}),
@@ -582,10 +603,12 @@ def cmd_score(args) -> int:
     if not model:
         raise SystemExit(f"{d.stem} has no scoring_model")
     weights = {k: float(v) for k, v in parse_pairs(args.weight).items()}
+    used = {c["id"]: weights.get(c["id"], c["weight"]) for c in model["criteria"]}
     if args.json:
         print(json.dumps({"model": ref_record(g, d.stem), "epistemic_status": d.meta.get("epistemic_status"),
                           "weights": {c["id"]: weights.get(c["id"], c["weight"]) for c in model["criteria"]},
-                          "ranking": [{**scored_option(g, o), "score": pct} for o, pct in score(model, weights)]},
+                          "ranking": [{**scored_option(g, o), "score": pct, "weak_on": weak_on(model, o, used)} for o, pct in score(model, weights)],
+                          "first_place": first_place(model, used)},
                          indent=2, ensure_ascii=False, default=str))
         return 0
     print(f"SCORING MODEL  {d.meta['title']} [{d.meta['id']}]  (confidence: {d.meta.get('confidence')}, {d.meta.get('epistemic_status')})")
@@ -594,6 +617,7 @@ def cmd_score(args) -> int:
     for o, pct in score(model, weights):
         print(f"  {pct:5.1f}%  {o['label'] + ': ' if o.get('label') else ''}{describe(g, targets([o['option']])[0])}")
         print("\n".join(f"            {o['scores'][c]} {names[c]}: {o['because'][c]}" for c in names))
+    print(first_place_text(first_place(model, used)))
     print("Scores are expert judgement; adjust weights with --weight CRITERION=W to reflect your context.")
     return 0
 

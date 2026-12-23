@@ -27,7 +27,12 @@ Objects are listed if their `domain` is **Data Modeling** or they live in `03-da
 ### Patterns
 
 - [[Bitemporal Data Model]] `DA-PAT-0001` · proposed — Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.
+- [[Data Vault]] `DA-PAT-0031` · proposed — Split the data of an integration layer into keys, connections and dated descriptions, so that sources can be added and every delivery can...
+- [[Dimensional Model]] `DA-PAT-0030` · proposed — Arrange data for reports as measurements surrounded by the things people want to group them by.
+- [[Document Model]] `DA-PAT-0032` · proposed — Store what belongs together as one document with its own structure, instead of spreading it over tables.
 - [[Event Sourcing]] `DA-PAT-0004` · proposed — Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.
+- [[Normalised Model]] `DA-PAT-0029` · proposed — Store every fact once, in the table where it belongs, so that a change is made in one place.
+- [[Property Graph Model]] `DA-PAT-0033` · proposed — Store things and the connections between them as equals, so that questions can follow a path of any length.
 - [[System-Versioned History Table]] `DA-PAT-0002` · proposed — Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states ca...
 
 ### Anti-Patterns
@@ -37,6 +42,7 @@ Objects are listed if their `domain` is **Data Modeling** or they live in `03-da
 
 ### Decisions
 
+- [[Select Data Modeling Paradigm]] `DA-ADR-0016` · proposed — Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform.
 - [[Select Historical Data Strategy]] `DA-ADR-0006` · proposed — Reusable decision record for choosing how history is kept for a data set — none, system-versioned, SCD2, bitemporal or event-sourced — ba...
 
 ### Templates

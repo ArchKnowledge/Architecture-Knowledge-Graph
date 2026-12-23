@@ -5,6 +5,7 @@ A decision is also found by the words of its options. Why there are no embedding
 """
 from __future__ import annotations
 
+import collections
 import functools
 import math
 import re
@@ -15,6 +16,9 @@ from advisor import advisable, linked_logic
 from decision_engine import targets
 
 SUFFIXES = ("ations", "ation", "ating", "ated", "ates", "ate", "ings", "ing", "ions", "ion", "ies", "ed", "es", "s", "e", "y")
+GENERATED = re.compile(r"<!-- BEGIN GENERATED -->.*?<!-- END GENERATED -->", re.S)  # repeats what other fields and objects say
+LENGTH_EFFECT = 0.75  # how much a word counts less in a long body; the usual value in BM25
+REPEAT_LIMIT = 1.2  # how soon it stops counting that a word is repeated in a body; the usual value in BM25
 FIELD_WEIGHTS = {"title": 10, "aliases": 8, "summary": 3, "logic": 3, "body": 1}
 STOPWORDS = set("a an and are as at be between by can could do does for from has have how i if in is it its me my need of on or our "
                 "should tell than that the their there this to us use vs was we what when where which who why will with would you your".split())
@@ -26,7 +30,9 @@ def words(text: str) -> list[str]:
 
 
 def stem(word: str) -> str:
-    """'models' and 'modeling' become 'model', 'integrate' and 'integration' become 'integr'."""
+    """'models' and 'modeling' become 'model', 'integrate' and 'integration' become 'integr', 'historical' and 'history' become 'histor'."""
+    if word.endswith("ical") and len(word) >= 9:
+        return word[:-4]
     return next((word[:-len(s)] for s in SUFFIXES if word.endswith(s) and len(word) - len(s) >= 3), word)
 
 
@@ -49,9 +55,9 @@ def graph():
         if d.is_object:
             m = d.meta
             text = {"title": d.stem, "aliases": " ".join(m.get("aliases") or []),
-                    "summary": f"{m.get('summary') or ''} {m.get('definition') or ''}", "body": d.body,
+                    "summary": f"{m.get('summary') or ''} {m.get('definition') or ''}", "body": GENERATED.sub("", d.body),
                     "logic": logic_text(g, d) if m["id"] in decisions else ""}
-            index.append((d, {field: {stem(w) for w in words(t)} for field, t in text.items()}))
+            index.append((d, {field: (collections.Counter if field == "body" else set)(stem(w) for w in words(t)) for field, t in text.items()}))
     return cfg, g, index
 
 
@@ -60,11 +66,15 @@ def search(query: str, type: str | None = None) -> tuple[list, list[str]]:
     _, _, index = graph()
     asked = list(dict.fromkeys(words(query)))
     asked = [w for w in asked if w not in STOPWORDS] or asked
+    lengths = [fields["body"].total() for _, fields in index]
+    limits = [REPEAT_LIMIT * (1 - LENGTH_EFFECT + LENGTH_EFFECT * n * len(index) / sum(lengths)) for n in lengths]
     points, matched, unknown = {}, {}, []
     for w in asked:
         hits = {}
         for i, (_, fields) in enumerate(index):
-            best = max((FIELD_WEIGHTS[f] for f, found in fields.items() if stem(w) in found), default=0)
+            times = fields["body"][stem(w)]
+            best = max([FIELD_WEIGHTS["body"] * times * (REPEAT_LIMIT + 1) / (times + limits[i])]
+                       + [FIELD_WEIGHTS[f] for f, found in fields.items() if f != "body" and stem(w) in found])
             if best:
                 hits[i] = best
         if not hits:
@@ -80,4 +90,6 @@ def search(query: str, type: str | None = None) -> tuple[list, list[str]]:
         elif i in points and fields["title"] <= {stem(w) for w in asked}:  # the whole title was asked for
             points[i] *= 1.5
     ranked = sorted(points, key=lambda i: (-points[i], index[i][0].stem))
-    return [index[i][0] for i in ranked if type in (None, index[i][0].otype)], unknown
+    # a scoring model repeats the words of its decision and options: show it only when it was asked for
+    shown = [i for i in ranked if type == index[i][0].otype or (type is None and (index[i][0].otype != "scoring-model" or points[i] == math.inf))]
+    return [index[i][0] for i in shown], unknown

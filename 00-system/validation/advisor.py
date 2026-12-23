@@ -21,7 +21,7 @@ import sys
 
 import dakb
 from decision_engine import (UNKNOWN, ask, candidates, combine, condition_text, conditions_on, describe, expected, explore, facts_vocabulary,
-                             find_object, option_label, option_record, parse_pairs, read_facts, ref_record, rule_applies, score, scored_option, targets)
+                             find_object, first_place, first_place_text, option_label, option_record, parse_pairs, read_facts, ref_record, rule_applies, score, scored_option, targets, weak_on)
 
 LOGIC_TYPES = ("decision-tree", "recommendation-rule", "scoring-model")
 APPROVED = {"approved", "published", "implemented"}
@@ -109,7 +109,8 @@ def score_conflicts(advice: list, tree_ids: set, model, ranking: list) -> list[d
         if a["from"]["id"] not in tree_ids or not a["options"]:
             continue
         names = [o["title"].lower() for o in a["options"]]
-        chosen = [(o, s) for o, s in ranking if (o["outcome"] == a["from"]["outcome"] if "outcome" in o else option_label(o).lower() == names[0])]
+        chosen = [(o, s) for o, s in ranking if o.get("outcome") == a["from"]["outcome"]] or \
+                 [(o, s) for o, s in ranking if "outcome" not in o and option_label(o).lower() == names[0]]
         if not chosen:
             continue
         first, mine = chosen[0]
@@ -180,7 +181,8 @@ def advise(g, key: str, facts: dict | None = None, weights: dict | None = None) 
         model = m.meta["scoring_model"]
         w = {c["id"]: weights.get(c["id"], c["weight"]) for c in model["criteria"]}
         ranking = score(model, w)
-        comparison.append({"model": ref_record(g, m.stem), "weights": w, "ranking": [{**scored_option(g, o), "score": s} for o, s in ranking]})
+        comparison.append({"model": ref_record(g, m.stem), "weights": w, "first_place": first_place(model, w),
+                           "ranking": [{**scored_option(g, o), "score": s, "weak_on": weak_on(model, o, w)} for o, s in ranking]})
         if weights:  # the default weights say nothing about this user, so they cannot disagree with the tree
             conflicts += score_conflicts(advice, tree_ids, m, ranking)
 
@@ -220,8 +222,12 @@ def cmd_advise(args) -> int:
     print(f"DECISION  {r['decision']['title']} [{r['decision']['id']}]")
     if r["reasons"]["path"]:
         print("\nYOUR SITUATION")
+        lines = []
         for s in r["reasons"]["path"]:
-            print(f"  {s['question']}  → {s['answer']}")
+            spec, given = facts_vocabulary()[s["fact"]], r["facts"].get(s["fact"], UNKNOWN)
+            number = spec["type"] == "number" and given != UNKNOWN  # several steps may test one number: show it once
+            lines.append(f"  {spec['question']}  → {given:g} {spec['unit']}" if number else f"  {s['question']}  → {s['answer']}")
+        print("\n".join(dict.fromkeys(lines)))
     if r["advice"]:
         print("\nADVICE" + ("" if r["certain"] else "  (depends on what you do not know yet)" if r["complete"] else "  (provisional: a question is still open)"))
     for a in r["advice"]:
@@ -246,7 +252,9 @@ def cmd_advise(args) -> int:
         print("\nPRINCIPLES\n" + "\n".join(f"  {p['title']} [{p['id']}]" for p in r["reasons"]["principles"]))
     for c in r["comparison"] if r["advice"] else []:
         print(f"\nSCORES  {c['model']['title']} [{c['model']['id']}], {c['model']['confidence']} confidence")
-        print("\n".join(f"  {o['score']:5.1f}%  {o.get('label') or o['title']} [{o['id']}]" for o in c["ranking"]))
+        print("\n".join(f"  {o['score']:5.1f}%  {o.get('label') or o['title']} [{o['id']}]"
+                        + (f"  lowest score on: {', '.join(o['weak_on'])}" if o["weak_on"] else "") for o in c["ranking"]))
+        print("  " + first_place_text(c["first_place"]))
     if r["conflicts"]:
         print("\nDISAGREEMENT\n" + "\n".join(f"  {' / '.join(c['between'])}: {c['text']}" for c in r["conflicts"]))
     vocab = facts_vocabulary()

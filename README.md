@@ -48,7 +48,10 @@ More commands:
 D="python 00-system/validation/dakb.py"
 $D decide "Database History Pattern Decision Tree" --fact history.required=true   # walk a decision tree; asks the next question
 $D recommend --fact integration.cross_team=true                                   # recommendation rules that apply to these facts
+$D catalogue                                                                      # which decisions are covered, and which come next
 $D scenarios --base origin/main                                                   # test the advice; show what your change does to it
+$D suspects                                                                       # what may be outdated or contradictory
+$D review-sheet "Bitemporal Data Model" --out ../sheet.md                          # one page with which an expert can judge an object
 $D questions                                                                      # measure whether search finds what a question needs
 $D score "History Strategy Scoring Model" --weight retroactive=5                  # weighted comparison of options
 $D export                                                                        # JSON, CSV and RDF in build/
@@ -90,18 +93,18 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 <!-- BEGIN GENERATED -->
 | Type | Objects |
 |---|---|
-| concept | 29 |
-| pattern | 16 |
+| pattern | 37 |
+| concept | 33 |
+| decision | 19 |
 | role | 15 |
-| decision | 11 |
+| decision-tree | 11 |
+| scoring-model | 11 |
 | assessment-criterion | 10 |
 | principle | 10 |
 | standard | 10 |
 | control | 8 |
 | governance | 8 |
-| anti-pattern | 6 |
-| decision-tree | 5 |
-| scoring-model | 5 |
+| anti-pattern | 7 |
 | template | 4 |
 | assessment | 3 |
 | governance-rule | 3 |
@@ -116,7 +119,7 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 | process | 1 |
 | requirement | 1 |
 
-**160 knowledge objects · 410 typed relationships · 59 relationship types · 25 domains · 73 validation rules.** Lifecycle: 160 proposed.
+**206 knowledge objects · 542 typed relationships · 59 relationship types · 25 domains · 75 validation rules.** Lifecycle: 206 proposed.
 <!-- END GENERATED -->
 
 </details>

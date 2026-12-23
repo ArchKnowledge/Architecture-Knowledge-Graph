@@ -219,3 +219,231 @@ scenarios:
   facts: {semantic.reasoning_required: false, semantic.hierarchy_or_mappings: false, semantic.represented_in_data_models: true}
   expect: {options: [Controlled Vocabulary, Concept-to-Model Traceability]}
   because: A word list is enough, and the link to the models makes it useful.
+
+# ---------------------------------------------------------------- data platform (DA-ADR-0012)
+- id: platform-finance-reports
+  decision: DA-ADR-0012
+  situation: A finance team wants monthly figures from four systems, with five years of history. All data is in tables and one reporting tool is used.
+  facts: {platform.large_or_historical: true, integration.copy_allowed: true, platform.files_or_ml: false, platform.open_storage: false}
+  expect: {options: [Data Warehouse]}
+  because: "Only tables and reports: the simplest platform that keeps history."
+- id: platform-forecast-and-reports
+  decision: DA-ADR-0012
+  situation: A retailer wants daily sales reports and trains a demand forecast on the same data. There is no warehouse yet.
+  facts: {platform.large_or_historical: true, integration.copy_allowed: true, platform.files_or_ml: true, platform.trusted_reports: true, platform.keep_warehouse: false}
+  expect: {options: [Data Lakehouse]}
+  because: "One copy serves both uses."
+- id: platform-existing-warehouse
+  decision: DA-ADR-0012
+  situation: A bank has a warehouse that works well for its regulatory reports. A new team wants to analyse scanned documents and also report on them.
+  facts: {platform.large_or_historical: true, integration.copy_allowed: true, platform.files_or_ml: true, platform.trusted_reports: true, platform.keep_warehouse: true}
+  expect: {options: [Data Lake]}
+  because: "The warehouse stays for the reports, and the lake in front of it takes the documents."
+- id: platform-sensor-experiments
+  decision: DA-ADR-0012
+  situation: Engineers collect raw sensor files to try out failure predictions. Nobody reports on them.
+  facts: {platform.large_or_historical: true, integration.copy_allowed: true, platform.files_or_ml: true, platform.trusted_reports: false}
+  expect: {options: [Data Lake]}
+  because: "Raw files are enough, if people can find them and know their origin."
+- id: platform-service-desk
+  decision: DA-ADR-0012
+  situation: A service desk looks up the current status of single orders in three systems. There are no reports and no history is needed.
+  facts: {platform.large_or_historical: false}
+  expect: {options: [Data Virtualization]}
+  because: "A separate platform would cost more than it brings."
+- id: platform-may-not-copy
+  decision: DA-ADR-0012
+  situation: A hospital group wants ten years of trends over all its hospitals, but the data may not leave the hospitals' own systems.
+  facts: {platform.large_or_historical: true, integration.copy_allowed: false}
+  expect: {options: []}
+  because: "Large analyses over history need a copy. The advice should say that the requirements conflict."
+- id: platform-several-engines
+  decision: DA-ADR-0012
+  situation: A group of companies has only tables, but each company uses its own query engine on the same stored data.
+  facts: {platform.large_or_historical: true, integration.copy_allowed: true, platform.files_or_ml: false, platform.open_storage: true}
+  expect: {options: [Data Lakehouse]}
+  because: "An open table format lets several engines read one copy."
+- id: platform-use-open
+  decision: DA-ADR-0012
+  situation: Large analyses on copied data are planned. Whether documents or machine learning come into it has not been discussed.
+  facts: {platform.large_or_historical: true, integration.copy_allowed: true}
+  expect: {options: [], asks: platform.files_or_ml}
+  because: The kind of data and its use separate a warehouse from the other options.
+
+# ---------------------------------------------------------------- data access (DA-ADR-0013)
+- id: access-by-job
+  decision: DA-ADR-0013
+  situation: "All claims handlers may read all claims, and nobody else may."
+  facts: {access.depends_on_record: false}
+  expect: {options: [Role-Based Access Control]}
+  because: "The job alone decides."
+- id: access-hospitals
+  decision: DA-ADR-0013
+  situation: "Twenty hospitals share one data set. Staff see only patients of their own hospital, depending on department and classification. All of this is recorded well."
+  facts: {access.depends_on_record: true, access.properties_reliable: true, access.many_combinations: true}
+  expect: {options: [Attribute-Based Access Control]}
+  because: "A role per hospital, department and classification cannot be managed."
+- id: access-two-regions
+  decision: DA-ADR-0013
+  situation: "Sales staff see customers of their own region. There are two regions, and both are recorded for staff and customers."
+  facts: {access.depends_on_record: true, access.properties_reliable: true, access.many_combinations: false}
+  expect: {options: [Role-Based Access Control]}
+  because: "A few rules are easier to review than a new access model."
+- id: access-no-classification
+  decision: DA-ADR-0013
+  situation: "Access should depend on the classification of documents, but most documents have none."
+  facts: {access.depends_on_record: true, access.properties_reliable: false}
+  expect: {options: [Role-Based Access Control]}
+  because: "Rules on missing properties give wrong access."
+- id: access-open
+  decision: DA-ADR-0013
+  situation: "Regions decide who sees what. Whether regions are recorded for all users has not been checked."
+  facts: {access.depends_on_record: true}
+  expect: {options: [], asks: access.properties_reliable}
+  because: "Without reliable properties, access by attributes is unsafe."
+
+# ---------------------------------------------------------------- personal data (DA-ADR-0014)
+- id: privacy-open-data
+  decision: DA-ADR-0014
+  situation: "A city publishes how many people use care, per district."
+  facts: {privacy.records_per_person: false}
+  expect: {options: [Anonymisation]}
+  because: "Totals are enough, and published data cannot be taken back."
+- id: privacy-research
+  decision: DA-ADR-0014
+  situation: "Researchers follow treatments per patient over ten years in a database. They never need a name."
+  facts: {privacy.records_per_person: true, privacy.identity_needed: false, privacy.cannot_delete_records: false}
+  expect: {options: [Pseudonymisation]}
+  because: "Records of one patient must stay together, without the identity."
+- id: privacy-service-desk
+  decision: DA-ADR-0014
+  situation: "A service desk helps customers by name, but does not need the full account number."
+  facts: {privacy.records_per_person: true, privacy.identity_needed: true, privacy.all_fields_needed: false, privacy.cannot_delete_records: false}
+  expect: {options: [Data Masking]}
+  because: "The person must be known; one field can be hidden."
+- id: privacy-event-store
+  decision: DA-ADR-0014
+  situation: "An order system stores every change as an event for good. The events contain names and addresses that all handlers need."
+  facts: {privacy.records_per_person: true, privacy.identity_needed: true, privacy.all_fields_needed: true, privacy.cannot_delete_records: true}
+  expect: {options: [Security Classification Control, Crypto-Shredding]}
+  because: "The events cannot be deleted, so the personal fields must be able to become unreadable."
+- id: privacy-identity-open
+  decision: DA-ADR-0014
+  situation: "Analysts want records per customer. Nobody has asked whether they need to know who the customers are."
+  facts: {privacy.records_per_person: true}
+  expect: {options: [], asks: privacy.identity_needed}
+  because: "The identity is the largest risk, so that question comes first."
+
+# ---------------------------------------------------------------- processing style (DA-ADR-0015)
+- id: processing-monthly-close
+  decision: DA-ADR-0015
+  situation: "Finance needs yesterday's bookings every morning."
+  facts: {processing.max_delay_minutes: 1440}
+  expect: {options: [Batch Extract-Transform-Load]}
+  because: "A day old is fine."
+- id: processing-call-centre
+  decision: DA-ADR-0015
+  situation: "A call centre moves staff between queues, based on figures of at most ten minutes old."
+  facts: {processing.max_delay_minutes: 10, processing.acts_within_delay: true}
+  expect: {options: [Micro-Batch Processing]}
+  because: "Minutes are enough, and someone acts on it."
+- id: processing-fraud
+  decision: DA-ADR-0015
+  situation: "A bank blocks suspicious card payments within a second. Three other systems use the same payment events."
+  facts: {processing.max_delay_minutes: 0, processing.acts_within_delay: true, processing.several_consumers: true}
+  expect: {options: [Stream Processing, Event-Driven Integration]}
+  because: "The payment waits for the answer, and several systems need the events."
+- id: processing-one-machine
+  decision: DA-ADR-0015
+  situation: "One control room gets an alert within seconds when a machine overheats. Nothing else uses the readings."
+  facts: {processing.max_delay_minutes: 0.2, processing.acts_within_delay: true, processing.several_consumers: false}
+  expect: {options: [Stream Processing]}
+  because: "One consumer needs no shared log."
+- id: processing-wish
+  decision: DA-ADR-0015
+  situation: "Managers ask for a real-time dashboard. They look at it in the weekly meeting."
+  facts: {processing.max_delay_minutes: 1, processing.acts_within_delay: false}
+  expect: {options: [Batch Extract-Transform-Load]}
+  because: "Nobody acts on faster results, so the extra cost brings nothing."
+- id: processing-limit
+  decision: DA-ADR-0015
+  situation: "Reports may be exactly one hour old."
+  facts: {processing.max_delay_minutes: 60}
+  expect: {options: [Batch Extract-Transform-Load]}
+  because: "The limit of 60 minutes itself still counts as batch."
+- id: processing-delay-open
+  decision: DA-ADR-0015
+  situation: "A team wants to know when an order is late. Nobody has said how fast."
+  facts: {}
+  expect: {options: [], asks: processing.max_delay_minutes}
+  because: "The oldest acceptable result decides almost everything."
+
+# ---------------------------------------------------------------- modeling paradigm (DA-ADR-0016)
+- id: modeling-orders
+  decision: DA-ADR-0016
+  situation: "An order system is used by sales, the warehouse and finance. All three change parts of an order."
+  facts: {modeling.follows_paths: false, modeling.for_analysis: false, modeling.read_as_whole: false}
+  expect: {options: [Normalised Model]}
+  because: "Several processes change the same data."
+- id: modeling-sales-mart
+  decision: DA-ADR-0016
+  situation: "A retailer wants sales per product, shop and month from one source system."
+  facts: {modeling.follows_paths: false, modeling.for_analysis: true, modeling.many_changing_sources: false}
+  expect: {options: [Dimensional Model]}
+  because: "Reports on one stable source."
+- id: modeling-audited-platform
+  decision: DA-ADR-0016
+  situation: "An insurer combines eight policy systems, which are replaced one by one. The auditor asks what each system said."
+  facts: {modeling.follows_paths: false, modeling.for_analysis: true, modeling.many_changing_sources: true}
+  expect: {options: [Data Vault]}
+  because: "Sources change, and deliveries must be shown later. Users get a dimensional model on top."
+- id: modeling-catalogue
+  decision: DA-ADR-0016
+  situation: "A web shop shows product pages. Shoes and laptops have different properties."
+  facts: {modeling.follows_paths: false, modeling.for_analysis: false, modeling.read_as_whole: true}
+  expect: {options: [Document Model]}
+  because: "Read as one whole, with a structure per item."
+- id: modeling-fraud-ring
+  decision: DA-ADR-0016
+  situation: "Investigators look for people who are linked through any number of shared accounts."
+  facts: {modeling.follows_paths: true}
+  expect: {options: [Property Graph Model]}
+  because: "The number of steps is unknown."
+- id: modeling-start
+  decision: DA-ADR-0016
+  situation: "A team has to design a model and has said nothing else."
+  facts: {}
+  expect: {options: [], asks: modeling.follows_paths}
+  because: "The type of question comes first."
+
+# ---------------------------------------------------------------- where metrics are defined (DA-ADR-0018)
+- id: metrics-one-tool
+  decision: DA-ADR-0018
+  situation: "A municipality has one reporting tool, and no plans for another."
+  facts: {metrics.several_tools: false}
+  expect: {options: [Metrics in the Reporting Tool]}
+  because: "A separate layer would only add work."
+- id: metrics-annual-figures
+  decision: DA-ADR-0018
+  situation: "Fixed monthly figures go to a website, a spreadsheet and a printed report."
+  facts: {metrics.several_tools: true, metrics.free_grouping: false}
+  expect: {options: [Metrics as Prepared Tables]}
+  because: "The groupings are known, and every tool reads tables."
+- id: metrics-ai-assistant
+  decision: DA-ADR-0018
+  situation: "Two reporting tools and an AI assistant must give the same revenue, for any question. All can connect to a shared layer."
+  facts: {metrics.several_tools: true, metrics.free_grouping: true, metrics.tools_can_connect: true}
+  expect: {options: [Metrics in a Shared Semantic Layer]}
+  because: "One calculation for every tool and every grouping."
+- id: metrics-old-tool
+  decision: DA-ADR-0018
+  situation: "Analysts group freely in a new tool. An older tool can only read tables."
+  facts: {metrics.several_tools: true, metrics.free_grouping: true, metrics.tools_can_connect: false}
+  expect: {options: [Metrics in a Shared Semantic Layer]}
+  because: "The layer for whoever can connect, and tables from the same definition for the rest."
+- id: metrics-start
+  decision: DA-ADR-0018
+  situation: "Two managers argue about the right revenue."
+  facts: {}
+  expect: {options: [], asks: metrics.several_tools}
+  because: "First find out where the numbers are used."

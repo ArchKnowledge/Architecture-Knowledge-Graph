@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
@@ -71,7 +71,7 @@ Command → Aggregate → Event Store (append-only) → Projections (read models
 ## Risks
 
 - Events designed as CRUD deltas lose business meaning.
-- Personal data in immutable logs complicates erasure obligations ([[GDPR]]).
+- Personal data in immutable logs complicates erasure obligations ([[GDPR]]). [[Crypto-Shredding]] is a way to prepare for this.
 
 ## When to Use
 

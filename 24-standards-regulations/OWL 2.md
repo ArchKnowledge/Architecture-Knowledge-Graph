@@ -10,14 +10,19 @@ epistemic_status: external-standard
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
 sources:
-- OWL 2 Web Ontology Language Document Overview (Second Edition), W3C Recommendation, https://www.w3.org/TR/owl2-overview/
-evidence: []
+  - "W3C, OWL 2 Web Ontology Language Document Overview (Second Edition), Recommendation of 11 December 2012, https://www.w3.org/TR/owl2-overview/"
+  - "W3C, OWL 2 Web Ontology Language Primer (Second Edition), https://www.w3.org/TR/owl2-primer/"
+  - "W3C, OWL 2 Web Ontology Language Profiles (Second Edition), https://www.w3.org/TR/owl2-profiles/"
+evidence:
+  - {type: source-check, ref: "OWL 2 Overview, status and introduction", date: 2026-12-23, note: "Grade A. Supports: the date, and an ontology language with formally defined meaning. Checked by an AI assistant."}
+  - {type: source-check, ref: "OWL 2 Primer, section 2", date: 2026-12-23, note: "Grade A. Supports: missing information is not false, the open-world assumption. Checked by an AI assistant."}
+  - {type: source-check, ref: "OWL 2 Profiles, introduction", date: 2026-12-23, note: "Grade A. Supports: three profiles that give up expressive power for efficient reasoning. Checked by an AI assistant."}
 summary: Web Ontology Language 2 — a W3C language for ontologies with formally defined semantics, enabling reasoning over classes, properties and individuals.
 aliases:
 - Web Ontology Language
@@ -52,4 +57,4 @@ Domain ontologies requiring inference or consistency checking; semantic integrat
 
 ## Verification Notes
 
-OWL 2 first became a Recommendation in 2009; the Second Edition date is from the author's knowledge; verify before approval.
+The date of the Second Edition, the open-world assumption and the profiles were read in the specifications. That OWL 2 first became a Recommendation in 2009 was not checked.
