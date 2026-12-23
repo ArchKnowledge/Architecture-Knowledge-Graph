@@ -22,7 +22,8 @@ The knowledge base's own architecture. Governed by the **maintainer** role (CODE
 
 | Module | Component | Commands |
 |---|---|---|
-| `dakb.py` | Knowledge engine | `check`, `validate`, `index`, `export`, `stats` |
+| `dakb.py` | Knowledge engine | `check`, `validate`, `index`, `export` |
+| `coverage.py` | Trust overview: sources, checks and reviews per domain and type | `stats` (with `--json`) |
 | `governance_engine.py` | Governance engine | `governance-check`; record checks in `validate` |
 | `advisor.py` | Advisor: one explained answer per decision, from its trees, rules and scoring models | `advise` (with `--json`) |
 | `decision_engine.py` | Decision engine | `decide`, `score`, `recommend` (each with `--json`) |

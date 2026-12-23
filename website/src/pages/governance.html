@@ -26,6 +26,32 @@ description: The knowledge in the Architecture Knowledge Graph is itself governe
   </div>
 </section>
 
+<section class="section" id="trust">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Where trust is missing</h2>
+      <p>{{ trust_lead }} Counted when this page was built.</p>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Trust per domain">
+    <table>
+      <thead><tr><th>Domain</th>{{ trust_head }}</tr></thead>
+      <tbody>{{ trust_domains }}</tbody>
+    </table>
+    </div>
+    <details class="transitions" style="margin-top:1rem"><summary>The same per type of object</summary>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Trust per type of object">
+    <table>
+      <thead><tr><th>Type</th>{{ trust_head }}</tr></thead>
+      <tbody>{{ trust_types }}</tbody>
+    </table>
+    </div></details>
+    <p class="muted" style="margin-top:1rem">Principles, controls, decisions and other recommendations are the project's own and need no source, only review. “Source checked” means that someone, possibly an AI assistant, opened the source and noted what it supports.</p>
+    <h3>Review these first</h3>
+    <p>The decision advice rests on these objects, or many other objects link to them. <a href="{{ feedback_link }}">Tell us what is wrong</a>; every correction helps.</p>
+    <ol class="checklist">{{ review_first }}</ol>
+  </div>
+</section>
+
 <section class="section grid-bg">
   <div class="wrap cols-2">
     <div>
