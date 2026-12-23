@@ -17,6 +17,7 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 <!-- BEGIN GENERATED -->
 ### Decision Trees
 
+- [[AI Grounding Decision Tree]] `DA-DTR-0013` · proposed — Guides the choice between documents, a knowledge graph, queries and all sources in the prompt as the basis for AI answers.
 - [[Data Access Model Decision Tree]] `DA-DTR-0007` · proposed — Guides the choice between access by role and access by attributes.
 - [[Data Integration Pattern Decision Tree]] `DA-DTR-0002` · proposed — Guides the choice of an integration style based on copy permission, latency and the need for business intent.
 - [[Data Migration Approach Decision Tree]] `DA-DTR-0004` · proposed — Guides the choice between big-bang and phased migration and the history scope to migrate.
