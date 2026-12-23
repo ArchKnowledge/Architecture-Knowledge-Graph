@@ -1,0 +1,98 @@
+---
+id: DA-PAT-0031
+type: pattern
+title: Data Vault
+domain: Data Modeling
+layer:
+- logical
+status: proposed
+quality: draft
+confidence: medium
+epistemic_status: common-practice
+owner: unassigned
+reviewer: unassigned
+authority: unreviewed
+version: 0.1.0
+created: 2026-12-23
+updated: 2026-12-23
+review_cycle: semiannual
+review_date: 2027-03-22
+sources:
+  - "Scalefree, What is Data Vault 2, https://www.scalefree.com/consulting/what-is-data-vault-2/"
+  - "Microsoft Tech Community, Data Vault 2.0 using Databricks Lakehouse Architecture on Azure, 2023, https://techcommunity.microsoft.com/blog/analyticsonazure/data-vault-2-0-using-databricks-lakehouse-architecture-on-azure/3797493"
+evidence:
+  - {type: source-check, ref: "Scalefree, What is Data Vault 2", date: 2026-12-23, note: "Grade C, a consultancy that sells Data Vault services. Supports: hubs, links and satellites, history for every changed attribute, original data kept apart from delivery in marts. Checked by an AI assistant."}
+  - {type: source-check, ref: "Data Vault 2.0 on Azure, 2023", date: 2026-12-23, note: "Grade C. Supports: no business rules in the raw vault, rules in a second layer, and star schemas for users on top. Checked by an AI assistant."}
+summary: Split the data of an integration layer into keys, connections and dated descriptions, so that sources can be added and every delivery can be traced.
+realizes:
+- '[[Logical Data Model]]'
+aliases:
+- Data Vault 2.0
+- Hubs Links and Satellites
+---
+
+# Data Vault
+
+## Problem
+
+A platform combines many sources that keep changing. Each change means rebuilding the central model, and nobody can show what a source delivered last year.
+
+## Context
+
+The integration layer of a large analytical platform, often where auditors ask questions.
+
+## Forces
+
+- Adding sources easily vs. a model that is easy to query.
+- Keeping what was delivered vs. applying business rules.
+
+## Solution
+
+Use three kinds of tables. A hub holds the keys of one business concept, such as customer numbers. A link holds a connection between hubs. A satellite holds descriptions with the date they were loaded, per source. Load the data without changing its meaning. Apply business rules in a next step, and give users a [[Dimensional Model]].
+
+## Architecture
+
+```text
+Sources → raw vault (hubs, links, satellites) → business rules → dimensional marts
+```
+
+## Advantages
+
+- A new source adds tables and leaves existing ones alone.
+- All history of what was delivered is kept.
+- Loading always works the same way and can be generated.
+
+## Disadvantages
+
+- Many more tables, and many joins.
+- Users cannot work with it directly, so a second model is always needed.
+
+## Risks
+
+- Hubs that follow system keys instead of business keys do not connect the sources.
+- Personal data is kept in many satellites, which makes erasure harder. See [[Select Personal Data Protection Technique]].
+
+## When to Use
+
+- Many sources that change, and a need to show what each delivered.
+
+## When Not to Use
+
+- A few stable sources. The extra layer then costs more than it brings.
+- The team has no tools to generate the loading.
+
+## Alternatives
+
+[[Normalised Model]] as integration layer, or a [[Dimensional Model]] directly on refined data.
+
+## Examples
+
+- An insurer combines eight policy systems and shows an auditor what each one said on a given day.
+
+## Open Questions
+
+- The sources found are written by people who sell or promote the method. Independent evidence on cost and benefit is missing.
+
+## Related Decisions
+
+- [[Select Data Modeling Paradigm]]

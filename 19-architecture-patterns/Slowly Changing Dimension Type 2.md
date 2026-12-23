@@ -12,7 +12,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.0
+version: 0.3.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
@@ -39,7 +39,7 @@ Analytical facts must be reported against the dimension attributes that were val
 
 ## Context
 
-Dimensional data warehouses and marts.
+Data warehouses and marts that use a [[Dimensional Model]].
 
 ## Forces
 

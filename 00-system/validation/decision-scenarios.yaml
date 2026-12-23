@@ -381,3 +381,41 @@ scenarios:
   facts: {}
   expect: {options: [], asks: processing.max_delay_minutes}
   because: "The oldest acceptable result decides almost everything."
+
+# ---------------------------------------------------------------- modeling paradigm (DA-ADR-0016)
+- id: modeling-orders
+  decision: DA-ADR-0016
+  situation: "An order system is used by sales, the warehouse and finance. All three change parts of an order."
+  facts: {modeling.follows_paths: false, modeling.for_analysis: false, modeling.read_as_whole: false}
+  expect: {options: [Normalised Model]}
+  because: "Several processes change the same data."
+- id: modeling-sales-mart
+  decision: DA-ADR-0016
+  situation: "A retailer wants sales per product, shop and month from one source system."
+  facts: {modeling.follows_paths: false, modeling.for_analysis: true, modeling.many_changing_sources: false}
+  expect: {options: [Dimensional Model]}
+  because: "Reports on one stable source."
+- id: modeling-audited-platform
+  decision: DA-ADR-0016
+  situation: "An insurer combines eight policy systems, which are replaced one by one. The auditor asks what each system said."
+  facts: {modeling.follows_paths: false, modeling.for_analysis: true, modeling.many_changing_sources: true}
+  expect: {options: [Data Vault]}
+  because: "Sources change, and deliveries must be shown later. Users get a dimensional model on top."
+- id: modeling-catalogue
+  decision: DA-ADR-0016
+  situation: "A web shop shows product pages. Shoes and laptops have different properties."
+  facts: {modeling.follows_paths: false, modeling.for_analysis: false, modeling.read_as_whole: true}
+  expect: {options: [Document Model]}
+  because: "Read as one whole, with a structure per item."
+- id: modeling-fraud-ring
+  decision: DA-ADR-0016
+  situation: "Investigators look for people who are linked through any number of shared accounts."
+  facts: {modeling.follows_paths: true}
+  expect: {options: [Property Graph Model]}
+  because: "The number of steps is unknown."
+- id: modeling-start
+  decision: DA-ADR-0016
+  situation: "A team has to design a model and has said nothing else."
+  facts: {}
+  expect: {options: [], asks: modeling.follows_paths}
+  because: "The type of question comes first."

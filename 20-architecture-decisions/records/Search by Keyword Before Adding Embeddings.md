@@ -12,7 +12,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-23
 updated: 2026-12-23
 review_cycle: annual
@@ -43,7 +43,7 @@ Which search method gives an assistant the objects it needs, at an acceptable co
 2. Keyword search in which a decision is also found by the words of its options, and in which objects with more of the asked words go first.
 3. Option 2 combined with a small embedding model (all-MiniLM-L6-v2) that runs locally.
 
-BM25, a common ranking formula, and following relationships to neighbouring objects were also measured. Neither did better than option 2.
+BM25, a common ranking formula, and following relationships to neighbouring objects were also measured. Neither did better than option 2 at first. When the graph had grown to 195 objects, counting how often a word occurs, as BM25 does, did better. It is now part of option 2.
 
 ## Evaluation Criteria
 
@@ -66,7 +66,14 @@ Measured again later that day, after 25 more objects and 9 more questions:
 | 2. Keyword, improved further | 60 of 79 |
 | 3. With embeddings | 67 of 79 |
 
-The lead of option 3 grew from 3 to 7 questions, while the graph grew from 156 to 181 objects.
+After 14 more objects and 6 more questions, option 2 without counting repeated words fell to 63 of 85. With counting:
+
+| Option | Right |
+|---|---|
+| 2. Keyword, repeated words counted | 64 of 85 |
+| 3. With embeddings | 72 of 85 |
+
+The lead of option 3 grew from 3 to 8 questions, while the graph grew from 156 to 195 objects.
 
 ## Decision
 
@@ -92,5 +99,5 @@ Proposed: option 2. Three more correct answers out of 70 do not yet justify the 
 
 ## Open Questions
 
-- Is it time for option 3? The second measurement points that way: keyword search gets worse as the graph grows, because more objects share the same words. The owner decides, because it adds a model of 90 MB.
+- Is it time for option 3? The later measurements point that way: keyword search gets worse as the graph grows, because more objects share the same words. The owner decides, because it adds a model of 90 MB.
 - Measure again when there are real questions from users, or when the graph has grown to several hundred objects.

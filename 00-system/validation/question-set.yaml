@@ -102,10 +102,13 @@ questions:
 - {id: events-many, kind: explain, question: "How can several systems react when an order is cancelled, without the order system knowing them?", cite: [Event-Driven Integration], mistake: "The order system calls each system."}
 - {id: late-events, kind: explain, question: "What do we do with events that arrive late when results are needed within seconds?", cite: [Stream Processing], mistake: "Late events can be ignored."}
 - {id: d-realtime, kind: decide, question: "Do we need real-time processing or is a nightly batch enough?", cite: [Select Data Processing Style], mistake: "Real-time is always better."}
+- {id: facts-dimensions, kind: explain, question: "How do we arrange data so that people can easily report sales by month and region?", cite: [Dimensional Model], mistake: "The tables of the source system are good enough."}
+- {id: store-once, kind: explain, question: "How do we prevent the same address from being different in two tables?", cite: [Normalised Model], mistake: "Update both tables in the application."}
+- {id: d-vault-star, kind: decide, question: "Is Data Vault better than a star schema?", cite: [Select Data Modeling Paradigm], mistake: "One of the two is always better."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}
-- {id: n-vault, kind: not-covered, question: "Is Data Vault better than a star schema?", missing: [vault, star]}
+- {id: n-failover, kind: not-covered, question: "How do we set up failover to a second hosting provider?", missing: [failover, hosting]}
 - {id: n-price, kind: not-covered, question: "What does Snowflake cost per month?", missing: [snowflake, cost]}
 - {id: n-pci, kind: not-covered, question: "Does PCI DSS allow us to store card numbers?", missing: [pci, dss]}
 - {id: n-react, kind: not-covered, question: "Should our frontend use React or Angular?", missing: [react, angular, frontend]}
