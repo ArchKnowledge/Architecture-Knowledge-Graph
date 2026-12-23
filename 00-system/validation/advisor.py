@@ -88,7 +88,8 @@ def turning_points(trees: list, facts: dict) -> list[dict]:
     """For every answer the trees used: what they advise when only that answer is different.
 
     Only the trees count, because they set the rank. An answer that is not listed does not matter here: the advice stays the same without it. `advice` holds the
-    labels of the new outcomes; `asks` holds the question that then comes up first, if one has no answer yet.
+    labels of the new outcomes; `asks` holds the question that then comes up, if one has no answer yet. They all hold
+    when `together` is true; otherwise it depends on what is unknown.
     """
     res = []
     for tree in trees:
@@ -99,13 +100,14 @@ def turning_points(trees: list, facts: dict) -> list[dict]:
         now, before = {o["id"] for o in outcomes}, {s["node"]: s for s in steps}
         for fact in dict.fromkeys(s["fact"] for s in steps):
             for x in candidates(fact, conditions_on(fact, [logic])):
-                new_steps, new, new_stops = combine(explore(logic, {**facts, fact: x}))
+                routes = explore(logic, {**facts, fact: x})
+                new_steps, new, new_stops = combine(routes)
                 turn = next((s for s in new_steps if s["fact"] == fact and s["node"] in before and before[s["node"]]["answer"] != s["answer"]), None)
                 if not turn or (not new_stops and {o["id"] for o in new} == now):
                     continue
                 open_nodes = [logic["nodes"][n] for n in new_stops]
-                entry = {"fact": fact, "question": turn["question"], "answer": before[turn["node"]]["answer"], "other_answer": turn["answer"],
-                         "advice": [o["outcome"]["label"] for o in new], "asks": [question(n["fact"], n.get("test")) for n in open_nodes], "tree": tree.meta["id"]}
+                entry = {"node": turn["node"], "fact": fact, "question": turn["question"], "answer": before[turn["node"]]["answer"], "other_answer": turn["answer"],
+                         "advice": [o["outcome"]["label"] for o in new], "asks": [question(n["fact"], n.get("test")) for n in open_nodes], "together": len(routes) == 1, "tree": tree.meta["id"]}
                 if entry not in res:
                     res.append(entry)
     return res
@@ -113,7 +115,7 @@ def turning_points(trees: list, facts: dict) -> list[dict]:
 
 def turning_text(t: dict) -> str:
     """'<question> → no instead of yes: <new advice>'."""
-    then = " or ".join([*t["advice"], *(f"first answer: {q}" for q in t["asks"])])
+    then = (" and " if t["together"] else " or ").join([*t["advice"], *(f"one more question: {q}" for q in t["asks"])])
     return f"{t['question']}  → {t['other_answer']} instead of {t['answer']}\n    {then}"
 
 
