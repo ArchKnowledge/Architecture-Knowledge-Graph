@@ -37,9 +37,13 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Document Model]] `DA-PAT-0032` · proposed — Store what belongs together as one document with its own structure, instead of spreading it over tables.
 - [[Event Sourcing]] `DA-PAT-0004` · proposed — Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.
 - [[Event-Driven Integration]] `DA-PAT-0028` · proposed — Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.
+- [[Governed Metric Definition]] `DA-PAT-0036` · proposed — Give every important metric one definition, one owner and a version, and announce changes before they take effect.
 - [[Layered Data Refinement]] `DA-PAT-0009` · proposed — Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and gover...
 - [[Master Data Hub]] `DA-PAT-0012` · proposed — Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distrib...
 - [[Metadata Harvesting]] `DA-PAT-0011` · proposed — Automatically extract technical, operational and lineage metadata from source systems, pipelines and tools into a central metadata reposi...
+- [[Metrics as Prepared Tables]] `DA-PAT-0039` · proposed — Calculate metrics beforehand and store them in tables that every tool can read.
+- [[Metrics in a Shared Semantic Layer]] `DA-PAT-0038` · proposed — Define metrics once in a layer that all tools query, so that each tool gets the same number for any grouping.
+- [[Metrics in the Reporting Tool]] `DA-PAT-0037` · proposed — Define metrics in the data model of the one reporting tool that everybody uses.
 - [[Micro-Batch Processing]] `DA-PAT-0026` · proposed — Process new data in small groups every few minutes, with the tools and habits of batch processing.
 - [[Normalised Model]] `DA-PAT-0029` · proposed — Store every fact once, in the table where it belongs, so that a change is made in one place.
 - [[Phased Data Migration]] `DA-PAT-0015` · proposed — Migrate data in successive waves (by product, region or entity), with source and target coexisting and synchronised during the transition.

@@ -105,6 +105,9 @@ questions:
 - {id: facts-dimensions, kind: explain, question: "How do we arrange data so that people can easily report sales by month and region?", cite: [Dimensional Model], mistake: "The tables of the source system are good enough."}
 - {id: store-once, kind: explain, question: "How do we prevent the same address from being different in two tables?", cite: [Normalised Model], mistake: "Update both tables in the application."}
 - {id: d-vault-star, kind: decide, question: "Is Data Vault better than a star schema?", cite: [Select Data Modeling Paradigm], mistake: "One of the two is always better."}
+- {id: semantic-layer, kind: explain, question: "What is a semantic layer in reporting?", cite: [Semantic Layer], mistake: "It is the same as an ontology."}
+- {id: two-revenues, kind: explain, question: "Two reports show a different revenue for the same month. How do we prevent that?", cite: [Governed Metric Definition], mistake: "Pick the report that people like best."}
+- {id: d-metric-place, kind: decide, question: "Should we define our KPIs in Power BI or in a central place?", cite: [Select Where Metrics Are Defined], mistake: "Always in the reporting tool."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}
