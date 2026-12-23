@@ -857,6 +857,7 @@ def main(argv=None) -> int:
     scn.add_argument("--base", help="git ref to compare the advice with (e.g. origin/main)")
     qs = sub.add_parser("questions", help="measure how well the graph finds the knowledge a question needs")
     qs.add_argument("--answers", metavar="FILE", help="score the written answers in this JSON file instead of search")
+    cat = sub.add_parser("catalogue", help="which architecture decisions the graph covers, and which come next")
     dcd = sub.add_parser("decide", help="run a decision tree")
     dcd.add_argument("tree")
     dcd.add_argument("--answer", action="append", help="NODE=yes|no")
@@ -866,7 +867,7 @@ def main(argv=None) -> int:
     sc.add_argument("--weight", action="append", help="CRITERION=WEIGHT")
     rc = sub.add_parser("recommend", help="evaluate recommendation rules against facts")
     rc.add_argument("--fact", action="append", required=True)
-    for p in (st, av, scn, qs, dcd, sc, rc):
+    for p in (st, av, scn, qs, cat, dcd, sc, rc):
         p.add_argument("--json", action="store_true", help="structured result (for the site, an API or an MCP server)")
     ck = sub.add_parser("check", help="everything a pull request needs: regenerate, validate, rules, tests, website")
     ck.add_argument("--base", default="origin/main", help="git ref to compare lifecycle transitions against")
@@ -874,11 +875,11 @@ def main(argv=None) -> int:
     gn = sub.add_parser("generate", help="ontology, JSON-LD context, JSON Schemas, templates")
     gn.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    import advisor, coverage, decision_engine, generators, governance_engine, questions, report, rules_engine, scenarios
+    import advisor, catalogue, coverage, decision_engine, generators, governance_engine, questions, report, rules_engine, scenarios
     cmds = {"validate": cmd_validate, "export": cmd_export, "index": cmd_index, "stats": coverage.cmd_stats,
             "report": report.cmd_report, "governance-check": governance_engine.cmd_governance_check,
             "advise": advisor.cmd_advise, "scenarios": scenarios.cmd_scenarios, "questions": questions.cmd_questions,
-            "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
+            "catalogue": catalogue.cmd_catalogue, "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
             "recommend": decision_engine.cmd_recommend, "rules": rules_engine.cmd_rules, "check": cmd_check,
             "generate": generators.cmd_generate}
     return cmds[args.cmd](args)
