@@ -438,6 +438,24 @@ def ask(fact: str, test: dict | None = None) -> dict:
             **({"values": spec["values"]} if spec["type"] == "choice" else {})}
 
 
+def longest_path(logic: dict) -> int:
+    """The most questions a visitor can get: every fact is asked once."""
+    return max(len({s["fact"] for s in r["path"]}) for r in explore(logic, {n["fact"]: UNKNOWN for n in logic["nodes"].values()}))
+
+
+def portable_logic(logic: dict) -> dict:
+    """A tree with everything needed to run it elsewhere: questions, answer labels and the values a fact can take.
+
+    The website runs this in the browser (website/src/assets/decide.js).
+    """
+    return {"start": logic["start"],
+            "facts": {f: {**ask(f), "candidates": candidates(f, conditions_on(f, [logic]))} for f in dict.fromkeys(n["fact"] for n in logic["nodes"].values())},
+            "nodes": {nid: {"fact": n["fact"], "question": question(n["fact"], n.get("test")), "test": n.get("test"),
+                            "answers": {a: {"label": answer_label(n["fact"], n.get("test"), a), **t} for a, t in answers_of(n).items()}}
+                      for nid, n in logic["nodes"].items()},
+            "outcomes": {oid: {"label": o["label"], "next": o.get("next")} for oid, o in logic["outcomes"].items()}}
+
+
 def condition_text(only_if: list[list[dict]]) -> list[str]:
     """'only if ...' / 'or if ...' lines for an outcome that depends on unknown facts."""
     return [("only if " if i == 0 else "or if ") + " and ".join(f"{s['question']} → {s['answer']}" for s in needs) for i, needs in enumerate(only_if)]

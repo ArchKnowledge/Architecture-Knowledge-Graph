@@ -16,7 +16,7 @@ import subprocess
 import sys
 import tempfile
 import textwrap
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
@@ -209,7 +209,11 @@ def run_tool(*args) -> subprocess.CompletedProcess:
     return subprocess.run([sys.executable, str(TOOL), *args], capture_output=True, text=True, cwd=REPO)
 
 
-def main():
+def run_group(name: str) -> list:
+    return [(bool(ok), label, str(out)) for ok, label, out in globals()[name]()]
+
+
+def validator_tests() -> list:
     results = []
     with ThreadPoolExecutor(max_workers=os.cpu_count() or 2) as pool:  # each case is an independent subprocess
         outs = dict(zip(CASES, pool.map(run_validate, CASES.values())))
@@ -220,7 +224,12 @@ def main():
         hit = [c for c in forbidden if re.search(rf"\b{c}", out)]
         results.append((not hit, f"clean: {name}", out))
 
-    # engines on the real repository
+    return results
+
+
+def engine_tests() -> list:
+    """The commands on the real repository."""
+    results = []
     r = run_tool("decide", "Database History Pattern Decision Tree", "--fact", "history.required=true",
                  "--fact", "history.analytical_attributes_only=false", "--fact", "history.operational_queries=true",
                  "--fact", "history.retroactive_corrections=true")
@@ -248,17 +257,19 @@ def main():
     r = run_tool("score", "History Strategy Scoring Model", "--weight", "retroactive=5")
     first = next((l for l in r.stdout.splitlines() if "%" in l), "")
     results.append(("Bitemporal Data Model" in first, "scoring model re-ranks with weights", r.stdout + r.stderr))
-    results += scenario_tests()
-    results += decision_record_tests()
-    results += fact_type_tests()
-    results += advisor_tests()
-    results += mcp_tests()
     r = run_tool("rules")
     results.append((r.returncode == 0, "architecture rules pass on the graph", r.stdout + r.stderr))
     r = run_tool("generate", "--check")
     results.append((r.returncode == 0, "generated artifacts up to date", r.stdout + r.stderr))
 
-    # website: search index covers only published pages that exist; feedback links present
+    r = run_tool("validate")
+    results.append((r.returncode == 0, "repository validates", r.stdout[-2000:]))
+    return results
+
+
+def website_tests() -> list:
+    """Search index covers only published pages that exist; feedback links present; decision pages agree with the engine."""
+    results = []
     try:
         import markdown  # noqa: F401  (website dependency)
         r = subprocess.run([sys.executable, str(REPO / "website" / "build.py")], capture_output=True, text=True, cwd=REPO)
@@ -274,8 +285,57 @@ def main():
         feedback = "Give feedback on this page" in page_html and "DA-PAT-0001" in page_html.split("Give feedback on this page")[0].rsplit("<a ", 1)[-1]
         results.append((r.returncode == 0 and idx and not missing_pages and not leaked and feedback,
                         "website: search index and feedback links", r.stdout[-800:] + f" missing={missing_pages[:5]} leaked={leaked[:5]} feedback={feedback}"))
+        results += decide_page_tests(dist)
     except ImportError:
         print("SKIP website test (pip install markdown)")
+    return results
+
+
+def decide_page_tests(dist: Path) -> list:
+    """The logic in the browser (assets/decide.js) gives the same result as the Python engine for every combination of answers."""
+    import itertools
+    import dakb
+    import decision_engine as de
+    node = shutil.which("node")
+    if not node:
+        if os.environ.get("CI"):
+            return [(False, "website: decision pages agree with the engine", "node is not installed")]
+        print("SKIP decision page test (needs node)")
+        return []
+    pages = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in (dist / "api" / "decisions").glob("*.json")}
+    trees = {d.meta["id"]: d.meta["decision_logic"] for d in dakb.load_docs().docs if d.is_object and d.meta.get("decision_logic")}
+    cases = [(p["tree"]["id"], p, trees[p["tree"]["id"]], None) for p in pages.values()]
+    vocab, typed = yaml.safe_load(TYPED_FACTS)["facts"], yaml.safe_load(TYPED_TREE)["decision_logic"]
+    original, jobs, expected = de.facts_vocabulary, [], []
+    try:
+        for name, portable, logic, words in [*cases, ("numbers and choices", None, typed, vocab)]:
+            de.facts_vocabulary = (lambda: vocab) if words else original
+            portable = portable or de.portable_logic(logic)
+            values = [[*f["candidates"], "unknown", None] for f in portable["facts"].values()]
+            given = [{f: v for f, v in zip(portable["facts"], c) if v is not None} for c in itertools.product(*values)]
+            jobs.append({"logic": portable, "given": given})
+            for facts in given:
+                _, outcomes, stops = de.combine(de.explore(logic, facts))
+                expected.append((name, facts, {"outcomes": [{"id": o["id"], "only_if": o["only_if"]} for o in outcomes], "stops": stops}))
+    finally:
+        de.facts_vocabulary = original
+    script = ("const d = require(process.argv[1]), jobs = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
+              "console.log(JSON.stringify(jobs.flatMap(j => j.given.map(f => d.combine(d.explore(j.logic, f))))));")
+    r = subprocess.run([node, "-e", script, str(dist / "assets" / "decide.js")], input=json.dumps(jobs), capture_output=True, text=True)
+    got = json.loads(r.stdout) if r.returncode == 0 else []
+    wrong = [(name, facts, want, have) for (name, facts, want), have in zip(expected, got) if want != have]
+    linked = [o.get("href") for p in pages.values() for out in p["outcomes"].values() for o in out["options"] + out["avoid"]]
+    html_ok = all((dist / "decide" / f"{i}.html").exists() and "The whole decision tree as text" in (dist / "decide" / f"{i}.html").read_text(encoding="utf-8") for i in pages)
+    return [(len(got) == len(expected) > 2000 and not wrong, "website: decision pages agree with the engine", r.stderr[-500:] + str(wrong[:2])),
+            (html_ok and set(trees) == {p["tree"]["id"] for p in pages.values()} and all(h and (dist / h).exists() for h in linked),
+             "website: every decision tree has a page with a text version, and its options have pages", str(linked))]
+
+
+def main():
+    # every group is independent: run them side by side, report in this order
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, advisor_tests, mcp_tests, website_tests]
+    with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
+        results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
     # meta-test: every emitted code is documented
     documented = {x["code"] for x in yaml.safe_load(open(HERE.parent / "rules.yaml"))["rules"]}
@@ -285,9 +345,6 @@ def main():
             emitted |= set(re.findall(r'"([EW]\d{3}-[a-z0-9-]+)"', py.read_text()))
     missing = sorted(emitted - documented)
     results.append((not missing, "all emitted rule codes documented in rules.yaml", f"undocumented: {missing}"))
-
-    r = run_tool("validate")
-    results.append((r.returncode == 0, "repository validates", r.stdout[-2000:]))
 
     failed = 0
     for ok, name, out in results:
@@ -346,7 +403,7 @@ def decision_record_tests() -> list:
              ("DA-ADR-0010", "Describe Our Terms", ["semantic.reasoning_required=no", "semantic.hierarchy_or_mappings=no", "semantic.represented_in_data_models=yes"])]
     with tempfile.TemporaryDirectory() as tmp:
         repo = Path(tmp) / "repo"
-        shutil.copytree(dakb.ROOT, repo, ignore=shutil.ignore_patterns(".git", "__pycache__", "build", ".venv", "venv"))
+        shutil.copytree(dakb.ROOT, repo, ignore=shutil.ignore_patterns(".git", "__pycache__", "build", "dist", ".venv", "venv"))
         folder = repo / "20-architecture-decisions" / "records"
 
         def tool(*args):

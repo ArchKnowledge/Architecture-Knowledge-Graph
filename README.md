@@ -10,7 +10,7 @@
 
 Architecture knowledge is usually spread over documents, diagrams, standards and people's heads. Here, each piece of knowledge is one Markdown file with a fixed ID, structured metadata and typed links to other pieces. That makes it possible to:
 
-- **Read and explore it** on the [website](https://archknowledge.github.io), or as an [Obsidian](https://obsidian.md) vault.
+- **Read and explore it** on the [website](https://archknowledge.github.io), where you can also answer the questions of a decision, or as an [Obsidian](https://obsidian.md) vault.
 - **Ask it questions.** Decision trees, scoring models and rules are data, so a program can walk through them and give its reasons.
 - **See how far to trust it.** Status, authority, confidence, sources and approvals are recorded per object.
 - **Check it automatically.** Every pull request is validated against the rules of the metamodel.
