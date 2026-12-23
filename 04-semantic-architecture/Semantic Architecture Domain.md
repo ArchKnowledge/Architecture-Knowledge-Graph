@@ -37,6 +37,7 @@ Objects are listed if their `domain` is **Semantic Architecture** or they live i
 
 ### Decisions
 
+- [[Map the Metamodel to Published Vocabularies]] `DA-ADR-0021` · proposed — Keep our own relationship and field names, and say in the ontology which published terms they imply.
 - [[Select Semantic Modeling Formalism]] `DA-ADR-0010` · proposed — Reusable decision record for choosing the formality of a semantic model — controlled vocabulary, SKOS taxonomy/thesaurus, or OWL ontology...
 
 ### Roles

@@ -638,7 +638,7 @@ def build_graph() -> tuple[Config, Graph]:
 def node_record(d: Doc) -> dict:
     m = d.meta
     keep = ["id", "type", "title", "domain", "layer", "status", "authority", "quality", "confidence",
-            "epistemic_status", "owner", "version", "summary", "definition", "aliases"]
+            "epistemic_status", "owner", "version", "created", "updated", "summary", "definition", "aliases", "tags"]
     rec = {k: m.get(k) for k in keep if m.get(k) is not None}
     rec["path"] = d.rel
     return json.loads(json.dumps(rec, default=str))
@@ -679,21 +679,25 @@ def cmd_export(args) -> int:
         for e in edges:
             w.writerow([e["source"], e["type"], e["target"]])
     # RDF/Turtle export in the vocabulary of 00-system/ontology/akg-ontology.ttl
-    from generators import KB, NS, camel, lit, pascal
+    from generators import KB, NS, camel, lit, mappings, pascal
+    maps = mappings(cfg)
     lines = [f"@prefix akg: <{NS}> .", f"@prefix kb: <{KB}> .",
              "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .",
-             "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .", ""]
+             "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
+             *(f"@prefix {p}: <{iri}> ." for p, iri in maps["prefixes"].items()), ""]
     for n in nodes:
         lines.append(f"kb:{n['id']} a akg:{pascal(n['type'])} ;")
         lines.append(f"    rdfs:label {lit(n['title'])} ;")
-        if n.get("definition"):
-            lines.append(f"    skos:definition {lit(n['definition'])} ;")
-        for a in n.get("aliases") or []:
-            lines.append(f"    skos:altLabel {lit(a)} ;")
+        for field, term in maps["fields"].items():
+            value = n.get(field)
+            for v in value if isinstance(value, list) else [value] if value else []:
+                is_date = cfg.metadata["fields"][field]["datatype"] == "date"
+                lines.append(f"    {term} " + (f"akg:LifecycleState-{pascal(v)}" if field == "status" else lit(v) + ("^^xsd:date" if is_date else "")) + " ;")
         lines.append(f"    akg:status akg:LifecycleState-{pascal(n['status'])} ;")
         lines.append(f"    akg:domain akg:Domain-{pascal(n['domain'])} .")
     for e in edges:
-        lines.append(f"kb:{e['source']} akg:{camel(e['type'])} kb:{e['target']} .")
+        also = maps["relationships"].get(e["type"])
+        lines.append(f"kb:{e['source']} akg:{camel(e['type'])} kb:{e['target']} ." + (f" kb:{e['source']} {also} kb:{e['target']} ." if also else ""))
     (out / "graph.ttl").write_text("\n".join(lines) + "\n", encoding="utf-8")
     # one JSON document per object: metadata, relationships both ways, body - for APIs and LLM retrieval
     objdir = out / "objects"

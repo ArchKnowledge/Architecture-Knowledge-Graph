@@ -365,7 +365,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, catalogue_tests, suspect_tests, review_sheet_tests, question_tests, advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, catalogue_tests, suspect_tests, review_sheet_tests, vocabulary_tests, question_tests, advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -612,6 +612,37 @@ def review_sheet_tests() -> list:
             (not thin and "registry" in hub.split("## Situations")[1].split("## Questions")[0].lower(), "review sheet: a decision comes with situations, questions and scores", str(thin)),
             (r.returncode == 1 and "exists already" in r.stderr and kept == "a finished review" and new.returncode == 0 and written.startswith("# Review sheet"),
              "review sheet: never overwrites a finished review", r.stdout + r.stderr + new.stderr)]
+
+
+def vocabulary_tests() -> list:
+    """The ontology and the RDF export carry the published terms of mappings.yaml; unknown names are refused."""
+    import copy
+    import dakb
+    import generators
+    cfg = dakb.Config()
+    maps, onto = generators.mappings(cfg), generators.ontology(cfg)
+    terms = [*maps["relationships"].values(), *maps["fields"].values()]
+    ours = {"requires": "dcterms:requires", "partOf": "dcterms:isPartOf", "specializes": "skos:broader"}
+    blocks = {b.split(" ")[0]: b for b in onto.split("\n\n")}
+    linked = all(f"rdfs:subPropertyOf {t} ;" in blocks[f"akg:{o}"] for o, t in ours.items())
+    # an inverse pair is mapped on both sides or, if the vocabulary has no inverse, on the canonical side
+    lone = [n for n in maps["relationships"] if n not in cfg.canonical and cfg.relationships[n]["inverse"] not in maps["relationships"]]
+    broken = copy.copy(cfg)
+    broken.relationships = {k: v for k, v in cfg.relationships.items() if k != "requires"}
+    try:
+        generators.mappings(broken)
+        refused = False
+    except SystemExit as e:
+        refused = "requires" in str(e)
+    with tempfile.TemporaryDirectory() as tmp:
+        r = run_tool("export", "--out", tmp)
+        ttl = (Path(tmp) / "graph.ttl").read_text(encoding="utf-8")
+    pairs = [(m[0], m[1]) for m in re.findall(r"^kb:(\S+) akg:partOf kb:(\S+) \.", ttl, re.M)]
+    both = pairs and all(f"kb:{a} dcterms:isPartOf kb:{b} ." in ttl for a, b in pairs)
+    return [(linked and onto.count("rdfs:subPropertyOf") == len(terms) and not lone, "vocabulary: the ontology states every mapping", str(lone)),
+            (r.returncode == 0 and both and "adms:status akg:LifecycleState-Proposed" in ttl and "^^xsd:date" in ttl,
+             "vocabulary: the RDF export has the published terms next to ours", r.stderr[-300:]),
+            (refused, "vocabulary: a mapping for an unknown name is refused", "")]
 
 
 def advisor_tests() -> list:
