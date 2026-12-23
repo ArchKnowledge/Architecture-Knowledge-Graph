@@ -14,9 +14,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
@@ -93,7 +93,7 @@ Orchestration, observability (freshness, volume, quality), cost management, repr
 
 ## Variants
 
-Warehouse-centric; lakehouse (e.g. [[Apache Iceberg]] tables); virtualized consumption ([[Data Virtualization]]).
+[[Data Warehouse]]; [[Data Lakehouse]] (e.g. [[Apache Iceberg]] tables); [[Data Lake]] in front of a warehouse; virtualized consumption ([[Data Virtualization]]). [[Select Data Platform Architecture]] helps to choose.
 
 ## Trade-offs
 

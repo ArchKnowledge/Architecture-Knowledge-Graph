@@ -109,7 +109,8 @@ def score_conflicts(advice: list, tree_ids: set, model, ranking: list) -> list[d
         if a["from"]["id"] not in tree_ids or not a["options"]:
             continue
         names = [o["title"].lower() for o in a["options"]]
-        chosen = [(o, s) for o, s in ranking if (o["outcome"] == a["from"]["outcome"] if "outcome" in o else option_label(o).lower() == names[0])]
+        chosen = [(o, s) for o, s in ranking if o.get("outcome") == a["from"]["outcome"]] or \
+                 [(o, s) for o, s in ranking if "outcome" not in o and option_label(o).lower() == names[0]]
         if not chosen:
             continue
         first, mine = chosen[0]

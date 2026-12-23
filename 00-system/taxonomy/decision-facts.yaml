@@ -10,7 +10,7 @@
 #   {type: number, unit: minutes, min: 0, max: 1440, question: "..."}           min and max are optional
 # Every fact can also be answered `unknown`; the engine then explores each answer.
 # Trees and rules test numbers with at_least / at_most (see decision_engine.py).
-version: 1.1.0
+version: 1.2.0
 facts:
   history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
   history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}
@@ -31,6 +31,11 @@ facts:
   migration.downtime_tolerated:     {type: boolean, question: "Can the business tolerate the downtime of a single cut-over, including rollback margin?"}
   migration.partitionable:          {type: boolean, question: "Can the data be partitioned into independent waves?"}
   migration.single_event_risk_acceptable: {type: boolean, question: "Is the risk of one cut-over event acceptable after rehearsals?"}
+  platform.large_or_historical:     {type: boolean, question: "Do the analyses read large amounts of data, or need history that the sources do not keep?"}
+  platform.files_or_ml:             {type: boolean, question: "Must the platform hold data that is not in tables (documents, images, sensor files), or feed machine learning?"}
+  platform.open_storage:            {type: boolean, question: "Must several engines or products read the same stored data directly, in an open format?"}
+  platform.trusted_reports:         {type: boolean, question: "Must this platform also deliver reports with figures that people have to trust?"}
+  platform.keep_warehouse:          {type: boolean, question: "Is there a data warehouse that works well and has to stay?"}
   semantic.reasoning_required:      {type: boolean, question: "Must machines infer new facts or check logical consistency from the model?"}
   semantic.hierarchy_or_mappings:   {type: boolean, question: "Are hierarchy, synonyms or mappings to external vocabularies needed?"}
   semantic.represented_in_data_models: {type: boolean, question: "Will data models represent these concepts?"}
