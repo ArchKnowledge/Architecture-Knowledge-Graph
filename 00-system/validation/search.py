@@ -86,4 +86,6 @@ def search(query: str, type: str | None = None) -> tuple[list, list[str]]:
         elif i in points and fields["title"] <= {stem(w) for w in asked}:  # the whole title was asked for
             points[i] *= 1.5
     ranked = sorted(points, key=lambda i: (-points[i], index[i][0].stem))
-    return [index[i][0] for i in ranked if type in (None, index[i][0].otype)], unknown
+    # a scoring model repeats the words of its decision and options: show it only when it was asked for
+    shown = [i for i in ranked if type == index[i][0].otype or (type is None and (index[i][0].otype != "scoring-model" or points[i] == math.inf))]
+    return [index[i][0] for i in shown], unknown

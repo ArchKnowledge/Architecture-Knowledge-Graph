@@ -14,7 +14,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
@@ -85,7 +85,7 @@ Owners per data product/layer; contracts at ingestion; quality rules owned by pr
 
 ## Security
 
-Classification per data set; masking/pseudonymisation in conformed layer for personal data; least-privilege access.
+Classification per data set; masking/pseudonymisation in conformed layer for personal data; least-privilege access. [[Select Data Access Model]] and [[Select Personal Data Protection Technique]] help to choose.
 
 ## Operational Considerations
 

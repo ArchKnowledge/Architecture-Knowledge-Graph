@@ -1,0 +1,104 @@
+---
+id: DA-PAT-0025
+type: pattern
+title: Crypto-Shredding
+domain: Data Security & Privacy
+layer:
+- logical
+- technical
+status: proposed
+quality: draft
+confidence: medium
+epistemic_status: common-practice
+owner: unassigned
+reviewer: unassigned
+authority: unreviewed
+version: 0.1.0
+created: 2026-12-23
+updated: 2026-12-23
+review_cycle: semiannual
+review_date: 2027-03-22
+sources:
+  - "EDPB, Guidelines 02/2025 on processing of personal data through blockchain technologies, version for public consultation, 2025, https://www.edpb.europa.eu/system/files/2025-04/edpb_guidelines_202502_blockchain_en.pdf"
+  - "NIST, Computer Security Resource Center Glossary, Cryptographic Erase (from SP 800-88 Rev. 2), https://csrc.nist.gov/glossary/term/cryptographic_erase"
+evidence:
+  - {type: source-check, ref: "EDPB Guidelines 02/2025, the paragraphs on encryption and hashing of personal data", date: 2026-12-23, note: "Grade B. Supports: when the key is deleted, encrypted data becomes unintelligible, unless the key leaked or the encryption is broken later; encrypted personal data is still personal data. Written about blockchains, in a consultation version that can still change. Checked by an AI assistant."}
+  - {type: source-check, ref: "NIST glossary, Cryptographic Erase", date: 2026-12-23, note: "Grade B. Supports: destroying the keys as a technique to make encrypted data unrecoverable. Defined for cleaning storage media, not for single persons in an event store. Checked by an AI assistant."}
+summary: Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.
+aliases:
+- Cryptographic Erasure
+constrained-by:
+- '[[GDPR]]'
+supports:
+- '[[Event Sourcing]]'
+realizes:
+- '[[Data Protection by Design]]'
+---
+
+# Crypto-Shredding
+
+## Problem
+
+A person asks for deletion, but their data is in a store where single records cannot be removed, such as an event store or a backup.
+
+## Context
+
+[[Event Sourcing]], append-only logs and backups with personal data.
+
+## Forces
+
+- A history that never changes vs. the duty to delete.
+- One key per person vs. the work of managing many keys.
+
+## Solution
+
+Encrypt personal fields with a key per person before storing them. Keep the keys in a separate store where they can be deleted. To delete a person's data, destroy the key. Leave personal data out of the store altogether where possible.
+
+## Architecture
+
+```text
+Event → personal fields encrypted with the key of this person → append-only store
+Key store (keys can be deleted) → delete the key → fields unreadable, also in copies and backups
+```
+
+## Advantages
+
+- The history stays complete and in order.
+- One action covers all copies and backups of the encrypted data.
+
+## Disadvantages
+
+- Every reader needs access to the key store, which becomes critical.
+- Searching in encrypted fields is hard.
+- It must be built in from the start. Data stored earlier without encryption stays readable.
+
+## Risks
+
+- A key that was copied or leaked makes the deletion worthless.
+- Encryption can be broken in the future, while the data is still there.
+- Read models and exports can hold readable copies that are forgotten.
+
+## When to Use
+
+- Personal data has to go into a store where single records cannot be deleted.
+
+## When Not to Use
+
+- Records can simply be deleted. That is safer and easier to prove.
+
+## Alternatives
+
+Keep personal data in a normal table and store only a reference in the event. [[Pseudonymisation]] works in a similar way.
+
+## Examples
+
+- An event store keeps `AddressChanged` with an encrypted address. After a valid request, the key of this person is destroyed.
+
+## Related Decisions
+
+- [[Select Personal Data Protection Technique]]
+- [[Select Historical Data Strategy]]
+
+## Open Questions
+
+- Does destroying the key count as erasure under article 17 of the [[GDPR]]? The EDPB calls encrypted personal data still personal data, and describes data as unintelligible once the key is gone, with conditions. Whether this is enough in a given case is a legal question for the [[Privacy Specialist]] and legal counsel.

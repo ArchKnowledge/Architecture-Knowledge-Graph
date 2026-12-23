@@ -10,7 +10,7 @@
 #   {type: number, unit: minutes, min: 0, max: 1440, question: "..."}           min and max are optional
 # Every fact can also be answered `unknown`; the engine then explores each answer.
 # Trees and rules test numbers with at_least / at_most (see decision_engine.py).
-version: 1.2.0
+version: 1.3.0
 facts:
   history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
   history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}
@@ -36,6 +36,13 @@ facts:
   platform.open_storage:            {type: boolean, question: "Must several engines or products read the same stored data directly, in an open format?"}
   platform.trusted_reports:         {type: boolean, question: "Must this platform also deliver reports with figures that people have to trust?"}
   platform.keep_warehouse:          {type: boolean, question: "Is there a data warehouse that works well and has to stay?"}
+  access.depends_on_record:         {type: boolean, question: "Does access depend on the record itself, such as its region or classification, and not only on someone's job?"}
+  access.properties_reliable:       {type: boolean, question: "Are the properties that decide this recorded reliably, for both users and data?"}
+  access.many_combinations:         {type: boolean, question: "Would a role for every combination lead to more roles than you can oversee?"}
+  privacy.records_per_person:       {type: boolean, question: "Does the purpose need separate records per person, rather than totals?"}
+  privacy.identity_needed:          {type: boolean, question: "Must the user know who the person is, for example to contact them?"}
+  privacy.all_fields_needed:        {type: boolean, question: "Does every user need all sensitive fields of the record?"}
+  privacy.cannot_delete_records:    {type: boolean, question: "Will the data be stored where single records cannot be deleted, such as an event store?"}
   semantic.reasoning_required:      {type: boolean, question: "Must machines infer new facts or check logical consistency from the model?"}
   semantic.hierarchy_or_mappings:   {type: boolean, question: "Are hierarchy, synonyms or mappings to external vocabularies needed?"}
   semantic.represented_in_data_models: {type: boolean, question: "Will data models represent these concepts?"}

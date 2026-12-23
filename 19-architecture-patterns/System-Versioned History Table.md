@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
@@ -79,6 +79,7 @@ Current table (period open) ──on update/delete──▶ History table (close
 
 - Mistaking system time for business validity leads to wrong reconstructions.
 - Schema changes on temporal tables can be constrained by the DBMS.
+- Old versions keep personal data. A request for erasure (article 17 of the [[GDPR]]) can also concern them, so plan how to delete or change old versions.
 
 ## When to Use
 
