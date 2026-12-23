@@ -13,13 +13,15 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "European Commission, Guidelines for the Use of Code Lists v1.00, 2018, https://interoperable-europe.ec.europa.eu/sites/default/files/document/2018-05/Guidelines%20for%20the%20Use%20of%20Code%20Lists%20v1.00.pdf"
+evidence:
+  - {type: source-check, ref: "Guidelines for the Use of Code Lists, sections 3.3, 3.4 and 3.6", date: 2026-12-23, note: "Grade B. Supports in part: numbered versions, passing new versions to consumers, validity periods for terms, keeping retired codes so that old data stays valid, mappings between lists. Not covered: one central hub inside an organisation. No archived copy saved yet. Checked by an AI assistant."}
 summary: Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.
 realizes:
 - '[[Reference Data]]'
