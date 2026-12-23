@@ -8,19 +8,23 @@ layer:
 - physical
 status: proposed
 quality: draft
-confidence: medium
+confidence: high
 epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
-summary: Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, in an associated history table.
+sources:
+  - "Kulkarni & Michels, Temporal features in SQL:2011, SIGMOD Record 41(3), 2012, pp. 34-43, https://doi.org/10.1145/2380776.2380786"
+  - "Microsoft, Temporal tables, SQL Server documentation, page dated 2026-08-18, https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables"
+evidence:
+  - {type: source-check, ref: "Kulkarni & Michels 2012, section 2.3", date: 2026-12-23, note: "Grade B. Supports: the system keeps each earlier row version and sets its period; users cannot change historical rows; current and historical rows are in the same table. Checked by an AI assistant."}
+  - {type: source-check, ref: "Microsoft, Temporal tables", date: 2026-12-23, note: "Grade A for SQL Server, C for the pattern. Supports: SQL Server stores earlier versions in a separate history table. No archived copy saved yet. Checked by an AI assistant."}
+summary: Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states can be queried.
 aliases:
 - Transaction-Time Table
 - History Database
@@ -48,9 +52,11 @@ Operational databases where history of *recorded* state is needed and valid-time
 
 ## Solution
 
-Each row carries a system-maintained period (`sys_start`, `sys_end`). On update/delete, the DBMS moves the prior version to a history table. Queries use "as of" syntax to read past states.
+Each row carries a system-maintained period (`sys_start`, `sys_end`). On update/delete, the DBMS keeps the prior version as a historical row that users cannot change. Where it is stored differs: in the SQL standard, current and historical rows belong to the same table; [[SQL Server Temporal Tables|SQL Server]] uses a separate history table. Queries use "as of" syntax to read past states.
 
 ## Architecture
+
+With a separate history table, as in SQL Server:
 
 ```text
 Current table (period open) ──on update/delete──▶ History table (closed periods)

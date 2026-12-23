@@ -9,19 +9,21 @@ layer:
 - physical
 status: proposed
 quality: draft
-confidence: medium
+confidence: high
 epistemic_status: common-practice
 maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "Kulkarni & Michels, Temporal features in SQL:2011, SIGMOD Record 41(3), 2012, pp. 34-43, https://doi.org/10.1145/2380776.2380786"
+evidence:
+  - {type: source-check, ref: "Kulkarni & Michels 2012, section 2", date: 2026-12-23, note: "Grade B. Supports the definitions of valid time and transaction time, and their other names in SQL:2011 (application time, system time). Checked by an AI assistant."}
 definition: The capture, storage and querying of how data and knowledge about data change over time, including valid time (when a fact is true in reality) and transaction time (when the fact was recorded).
 aliases:
 - Data History

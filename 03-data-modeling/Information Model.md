@@ -13,13 +13,15 @@ maturity: 2
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "Pras & Schoenwaelder, On the Difference between Information Models and Data Models, RFC 3444, IETF, 2003, https://www.rfc-editor.org/rfc/rfc3444"
+evidence:
+  - {type: source-check, ref: "RFC 3444, sections 2 and 3", date: 2026-12-23, note: "Grade B. Supports: a model independent of implementation, with relationships between objects, often drawn as UML class diagrams, and separate from data models. Written for network management. Not covered: a separate semantic model above it. Checked by an AI assistant."}
 definition: A paradigm-independent model that represents governed meaning as information structures — classes, attributes, relationships, cardinalities and information-level constraints including history requirements.
 specializes:
 - '[[Data Model]]'

@@ -7,19 +7,21 @@ layer:
 - cross-layer
 status: proposed
 quality: draft
-confidence: medium
+confidence: high
 epistemic_status: common-practice
 maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "Harrison, Avgeriou & Zdun, Using Patterns to Capture Architectural Decisions, IEEE Software 24(4), 2007, https://doi.org/10.1109/MS.2007.124"
+evidence:
+  - {type: source-check, ref: "Harrison, Avgeriou & Zdun 2007, section Decisions and table 1, read in the publisher's version at pure.rug.nl", date: 2026-12-23, note: "Grade B. Supports: a decision that affects the architecture, documented with the issue, alternatives, assumptions, constraints and reasons. Not covered: recording it separately from the architecture documentation. Checked by an AI assistant."}
 definition: A justified choice between alternatives that affects the structure, qualities or constraints of an architecture, recorded independently of the architecture documentation it shapes.
 aliases:
 - Architecture Decision Record

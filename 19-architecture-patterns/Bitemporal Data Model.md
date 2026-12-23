@@ -8,18 +8,20 @@ layer:
 - logical
 status: proposed
 quality: draft
-confidence: medium
+confidence: high
 epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "Kulkarni & Michels, Temporal features in SQL:2011, SIGMOD Record 41(3), 2012, pp. 34-43, https://doi.org/10.1145/2380776.2380786"
+evidence:
+  - {type: source-check, ref: "Kulkarni & Michels 2012, sections 2.1 and 2.4", date: 2026-12-23, note: "Grade B. Supports the central claim: both periods on one row, the user supplies valid time, the system sets transaction time and keeps the earlier row, periods are closed-open. Advantages, disadvantages and when to use are not covered. Checked by an AI assistant."}
 summary: Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.
 aliases:
 - Bitemporal Model
