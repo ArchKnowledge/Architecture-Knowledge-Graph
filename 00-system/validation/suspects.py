@@ -56,7 +56,7 @@ def cmd_suspects(args) -> int:
         return 0
     print("NOT FINAL OR NOT CHECKED: look for a newer version")
     for x in found["provisional"]:
-        print(f"  {x['id']}  {x['title']}: \"{'\", \"'.join(x['says'])}\"")
+        print(f"  {x['id']}  {x['title']}: {', '.join(x['says'])}")
     print("\nNAMED AS AN ALTERNATIVE, BUT NOT THE OTHER WAY ROUND: read both, do they agree?")
     for x in found["one_way_alternatives"]:
         print(f"  {x['id']}  {x['title']} -> {x['names']}")
