@@ -10,9 +10,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
@@ -30,6 +30,8 @@ recommends:
 - '[[Data Contract]]'
 derived-from:
 - '[[Quality Is Managed at the Source]]'
+supports:
+- '[[Select Data Integration Style]]'
 part-of:
 - '[[Architecture Decision Framework]]'
 ---

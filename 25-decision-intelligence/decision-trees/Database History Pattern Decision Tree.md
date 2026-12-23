@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
 sources: []
@@ -140,3 +140,7 @@ Each leaf above names the knowledge objects to evaluate. The tree recommends opt
 ## Limitations
 
 - Does not cover retention and erasure conflicts ([[Data Lifecycle]]); does not cover history of reference data code lists.
+
+## Open Questions
+
+- The tree asks about backdated corrections (q4) only when history is queried operationally. [[Retroactive Corrections Call for Bitemporal History]] recommends a [[Bitemporal Data Model]] whenever corrections must be reconstructable and reports reproducible, so the two disagree on the other paths (for example, reports for a regulator that no operational system queries). `dakb.py advise` reports this. Should q4 come before q2 and q3?

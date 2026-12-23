@@ -24,6 +24,7 @@ The knowledge base's own architecture. Governed by the **maintainer** role (CODE
 |---|---|---|
 | `dakb.py` | Knowledge engine | `check`, `validate`, `index`, `export`, `stats` |
 | `governance_engine.py` | Governance engine | `governance-check`; record checks in `validate` |
+| `advisor.py` | Advisor: one explained answer per decision, from its trees, rules and scoring models | `advise` (with `--json`) |
 | `decision_engine.py` | Decision engine | `decide`, `score`, `recommend` (each with `--json`) |
 | `rules_engine.py` | Validation engine (architecture rules) | `rules` |
 | `generators.py` | Metamodel artifacts | `generate [--check]` |

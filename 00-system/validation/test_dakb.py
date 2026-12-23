@@ -227,6 +227,7 @@ def main():
     r = run_tool("score", "History Strategy Scoring Model", "--weight", "retroactive=5")
     first = next((l for l in r.stdout.splitlines() if "%" in l), "")
     results.append(("Bitemporal Data Model" in first, "scoring model re-ranks with weights", r.stdout + r.stderr))
+    results += advisor_tests()
     r = run_tool("rules")
     results.append((r.returncode == 0, "architecture rules pass on the graph", r.stdout + r.stderr))
     r = run_tool("generate", "--check")
@@ -271,6 +272,66 @@ def main():
             print(textwrap.indent(out[-3000:], "    "))
     print(f"\n{len(results) - failed} passed, {failed} failed")
     return 1 if failed else 0
+
+
+def advisor_tests() -> list:
+    """`advise`: the history decision from start to finish, then every combination of facts for every decision."""
+    import itertools
+    import advisor
+    import dakb
+    res, hist = [], "Select Historical Data Strategy"
+    known = ["history.required=yes", "history.analytical_attributes_only=no", "history.operational_queries=yes",
+             "history.retroactive_corrections=yes", "history.reproducibility_required=yes"]
+    r = run_tool("advise", hist, "--json")
+    a = json.loads(r.stdout)
+    res.append((r.returncode == 2 and not a["complete"] and not a["advice"] and a["missing_facts"][0]["fact"] == "history.required",
+                "advise: without facts it asks the first question", r.stdout + r.stderr))
+    r = run_tool("advise", hist, *[x for f in known for x in ("--fact", f)], "--json")
+    a = json.loads(r.stdout)
+    top = a["advice"][0]["options"][0]
+    res.append((r.returncode == 0 and top["id"] == "DA-PAT-0001" and top["rests_on"] == ["DA-PAT-0001", "DA-DTR-0001", "DA-RRL-0001", "DA-PRI-0010"]
+                and top["disadvantages"] and not top["trust"]["reviewed"], "advise: history decision from start to finish", r.stdout + r.stderr))
+    res.append((any(c["between"] == ["DA-DTR-0001", "DA-SCM-0001"] for c in a["conflicts"]),
+                "advise: reports that tree and scoring model disagree", str(a["conflicts"])))
+    r = run_tool("advise", hist, *[x for f in known for x in ("--fact", f)], "--weight", "retroactive=9", "--json")
+    res.append((not json.loads(r.stdout)["conflicts"], "advise: no disagreement when the weights agree with the tree", r.stdout + r.stderr))
+    r = run_tool("advise", hist, *[x for f in known for x in ("--fact", f)])
+    res.append((r.returncode == 0 and "DISAGREEMENT" in r.stdout and "DA-RRL-0001" in r.stdout, "advise: readable answer", r.stdout + r.stderr))
+    for name, args, expect in (("unknown fact", ["--fact", "history.typo=yes"], "unknown facts"), ("unclear answer", ["--fact", "history.required=maybe"], "yes or no"),
+                               ("unknown criterion", ["--weight", "typo=2"], "unknown criteria")):
+        r = run_tool("advise", hist, *args)
+        res.append((r.returncode == 1 and expect in r.stderr, f"advise: rejects an {name}", r.stdout + r.stderr))
+    r = run_tool("advise", "Metadata")
+    res.append((r.returncode == 1 and hist in r.stderr, "advise: names the decisions it can advise on", r.stdout + r.stderr))
+
+    g, vocab = dakb.load_docs(), advisor.facts_vocabulary()
+    objs = [d for d in g.docs if d.is_object]
+    ids, linked, bad, original = {d.meta["id"] for d in objs}, set(), [], advisor.facts_vocabulary
+    advisor.facts_vocabulary = lambda: vocab  # read the file once, not once per combination
+    try:
+        for d in (d for d in objs if d.otype == "decision"):
+            logic = advisor.linked_logic(g, d)
+            linked |= {o.stem for group in logic.values() for o in group}
+            if not logic["decision-tree"]:
+                continue
+            facts = sorted({n["fact"] for t in logic["decision-tree"] for n in t.meta["decision_logic"]["nodes"].values()}
+                           | {c["fact"] for r in logic["recommendation-rule"] for c in r.meta["rule"]["when"]})
+            for values in itertools.product((None, True, False), repeat=len(facts)):
+                given = {f: v for f, v in zip(facts, values) if v is not None}
+                a = advisor.advise(g, d.stem, given)
+                options = [o for x in a["advice"] for o in x["options"]]
+                chosen = {o["id"] for x in a["advice"] if x["from"]["type"] == "decision-tree" for o in x["options"]}
+                differs = any(o["id"] not in chosen for o in options)
+                reported = any(c["between"][-1].startswith("DA-RRL") for c in a["conflicts"])
+                if not (all(o["because"] and set(o["rests_on"]) <= ids for o in options) and (a["complete"] or None in values)
+                        and (not a["complete"] or differs == reported)):
+                    bad.append((d.stem, given))
+    finally:
+        advisor.facts_vocabulary = original
+    res.append((not bad, "advise: every combination of facts names its objects and reports disagreement", str(bad[:3])))
+    loose = [d.stem for d in objs if d.otype in advisor.LOGIC_TYPES and d.stem not in linked]
+    res.append((not loose, "every tree, rule and scoring model is linked to a decision", f"not linked (use `supports`): {loose}"))
+    return res
 
 
 if __name__ == "__main__":
