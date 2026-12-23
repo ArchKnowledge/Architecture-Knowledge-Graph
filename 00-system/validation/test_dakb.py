@@ -312,6 +312,12 @@ def website_tests() -> list:
         feedback = "Give feedback on this page" in page_html and "DA-PAT-0001" in page_html.split("Give feedback on this page")[0].rsplit("<a ", 1)[-1]
         results.append((r.returncode == 0 and idx and not missing_pages and not leaked and feedback,
                         "website: search index and feedback links", r.stdout[-800:] + f" missing={missing_pages[:5]} leaked={leaked[:5]} feedback={feedback}"))
+        # sites that show a preview of a shared link need a full address, a real PNG and its true size
+        size = dict(re.findall(r'og:image:(width|height)" content="(\d+)"', page_html))
+        image = re.search(r'og:image" content="(https://[^"]+)"', page_html)
+        png = (dist / "assets" / image[1].rsplit("/", 1)[-1]).read_bytes() if image else b""
+        results.append((png[1:4] == b"PNG" and [int.from_bytes(png[i:i + 4], "big") for i in (16, 20)] == [int(size["width"]), int(size["height"])],
+                        "website: a shared link has a preview image", str((image and image[1], size))))
         import coverage
         import dakb
         total, page = coverage.coverage(*dakb.build_graph())["total"], (dist / "governance.html").read_text(encoding="utf-8")
