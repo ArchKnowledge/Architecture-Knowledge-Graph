@@ -671,7 +671,7 @@ def mcp_tests() -> list:
                         "mcp: search finds the subject of a question", str(found)))
             _, listed, _ = await ask("list_decisions")
             history = next(d for d in listed["decisions"] if "history.required" in [f["fact"] for f in d["facts"]])
-            res.append((len(listed["decisions"]) == 6 and all(f["question"] for d in listed["decisions"] for f in d["facts"]) and graph_keys <= set(history),
+            res.append((len(listed["decisions"]) == 8 and all(f["question"] for d in listed["decisions"] for f in d["facts"]) and graph_keys <= set(history),
                         "mcp: lists the decisions with their questions", str(listed)))
             told, asked = {}, []
             _, a, _ = await ask("decide", decision=history["id"])

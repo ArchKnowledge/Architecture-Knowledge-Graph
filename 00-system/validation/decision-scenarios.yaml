@@ -273,3 +273,67 @@ scenarios:
   facts: {platform.large_or_historical: true, integration.copy_allowed: true}
   expect: {options: [], asks: platform.files_or_ml}
   because: The kind of data and its use separate a warehouse from the other options.
+
+# ---------------------------------------------------------------- data access (DA-ADR-0013)
+- id: access-by-job
+  decision: DA-ADR-0013
+  situation: "All claims handlers may read all claims, and nobody else may."
+  facts: {access.depends_on_record: false}
+  expect: {options: [Role-Based Access Control]}
+  because: "The job alone decides."
+- id: access-hospitals
+  decision: DA-ADR-0013
+  situation: "Twenty hospitals share one data set. Staff see only patients of their own hospital, depending on department and classification. All of this is recorded well."
+  facts: {access.depends_on_record: true, access.properties_reliable: true, access.many_combinations: true}
+  expect: {options: [Attribute-Based Access Control]}
+  because: "A role per hospital, department and classification cannot be managed."
+- id: access-two-regions
+  decision: DA-ADR-0013
+  situation: "Sales staff see customers of their own region. There are two regions, and both are recorded for staff and customers."
+  facts: {access.depends_on_record: true, access.properties_reliable: true, access.many_combinations: false}
+  expect: {options: [Role-Based Access Control]}
+  because: "A few rules are easier to review than a new access model."
+- id: access-no-classification
+  decision: DA-ADR-0013
+  situation: "Access should depend on the classification of documents, but most documents have none."
+  facts: {access.depends_on_record: true, access.properties_reliable: false}
+  expect: {options: [Role-Based Access Control]}
+  because: "Rules on missing properties give wrong access."
+- id: access-open
+  decision: DA-ADR-0013
+  situation: "Regions decide who sees what. Whether regions are recorded for all users has not been checked."
+  facts: {access.depends_on_record: true}
+  expect: {options: [], asks: access.properties_reliable}
+  because: "Without reliable properties, access by attributes is unsafe."
+
+# ---------------------------------------------------------------- personal data (DA-ADR-0014)
+- id: privacy-open-data
+  decision: DA-ADR-0014
+  situation: "A city publishes how many people use care, per district."
+  facts: {privacy.records_per_person: false}
+  expect: {options: [Anonymisation]}
+  because: "Totals are enough, and published data cannot be taken back."
+- id: privacy-research
+  decision: DA-ADR-0014
+  situation: "Researchers follow treatments per patient over ten years in a database. They never need a name."
+  facts: {privacy.records_per_person: true, privacy.identity_needed: false, privacy.cannot_delete_records: false}
+  expect: {options: [Pseudonymisation]}
+  because: "Records of one patient must stay together, without the identity."
+- id: privacy-service-desk
+  decision: DA-ADR-0014
+  situation: "A service desk helps customers by name, but does not need the full account number."
+  facts: {privacy.records_per_person: true, privacy.identity_needed: true, privacy.all_fields_needed: false, privacy.cannot_delete_records: false}
+  expect: {options: [Data Masking]}
+  because: "The person must be known; one field can be hidden."
+- id: privacy-event-store
+  decision: DA-ADR-0014
+  situation: "An order system stores every change as an event for good. The events contain names and addresses that all handlers need."
+  facts: {privacy.records_per_person: true, privacy.identity_needed: true, privacy.all_fields_needed: true, privacy.cannot_delete_records: true}
+  expect: {options: [Security Classification Control, Crypto-Shredding]}
+  because: "The events cannot be deleted, so the personal fields must be able to become unreadable."
+- id: privacy-identity-open
+  decision: DA-ADR-0014
+  situation: "Analysts want records per customer. Nobody has asked whether they need to know who the customers are."
+  facts: {privacy.records_per_person: true}
+  expect: {options: [], asks: privacy.identity_needed}
+  because: "The identity is the largest risk, so that question comes first."

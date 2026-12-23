@@ -12,7 +12,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
@@ -71,6 +71,7 @@ fact_sales(customer_sk → dim_customer.sk, date_sk, amount)
 
 - Tracking too many attributes explodes dimension size.
 - Late-arriving facts can bind to the wrong version.
+- Old versions keep personal data. A request for erasure (article 17 of the [[GDPR]]) can also concern them, so plan how to delete or change old versions.
 
 ## When to Use
 

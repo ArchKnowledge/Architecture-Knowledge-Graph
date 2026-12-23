@@ -12,7 +12,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-23
 updated: 2026-12-23
 review_cycle: annual
@@ -59,6 +59,15 @@ Measured on 23 December 2026 with the 70 questions of `question-set.yaml` that t
 | 2. Keyword, improved | 32 | 24 | 56 of 70 | none |
 | 3. With embeddings | 36 | 23 | 59 of 70 | a 90 MB model, a runtime library and about 4 seconds of indexing |
 
+Measured again later that day, after 25 more objects and 9 more questions:
+
+| Option | Right |
+|---|---|
+| 2. Keyword, improved further | 60 of 79 |
+| 3. With embeddings | 67 of 79 |
+
+The lead of option 3 grew from 3 to 7 questions, while the graph grew from 156 to 181 objects.
+
 ## Decision
 
 Proposed: option 2. Three more correct answers out of 70 do not yet justify the model, the library and results that are harder to explain.
@@ -83,4 +92,5 @@ Proposed: option 2. Three more correct answers out of 70 do not yet justify the 
 
 ## Open Questions
 
+- Is it time for option 3? The second measurement points that way: keyword search gets worse as the graph grows, because more objects share the same words. The owner decides, because it adds a model of 90 MB.
 - Measure again when there are real questions from users, or when the graph has grown to several hundred objects.
