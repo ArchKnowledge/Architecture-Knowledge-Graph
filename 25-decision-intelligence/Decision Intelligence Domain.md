@@ -25,6 +25,7 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 - [[Data Processing Style Decision Tree]] `DA-DTR-0009` · proposed — Guides the choice between batch, small batches and streaming, and the need for an event log.
 - [[Database History Pattern Decision Tree]] `DA-DTR-0001` · proposed — Guides the choice of a history mechanism from explicit reconstruction requirements.
 - [[Master Data Architecture Decision Tree]] `DA-DTR-0003` · proposed — Guides the choice between no MDM, reference data hub and the four master data hub styles.
+- [[Metric Placement Decision Tree]] `DA-DTR-0012` · proposed — Guides the choice between metrics in the reporting tool, in a shared semantic layer or in prepared tables.
 - [[Personal Data Protection Decision Tree]] `DA-DTR-0008` · proposed — Guides the choice between anonymisation, pseudonymisation, masking and identifiable data, and how data can be deleted.
 - [[Semantic Modeling Approach Decision Tree]] `DA-DTR-0005` · proposed — Guides the choice of semantic model formality — controlled vocabulary, SKOS taxonomy/thesaurus or OWL ontology.
 

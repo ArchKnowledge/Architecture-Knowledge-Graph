@@ -10,7 +10,7 @@
 #   {type: number, unit: minutes, min: 0, max: 1440, question: "..."}           min and max are optional
 # Every fact can also be answered `unknown`; the engine then explores each answer.
 # Trees and rules test numbers with at_least / at_most (see decision_engine.py).
-version: 1.5.0
+version: 1.6.0
 facts:
   history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
   history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}
@@ -46,6 +46,9 @@ facts:
   processing.max_delay_minutes:     {type: number, unit: minutes, min: 0, max: 10080, question: "How old may the result be at most?"}
   processing.acts_within_delay:     {type: boolean, question: "Does a person or system really act on the result within that time?"}
   processing.several_consumers:     {type: boolean, question: "Must several systems read the same events, or read them again later?"}
+  metrics.several_tools:            {type: boolean, question: "Are the same metrics needed in more than one tool, such as two reporting tools, an application or an AI assistant?"}
+  metrics.free_grouping:            {type: boolean, question: "Must people be able to group the metrics in ways that are not known beforehand?"}
+  metrics.tools_can_connect:        {type: boolean, question: "Can all those tools connect to a shared semantic layer?"}
   modeling.follows_paths:           {type: boolean, question: "Do the main questions follow connections of unknown length, such as who is linked to whom through others?"}
   modeling.for_analysis:            {type: boolean, question: "Is the model mainly for reports and analysis?"}
   modeling.many_changing_sources:   {type: boolean, question: "Does it combine many changing sources, and must you show later what each source delivered?"}
