@@ -228,6 +228,7 @@ def main():
     first = next((l for l in r.stdout.splitlines() if "%" in l), "")
     results.append(("Bitemporal Data Model" in first, "scoring model re-ranks with weights", r.stdout + r.stderr))
     results += advisor_tests()
+    results += mcp_tests()
     r = run_tool("rules")
     results.append((r.returncode == 0, "architecture rules pass on the graph", r.stdout + r.stderr))
     r = run_tool("generate", "--check")
@@ -308,33 +309,130 @@ def advisor_tests() -> list:
     r = run_tool("advise", "Metadata")
     res.append((r.returncode == 1 and hist in r.stderr, "advise: names the decisions it can advise on", r.stdout + r.stderr))
 
-    g, vocab = dakb.load_docs(), advisor.facts_vocabulary()
+    g = dakb.load_docs()
     objs = [d for d in g.docs if d.is_object]
-    ids, linked, bad, original = {d.meta["id"] for d in objs}, set(), [], advisor.facts_vocabulary
-    advisor.facts_vocabulary = lambda: vocab  # read the file once, not once per combination
-    try:
-        for d in (d for d in objs if d.otype == "decision"):
-            logic = advisor.linked_logic(g, d)
-            linked |= {o.stem for group in logic.values() for o in group}
-            if not logic["decision-tree"]:
-                continue
-            facts = sorted({n["fact"] for t in logic["decision-tree"] for n in t.meta["decision_logic"]["nodes"].values()}
-                           | {c["fact"] for r in logic["recommendation-rule"] for c in r.meta["rule"]["when"]})
-            for values in itertools.product((None, True, False), repeat=len(facts)):
-                given = {f: v for f, v in zip(facts, values) if v is not None}
-                a = advisor.advise(g, d.stem, given)
-                options = [o for x in a["advice"] for o in x["options"]]
-                chosen = {o["id"] for x in a["advice"] if x["from"]["type"] == "decision-tree" for o in x["options"]}
-                differs = any(o["id"] not in chosen for o in options)
-                reported = any(c["between"][-1].startswith("DA-RRL") for c in a["conflicts"])
-                if not (all(o["because"] and set(o["rests_on"]) <= ids for o in options) and (a["complete"] or None in values)
-                        and (not a["complete"] or differs == reported)):
-                    bad.append((d.stem, given))
-    finally:
-        advisor.facts_vocabulary = original
+    ids, linked, bad = {d.meta["id"] for d in objs}, set(), []
+    for d in (d for d in objs if d.otype == "decision"):
+        logic = advisor.linked_logic(g, d)
+        linked |= {o.stem for group in logic.values() for o in group}
+        if not logic["decision-tree"]:
+            continue
+        facts = advisor.logic_facts(logic)
+        for values in itertools.product((None, True, False), repeat=len(facts)):
+            given = {f: v for f, v in zip(facts, values) if v is not None}
+            a = advisor.advise(g, d.stem, given)
+            options = [o for x in a["advice"] for o in x["options"]]
+            chosen = {o["id"] for x in a["advice"] if x["from"]["type"] == "decision-tree" for o in x["options"]}
+            differs = any(o["id"] not in chosen for o in options)
+            reported = any(c["between"][-1].startswith("DA-RRL") for c in a["conflicts"])
+            if not (all(o["because"] and set(o["rests_on"]) <= ids for o in options) and (a["complete"] or None in values)
+                    and (not a["complete"] or differs == reported)):
+                bad.append((d.stem, given))
     res.append((not bad, "advise: every combination of facts names its objects and reports disagreement", str(bad[:3])))
     loose = [d.stem for d in objs if d.otype in advisor.LOGIC_TYPES and d.stem not in linked]
     res.append((not loose, "every tree, rule and scoring model is linked to a decision", f"not linked (use `supports`): {loose}"))
+    return res
+
+
+def mcp_tests() -> list:
+    """The MCP server through a real client: every tool, an assistant that asks for facts, wrong input, and no writes."""
+    import asyncio
+    try:
+        from mcp import Client, StdioServerParameters, stdio_client
+    except ImportError:
+        name = "mcp server (needs: pip install -r 00-system/validation/requirements-mcp.txt)"
+        if os.environ.get("CI"):
+            return [(False, name, "the MCP SDK must be installed in CI")]
+        print(f"SKIP {name}")
+        return []
+    import advisor
+    import dakb
+    import mcp_server
+    res, touched, watching = [], [], [True]
+    situation = {"history.required": True, "history.retroactive_corrections": True, "history.reproducibility_required": True}
+    graph_keys = {"id", "status", "authority", "confidence"}
+
+    def watch(event, args):
+        """Python reports every file operation and every new process here."""
+        if not watching[0]:
+            return
+        if event == "open":
+            path, mode, flags = args
+            writes = (flags or 0) & (os.O_WRONLY | os.O_RDWR | os.O_CREAT) or set(mode or "") & set("wax+")
+            if writes and str(path).startswith(str(dakb.ROOT)):
+                touched.append((event, path))
+        elif event in ("os.remove", "os.rename", "os.mkdir", "os.rmdir", "os.truncate", "subprocess.Popen", "os.system"):
+            touched.append((event, args))
+
+    async def in_memory():
+        async with Client(mcp_server.mcp) as c:
+            tools = (await c.list_tools()).tools
+            res.append(({t.name for t in tools} == {"search_knowledge", "get_object", "list_decisions", "decide", "compare_options"}
+                        and all(t.annotations.read_only_hint for t in tools), "mcp: five tools, all marked read-only", str(tools)))
+
+            async def ask(tool, **args):
+                r = await c.call_tool(tool, args)
+                return r.is_error, r.structured_content, r.content[0].text
+
+            # "Do we need bitemporal history?" - search, find the decision, ask the user for each missing fact, cite objects
+            _, found, _ = await ask("search_knowledge", query="Do we need bitemporal history?")
+            res.append(("DA-PAT-0001" in [x["id"] for x in found["results"][:3]] and all(graph_keys <= set(x) for x in found["results"]),
+                        "mcp: search finds the subject of a question", str(found)))
+            _, listed, _ = await ask("list_decisions")
+            history = next(d for d in listed["decisions"] if "history.required" in [f["fact"] for f in d["facts"]])
+            res.append((len(listed["decisions"]) == 5 and all(f["question"] for d in listed["decisions"] for f in d["facts"]) and graph_keys <= set(history),
+                        "mcp: lists the decisions with their questions", str(listed)))
+            told, asked = {}, []
+            _, a, _ = await ask("decide", decision=history["id"])
+            while not a["complete"]:
+                fact = next(m for m in a["missing_facts"] if m["required"])
+                asked.append(fact["question"])
+                told[fact["fact"]] = situation[fact["fact"]]
+                _, a, _ = await ask("decide", decision=history["id"], facts=told)
+            top = a["advice"][0]["options"][0]
+            res.append((len(asked) == 2 and top["id"] == "DA-PAT-0001" and "DA-DTR-0001" in top["rests_on"] and graph_keys <= set(top),
+                        "mcp: answers 'do we need bitemporal history?' by asking for facts and citing objects", str((asked, a))))
+            _, a, _ = await ask("decide", decision=history["title"], facts=situation)
+            same = json.loads(json.dumps(advisor.advise(dakb.load_docs(), history["id"], situation), default=str))
+            res.append((a == same, "mcp: the advice is that of the engine", str(a)))
+
+            _, o, _ = await ask("get_object", id_or_title="da-pat-0001")
+            targets = {(r["type"], r["target"]) for r in o["relationships"]}
+            res.append((graph_keys <= set(o) and o["sources"] and "## Disadvantages" in o["body_markdown"] and ("alternative-to", "DA-PAT-0002") in targets,
+                        "mcp: reads an object with sources and relationships", str(o)))
+            _, x, _ = await ask("compare_options", decision=history["id"], weights={"retroactive": 5})
+            _, y, _ = await ask("compare_options", decision=history["id"])
+            first = [z["comparisons"][0]["ranking"][0]["id"] for z in (x, y)]
+            res.append((first == ["DA-PAT-0001", "DA-PAT-0002"] and "decide" in x["note"], "mcp: compares options, weights change the ranking", str((x, y))))
+            _, none, _ = await ask("search_knowledge", query="bread recipes")
+            res.append((none["found"] == 0 and none["words_not_in_graph"] == ["bread", "recipes"], "mcp: says when the graph has nothing", str(none)))
+
+            for name, tool, args, expect in (
+                    ("an unknown fact", "decide", {"decision": history["id"], "facts": {"history.typo": True}}, "unknown facts"),
+                    ("an unclear answer", "decide", {"decision": history["id"], "facts": {"history.required": "maybe"}}, "valid boolean"),
+                    ("an unknown decision", "decide", {"decision": "Choose a colour"}, "Choose a colour"),
+                    ("an object that is not a decision", "decide", {"decision": "Metadata"}, "Select Historical Data Strategy"),
+                    ("a misspelled title", "get_object", {"id_or_title": "Bitemporal Data Modle"}, "DA-PAT-0001"),
+                    ("an unknown type", "search_knowledge", {"query": "x", "type": "typo"}, "anti-pattern"),
+                    ("a decision without scores", "compare_options", {"decision": "DA-ADR-0007"}, "DA-ADR-0006"),
+                    ("an unknown criterion", "compare_options", {"decision": history["id"], "weights": {"typo": 1}}, "retroactive"),
+                    ("a negative weight", "compare_options", {"decision": history["id"], "weights": {"query": -1}}, "greater than or equal")):
+                error, _, text = await ask(tool, **args)
+                res.append((error and expect in text, f"mcp: explains {name}", text))
+
+    async def over_stdio():
+        """As an MCP client starts it: a separate process, in another folder."""
+        server = StdioServerParameters(command=sys.executable, args=[str(HERE.parent / "mcp_server.py")], cwd=tempfile.gettempdir())
+        async with Client(stdio_client(server)) as c:
+            r = await c.call_tool("decide", {"decision": "DA-ADR-0006", "facts": situation})
+            res.append((not r.is_error and r.structured_content["complete"], "mcp: works over stdio from another folder", str(r)))
+
+    bytecode, sys.dont_write_bytecode = sys.dont_write_bytecode, True
+    sys.addaudithook(watch)
+    asyncio.run(in_memory())
+    watching[0], sys.dont_write_bytecode = False, bytecode
+    res.append((not touched, "mcp: no tool writes to the graph or starts a program", str(touched[:5])))
+    asyncio.run(over_stdio())
     return res
 
 

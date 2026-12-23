@@ -10,7 +10,7 @@ Three repositories, each with one job (decision of the owner):
 
 | Repository | Visibility | Job | Changed by |
 |---|---|---|---|
-| `Architecture-Knowledge-Graph` | public | **Knowledge.** Objects, metamodel (`00-system/`), engines, website source. The future MCP server and decision machine are built here too, because they run on the same data and engines. | pull requests |
+| `Architecture-Knowledge-Graph` | public | **Knowledge.** Objects, metamodel (`00-system/`), engines, website source. The MCP server and decision machine are built here too, because they run on the same data and engines. | pull requests |
 | `archknowledge.github.io` | public | **Site.** The generated website, served by GitHub Pages. | the deployment workflow only |
 | `.github` | public | **Deployment and organisation.** Reusable workflow `deploy-site.yml`, organisation profile, default community files. | pull requests |
 

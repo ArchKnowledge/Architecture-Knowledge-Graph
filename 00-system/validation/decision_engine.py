@@ -21,6 +21,7 @@ recommendation rule (`rule`)
 """
 from __future__ import annotations
 
+import functools
 import json
 import re
 import sys
@@ -30,6 +31,7 @@ import dakb
 OPERATORS = {"equals", "not_equals", "in"}
 
 
+@functools.lru_cache(maxsize=1)
 def facts_vocabulary() -> dict:
     return dakb.load_yaml(dakb.SYSTEM / "taxonomy" / "decision-facts.yaml")["facts"]
 

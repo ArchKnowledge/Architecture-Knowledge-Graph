@@ -56,7 +56,27 @@ python website/build.py --serve                                                 
 
 `advise`, `decide`, `score` and `recommend` accept `--json` for a structured result. To browse in Obsidian, open the folder as a vault and start at *Knowledge Graph Home*.
 
-**For programs and AI assistants:** the website serves the graph as [`api/graph.json`](https://archknowledge.github.io/api/graph.json), one JSON file per object, and [`llms.txt`](https://archknowledge.github.io/llms.txt). Check `status` and `authority` before relying on an object.
+### Ask it from an AI assistant
+
+A first version of the MCP server lets an assistant that supports the [Model Context Protocol](https://modelcontextprotocol.io) search the graph, read objects and get the same advice. It runs on your own computer and cannot change the graph. In the folder you cloned:
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -r 00-system/validation/requirements-mcp.txt
+claude mcp add architecture-knowledge -- "$PWD/.venv/bin/python" "$PWD/00-system/validation/mcp_server.py"   # Claude Code
+```
+
+On Windows, use `.venv\Scripts` instead of `.venv/bin`. Most other assistants take the same command in a JSON settings file; use full paths:
+
+```json
+{"mcpServers": {"architecture-knowledge": {
+  "command": "/full/path/to/Architecture-Knowledge-Graph/.venv/bin/python",
+  "args": ["/full/path/to/Architecture-Knowledge-Graph/00-system/validation/mcp_server.py"]}}}
+```
+
+Then ask, for example, *"Do we need bitemporal history?"* The assistant should ask you for the missing facts, and name the objects behind its answer. Restart it after updating the repository: the server reads the graph once, when it starts.
+
+**For programs:** the website serves the graph as [`api/graph.json`](https://archknowledge.github.io/api/graph.json), one JSON file per object, and [`llms.txt`](https://archknowledge.github.io/llms.txt). Check `status` and `authority` before relying on an object.
 
 ## What is in it
 
@@ -132,7 +152,7 @@ objects, relations   sources, review       facts → options      questions     
 and validation       and approval          with reasons         answered        architectures
 ```
 
-The project is in the first phase. The goal is a system that answers architecture questions with reasons and sources, for people on the website and for AI assistants through an MCP server. See the [design](00-system/PLATFORM-EVOLUTION.md), the [roadmap](https://archknowledge.github.io/roadmap.html) and the [issues](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues).
+The project is in the first phase, with early versions of the decision machine and the MCP server to build on. The goal is a system that answers architecture questions with reasons and sources, for people on the website and for AI assistants. See the [design](00-system/PLATFORM-EVOLUTION.md), the [roadmap](https://archknowledge.github.io/roadmap.html) and the [issues](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues).
 
 ## Contribute
 
@@ -157,7 +177,7 @@ You can [open an issue](https://github.com/ArchKnowledge/Architecture-Knowledge-
 │   ├── relationships/  controlled relationship vocabulary: inverses, direction rules, acyclic types
 │   ├── terminology/    preferred and forbidden terms
 │   ├── governance/     lifecycle, roles, decision-rights, approval-rules, review-process, records/, branching strategy
-│   ├── validation/     dakb.py + governance, decision and rules engines, generators, report, tests
+│   ├── validation/     dakb.py + governance, decision and rules engines, MCP server, generators, report, tests
 │   ├── templates/      generated authoring templates (one per type) + governance record template
 │   ├── roadmap.yaml    phases, rendered on the website
 │   └── PLATFORM-EVOLUTION.md   from knowledge graph to decision machine and MCP server

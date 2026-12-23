@@ -1,0 +1,3 @@
+# For mcp_server.py only; the other engines need just PyYAML.
+PyYAML>=6.0
+mcp>=2.0.1,<3
