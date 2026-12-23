@@ -17,7 +17,7 @@ version: 0.2.0
 created: 2026-09-29
 updated: 2026-09-29
 review_cycle: semiannual
-review_date: 2027-03-29
+review_date: 2027-03-15
 sources: []
 evidence: []
 summary: Guides the choice between no MDM, reference data hub and the four master data hub styles.

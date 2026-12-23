@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: annual
+review_date: 2027-04-19
 sources:
   - "Harrison, Avgeriou & Zdun, Using Patterns to Capture Architectural Decisions, IEEE Software 24(4), 2007, https://doi.org/10.1109/MS.2007.124"
 evidence:

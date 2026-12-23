@@ -15,8 +15,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: annual
+review_date: 2027-05-03
 sources: []
 evidence: []
 summary: Every governed artifact carries the mandatory metadata defined by its schema before it may leave draft/proposed.

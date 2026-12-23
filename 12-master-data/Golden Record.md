@@ -17,8 +17,8 @@ authority: unreviewed
 version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: annual
+review_date: 2027-08-30
 sources: []
 evidence: []
 definition: The consolidated, best-known version of a master data entity, assembled from one or more source records according to survivorship rules.

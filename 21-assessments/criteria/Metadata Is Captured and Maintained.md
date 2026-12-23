@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: annual
+review_date: 2027-07-26
 sources: []
 evidence: []
 summary: Is mandatory metadata captured as part of delivery and kept current?

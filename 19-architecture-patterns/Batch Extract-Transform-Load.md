@@ -17,7 +17,7 @@ version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
-review_date: 2027-03-29
+review_date: 2027-03-15
 sources: []
 evidence: []
 summary: Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).

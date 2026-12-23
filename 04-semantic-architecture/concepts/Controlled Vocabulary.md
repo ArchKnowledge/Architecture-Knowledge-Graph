@@ -17,7 +17,7 @@ version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
-review_date: 2027-03-29
+review_date: 2027-02-01
 sources: []
 evidence: []
 definition: A governed list of approved terms, each with a defined meaning, used to label and classify information consistently.

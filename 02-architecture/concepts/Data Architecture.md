@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: annual
+review_date: 2027-04-05
 sources:
   - "Society of American Archivists, Dictionary of Archives Terminology, data architecture (quotes US GAO 2002), https://dictionary.archivists.org/entry/data-architecture.html"
 evidence:

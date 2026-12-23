@@ -14,7 +14,7 @@ version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
 review_cycle: semiannual
-review_date: 2027-03-29
+review_date: 2027-02-08
 sources: []
 evidence: []
 summary: Weighted comparison of history patterns against criteria such as retroactive corrections, query simplicity, change intent, effort and tool support.

@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: annual
+review_date: 2027-08-23
 sources: []
 evidence: []
 summary: DAMA Data Management Body of Knowledge — an industry body of knowledge describing data management knowledge areas, including data architecture, modeling, governance, quality and metadata.

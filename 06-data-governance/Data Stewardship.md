@@ -17,8 +17,8 @@ authority: unreviewed
 version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: annual
+review_date: 2027-08-02
 sources: []
 evidence: []
 definition: The operational care for data on behalf of its owner — maintaining definitions, metadata, quality rules and issue resolution.

@@ -17,7 +17,7 @@ version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
-review_date: 2027-03-29
+review_date: 2027-03-01
 sources: []
 evidence: []
 summary: Migrate data in successive waves (by product, region or entity), with source and target coexisting and synchronised during the transition.

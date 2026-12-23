@@ -17,7 +17,7 @@ version: 0.4.0
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: semiannual
-review_date: 2027-03-29
+review_date: 2027-01-18
 sources: []
 evidence: []
 summary: Guides the choice of a history mechanism from explicit reconstruction requirements.

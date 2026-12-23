@@ -19,7 +19,7 @@ version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
 review_cycle: semiannual
-review_date: 2027-03-29
+review_date: 2027-01-25
 sources: []
 evidence: []
 summary: Link every model element at each layer to the governed concept it represents and to the model element it realizes, so meaning and impact can be traced across layers.

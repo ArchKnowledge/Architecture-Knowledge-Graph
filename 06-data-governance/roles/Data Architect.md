@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: annual
+review_date: 2027-05-24
 sources: []
 evidence: []
 summary: Architect responsible for the realization of information in data structures, flows, history mechanisms and authoritative sources.

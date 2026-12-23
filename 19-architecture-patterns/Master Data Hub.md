@@ -17,7 +17,7 @@ version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
 review_cycle: semiannual
-review_date: 2027-03-29
+review_date: 2027-02-08
 sources: []
 evidence: []
 summary: Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distributes master data, in registry, consolidation, coexistence or centralized style.

@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: annual
+review_date: 2027-07-26
 sources: []
 evidence: []
 summary: For data with history needs, are the required time dimensions and reconstruction questions specified before choosing a mechanism?

@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: annual
+review_date: 2027-06-21
 sources: []
 evidence: []
 summary: The ability of an organisation to reconstruct past states of its data - as they were true and as they were known - for operations, audit and regulation.
