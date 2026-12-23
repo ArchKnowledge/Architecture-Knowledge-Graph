@@ -17,6 +17,7 @@ from __future__ import annotations
 import itertools
 import json
 import random
+import sys
 
 import dakb
 from decision_engine import (UNKNOWN, ask, candidates, combine, condition_text, conditions_on, describe, expected, explore, facts_vocabulary,
@@ -206,6 +207,9 @@ def cmd_advise(args) -> int:
         raise SystemExit("--weight needs CRITERION=NUMBER")
     r = advise(g, args.decision, parse_pairs(args.fact), weights)
     code = 0 if r["complete"] else 2
+    if args.adr:
+        import decision_record
+        print(decision_record.write(g, r, args.adr) + "\n", file=sys.stderr if args.json else sys.stdout)
     if args.json:
         print(json.dumps(r, indent=2, ensure_ascii=False, default=str))
         return code

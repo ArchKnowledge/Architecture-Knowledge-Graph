@@ -55,6 +55,8 @@ $D check                                                                        
 python website/build.py --serve                                                  # the website on http://localhost:8000
 ```
 
+Add `--adr "../my-project/Keep Claims History.md"` to `advise` to get a draft decision record: your situation, the options with their downsides, the reasons and the version of the graph. The decision and who takes it are left for you to fill in. Keep records about your own organisation out of this repository, because it is public.
+
 `advise`, `decide`, `score` and `recommend` accept `--json` for a structured result. To browse in Obsidian, open the folder as a vault and start at *Knowledge Graph Home*.
 
 ### Ask it from an AI assistant
