@@ -5,6 +5,8 @@ It combines the decision's own logic, found through the relationships `supported
 - decision trees decide which options fit the facts; an outcome lists its main option first,
   companions or alternatives after it, and that order is the rank;
 - recommendation rules add reasons, or an option of their own;
+- a fact may be unknown: the advisor then follows every answer still possible, says under which
+  answers each option holds (`only_if`) and which open fact changes the advice most;
 - scoring models compare options in general. They do not know the facts, so they never change
   the rank; when a model prefers another option, the result says so in `conflicts`.
 
@@ -12,11 +14,13 @@ The advisor only combines what the graph contains. Every option names the object
 """
 from __future__ import annotations
 
+import itertools
 import json
+import random
 
 import dakb
-from decision_engine import (answers_of, describe, facts_vocabulary, find_object, option_record, parse_pairs, ref_record,
-                             rule_applies, run_tree, score, targets)
+from decision_engine import (UNKNOWN, ask, candidates, combine, condition_text, conditions_on, describe, expected, explore, facts_vocabulary,
+                             find_object, option_record, parse_pairs, read_facts, ref_record, rule_applies, score, targets)
 
 LOGIC_TYPES = ("decision-tree", "recommendation-rule", "scoring-model")
 APPROVED = {"approved", "published", "implemented"}
@@ -49,13 +53,33 @@ def logic_facts(logic: dict[str, list]) -> list[str]:
     return list(dict.fromkeys(facts))
 
 
-def check_facts(facts: dict, vocab: dict) -> None:
-    unknown = sorted(set(facts) - set(vocab))
-    if unknown:
-        raise SystemExit(f"unknown facts: {unknown} (see 00-system/taxonomy/decision-facts.yaml)")
-    for k, val in facts.items():
-        if vocab[k].get("type") == "boolean" and not isinstance(val, bool):
-            raise SystemExit(f"fact {k} needs yes or no, not '{val}'")
+def outcome_of(logics: list[dict], rules: list[dict], facts: dict) -> frozenset:
+    """What is advised when every fact is known: the tree outcomes, and options that only a rule adds."""
+    found = [(i, oid, out) for i, logic in enumerate(logics) for oid, out, _ in explore(logic, facts)[0]["outcomes"]]
+    chosen = {n.lower() for _, _, out in found for n in targets(out.get("recommends"))}
+    return frozenset([(i, oid) for i, oid, _ in found]
+                     + [n for r in rules if rule_applies(r, facts) for n in targets(r["recommend"]) if n.lower() not in chosen])
+
+
+def influence(logic: dict[str, list], facts: dict) -> dict[str, float]:
+    """For every open fact: in which share of the situations still possible its answer changes the advice.
+
+    Situations are the combinations of answers to the other open facts, all counted equally; a fixed
+    sample when there are very many.
+    """
+    logics, rules = [t.meta["decision_logic"] for t in logic["decision-tree"]], [r.meta["rule"] for r in logic["recommendation-rule"]]
+    values = {f: candidates(f, conditions_on(f, logics, rules)) for f in logic_facts(logic) if facts.get(f, UNKNOWN) == UNKNOWN}
+    res = {}
+    for f in values:
+        others = [o for o in values if o != f]
+        size = 1
+        for o in others:
+            size *= len(values[o])
+        pick = random.Random(0)
+        situations = itertools.product(*(values[o] for o in others)) if size <= 256 else ([pick.choice(values[o]) for o in others] for _ in range(256))
+        changed = [len({outcome_of(logics, rules, {**facts, **dict(zip(others, s)), f: x}) for x in values[f]}) > 1 for s in situations]
+        res[f] = round(sum(changed) / len(changed), 2)
+    return res
 
 
 def trust(docs) -> dict:
@@ -96,30 +120,31 @@ def score_conflicts(advice: list, tree_ids: set, model, ranking: list) -> list[d
 
 def advise(g, key: str, facts: dict | None = None, weights: dict | None = None) -> dict:
     """The contract for every consumer (CLI, site, API, MCP server)."""
-    facts, weights, vocab = facts or {}, weights or {}, facts_vocabulary()
+    facts, weights = read_facts(facts), weights or {}
     d = find_object(g, key)
     logic = linked_logic(g, d)
     if d.otype != "decision" or not (logic["decision-tree"] or logic["recommendation-rule"]):
         raise SystemExit(f"{d.stem} is not a decision with a decision tree or rules. Choose one of: " + "; ".join(o.stem for o in advisable(g)))
-    check_facts(facts, vocab)
     criteria = {c["id"] for m in logic["scoring-model"] for c in m.meta["scoring_model"]["criteria"]}
     if set(weights) - criteria:
         raise SystemExit(f"unknown criteria: {sorted(set(weights) - criteria)}; this decision has: {sorted(criteria) or 'no scoring model'}")
 
     state = {r.stem: rule_applies(r.meta["rule"], facts) for r in logic["recommendation-rule"]}
     fired = [r for r in logic["recommendation-rule"] if state[r.stem]]
+    effect = influence(logic, facts)
     advice, path, missing, used = [], [], {}, set()
     for tree in logic["decision-tree"]:
-        steps, outcomes, stop = run_tree(tree.meta["decision_logic"], facts, {})
-        used |= {node["fact"] for _, node, _ in steps}
-        path += [{"tree": tree.meta["id"], "node": n, "fact": node["fact"], "question": vocab[node["fact"]]["question"], "answer": a}
-                 for n, node, a in steps]
-        for oid, out in outcomes:
-            advice.append({"label": out["label"], "from": {**ref_record(g, tree.stem), "outcome": oid},
-                           "options": [option(g, n, i, tree, fired) for i, n in enumerate(targets(out.get("recommends")), 1)],
-                           "avoid": [option_record(g, n) for n in targets(out.get("avoid"))]})
-        if stop:
-            missing[stop[1]["fact"]] = {"required": True, "for": tree.meta["id"], "answers": list(answers_of(stop[1]))}
+        nodes = tree.meta["decision_logic"]["nodes"]
+        routes = explore(tree.meta["decision_logic"], facts)
+        steps, outcomes, stops = combine(routes)
+        used |= {s["fact"] for r in routes for s in r["path"]}
+        path += [{"tree": tree.meta["id"], **s} for s in steps]
+        for o in outcomes:
+            advice.append({"label": o["outcome"]["label"], "from": {**ref_record(g, tree.stem), "outcome": o["id"]}, "only_if": o["only_if"],
+                           "options": [option(g, n, i, tree, fired) for i, n in enumerate(targets(o["outcome"].get("recommends")), 1)],
+                           "avoid": [option_record(g, n) for n in targets(o["outcome"].get("avoid"))]})
+        for stop in stops:
+            missing[nodes[stop]["fact"]] = {"required": True, "for": tree.meta["id"]}
     complete = not missing
     tree_ids = {t.meta["id"] for t in logic["decision-tree"]}
 
@@ -128,18 +153,23 @@ def advise(g, key: str, facts: dict | None = None, weights: dict | None = None) 
         extra = [n for n in targets(r.meta["rule"]["recommend"]) if n.lower() not in chosen]
         if not extra:
             continue
-        advice.append({"label": r.meta["title"], "from": ref_record(g, r.stem),
+        advice.append({"label": r.meta["title"], "from": ref_record(g, r.stem), "only_if": [],
                        "options": [option(g, n, i, None, fired) for i, n in enumerate(extra, 1)], "avoid": []})
         if tree_ids and complete:
             conflicts.append({"between": [*sorted(tree_ids), r.meta["id"]],
                               "text": f"The rule recommends {', '.join(extra)}; the tree does not choose it for these facts. Weigh both reasons."})
+    undetermined = []
     for r in logic["recommendation-rule"]:
-        rule_facts = [c["fact"] for c in r.meta["rule"]["when"]]
+        rule_facts = list(dict.fromkeys(c["fact"] for c in r.meta["rule"]["when"]))
         used |= set(rule_facts)
         if state[r.stem] is None:
-            for f in rule_facts:
-                if f not in facts:
-                    missing.setdefault(f, {"required": False, "for": r.meta["id"], "answers": ["yes", "no"]})
+            needs = [f for f in rule_facts if f in effect]
+            undetermined.append({**ref_record(g, r.stem), "needs": needs, "recommends": [ref_record(g, n) for n in targets(r.meta["rule"]["recommend"])]})
+            for f in needs:
+                if f not in facts and effect[f]:
+                    missing.setdefault(f, {"required": False, "for": r.meta["id"]})
+    missing_facts = sorted(({**ask(f), **m, "changes_advice": effect[f]} for f, m in missing.items()), key=lambda m: (not m["required"], -m["changes_advice"]))
+    unknown_facts = sorted(({**ask(f), "changes_advice": e} for f, e in effect.items() if f in facts and f in used), key=lambda m: -m["changes_advice"])
 
     comparison = []
     for m in logic["scoring-model"]:
@@ -153,10 +183,12 @@ def advise(g, key: str, facts: dict | None = None, weights: dict | None = None) 
                                if (p := lookup(g, n)) and p.otype == "principle")
     principles |= dict.fromkeys(n for r in fired for n in targets(r.meta["rule"].get("because")))
     return {"decision": ref_record(g, d.stem), "decided_by": [ref_record(g, n) for n in targets(d.meta.get("decided-by"))],
-            "complete": complete, "facts": facts, "advice": advice,
-            "reasons": {"path": path, "rules": [ref_record(g, r.stem) for r in fired], "principles": [ref_record(g, n) for n in principles]},
+            "complete": complete, "certain": complete and not any(m["changes_advice"] for m in missing_facts + unknown_facts),
+            "facts": facts, "advice": advice,
+            "reasons": {"path": path, "rules": [ref_record(g, r.stem) for r in fired], "undetermined_rules": undetermined,
+                        "principles": [ref_record(g, n) for n in principles]},
             "comparison": comparison, "conflicts": conflicts,
-            "missing_facts": [{"fact": f, "question": vocab[f]["question"], **m} for f, m in missing.items()],
+            "missing_facts": missing_facts, "unknown_facts": unknown_facts,
             "unused_facts": sorted(set(facts) - used)}
 
 
@@ -183,9 +215,11 @@ def cmd_advise(args) -> int:
         for s in r["reasons"]["path"]:
             print(f"  {s['question']}  → {s['answer']}")
     if r["advice"]:
-        print("\nADVICE" + ("" if r["complete"] else "  (provisional: a question is still open)"))
+        print("\nADVICE" + ("" if r["certain"] else "  (depends on what you do not know yet)" if r["complete"] else "  (provisional: a question is still open)"))
     for a in r["advice"]:
         print(f"  {a['label']}")
+        for text in condition_text(a["only_if"]):
+            print(f"    {text}")
         for o in a["options"]:
             print(f"    {o['rank']}. {describe(g, o['title'])}")
             print(f"       because:  {'; '.join(f'''{b['title']} [{b['id']}]''' for b in o['because'])}")
@@ -207,10 +241,16 @@ def cmd_advise(args) -> int:
         print("\n".join(f"  {o['score']:5.1f}%  {o['title']} [{o['id']}]" for o in c["ranking"]))
     if r["conflicts"]:
         print("\nDISAGREEMENT\n" + "\n".join(f"  {' / '.join(c['between'])}: {c['text']}" for c in r["conflicts"]))
+    vocab = facts_vocabulary()
     for required, title in ((True, "NEXT QUESTION"), (False, "COULD ALSO MATTER")):
         qs = [q for q in r["missing_facts"] if q["required"] is required]
         if qs:
-            print(f"\n{title}\n" + "\n".join(f"  {q['question']}\n    --fact {q['fact']}=<{'|'.join(q['answers'])}>" for q in qs))
+            print(f"\n{title}\n" + "\n".join(f"  {q['question']}\n    --fact {q['fact']}=<{expected(vocab[q['fact']])}>" for q in qs))
+    if r["unknown_facts"]:
+        print("\nWORTH FINDING OUT  (share of the situations still possible in which the answer changes the advice)")
+        print("\n".join(f"  {q['changes_advice']:4.0%}  {q['question']}" for q in r["unknown_facts"]))
+    for u in r["reasons"]["undetermined_rules"]:
+        print(f"\nNOT DECIDED  rule {u['title']} [{u['id']}]: needs {', '.join(u['needs'])}")
     if r["unused_facts"]:
         print("\nNOT USED FOR THIS DECISION\n  " + ", ".join(r["unused_facts"]))
     who = " / ".join(p["title"] for p in r["decided_by"]) or "a person"

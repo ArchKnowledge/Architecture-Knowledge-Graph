@@ -844,7 +844,7 @@ def main(argv=None) -> int:
     gc.add_argument("--branch")
     av = sub.add_parser("advise", help="one explained answer for an architecture decision: tree, rules and scores combined")
     av.add_argument("decision")
-    av.add_argument("--fact", action="append", help="FACT=yes|no (decision-facts.yaml)")
+    av.add_argument("--fact", action="append", help="FACT=VALUE, or FACT=unknown (decision-facts.yaml)")
     av.add_argument("--weight", action="append", help="CRITERION=WEIGHT for the scoring model")
     dcd = sub.add_parser("decide", help="run a decision tree")
     dcd.add_argument("tree")

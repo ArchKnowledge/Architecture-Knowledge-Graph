@@ -22,14 +22,15 @@ from pydantic import Field
 
 import dakb
 from advisor import advisable, advise, linked_logic, logic_facts
-from decision_engine import facts_vocabulary, find_object, ref_record, score
+from decision_engine import ask, find_object, ref_record, score
 
 INSTRUCTIONS = """\
 A knowledge graph for data, information and enterprise architecture, with decision logic that people can review.
 
 - To choose between options ("do we need ...?", "which ... fits us?"): list_decisions, then decide. Pass only facts the \
 user has stated. While `complete` is false, ask the user the questions in `missing_facts` and call decide again; never \
-guess a fact. If the user does not know an answer, say what is still open.
+guess a fact. If the user does not know an answer, pass "unknown": the advice then says under which answers each option \
+holds (`only_if`), and `unknown_facts` shows what is worth finding out first.
 - To explain a subject: search_knowledge, then get_object.
 - Name the IDs of the objects an answer rests on, and say how far they can be trusted. `authority: unreviewed` means \
 that no person has reviewed the object yet.
@@ -145,19 +146,20 @@ def get_object(id_or_title: Annotated[str, Field(min_length=1, max_length=200, d
 def list_decisions() -> dict[str, Any]:
     """The architecture decisions that `decide` can advise on, with the facts about the user's situation each one uses."""
     _, g, _ = graph()
-    vocab, out = facts_vocabulary(), []
+    out = []
     for d in advisable(g):
         logic = linked_logic(g, d)
         out.append({**object_ref(d), "summary": d.meta.get("summary"), "can_compare_options": bool(logic["scoring-model"]),
-                    "facts": [{"fact": f, **vocab[f]} for f in logic_facts(logic)]})
+                    "facts": [ask(f) for f in logic_facts(logic)]})
     return {"decisions": out}
 
 
 @mcp.tool(title="Get advice on an architecture decision", annotations=READ_ONLY)
 def decide(
     decision: Annotated[str, Field(min_length=1, max_length=200, description="ID or title from list_decisions")],
-    facts: Annotated[dict[str, bool] | None, Field(description="What the user has stated about their situation, e.g. "
-                     '{"history.required": true}. Leave out what they have not said.')] = None,
+    facts: Annotated[dict[str, bool | int | float | str | None] | None, Field(
+        description='What the user has stated about their situation, e.g. {"history.required": true}. Leave out what they have not '
+                    'said; use "unknown" for what they do not know. list_decisions gives the type and allowed values of each fact.')] = None,
 ) -> dict[str, Any]:
     """Advice for one architecture decision: ranked options with reasons, downsides, trust and the IDs they rest on.
 

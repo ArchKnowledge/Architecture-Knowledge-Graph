@@ -28,7 +28,7 @@ The language model turns a question into facts and an answer into prose. The dec
 | Component | Implemented by | Gap to the target |
 |---|---|---|
 | Knowledge engine | `validation/dakb.py`: load, validate, index, export (JSON, CSV, RDF, per-object JSON) | no search by meaning; the command line parses the files on every call |
-| Decision engine | `advisor.py`: `advise` combines trees, rules and scores into one explained answer; `decision_engine.py`: `decide`, `score`, `recommend` | facts are yes/no only; few decisions are covered |
+| Decision engine | `advisor.py`: `advise` combines trees, rules and scores into one explained answer; `decision_engine.py`: `decide`, `score`, `recommend` | all facts used so far are yes/no, although numbers and choices are supported; few decisions are covered |
 | Rules engine | `rules_engine.py`: architecture rules as data | evaluates this graph only, not an organisation's own architecture |
 | Governance engine | `governance_engine.py`: records, decision rights, pull request gateway | not yet exercised by real reviewers |
 | Read-only API | website: `api/graph.json`, `api/objects/<id>.json`, `llms.txt` | static; cannot run a decision |
