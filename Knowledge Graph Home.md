@@ -68,7 +68,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
 | 23 | Examples & Case Studies | 2 | [[Examples & Case Studies Domain]] |
 | 24 | Standards & Regulations | 10 | [[Standards & Regulations Domain]] |
-| 25 | Decision Intelligence | 12 | [[Decision Intelligence Domain]] |
+| 25 | Decision Intelligence | 16 | [[Decision Intelligence Domain]] |
 
 | Type | Count |
 |---|---|
@@ -90,5 +90,5 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Templates | 4 |
 | Requirements | 1 |
 | Examples | 1 |
-| **Total knowledge objects** | **156** |
+| **Total knowledge objects** | **160** |
 <!-- END GENERATED -->
