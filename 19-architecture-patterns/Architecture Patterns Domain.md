@@ -59,6 +59,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Direct Mapping]] `DA-PAT-0085` · proposed — Translate straight from the format of one system to that of the other, with one translation per connection.
 - [[Document Database]] `DA-PAT-0050` · proposed — Keep each item as one document that may have its own structure, and find it by any of its fields.
 - [[Document Model]] `DA-PAT-0032` · proposed — Store what belongs together as one document with its own structure, instead of spreading it over tables.
+- [[Encryption Before Storing]] `DA-PAT-0107` · proposed — Let the application encrypt sensitive fields before it sends them to the store, so that the store never sees them.
 - [[Event Sourcing]] `DA-PAT-0004` · proposed — Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.
 - [[Event-Driven Integration]] `DA-PAT-0028` · proposed — Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.
 - [[Federated Data Ownership]] `DA-PAT-0035` · proposed — Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared...
@@ -68,6 +69,8 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Human Review of Doubtful Matches]] `DA-PAT-0080` · proposed — Let a person decide about the pairs that a program is not sure of, with enough information to do it well.
 - [[Idempotent Receiver]] `DA-PAT-0060` · proposed — The receiver recognises a message that it already handled, so that sending it again does no harm.
 - [[Key-Value Store]] `DA-PAT-0051` · proposed — Keep every value under one key, and get it back very fast with that key.
+- [[Keys Kept Outside the Platform]] `DA-PAT-0106` · proposed — Keep the keys in a system that the platform does not manage, and let the platform ask for each use.
+- [[Keys Managed by the Platform]] `DA-PAT-0104` · proposed — Let the platform encrypt all stored data, and look after the keys by itself.
 - [[Layered Data Refinement]] `DA-PAT-0009` · proposed — Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and gover...
 - [[Legal Hold]] `DA-PAT-0076` · proposed — Stop the deletion of data that is needed for a dispute or an investigation, until somebody lifts the stop.
 - [[Live Data Share]] `DA-PAT-0092` · proposed — Give the receiver the right to read a chosen part of your tables where they are, without sending a copy.
@@ -85,6 +88,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Normalised Model]] `DA-PAT-0029` · proposed — Store every fact once, in the table where it belongs, so that a change is made in one place.
 - [[Object Storage]] `DA-PAT-0055` · proposed — Keep files as whole objects in cheap, almost unlimited storage, and keep what you know about them in a database.
 - [[Old Data Kept in Place]] `DA-PAT-0075` · proposed — Keep old data in the same system, but divided by age, so that daily work is not slowed down and a whole period can be removed at once.
+- [[Own Keys in the Key Service]] `DA-PAT-0105` · proposed — Make your own keys in the key service of the platform, and decide yourself who may use them and when they stop.
 - [[Parallel Change]] `DA-PAT-0062` · proposed — Offer the old and the new form together for a while, let users move, and then remove the old form.
 - [[Partner Interface]] `DA-PAT-0091` · proposed — Let the partner ask a question and get just the answer it is allowed to see.
 - [[Phased Data Migration]] `DA-PAT-0015` · proposed — Migrate data in successive waves (by product, region or entity), with source and target coexisting and synchronised during the transition.
@@ -133,6 +137,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Guessing When the Previous Step Is Done]] `DA-APT-0021` · proposed — A job starts at three o'clock, because the job before it is usually done by half past two.
 - [[Implicit Semantics]] `DA-APT-0001` · proposed — The meaning of data exists only implicitly in column names, application code or people's heads, instead of in governed definitions.
 - [[Keep Everything Forever]] `DA-APT-0016` · proposed — Nothing is ever deleted, because storage is cheap and the data may be useful one day.
+- [[Key Stored Beside the Data]] `DA-APT-0023` · proposed — The data is encrypted, but the key is in the same database, the same backup or the code.
 - [[Merging Without a Way Back]] `DA-APT-0017` · proposed — Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.
 - [[Migration Without Data Profiling]] `DA-APT-0005` · proposed — Migration mappings are designed from documentation and schema only, without profiling the actual source data.
 - [[One Model for the Whole Enterprise]] `DA-APT-0019` · proposed — One model has to describe every customer, order and product for all departments, before systems may exchange data.

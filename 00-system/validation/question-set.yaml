@@ -268,6 +268,12 @@ questions:
 - {id: search-five-at-once, kind: explain, question: "Five companies in our group each have their own catalogue. How can we search them all?", cite: [Connected Catalogues], mistake: "Force everyone to use one product."}
 - {id: d-which-data-exists, kind: decide, question: "How do we let people find out which data we have?", cite: [Select Metadata Catalogue Approach], mistake: "Send an e-mail around."}
 - {id: d-buy-catalogue, kind: decide, question: "Should we buy a data catalogue?", cite: [Select Metadata Catalogue Approach], mistake: "Yes, everyone has one."}
+- {id: key-in-code, kind: explain, question: "The encryption key is in our source code. How bad is that?", cite: [Key Stored Beside the Data], mistake: "Fine, the repository is private."}
+- {id: supplier-cannot-read, kind: explain, question: "How can we use a hosting company without them being able to read our data?", cite: [Encryption Before Storing], mistake: "A contract is enough."}
+- {id: block-own-key, kind: explain, question: "We want to be able to block an encryption key ourselves. What do we need?", cite: [Own Keys in the Key Service], mistake: "Ask the supplier each time."}
+- {id: encryption-default, kind: explain, question: "Is the standard encryption of our cloud database good enough?", cite: [Keys Managed by the Platform], mistake: "No, always use your own keys."}
+- {id: d-who-keeps-keys, kind: decide, question: "Who should keep our encryption keys?", cite: [Select Encryption Key Management], mistake: "Always the cloud supplier."}
+- {id: d-own-encryption-keys, kind: decide, question: "Do we need our own encryption keys in the cloud?", cite: [Select Encryption Key Management], mistake: "Yes, always."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}

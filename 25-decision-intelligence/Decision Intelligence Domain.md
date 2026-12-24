@@ -34,6 +34,7 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 - [[Data Sharing Decision Tree]] `DA-DTR-0024` · proposed — Guides the choice of how another organisation gets data, from not sharing at all to a file, an interface, reading along, a clean room or...
 - [[Data Store Decision Tree]] `DA-DTR-0015` · proposed — Guides the choice between a relational database and more specialised stores, and asks for proof before adding one.
 - [[Database History Pattern Decision Tree]] `DA-DTR-0001` · proposed — Guides the choice of a history mechanism from explicit reconstruction requirements.
+- [[Encryption Key Management Decision Tree]] `DA-DTR-0027` · proposed — Guides the choice between platform keys, own keys, keys outside the platform and encryption before storing.
 - [[Exchange Model Decision Tree]] `DA-DTR-0023` · proposed — Guides the choice between a direct translation, a format published by the source, a shared model and an industry standard, and shows when...
 - [[Identifier Decision Tree]] `DA-DTR-0014` · proposed — Guides the choice between an existing code, a sequence number, a UUID and a separate public identifier.
 - [[Interaction Style Decision Tree]] `DA-DTR-0016` · proposed — Guides the choice between waiting for an answer, asking for it later, a queue, events and a webhook.

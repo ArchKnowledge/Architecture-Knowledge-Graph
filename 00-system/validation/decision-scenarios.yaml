@@ -1027,3 +1027,47 @@ scenarios:
   facts: {}
   expect: {options: [], asks: metadata.question_known}
   because: "First which questions people have."
+
+# ---------------------------------------------------------------- encryption keys (DA-ADR-0036)
+- id: keys-webshop
+  decision: DA-ADR-0036
+  situation: "A webshop moves its orders to a managed database. There is no special rule about keys."
+  facts: {keys.supplier_must_not_read: false, keys.must_stay_outside: false, keys.own_control: false}
+  expect: {options: [Keys Managed by the Platform], avoid: [Key Stored Beside the Data]}
+  because: "The standard encryption is enough, with good access rights."
+- id: keys-insurer-audit
+  decision: DA-ADR-0036
+  situation: "An insurer must show auditors who used the keys for health data, and be able to block them. It has a security team."
+  facts: {keys.supplier_must_not_read: false, keys.must_stay_outside: false, keys.own_control: true, keys.can_manage: true}
+  expect: {options: [Own Keys in the Key Service], avoid: [Key Stored Beside the Data]}
+  because: "Control and a log, without a second system."
+- id: keys-small-team
+  decision: DA-ADR-0036
+  situation: "A small company would like its own keys, but nobody can look after them."
+  facts: {keys.supplier_must_not_read: false, keys.must_stay_outside: false, keys.own_control: true, keys.can_manage: false}
+  expect: {options: [Keys Managed by the Platform], avoid: [Key Stored Beside the Data]}
+  because: "A lost key is worse than less control."
+- id: keys-government
+  decision: DA-ADR-0036
+  situation: "A contract says that the keys may not be with the cloud supplier. A partner can run a key system."
+  facts: {keys.supplier_must_not_read: false, keys.must_stay_outside: true, keys.can_manage: true}
+  expect: {options: [Keys Kept Outside the Platform], avoid: [Key Stored Beside the Data]}
+  because: "The contract asks for it."
+- id: keys-care-notes
+  decision: DA-ADR-0036
+  situation: "A care app may not let the hosting company read the notes of doctors. The team has a key specialist."
+  facts: {keys.supplier_must_not_read: true, keys.can_manage: true}
+  expect: {options: [Encryption Before Storing], avoid: [Key Stored Beside the Data]}
+  because: "Only then the store never sees the notes."
+- id: keys-nobody
+  decision: DA-ADR-0036
+  situation: "The hosting company may not read the data, but nobody can look after keys."
+  facts: {keys.supplier_must_not_read: true, keys.can_manage: false}
+  expect: {options: [], avoid: [Key Stored Beside the Data]}
+  because: "First arrange the care for keys, or data gets lost."
+- id: keys-start
+  decision: DA-ADR-0036
+  situation: "A team asks what to do about encryption keys."
+  facts: {}
+  expect: {options: [], asks: keys.supplier_must_not_read}
+  because: "The strictest demand first."
