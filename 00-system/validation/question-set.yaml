@@ -256,6 +256,12 @@ questions:
 - {id: whole-industry, kind: explain, question: "A whole industry wants to exchange data, but nobody wants one party to own everything. What is that called?", cite: [Data Space], mistake: "A data warehouse."}
 - {id: d-give-partner, kind: decide, question: "What is the best way to give a partner some of our data?", cite: [Select Data Sharing Between Organisations], mistake: "Send a spreadsheet."}
 - {id: d-authority-monthly, kind: decide, question: "An outside company needs our figures every month. File or connection?", cite: [Select Data Sharing Between Organisations], mistake: "Always a connection."}
+- {id: late-previous-job, kind: explain, question: "Our nightly report starts at three because the load is usually finished by then. What can go wrong?", cite: [Guessing When the Previous Step Is Done], mistake: "Nothing, if you add an extra hour."}
+- {id: run-again-double, kind: explain, question: "How do we prevent double records when a failed load runs again?", cite: [Repeatable Load Step], mistake: "Never run a load twice."}
+- {id: irregular-files, kind: explain, question: "Files from partners come in at irregular times. How should the processing start?", cite: [Start When Data Arrives], mistake: "Check every hour by hand."}
+- {id: one-overview-jobs, kind: explain, question: "We have jobs in five different tools and no overview of what failed. What helps?", cite: [Separate Orchestrator], mistake: "A shared mailbox for error messages."}
+- {id: d-night-jobs, kind: decide, question: "How should we start and order the jobs that run every night?", cite: [Select Pipeline Orchestration], mistake: "Give each job its own time."}
+- {id: d-need-scheduler-tool, kind: decide, question: "Do we need a separate tool to manage our data workflows?", cite: [Select Pipeline Orchestration], mistake: "Yes, always."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}

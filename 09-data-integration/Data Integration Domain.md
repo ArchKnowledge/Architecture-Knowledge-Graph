@@ -44,17 +44,23 @@ Objects are listed if their `domain` is **Data Integration** or they live in `09
 - [[Parallel Change]] `DA-PAT-0062` · proposed — Offer the old and the new form together for a while, let users move, and then remove the old form.
 - [[Partner Interface]] `DA-PAT-0091` · proposed — Let the partner ask a question and get just the answer it is allowed to see.
 - [[Published Source Format]] `DA-PAT-0086` · proposed — The owner of the data publishes it in one described format, and each receiver translates that to its own.
+- [[Repeatable Load Step]] `DA-PAT-0099` · proposed — Build each step so that running it again gives the same result, without double or half data.
 - [[Request and Response]] `DA-PAT-0056` · proposed — The sender calls another system and waits for the answer before it goes on.
+- [[Separate Orchestrator]] `DA-PAT-0097` · proposed — Let one separate tool start the steps in all other tools, in the right order.
+- [[Separate Timers]] `DA-PAT-0095` · proposed — Start each job at its own fixed time, independent of all others.
 - [[Shared Exchange Model]] `DA-PAT-0087` · proposed — Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.
+- [[Start When Data Arrives]] `DA-PAT-0098` · proposed — Start processing as soon as the data is there, instead of at a fixed time.
 - [[Stream Processing]] `DA-PAT-0027` · proposed — Process each record as it arrives, without waiting for a complete set of data.
 - [[Tolerant Reader]] `DA-PAT-0065` · proposed — The reader uses only the fields that it needs, and ignores everything that it does not know.
 - [[Translation Layer at the Border]] `DA-PAT-0089` · proposed — Put one separate part between your system and a system with a strange structure, and translate only there.
 - [[Versions Side by Side]] `DA-PAT-0063` · proposed — Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.
 - [[Webhook]] `DA-PAT-0059` · proposed — A system calls an address that the receiver gave it, as soon as something happens.
+- [[Workflow Inside the Platform]] `DA-PAT-0096` · proposed — Use the workflow function of the data platform or tool that you already have, for steps that all run there.
 
 ### Anti-Patterns
 
 - [[Chain of Waiting Calls]] `DA-APT-0012` · proposed — One request goes through a row of systems that all wait for each other, so that the slowest or weakest one stops them all.
+- [[Guessing When the Previous Step Is Done]] `DA-APT-0021` · proposed — A job starts at three o'clock, because the job before it is usually done by half past two.
 - [[One Model for the Whole Enterprise]] `DA-APT-0019` · proposed — One model has to describe every customer, order and product for all departments, before systems may exchange data.
 - [[Point-to-Point Integration Sprawl]] `DA-APT-0003` · proposed — Systems are integrated through many individually built point-to-point interfaces, each with its own mapping, semantics and quality handling.
 - [[Unannounced Breaking Change]] `DA-APT-0013` · proposed — Somebody changes the structure or meaning of shared data, and the users find out when something breaks.
@@ -66,5 +72,6 @@ Objects are listed if their `domain` is **Data Integration** or they live in `09
 - [[Select Data Processing Style]] `DA-ADR-0015` · proposed — Reusable decision record for choosing between batch, small batches and streaming, and for deciding whether an event log is needed.
 - [[Select Data Sharing Between Organisations]] `DA-ADR-0032` · proposed — Reusable decision record for choosing how another organisation gets data — as a file, through an interface, by reading along, in a clean...
 - [[Select Interaction Style Between Systems]] `DA-ADR-0024` · proposed — Reusable decision record for choosing how one system asks or tells another something, and whether it waits for the answer.
+- [[Select Pipeline Orchestration]] `DA-ADR-0033` · proposed — Reusable decision record for choosing how the steps of a data pipeline are started, ordered and repeated.
 - [[Select Schema Change Policy]] `DA-ADR-0025` · proposed — Reusable decision record for how to change the structure or meaning of data that others use, without breaking their work.
 <!-- END GENERATED -->

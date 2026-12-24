@@ -10,7 +10,7 @@
 #   {type: number, unit: minutes, min: 0, max: 1440, question: "..."}           min and max are optional
 # Every fact can also be answered `unknown`; the engine then explores each answer.
 # Trees and rules test numbers with at_least / at_most (see decision_engine.py).
-version: 1.17.0
+version: 1.18.0
 facts:
   history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
   history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}
@@ -87,6 +87,10 @@ facts:
   sharing.many_organisations:       {type: boolean, question: "Do many organisations want to share data with each other for a longer time, under common rules?"}
   sharing.one_item_at_a_time:       {type: boolean, question: "Does the receiver ask for one item at a time, such as the status of one order?"}
   sharing.can_read_in_place:        {type: boolean, question: "Can the receiver read chosen tables on your data platform directly, without a copy?"}
+  pipeline.steps_repeatable:        {type: boolean, question: "Can each step run again after a failure, without leaving double or half data?"}
+  pipeline.arrival_unpredictable:   {type: boolean, question: "Does the data arrive at changing moments, or when another team is ready?"}
+  pipeline.steps_depend:            {type: boolean, question: "Do steps need the result of other steps?"}
+  pipeline.several_tools:           {type: boolean, question: "Do the steps run in several tools or systems?"}
   sourcing.exists_already:          {type: boolean, question: "Is there software that already does most of what is needed, in your own organisation or shared by others?"}
   sourcing.product_fits:            {type: boolean, question: "Is there a product that does most of what is needed with settings alone, without changes to its program?"}
   sourcing.special_to_us:           {type: boolean, question: "Is this task what makes you better than others, or something that only you have to do?"}

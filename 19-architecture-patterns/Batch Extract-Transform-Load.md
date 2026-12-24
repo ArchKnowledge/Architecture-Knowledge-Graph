@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.1
+version: 0.2.2
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "Vassiliadis, A Survey of Extract-Transform-Load Technology, International Journal of Data Warehousing and Mining 5(3), 2009, pp. 1-27, https://doi.org/10.4018/jdwm.2009070101"
 evidence:
@@ -89,3 +89,4 @@ Sources → extract (full/incremental) → staging → transform → target → 
 
 - [[Select Data Integration Style]]
 - [[Select Data Processing Style]]
+- [[Select Pipeline Orchestration]]: what starts each step, and what happens after a failure.
