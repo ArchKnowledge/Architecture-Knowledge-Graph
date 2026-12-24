@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "Vaughan & Stedman, What is master data management (MDM)?, TechTarget, 2024-07-05, https://www.techtarget.com/searchdatamanagement/definition/master-data-management"
   - "Wolter, Choosing MDM Hub styles, Microsoft Learn archive, 2008-05-27, https://learn.microsoft.com/en-us/archive/blogs/rogerwolterblog/choosing-mdm-hub-styles"
@@ -97,6 +97,7 @@ Per-attribute authoritative sources with plain integration; [[Reference Data Hub
 ## Related Decisions
 
 - [[Select Master Data Hub Style]]
+- [[Select Record Matching Approach]]
 
 ## Open Questions
 

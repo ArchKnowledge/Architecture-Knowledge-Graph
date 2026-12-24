@@ -19,14 +19,24 @@ Objects are listed if their `domain` is **Master Data** or they live in `12-mast
 
 - [[Golden Record]] `DA-CON-0026` · proposed — The consolidated, best-known version of a master data entity, assembled from one or more source records according to survivorship rules.
 - [[Master Data]] `DA-CON-0025` · proposed — The data about core business entities — such as parties, products, locations and assets — that is shared across processes and systems and...
+- [[Record Matching]] `DA-CON-0042` · proposed — Deciding whether two or more records are about the same person, organisation or thing.
 
 ### Patterns
 
+- [[Human Review of Doubtful Matches]] `DA-PAT-0080` · proposed — Let a person decide about the pairs that a program is not sure of, with enough information to do it well.
 - [[Master Data Hub]] `DA-PAT-0012` · proposed — Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distrib...
+- [[Matching by Score]] `DA-PAT-0079` · proposed — Give each pair of records points for what agrees and what differs, and link them above a limit that you choose.
+- [[Matching on a Shared Identifier]] `DA-PAT-0077` · proposed — Link records that carry the same number from a recognised body, such as a company registration number.
+- [[Matching with Fixed Rules]] `DA-PAT-0078` · proposed — Link records when they meet one of a few written rules, such as the same date of birth, postcode and last name.
+
+### Anti-Patterns
+
+- [[Merging Without a Way Back]] `DA-APT-0017` · proposed — Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.
 
 ### Decisions
 
 - [[Select Master Data Hub Style]] `DA-ADR-0008` · proposed — Reusable decision record for choosing a master data implementation style — registry, consolidation, coexistence or centralized.
+- [[Select Record Matching Approach]] `DA-ADR-0029` · proposed — Reusable decision record for choosing how to find out which records are about the same person, organisation or thing — by a shared number...
 
 ### Reference Architectures
 

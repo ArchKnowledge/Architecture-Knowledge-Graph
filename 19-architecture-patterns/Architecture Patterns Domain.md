@@ -54,11 +54,15 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Federated Data Ownership]] `DA-PAT-0035` · proposed — Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared...
 - [[Governed Metric Definition]] `DA-PAT-0036` · proposed — Give every important metric one definition, one owner and a version, and announce changes before they take effect.
 - [[Graph Database]] `DA-PAT-0052` · proposed — Store connections as data of their own, so that following many of them stays fast.
+- [[Human Review of Doubtful Matches]] `DA-PAT-0080` · proposed — Let a person decide about the pairs that a program is not sure of, with enough information to do it well.
 - [[Idempotent Receiver]] `DA-PAT-0060` · proposed — The receiver recognises a message that it already handled, so that sending it again does no harm.
 - [[Key-Value Store]] `DA-PAT-0051` · proposed — Keep every value under one key, and get it back very fast with that key.
 - [[Layered Data Refinement]] `DA-PAT-0009` · proposed — Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and gover...
 - [[Legal Hold]] `DA-PAT-0076` · proposed — Stop the deletion of data that is needed for a dispute or an investigation, until somebody lifts the stop.
 - [[Master Data Hub]] `DA-PAT-0012` · proposed — Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distrib...
+- [[Matching by Score]] `DA-PAT-0079` · proposed — Give each pair of records points for what agrees and what differs, and link them above a limit that you choose.
+- [[Matching on a Shared Identifier]] `DA-PAT-0077` · proposed — Link records that carry the same number from a recognised body, such as a company registration number.
+- [[Matching with Fixed Rules]] `DA-PAT-0078` · proposed — Link records when they meet one of a few written rules, such as the same date of birth, postcode and last name.
 - [[Message Queue]] `DA-PAT-0058` · proposed — The sender puts work in a queue and goes on, and one receiver handles each message at its own pace.
 - [[Metadata Harvesting]] `DA-PAT-0011` · proposed — Automatically extract technical, operational and lineage metadata from source systems, pipelines and tools into a central metadata reposi...
 - [[Metrics as Prepared Tables]] `DA-PAT-0039` · proposed — Calculate metrics beforehand and store them in tables that every tool can read.
@@ -103,6 +107,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Governance as Afterthought]] `DA-APT-0004` · proposed — Governance is applied as a documentation and approval step at the end of delivery, instead of being embedded in the architecture and work...
 - [[Implicit Semantics]] `DA-APT-0001` · proposed — The meaning of data exists only implicitly in column names, application code or people's heads, instead of in governed definitions.
 - [[Keep Everything Forever]] `DA-APT-0016` · proposed — Nothing is ever deleted, because storage is cheap and the data may be useful one day.
+- [[Merging Without a Way Back]] `DA-APT-0017` · proposed — Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.
 - [[Migration Without Data Profiling]] `DA-APT-0005` · proposed — Migration mappings are designed from documentation and schema only, without profiling the actual source data.
 - [[Overloaded Attribute]] `DA-APT-0002` · proposed — One attribute carries different meanings depending on context, record type or time, instead of separate, well-defined attributes.
 - [[Ownership in Name Only]] `DA-APT-0008` · proposed — Teams are declared owners of their data, but get no time, people or authority for it, so nothing changes except the words.

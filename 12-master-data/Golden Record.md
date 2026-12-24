@@ -14,9 +14,9 @@ maturity: 2
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "IBM, What is master data management (MDM)?, https://www.ibm.com/think/topics/master-data-management"
 evidence:
@@ -36,7 +36,7 @@ A Golden Record is the consolidated, best-known version of a master data entity,
 
 ## Explanation
 
-Creating a golden record requires: identity resolution (match), linking source records (cross-reference), survivorship rules per attribute (which source wins, recency, completeness), and lineage back to contributing records. It is *best-known*, not *true*: its quality depends on sources and rules.
+Creating a golden record requires: identity resolution (see [[Record Matching]]), linking source records (cross-reference), survivorship rules per attribute (which source wins, recency, completeness), and lineage back to contributing records. It is *best-known*, not *true*: its quality depends on sources and rules.
 
 ## Distinctions
 

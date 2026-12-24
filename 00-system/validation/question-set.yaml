@@ -199,6 +199,13 @@ questions:
 - {id: how-long-keep, kind: explain, question: "What should we write down about how long we keep something?", cite: [Retention Period], mistake: "Only the number of years."}
 - {id: d-old-customers, kind: decide, question: "What should we do with data about customers who left years ago?", cite: [Select Retention and Archiving Approach], mistake: "Keep it, because they may come back."}
 - {id: d-cold-data, kind: decide, question: "Should data that is hardly ever used go to cheaper storage or be thrown away?", cite: [Select Retention and Archiving Approach], mistake: "Always move it to cheaper storage."}
+- {id: undo-merge, kind: explain, question: "We joined two customers who turned out to be different people. How should this have been set up?", cite: [Merging Without a Way Back], mistake: "Type the data in again."}
+- {id: typing-mistakes, kind: explain, question: "How can we recognise the same person when names are misspelled and addresses are out of date?", cite: [Matching by Score], mistake: "Only compare the full name."}
+- {id: not-sure-same, kind: explain, question: "What do we do with pairs of records when the software is not sure that they are the same?", cite: [Human Review of Doubtful Matches], mistake: "Always link them."}
+- {id: same-company-number, kind: explain, question: "Both lists contain the chamber of commerce number. Is that enough to connect the companies?", cite: [Matching on a Shared Identifier], mistake: "Yes, a number is never wrong."}
+- {id: two-mistakes, kind: explain, question: "What can go wrong when we decide that two records are the same customer?", cite: [Record Matching], mistake: "Nothing, if the software is good."}
+- {id: d-find-duplicates, kind: decide, question: "How should we find duplicate customers in our systems?", cite: [Select Record Matching Approach], mistake: "Buy a tool and merge everything that looks alike."}
+- {id: d-rules-or-ai, kind: decide, question: "Should we use fixed rules or machine learning to recognise the same supplier?", cite: [Select Record Matching Approach], mistake: "Machine learning is always better."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}
