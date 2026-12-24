@@ -281,6 +281,12 @@ questions:
 - {id: d-vector-database, kind: decide, question: "Do we need a vector database?", cite: [Select Vector Search Placement], mistake: "Yes, for every AI application."}
 - {id: d-embeddings-where, kind: decide, question: "Where should we store the embeddings for our AI assistant?", cite: [Select Vector Search Placement], mistake: "In the source code."}
 - {id: d-which-vector-database, kind: decide, question: "Which vector database should we use for embeddings?", cite: [Select Vector Search Placement], mistake: "The fastest one in a benchmark."}
+- {id: split-up-same-evening, kind: explain, question: "We split our application into ten services, but we still release them all on the same evening. What went wrong?", cite: [Services That Must Be Released Together], mistake: "We need more services."}
+- {id: keep-one-application, kind: explain, question: "Can one large application stay easy to change?", cite: [One Application with Modules], mistake: "No, it always becomes a mess."}
+- {id: each-team-own-release, kind: explain, question: "How can each team release its own software without waiting for the others?", cite: [Separate Services per Domain], mistake: "Plan a common release each month."}
+- {id: one-heavy-part, kind: explain, question: "One part of our application needs far more computing power than the rest. What can we do?", cite: [One Part as a Separate Service], mistake: "Rewrite the whole application."}
+- {id: d-microservices, kind: decide, question: "Should we use microservices?", cite: [Select One Application or Separate Services], mistake: "Yes, that is the modern way."}
+- {id: d-split-application, kind: decide, question: "Is it time to split up our big application?", cite: [Select One Application or Separate Services], mistake: "Yes, every large application must be split."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-embedding-model, kind: not-covered, question: "Which embedding model works best for Dutch text?", missing: [dutch]}

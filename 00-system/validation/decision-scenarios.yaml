@@ -1109,3 +1109,41 @@ scenarios:
   facts: {}
   expect: {options: [], asks: vector.words_miss_too_much}
   because: "First whether vectors are needed."
+
+# ---------------------------------------------------------------- application division (DA-ADR-0038)
+- id: division-start-up
+  decision: DA-ADR-0038
+  situation: "A start-up with one team wants to build its new product with microservices, because large companies do that."
+  facts: {division.teams_wait: false, division.part_differs: false}
+  expect: {options: [One Application with Modules], avoid: [Services That Must Be Released Together]}
+  because: "Nobody waits for anybody."
+- id: division-images
+  decision: DA-ADR-0038
+  situation: "One team runs a photo site. Making small pictures takes most of the computing power and slows down the rest."
+  facts: {division.teams_wait: false, division.part_differs: true}
+  expect: {options: [One Part as a Separate Service], avoid: [Services That Must Be Released Together]}
+  because: "Only one part is different."
+- id: division-large-bank
+  decision: DA-ADR-0038
+  situation: "Six teams at a bank wait for one common release each month. The parts are clear, and releases are automatic."
+  facts: {division.teams_wait: true, division.borders_stable: true, division.releases_automatic: true}
+  expect: {options: [Separate Services per Domain], avoid: [Services That Must Be Released Together]}
+  because: "The problem is real, and the conditions are met."
+- id: division-by-hand
+  decision: DA-ADR-0038
+  situation: "Four teams wait for each other. The borders are clear, but releases are done by hand at night."
+  facts: {division.teams_wait: true, division.borders_stable: true, division.releases_automatic: false}
+  expect: {options: [One Part as a Separate Service], avoid: [Services That Must Be Released Together]}
+  because: "Learn it with one service first."
+- id: division-tangle
+  decision: DA-ADR-0038
+  situation: "Three teams wait for each other, but every change touches the whole application."
+  facts: {division.teams_wait: true, division.borders_stable: false}
+  expect: {options: [One Application with Modules], avoid: [Services That Must Be Released Together]}
+  because: "Without borders, services only spread the tangle."
+- id: division-start
+  decision: DA-ADR-0038
+  situation: "A team asks whether it should move to microservices."
+  facts: {}
+  expect: {options: [], asks: division.teams_wait}
+  because: "First whether there is a problem to solve."

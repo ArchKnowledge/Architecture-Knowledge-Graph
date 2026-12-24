@@ -40,6 +40,7 @@ Objects are listed if their `domain` is **Architecture Decisions** or they live 
 - [[Select Interaction Style Between Systems]] `DA-ADR-0024` · proposed — Reusable decision record for choosing how one system asks or tells another something, and whether it waits for the answer.
 - [[Select Master Data Hub Style]] `DA-ADR-0008` · proposed — Reusable decision record for choosing a master data implementation style — registry, consolidation, coexistence or centralized.
 - [[Select Metadata Catalogue Approach]] `DA-ADR-0034` · proposed — Reusable decision record for choosing how people find out which data exists, what it means and whom to ask.
+- [[Select One Application or Separate Services]] `DA-ADR-0038` · proposed — Reusable decision record for choosing between one application, one part split off, and separate services per domain.
 - [[Select Personal Data Protection Technique]] `DA-ADR-0014` · proposed — Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.
 - [[Select Pipeline Orchestration]] `DA-ADR-0033` · proposed — Reusable decision record for choosing how the steps of a data pipeline are started, ordered and repeated.
 - [[Select Record Matching Approach]] `DA-ADR-0029` · proposed — Reusable decision record for choosing how to find out which records are about the same person, organisation or thing — by a shared number...

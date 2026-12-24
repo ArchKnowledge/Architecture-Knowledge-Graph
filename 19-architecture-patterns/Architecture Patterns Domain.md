@@ -89,6 +89,8 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Normalised Model]] `DA-PAT-0029` · proposed — Store every fact once, in the table where it belongs, so that a change is made in one place.
 - [[Object Storage]] `DA-PAT-0055` · proposed — Keep files as whole objects in cheap, almost unlimited storage, and keep what you know about them in a database.
 - [[Old Data Kept in Place]] `DA-PAT-0075` · proposed — Keep old data in the same system, but divided by age, so that daily work is not slowed down and a whole period can be removed at once.
+- [[One Application with Modules]] `DA-PAT-0112` · proposed — Build and release one application, with firm borders between the parts inside it.
+- [[One Part as a Separate Service]] `DA-PAT-0113` · proposed — Keep one application, and move only the part that has very different needs to a service of its own.
 - [[Own Keys in the Key Service]] `DA-PAT-0105` · proposed — Make your own keys in the key service of the platform, and decide yourself who may use them and when they stop.
 - [[Parallel Change]] `DA-PAT-0062` · proposed — Offer the old and the new form together for a while, let users move, and then remove the old form.
 - [[Partner Interface]] `DA-PAT-0091` · proposed — Let the partner ask a question and get just the answer it is allowed to see.
@@ -111,6 +113,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Separate Archive]] `DA-PAT-0074` · proposed — Move data that is rarely needed to a cheap, separate place where nobody changes it, with everything that is needed to understand it.
 - [[Separate Orchestrator]] `DA-PAT-0097` · proposed — Let one separate tool start the steps in all other tools, in the right order.
 - [[Separate Public Identifier]] `DA-PAT-0048` · proposed — Keep a short number inside, and show outsiders a second, random identifier.
+- [[Separate Services per Domain]] `DA-PAT-0114` · proposed — Give each part of the business its own service, with its own data, team and release.
 - [[Separate Timers]] `DA-PAT-0095` · proposed — Start each job at its own fixed time, independent of all others.
 - [[Separate Vector Database]] `DA-PAT-0111` · proposed — Run a database that is made for vectors, beside the database that holds the records.
 - [[Sequence Number]] `DA-PAT-0046` · proposed — Let the database give each new record the next number.
@@ -153,6 +156,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Product Rebuilt to Fit]] `DA-APT-0015` · proposed — A ready-made product is changed so much that it can no longer be updated, and has the disadvantages of buying and of building.
 - [[Repair in Every Report]] `DA-APT-0014` · proposed — Everyone who uses the data repairs the same mistakes again, each in their own way, and the source stays wrong.
 - [[Search by Meaning Alone]] `DA-APT-0024` · proposed — Search by meaning replaces search by words, without a test, because it is newer.
+- [[Services That Must Be Released Together]] `DA-APT-0025` · proposed — The application has been divided into services, but one change still touches many of them, so they are released on the same evening.
 - [[Training a Model to Teach It Facts]] `DA-APT-0010` · proposed — A model gets extra training on company documents so that it knows the facts, after which nobody can update, trace or shield them.
 - [[Unannounced Breaking Change]] `DA-APT-0013` · proposed — Somebody changes the structure or meaning of shared data, and the users find out when something breaks.
 <!-- END GENERATED -->
