@@ -278,6 +278,8 @@ def cmd_advise(args) -> int:
             for key, label in (("disadvantages", "downside:"), ("risks", "risk:    ")):
                 for text in o.get(key) or []:
                     print(f"       {label} {text}")
+            if o["example_products"]:
+                print(f"       example products, not a recommendation: {', '.join(p['title'] for p in o['example_products'])}")
         if not a["options"]:
             print(f"    because: {a['from']['title']} [{a['from']['id']}]")
         for o in a["avoid"]:
