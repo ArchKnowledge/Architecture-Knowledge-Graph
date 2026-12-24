@@ -951,3 +951,41 @@ scenarios:
   facts: {}
   expect: {options: [], asks: sharing.allowed}
   because: "First find out whether it is allowed and for what."
+
+# ---------------------------------------------------------------- pipeline orchestration (DA-ADR-0033)
+- id: orchestration-half-load
+  decision: DA-ADR-0033
+  situation: "Every load adds new records. After a failure, somebody removes the double ones by hand. Files are fetched, loaded and reported in three tools."
+  facts: {pipeline.steps_repeatable: false, pipeline.arrival_unpredictable: false, pipeline.steps_depend: true, pipeline.several_tools: true}
+  expect: {options: [Repeatable Load Step, Separate Orchestrator], avoid: [Guessing When the Previous Step Is Done]}
+  because: "First steps that can run again, and then one place that knows the order."
+- id: orchestration-cleanup
+  decision: DA-ADR-0033
+  situation: "Each night, old temporary files are removed, and a list of birthdays is sent. The two have nothing to do with each other."
+  facts: {pipeline.steps_repeatable: true, pipeline.arrival_unpredictable: false, pipeline.steps_depend: false}
+  expect: {options: [Separate Timers]}
+  because: "No order, so a fixed time is enough."
+- id: orchestration-one-warehouse
+  decision: DA-ADR-0033
+  situation: "A warehouse loads the sales, checks them and makes the reports. All of that happens in the warehouse itself."
+  facts: {pipeline.steps_repeatable: true, pipeline.arrival_unpredictable: false, pipeline.steps_depend: true, pipeline.several_tools: false}
+  expect: {options: [Workflow Inside the Platform], avoid: [Guessing When the Previous Step Is Done]}
+  because: "One platform can keep the order itself."
+- id: orchestration-many-tools
+  decision: DA-ADR-0033
+  situation: "Files from partners go to storage, a cloud service trains a model, and a report tool refreshes."
+  facts: {pipeline.steps_repeatable: true, pipeline.arrival_unpredictable: false, pipeline.steps_depend: true, pipeline.several_tools: true}
+  expect: {options: [Separate Orchestrator], avoid: [Guessing When the Previous Step Is Done]}
+  because: "No single tool sees all the steps."
+- id: orchestration-hospital
+  decision: DA-ADR-0033
+  situation: "Hospitals send their figures between the first and the fifth of the month. One job then makes the overview."
+  facts: {pipeline.steps_repeatable: true, pipeline.arrival_unpredictable: true, pipeline.steps_depend: false}
+  expect: {options: [Start When Data Arrives, Separate Timers], avoid: [Guessing When the Previous Step Is Done]}
+  because: "The arrival starts the overview. Jobs that do not wait for a hospital keep their own time."
+- id: orchestration-start
+  decision: DA-ADR-0033
+  situation: "A team starts with its first pipeline."
+  facts: {}
+  expect: {options: [], asks: pipeline.steps_repeatable}
+  because: "First whether a step can safely run again."

@@ -17,6 +17,7 @@ Objects are listed if their `domain` is **Technologies** or they live in `17-tec
 <!-- BEGIN GENERATED -->
 ### Technologies
 
+- [[Apache Airflow]] `DA-TEC-0017` · proposed — Open-source tool that starts the steps of data workflows in other tools, in the right order.
 - [[Apache Flink]] `DA-TEC-0012` · proposed — Open-source engine that processes events one by one as they arrive, and remembers intermediate results.
 - [[Apache Iceberg]] `DA-TEC-0002` · proposed — Open table format for large analytic datasets providing snapshots, time travel, schema evolution and hidden partitioning on file/object s...
 - [[Apache Kafka]] `DA-TEC-0010` · proposed — Open-source platform on which systems publish events, and others read them at their own pace.

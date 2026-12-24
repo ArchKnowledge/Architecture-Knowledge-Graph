@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 sources: []
 evidence: []
 summary: Reusable decision record for choosing between batch, small batches and streaming, and for deciding whether an event log is needed.
@@ -73,3 +73,4 @@ Streaming needs people who can repair it at any hour. Small batches need checks 
 ## Related Architecture
 
 - [[Governed Analytical Data Platform]]
+- [[Select Pipeline Orchestration]]
