@@ -781,3 +781,41 @@ scenarios:
   facts: {}
   expect: {options: [], asks: retention.on_hold}
   because: "First make sure that nothing is needed as evidence."
+
+# ---------------------------------------------------------------- record matching (DA-ADR-0029)
+- id: matching-suppliers
+  decision: DA-ADR-0029
+  situation: "Two departments compare their lists of suppliers. Nearly every supplier has a number from the trade register."
+  facts: {matching.shared_identifier: true}
+  expect: {options: [Matching on a Shared Identifier], avoid: [Merging Without a Way Back]}
+  because: "A recognised number stands for one company only."
+- id: matching-patients
+  decision: DA-ADR-0029
+  situation: "Two hospitals merge. Names and dates of birth are well recorded, and rules find nearly all patients in a test. A wrong link can be dangerous."
+  facts: {matching.shared_identifier: false, matching.rules_are_enough: true, matching.false_match_harmful: true}
+  expect: {options: [Matching with Fixed Rules], outcomes: [rulesreview], avoid: [Merging Without a Way Back]}
+  because: "Rules are enough, but a person has to look at doubtful pairs."
+- id: matching-newsletter
+  decision: DA-ADR-0029
+  situation: "A shop wants to send its catalogue only once to each address. Rules on name and address find enough."
+  facts: {matching.shared_identifier: false, matching.rules_are_enough: true, matching.false_match_harmful: false}
+  expect: {options: [Matching with Fixed Rules], avoid: [Merging Without a Way Back]}
+  because: "A mistake costs one catalogue."
+- id: matching-claims
+  decision: DA-ADR-0029
+  situation: "An insurer looks for the same person in old claims, with many typing mistakes. Data must never be shown to the wrong customer."
+  facts: {matching.shared_identifier: false, matching.rules_are_enough: false, matching.false_match_harmful: true}
+  expect: {options: [Matching by Score], outcomes: [scorereview], avoid: [Merging Without a Way Back]}
+  because: "Rules miss too much, and a false match does harm."
+- id: matching-visitors
+  decision: DA-ADR-0029
+  situation: "A museum wants to estimate how many different people bought a ticket, from lists with many mistakes."
+  facts: {matching.shared_identifier: false, matching.rules_are_enough: false, matching.false_match_harmful: false}
+  expect: {options: [Matching by Score], avoid: [Merging Without a Way Back]}
+  because: "An estimate survives a few mistakes."
+- id: matching-start
+  decision: DA-ADR-0029
+  situation: "A manager asks to remove all duplicate customers before the summer."
+  facts: {}
+  expect: {options: [], asks: matching.shared_identifier}
+  because: "First look at what the records have in common."

@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-24
 sources: []
 evidence: []
 summary: Reusable decision record for choosing a master data implementation style — registry, consolidation, coexistence or centralized.
@@ -69,3 +69,4 @@ Chosen style determines distribution interfaces and stewardship workload.
 ## Related Architecture
 
 - [[Master Data Management Reference Architecture]]
+- [[Select Record Matching Approach]]

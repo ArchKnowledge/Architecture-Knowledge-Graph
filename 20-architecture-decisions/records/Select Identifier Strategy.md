@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 sources: []
 evidence: []
 summary: Reusable decision record for choosing how records are identified, with an existing code, a sequence number, a UUID or a separate public identifier.
@@ -75,4 +75,4 @@ Interfaces and other systems will store the chosen identifier.
 ## Related Architecture
 
 - [[Logical Data Model]]
-- [[Master Data Hub]]: linking records that already have different identifiers is a separate problem.
+- [[Master Data Hub]]: linking records that already have different identifiers is a separate problem; see [[Select Record Matching Approach]].

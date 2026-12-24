@@ -10,7 +10,7 @@
 #   {type: number, unit: minutes, min: 0, max: 1440, question: "..."}           min and max are optional
 # Every fact can also be answered `unknown`; the engine then explores each answer.
 # Trees and rules test numbers with at_least / at_most (see decision_engine.py).
-version: 1.13.0
+version: 1.14.0
 facts:
   history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
   history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}
@@ -27,6 +27,9 @@ facts:
   mdm.operational_consistency:      {type: boolean, question: "Is consistency needed operationally, not only for analytics?"}
   mdm.single_authoring_point:       {type: boolean, question: "Can authoring be moved to one place?"}
   mdm.sources_accept_updates:       {type: boolean, question: "Can source systems accept updates back from the hub?"}
+  matching.shared_identifier:       {type: boolean, question: "Do nearly all records carry the same recognised number, such as a company registration number, and is it nearly always right?"}
+  matching.rules_are_enough:        {type: boolean, question: "Does a test with real records show that a few written rules find enough of the matches?"}
+  matching.false_match_harmful:     {type: boolean, question: "Does a false match do real harm, such as showing the data of one person to another?"}
   migration.data_profiled:          {type: boolean, question: "Has the source data been profiled?"}
   migration.downtime_tolerated:     {type: boolean, question: "Can the business tolerate the downtime of a single cut-over, including rollback margin?"}
   migration.partitionable:          {type: boolean, question: "Can the data be partitioned into independent waves?"}
