@@ -26,12 +26,21 @@ Objects are listed if their `domain` is **Data Security & Privacy** or they live
 - [[Attribute-Based Access Control]] `DA-PAT-0021` · proposed — Decide on access with rules that compare properties of the user, the data and the situation.
 - [[Crypto-Shredding]] `DA-PAT-0025` · proposed — Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.
 - [[Data Masking]] `DA-PAT-0024` · proposed — Show users only a part of a sensitive value, or none of it, while the stored data stays complete.
+- [[Encryption Before Storing]] `DA-PAT-0107` · proposed — Let the application encrypt sensitive fields before it sends them to the store, so that the store never sees them.
+- [[Keys Kept Outside the Platform]] `DA-PAT-0106` · proposed — Keep the keys in a system that the platform does not manage, and let the platform ask for each use.
+- [[Keys Managed by the Platform]] `DA-PAT-0104` · proposed — Let the platform encrypt all stored data, and look after the keys by itself.
+- [[Own Keys in the Key Service]] `DA-PAT-0105` · proposed — Make your own keys in the key service of the platform, and decide yourself who may use them and when they stop.
 - [[Pseudonymisation]] `DA-PAT-0022` · proposed — Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.
 - [[Role-Based Access Control]] `DA-PAT-0020` · proposed — Give permissions to roles that follow from a job, and give people roles instead of separate permissions.
+
+### Anti-Patterns
+
+- [[Key Stored Beside the Data]] `DA-APT-0023` · proposed — The data is encrypted, but the key is in the same database, the same backup or the code.
 
 ### Decisions
 
 - [[Select Data Access Model]] `DA-ADR-0013` · proposed — Reusable decision record for choosing between access by role and access by attributes for a data set or platform.
+- [[Select Encryption Key Management]] `DA-ADR-0036` · proposed — Reusable decision record for choosing who looks after the keys with which stored data is encrypted.
 - [[Select Personal Data Protection Technique]] `DA-ADR-0014` · proposed — Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.
 
 ### Roles

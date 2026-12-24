@@ -58,26 +58,26 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 12 | Master Data | 12 | [[Master Data Domain]] |
 | 13 | Reference Data | 9 | [[Reference Data Domain]] |
 | 14 | Analytics & BI | 8 | [[Analytics & BI Domain]] |
-| 15 | Data Security & Privacy | 12 | [[Data Security & Privacy Domain]] |
+| 15 | Data Security & Privacy | 18 | [[Data Security & Privacy Domain]] |
 | 16 | Architecture Governance ★ | 27 | [[Architecture Governance Domain]] |
 | 17 | Technologies | 18 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 3 | [[Reference Architectures Domain]] |
-| 19 | Architecture Patterns | 125 | [[Architecture Patterns Domain]] |
-| 20 | Architecture Decisions | 35 | [[Architecture Decisions Domain]] |
+| 19 | Architecture Patterns | 130 | [[Architecture Patterns Domain]] |
+| 20 | Architecture Decisions | 36 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
 | 23 | Examples & Case Studies | 2 | [[Examples & Case Studies Domain]] |
 | 24 | Standards & Regulations | 10 | [[Standards & Regulations Domain]] |
-| 25 | Decision Intelligence | 59 | [[Decision Intelligence Domain]] |
+| 25 | Decision Intelligence | 61 | [[Decision Intelligence Domain]] |
 
 | Type | Count |
 |---|---|
 | Concepts | 45 |
 | Principles | 10 |
-| Patterns | 103 |
-| Anti-Patterns | 22 |
-| Decisions | 35 |
-| Decision Trees | 26 |
+| Patterns | 107 |
+| Anti-Patterns | 23 |
+| Decisions | 36 |
+| Decision Trees | 27 |
 | Reference Architectures | 3 |
 | Technologies | 18 |
 | Standards | 10 |
@@ -90,5 +90,5 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Templates | 4 |
 | Requirements | 1 |
 | Examples | 1 |
-| **Total knowledge objects** | **360** |
+| **Total knowledge objects** | **368** |
 <!-- END GENERATED -->

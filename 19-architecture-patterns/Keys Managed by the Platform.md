@@ -1,0 +1,88 @@
+---
+id: DA-PAT-0104
+type: pattern
+title: Keys Managed by the Platform
+domain: Data Security & Privacy
+layer:
+- logical
+- technical
+status: proposed
+quality: draft
+confidence: medium
+epistemic_status: common-practice
+owner: unassigned
+reviewer: unassigned
+authority: unreviewed
+version: 0.1.0
+created: 2026-12-24
+updated: 2026-12-24
+sources:
+  - "Microsoft, Data encryption models in Microsoft Azure, https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models"
+  - "UK National Cyber Security Centre, Choosing and configuring a KMS for secure key management in the cloud, https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/choosing-and-configuring-a-kms-for-secure-key-management-in-the-cloud"
+evidence:
+  - {type: source-check, ref: "Microsoft, Data encryption models", date: 2026-12-24, note: "Grade A for this platform. Supports: encryption of stored data is on by default, with keys that the platform makes, replaces and backs up. The page says that this meets the essential need of most organisations. Checked by an AI assistant."}
+  - {type: source-check, ref: "NCSC, Choosing and configuring a KMS", date: 2026-12-24, note: "Grade B, a government agency. Supports: use the key service of the platform when it meets your needs, and do not build your own. Checked by an AI assistant."}
+summary: Let the platform encrypt all stored data, and look after the keys by itself.
+realizes:
+- '[[Data Protection by Design]]'
+aliases:
+- Platform-Managed Keys
+- Provider-Managed Keys
+---
+
+# Keys Managed by the Platform
+
+## Problem
+
+Stored data must be encrypted, and nobody in the team is a specialist in keys.
+
+## Context
+
+A cloud platform, or a database product with encryption built in.
+
+## Forces
+
+- No work and no lost keys vs. no say over the keys.
+
+## Solution
+
+Check that encryption of stored data is on for every store, also for backups. Leave making, replacing and backing up keys to the platform. Control who may read the data with rights; see [[Data Access Control]].
+
+## Architecture
+
+```text
+application → platform (encrypts, keeps the key) → disk and backup
+```
+
+## Advantages
+
+- Nothing to set up, and no key that you can lose.
+- All functions of the platform keep working.
+
+## Disadvantages
+
+- You cannot block a key yourself, or see each use of it.
+
+## Risks
+
+- False safety. It protects against a stolen disk. It does not protect against somebody who logs in with too many rights.
+
+## When to Use
+
+- Always, as the minimum.
+
+## When Not to Use
+
+- You must be able to block the key yourself → [[Own Keys in the Key Service]].
+
+## Alternatives
+
+[[Own Keys in the Key Service]].
+
+## Examples
+
+- A webshop stores its orders in a managed database, with the standard encryption.
+
+## Related Decisions
+
+- [[Select Encryption Key Management]]
