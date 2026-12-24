@@ -1,6 +1,6 @@
 # Privacy
 
-This statement covers the website https://archknowledge.github.io, its feedback form and the GitHub repositories of the Architecture Knowledge Graph. Last updated: 22 December 2026.
+This statement covers the website https://archknowledge.github.io, its feedback form and the GitHub repositories of the Architecture Knowledge Graph. Last updated: 24 December 2026.
 
 The project maintainer ([@DaLuSt](https://github.com/DaLuSt)) is responsible for the personal data described here.
 
@@ -31,9 +31,16 @@ Please do not put personal or confidential information about yourself, other peo
 
 Issues, comments, pull requests and commits are public and show your GitHub username. A commit also contains the name and e-mail address set in your Git configuration, and it stays in the project's history. To keep your address private, use [GitHub's no-reply address](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address).
 
+## Reviewing knowledge
+
+The review pages of the website put your answers together in your browser. Nothing is sent until you send it yourself, through one of two ways:
+
+- **On GitHub.** Your review is a public issue under your GitHub username. It can mention your experience with the subject, if you choose to give it. If the maintainer accepts the review, your username, the date and a link to the issue are added to the reviewed topics, on the website and in the repository, so that readers can see who judged them. You can ask for your username to be removed; the review then no longer counts, and earlier versions stay in the project's history. The legal basis is the project's legitimate interest in showing which knowledge a person has checked.
+- **Through the feedback form.** See *Sending feedback* above. Your review is then not published under a name.
+
 ## Personal data in the knowledge
 
-The knowledge objects are not about people. The only names they should contain are those of authors of cited sources, and examples are fictitious. If you find personal or confidential information in the repository, report it as described in [`SECURITY.md`](SECURITY.md).
+The knowledge objects are not about people. The only names they should contain are those of authors of cited sources and the GitHub usernames of reviewers, and examples are fictitious. If you find personal or confidential information in the repository, report it as described in [`SECURITY.md`](SECURITY.md).
 
 ## Your rights
 

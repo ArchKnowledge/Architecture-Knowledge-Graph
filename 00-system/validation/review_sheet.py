@@ -47,21 +47,31 @@ def sources(d) -> list[str]:
         ["This object has no source. Do you know a good one?", "", "Source: ______"]
 
 
+def situations(g, d) -> list[dict]:
+    """The tested situations of a decision with the advice that the graph gives for them."""
+    cases = [s for s in dakb.load_yaml(SCENARIOS)["scenarios"] if s["decision"] == d.meta["id"] and s["expect"].get("options")]
+    return [{"situation": s["situation"], "advice": "; or: ".join(a["label"] for a in advise(g, d.stem, s["facts"])["advice"] if a["options"]),
+             "because": s.get("because", "")} for s in cases]
+
+
+def tree_questions(tree) -> list[str]:
+    """What a decision tree asks, each question once."""
+    vocab = facts_vocabulary()
+    return [vocab[f]["question"] for f in dict.fromkeys(n["fact"] for n in tree.meta["decision_logic"]["nodes"].values() if n.get("fact"))]
+
+
 def logic_parts(g, d) -> list[str]:
     """For a decision: its situations with the advice, the tree's questions, and every score with its reason."""
-    logic, vocab, out = linked_logic(g, d), facts_vocabulary(), []
-    cases = [s for s in dakb.load_yaml(SCENARIOS)["scenarios"] if s["decision"] == d.meta["id"] and s["expect"].get("options")]
-    if cases:
+    logic, out = linked_logic(g, d), []
+    if cases := situations(g, d):
         out += ["## Situations", "", "Would you give the same advice?", ""]
         for s in cases:
-            advice = [a["label"] for a in advise(g, d.stem, s["facts"])["advice"] if a["options"]]
-            out += [f"- {cell(s['situation'])}", f"  **Advice: {cell('; or: '.join(advice))}.** {cell(s.get('because', ''))}".rstrip(),
+            out += [f"- {cell(s['situation'])}", f"  **Advice: {cell(s['advice'])}.** {cell(s['because'])}".rstrip(),
                     "  ☐ yes  ☐ it depends on: ______  ☐ no, I would advise: ______"]
         out.append("")
     for t in logic["decision-tree"]:
-        facts = dict.fromkeys(n["fact"] for n in t.meta["decision_logic"]["nodes"].values() if n.get("fact"))
         out += ["## Questions that lead to the advice", "", "They are asked in this order, and only as far as needed.", "",
-                *(f"- {cell(vocab[f]['question'])}" for f in facts), "", "Is a question missing, unclear or in the wrong place? ______", ""]
+                *(f"- {cell(q)}" for q in tree_questions(t)), "", "Is a question missing, unclear or in the wrong place? ______", ""]
     for m in logic["scoring-model"]:
         model = m.meta["scoring_model"]
         out += ["## Scores", "", f"From {model['scale']['min']} (worst) to {model['scale']['max']} (best). Write your own score where you disagree.", "",

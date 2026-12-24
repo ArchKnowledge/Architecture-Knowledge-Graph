@@ -323,9 +323,40 @@ def website_tests() -> list:
         results.append((f'{total["have_source"]} of the {total["need_source"]} objects that need a source have one' in page and "Review these first" in page,
                         "website: the governance page shows where trust is missing", str(total)))
         results += decide_page_tests(dist)
+        results += review_page_tests(dist)
     except ImportError:
         print("SKIP website test (pip install markdown)")
     return results
+
+
+def review_page_tests(dist: Path) -> list:
+    """Every decision has a review page for its present version, and the script keeps to what the reviewer judged."""
+    import html
+    import dakb
+    from advisor import advisable, linked_logic
+    g, wrong = dakb.build_graph()[1], []
+    decisions = [d for d in advisable(g) if linked_logic(g, d)["decision-tree"]]
+    overview = (dist / "review.html").read_text(encoding="utf-8")
+    for d in decisions:
+        page = html.unescape((dist / "review" / f"{d.meta['id'].lower()}.html").read_text(encoding="utf-8"))
+        logic = linked_logic(g, d)
+        covers = ", ".join(f"{x.meta['id']} version {x.meta['version']}" for x in [d, *logic["decision-tree"], *logic["scoring-model"]])
+        if f'data-covers="{covers}"' not in page or page.count("<fieldset") < 3 or f"review/{d.meta['id'].lower()}.html" not in overview:
+            wrong.append(d.stem)
+    form = yaml.safe_load((REPO / ".github/ISSUE_TEMPLATE/review.yml").read_text(encoding="utf-8"))
+    fields = {x.get("id") for x in form["body"]}
+    node, got = shutil.which("node"), {}
+    if node:
+        script = """const r = require(process.argv[1]), a = {verdict: 'Good as it is', s0: 'Yes', s1: 'No', r1: 'A & B', scores: 'I did not look at them'};
+const text = r.compose('D v1, T v2, S v3', ['Hub', 'None', 'Other'], a), u = 'https://x/new?template=review.yml';
+console.log(JSON.stringify({text, all: r.compose('D v1, T v2, S v3', [], {verdict: 'x', scores: 'Yes'}), short: r.address(u, 'D & E', text), long: r.address(u, 'D', 'é'.repeat(3000))}))"""
+        r = subprocess.run([node, "-e", script, str(dist / "assets" / "review.js")], capture_output=True, text=True)
+        got = json.loads(r.stdout) if r.returncode == 0 else {"error": r.stderr[-500:]}
+    ok = "error" not in got and got and "Covers: D v1, T v2\n" in got["text"] and "2. None: No. A & B" in got["text"] and "3. Other: skipped" in got["text"] \
+        and "Covers: D v1, T v2, S v3" in got["all"] and got["short"]["filled"] and "&object=D%20%26%20E&review=Verdict" in got["short"]["href"] \
+        and not got["long"]["filled"] and "&review=" not in got["long"]["href"]
+    return [(decisions and not wrong and {"object", "review"} <= fields, "website: every decision has a review page for its present version", str(wrong) + str(fields)),
+            (ok, "website: a review names what was judged and fits in the address of the form", str(got)[:800])]
 
 
 def decide_page_tests(dist: Path) -> list:

@@ -2,7 +2,7 @@
 # Human-readable explanation: [[Knowledge Quality Model]].
 # `quality` is orthogonal to `status`: status says where an object is in the
 # governance process; quality says how trustworthy its content is.
-version: 0.1.0
+version: 0.1.1
 quality_states:
   draft:         {description: "Unreviewed content.", requires_status: null}
   reviewed:      {description: "A reviewer read it; issues may remain.", requires_status: [under-review, validated, approved, published, implemented]}
@@ -15,7 +15,7 @@ criteria:
   completeness:  "All required sections and metadata are present and substantive."
   consistency:   "Terminology and relationships agree with the rest of the graph."
   traceability:  "Claims trace to sources; decisions trace to knowledge."
-  currency:      "Content and sources are up to date; review_date not passed."
+  currency:      "Content and sources are up to date; a person looked at it in the past two years."
   applicability: "Context and limits of applicability are stated."
   clarity:       "Unambiguous, structured, readable."
   reusability:   "Usable across contexts and products."
