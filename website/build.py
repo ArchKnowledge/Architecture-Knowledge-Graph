@@ -703,8 +703,9 @@ def review_page(site: Site, d, tree) -> str:
   <section id="result" class="advice" tabindex="-1" hidden>
     <h2>Your review</h2>
     <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
-    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic.</p>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic. The button also copies the text, in case GitHub opens without it.</p>
     <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="missing" class="notice" role="note" hidden><strong>Check that GitHub shows your text before you send it.</strong> The GitHub app on a phone may open an empty issue. Then paste the text there. Your answers stay here as long as this page is open.</p>
     <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
     <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="{E(fb)}" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
   </section>

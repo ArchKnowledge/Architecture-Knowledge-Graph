@@ -341,7 +341,7 @@ def review_page_tests(dist: Path) -> list:
         page = html.unescape((dist / "review" / f"{d.meta['id'].lower()}.html").read_text(encoding="utf-8"))
         logic = linked_logic(g, d)
         covers = ", ".join(f"{x.meta['id']} version {x.meta['version']}" for x in [d, *logic["decision-tree"], *logic["scoring-model"]])
-        if f'data-covers="{covers}"' not in page or page.count("<fieldset") < 3 or f"review/{d.meta['id'].lower()}.html" not in overview:
+        if f'data-covers="{covers}"' not in page or page.count("<fieldset") < 3 or 'id="missing"' not in page or f"review/{d.meta['id'].lower()}.html" not in overview:
             wrong.append(d.stem)
     form = yaml.safe_load((REPO / ".github/ISSUE_TEMPLATE/review.yml").read_text(encoding="utf-8"))
     fields = {x.get("id") for x in form["body"]}
