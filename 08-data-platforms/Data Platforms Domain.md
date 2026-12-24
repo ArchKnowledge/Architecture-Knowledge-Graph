@@ -25,6 +25,7 @@ Objects are listed if their `domain` is **Data Platforms** or they live in `08-d
 
 - [[All Sources in the Prompt]] `DA-PAT-0043` · proposed — Give the model the complete set of sources with every question, without a search step.
 - [[Answers Within User Rights]] `DA-PAT-0044` · proposed — Give the model only what the person who asks may see, by filtering before the model gets the sources.
+- [[Cloud and Own Data Centre Together]] `DA-PAT-0118` · proposed — Run some applications in the cloud and others in your own data centre, with a planned connection between them.
 - [[Column-Oriented Database]] `DA-PAT-0053` · proposed — Store the values of each column together, so that adding up millions of rows reads only the columns it needs.
 - [[Compare All Vectors]] `DA-PAT-0108` · proposed — Keep the vectors in a file or in memory, and compare the question with every one of them.
 - [[Data Lake]] `DA-PAT-0018` · proposed — Store raw data of any kind in its original format on low-cost storage, and give it structure only when it is read.
@@ -35,12 +36,15 @@ Objects are listed if their `domain` is **Data Platforms** or they live in `08-d
 - [[Key-Value Store]] `DA-PAT-0051` · proposed — Keep every value under one key, and get it back very fast with that key.
 - [[Layered Data Refinement]] `DA-PAT-0009` · proposed — Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and gover...
 - [[Object Storage]] `DA-PAT-0055` · proposed — Keep files as whole objects in cheap, almost unlimited storage, and keep what you know about them in a database.
+- [[Own Data Centre]] `DA-PAT-0117` · proposed — Run the application on your own equipment, in your own building or a rented room, with your own people.
+- [[Public Cloud with Managed Services]] `DA-PAT-0115` · proposed — Run the application at a large cloud supplier, and let that supplier manage as much as possible.
 - [[Questions Turned into Queries]] `DA-PAT-0042` · proposed — Let the model turn the question into a query on governed data, run it, and show the result together with the query.
 - [[Relational Database]] `DA-PAT-0049` · proposed — Keep data in tables with rules that the database guards, and ask any question with SQL.
 - [[Retrieval from Documents]] `DA-PAT-0040` · proposed — Look up the passages that fit the question, give them to the model, and let it answer from those passages with a reference to each.
 - [[Retrieval over a Knowledge Graph]] `DA-PAT-0041` · proposed — Store things and their connections in a graph, and let the model follow the connections or use summaries of groups.
 - [[Search Index]] `DA-PAT-0054` · proposed — Keep a searchable copy of text beside the main database, with ranking, word forms and tolerance for typing errors.
 - [[Separate Vector Database]] `DA-PAT-0111` · proposed — Run a database that is made for vectors, beside the database that holds the records.
+- [[Servers Run by a Hosting Partner]] `DA-PAT-0116` · proposed — Let a hosting company run servers that are only for you, in its own building.
 - [[Vectors in the Existing Database]] `DA-PAT-0109` · proposed — Store the vector in the same database as the record, and search it there.
 - [[Vectors in the Search Index]] `DA-PAT-0110` · proposed — Store the vectors in the search engine, and combine search by words with search by meaning in one result.
 
@@ -48,11 +52,13 @@ Objects are listed if their `domain` is **Data Platforms** or they live in `08-d
 
 - [[A New Database for Every Need]] `DA-APT-0011` · proposed — Each new need gets its own kind of database, until the team runs more products than it can look after.
 - [[Data Swamp]] `DA-APT-0007` · proposed — Data is collected in a data lake without recording its origin, meaning, owner or quality, so nobody can find it or trust it.
+- [[Moved to the Cloud Unchanged]] `DA-APT-0026` · proposed — The old servers are copied to a cloud one by one, and everyone waits for the savings.
 - [[Search by Meaning Alone]] `DA-APT-0024` · proposed — Search by meaning replaces search by words, without a test, because it is newer.
 - [[Training a Model to Teach It Facts]] `DA-APT-0010` · proposed — A model gets extra training on company documents so that it knows the facts, after which nobody can update, trace or shield them.
 
 ### Decisions
 
+- [[Select Cloud or Own Data Centre]] `DA-ADR-0039` · proposed — Reusable decision record for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divi...
 - [[Select Data Platform Architecture]] `DA-ADR-0012` · proposed — Reusable decision record for choosing between a data warehouse, a data lakehouse, a data lake, a lake with a warehouse, and leaving the d...
 - [[Select Data Store]] `DA-ADR-0023` · proposed — Reusable decision record for choosing the kind of database for an application, or for staying with the database that is already there.
 - [[Select How AI Answers Are Grounded]] `DA-ADR-0019` · proposed — Reusable decision record for choosing how an AI assistant gets its facts, from documents, a knowledge graph, queries on data, or all sour...

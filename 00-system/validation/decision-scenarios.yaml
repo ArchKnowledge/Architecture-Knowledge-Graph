@@ -1147,3 +1147,41 @@ scenarios:
   facts: {}
   expect: {options: [], asks: division.teams_wait}
   because: "First whether there is a problem to solve."
+
+# ---------------------------------------------------------------- cloud or own data centre (DA-ADR-0039)
+- id: hosting-tickets
+  decision: DA-ADR-0039
+  situation: "A ticket shop is quiet all year and extremely busy on one day. No rule stands in the way."
+  facts: {hosting.cloud_not_possible: false, hosting.proven_cheaper: false, hosting.needs_local_system: false}
+  expect: {options: [Public Cloud with Managed Services], avoid: [Moved to the Cloud Unchanged]}
+  because: "The load goes up and down, which is what a cloud is good at."
+- id: hosting-factory
+  decision: DA-ADR-0039
+  situation: "A factory controls machines that need an answer within milliseconds. It has its own technicians, day and night."
+  facts: {hosting.cloud_not_possible: true, hosting.can_run_servers: true}
+  expect: {options: [Own Data Centre]}
+  because: "Distance is a physical reason."
+- id: hosting-housing
+  decision: DA-ADR-0039
+  situation: "A housing association may not use a public cloud according to its contract, and has nobody to run servers."
+  facts: {hosting.cloud_not_possible: true, hosting.can_run_servers: false}
+  expect: {options: [Servers Run by a Hosting Partner]}
+  because: "Somebody else runs the servers."
+- id: hosting-steady
+  decision: DA-ADR-0039
+  situation: "A software company has a steady, heavy load. A calculation over five years shows that servers of its own cost half. It has an operations team."
+  facts: {hosting.cloud_not_possible: false, hosting.proven_cheaper: true, hosting.can_run_servers: true}
+  expect: {options: [Own Data Centre]}
+  because: "The calculation is complete and the people are there."
+- id: hosting-portal
+  decision: DA-ADR-0039
+  situation: "An insurer builds a customer portal. It needs the old policy system all the time, which stays in the building."
+  facts: {hosting.cloud_not_possible: false, hosting.proven_cheaper: false, hosting.needs_local_system: true}
+  expect: {options: [Cloud and Own Data Centre Together], avoid: [Moved to the Cloud Unchanged]}
+  because: "The connection has to be planned."
+- id: hosting-start
+  decision: DA-ADR-0039
+  situation: "The contract with the data centre ends next year. What now?"
+  facts: {}
+  expect: {options: [], asks: hosting.cloud_not_possible}
+  because: "First whether something is not possible."
