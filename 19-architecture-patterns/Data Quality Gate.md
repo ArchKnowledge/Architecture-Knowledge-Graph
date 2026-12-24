@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-24
 review_cycle: annual
 review_date: 2027-01-25
 sources:
@@ -79,6 +79,7 @@ This repository applies the same pattern to knowledge: VALID / WARNING / BLOCKIN
 ## When Not to Use
 
 - Exploratory sandboxes.
+- Mistakes that show only in the whole load, such as missing data → [[Check Before Publishing]].
 
 ## Alternatives
 
@@ -90,4 +91,5 @@ Downstream reconciliation only (weaker).
 
 ## Related Decisions
 
+- [[Select Where Data Quality Is Checked]]
 - [[Select Data Migration Approach]]

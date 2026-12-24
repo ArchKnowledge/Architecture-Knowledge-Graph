@@ -667,3 +667,35 @@ scenarios:
   facts: {}
   expect: {options: [], asks: schema.users_unaffected}
   because: "First see which changes users do not notice."
+
+# ---------------------------------------------------------------- where data quality is checked (DA-ADR-0026)
+- id: quality-birth-date
+  decision: DA-ADR-0026
+  situation: "Employees type dates of birth in the company's own system, and some are in the future."
+  facts: {quality.preventable_at_entry: true}
+  expect: {options: [Check at Entry]}
+  because: "The person who knows the answer is still there."
+- id: quality-supplier-accounts
+  decision: DA-ADR-0026
+  situation: "A supplier delivers payments, and some account numbers are not valid. The supplier cannot change its system."
+  facts: {quality.preventable_at_entry: false, quality.harmful_if_used: true, quality.records_judged_alone: true}
+  expect: {options: [Data Quality Gate]}
+  because: "Each payment can be judged by itself, and paying a wrong account does harm."
+- id: quality-missing-country
+  decision: DA-ADR-0026
+  situation: "A night load sometimes misses a whole country, and the board reads the report in the morning."
+  facts: {quality.preventable_at_entry: false, quality.harmful_if_used: true, quality.records_judged_alone: false}
+  expect: {options: [Check Before Publishing]}
+  because: "Only the whole shows that something is missing."
+- id: quality-missing-email
+  decision: DA-ADR-0026
+  situation: "Some bought addresses for a newsletter have no first name."
+  facts: {quality.preventable_at_entry: false, quality.harmful_if_used: false}
+  expect: {options: [Data Quality Monitoring]}
+  because: "Little harm, so nothing has to stop."
+- id: quality-start
+  decision: DA-ADR-0026
+  situation: "A team wants to check its data but does not know where to begin."
+  facts: {}
+  expect: {options: [], asks: quality.preventable_at_entry}
+  because: "Preventing comes before finding."

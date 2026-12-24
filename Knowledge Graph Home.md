@@ -50,7 +50,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 04 | Semantic Architecture ★ | 14 | [[Semantic Architecture Domain]] |
 | 05 | Metadata Management ★ | 8 | [[Metadata Management Domain]] |
 | 06 | Data Governance ★ | 35 | [[Data Governance Domain]] |
-| 07 | Data Quality ★ | 6 | [[Data Quality Domain]] |
+| 07 | Data Quality ★ | 11 | [[Data Quality Domain]] |
 | 08 | Data Platforms ★ | 27 | [[Data Platforms Domain]] |
 | 09 | Data Integration | 27 | [[Data Integration Domain]] |
 | 10 | Data Lifecycle ★ | 3 | [[Data Lifecycle Domain]] |
@@ -62,22 +62,22 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 16 | Architecture Governance ★ | 27 | [[Architecture Governance Domain]] |
 | 17 | Technologies | 3 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 3 | [[Reference Architectures Domain]] |
-| 19 | Architecture Patterns | 78 | [[Architecture Patterns Domain]] |
-| 20 | Architecture Decisions | 25 | [[Architecture Decisions Domain]] |
+| 19 | Architecture Patterns | 82 | [[Architecture Patterns Domain]] |
+| 20 | Architecture Decisions | 26 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
 | 23 | Examples & Case Studies | 2 | [[Examples & Case Studies Domain]] |
 | 24 | Standards & Regulations | 10 | [[Standards & Regulations Domain]] |
-| 25 | Decision Intelligence | 41 | [[Decision Intelligence Domain]] |
+| 25 | Decision Intelligence | 43 | [[Decision Intelligence Domain]] |
 
 | Type | Count |
 |---|---|
 | Concepts | 39 |
 | Principles | 10 |
-| Patterns | 65 |
-| Anti-Patterns | 13 |
-| Decisions | 25 |
-| Decision Trees | 17 |
+| Patterns | 68 |
+| Anti-Patterns | 14 |
+| Decisions | 26 |
+| Decision Trees | 18 |
 | Reference Architectures | 3 |
 | Technologys | 3 |
 | Standards | 10 |
@@ -90,5 +90,5 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Templates | 4 |
 | Requirements | 1 |
 | Examples | 1 |
-| **Total knowledge objects** | **264** |
+| **Total knowledge objects** | **271** |
 <!-- END GENERATED -->

@@ -129,6 +129,10 @@ questions:
 - {id: split-column, kind: explain, question: "How do we split a column in two without breaking the teams that use it?", cite: [Parallel Change], mistake: "Send an e-mail and change it on Friday."}
 - {id: unknown-field, kind: explain, question: "Why should our program ignore fields that it does not know?", cite: [Tolerant Reader], mistake: "Refuse the message, because it is wrong."}
 - {id: d-change-shared, kind: decide, question: "How do we change a table that other teams use?", cite: [Select Schema Change Policy], mistake: "Never change it."}
+- {id: same-fix-everywhere, kind: explain, question: "Every report maker corrects the same mistakes in the data. Is that wise?", cite: [Repair in Every Report], mistake: "Yes, everyone checks their own work."}
+- {id: half-load, kind: explain, question: "How do we prevent that users see a load that is only half complete?", cite: [Check Before Publishing], mistake: "Load faster."}
+- {id: strange-values, kind: explain, question: "How do we notice that a column suddenly has many more empty values than normal?", cite: [Data Quality Monitoring], mistake: "Wait until a user complains."}
+- {id: d-where-check, kind: decide, question: "At which point should we check our data?", cite: [Select Where Data Quality Is Checked], mistake: "Only at the end, in the report."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}
