@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-01
+review_cycle: annual
+review_date: 2027-06-07
 sources: []
 evidence: []
 summary: Comparison of three places to define metrics on consistency, freedom, reach, effort and independence.

@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-22
+review_cycle: annual
+review_date: 2027-08-09
 sources:
   - "Bode et al., Towards Avoiding the Data Mess: Industry Insights from Data Mesh Implementations, 2024 version, https://arxiv.org/abs/2302.01713"
 evidence:

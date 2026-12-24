@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-06-28
+review_cycle: biennial
+review_date: 2027-11-15
 sources: []
 evidence: []
 definition: A data model that identifies the business things of interest and their high-level relationships, without attributes' technical detail and independent of any implementation.

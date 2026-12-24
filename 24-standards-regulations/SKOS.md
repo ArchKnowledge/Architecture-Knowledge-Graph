@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-01
+review_cycle: annual
+review_date: 2027-06-07
 sources:
   - "W3C, SKOS Simple Knowledge Organization System Reference, Recommendation of 18 August 2009, https://www.w3.org/TR/skos-reference/"
 evidence:

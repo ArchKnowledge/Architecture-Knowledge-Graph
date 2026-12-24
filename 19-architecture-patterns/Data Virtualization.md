@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-02-22
+review_cycle: annual
+review_date: 2027-05-10
 sources:
   - "Halevy, Rajaraman & Ordille, Data Integration: The Teenage Years, VLDB 2006, https://www.cs.ubc.ca/~rap/teaching/534P/2011/readings/halevyVldb06.pdf"
 evidence:

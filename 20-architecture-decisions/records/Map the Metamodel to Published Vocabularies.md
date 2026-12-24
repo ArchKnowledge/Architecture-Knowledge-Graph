@@ -15,8 +15,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-07-26
+review_cycle: biennial
+review_date: 2028-01-03
 sources:
   - "DCMI, DCMI Metadata Terms, https://www.dublincore.org/specifications/dublin-core/dcmi-terms/"
   - "W3C, SKOS Simple Knowledge Organization System Reference, Recommendation of 18 August 2009, https://www.w3.org/TR/skos-reference/"

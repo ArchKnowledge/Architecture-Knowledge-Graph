@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-02-01
+review_cycle: annual
+review_date: 2027-03-08
 sources: []
 evidence: []
 summary: Comparison of five data modeling paradigms on reading, changing, adding sources, following connections and skills.

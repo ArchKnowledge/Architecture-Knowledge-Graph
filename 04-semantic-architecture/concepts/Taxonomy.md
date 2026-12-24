@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-02-01
+review_cycle: annual
+review_date: 2027-03-15
 sources:
   - "ANSI/NISO Z39.19-2005 (R2010), Guidelines for the Construction, Format, and Management of Monolingual Controlled Vocabularies, https://groups.niso.org/higherlogic/ws/public/download/12591/z39-19-2005r2010.pdf"
 evidence:

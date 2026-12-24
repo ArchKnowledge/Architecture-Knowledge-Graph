@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-08-23
+review_cycle: biennial
+review_date: 2028-03-27
 sources:
   - "Microsoft, Temporal tables, page dated 2026-08-18, https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables"
   - "Microsoft Lifecycle, SQL Server 2016, 2017, 2019, 2022 and 2025, https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016 (and one page per version)"

@@ -15,8 +15,8 @@ authority: unreviewed
 version: 0.3.1
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-02-08
+review_cycle: annual
+review_date: 2027-03-29
 sources:
   - "Kimball Group, Type 2: Add New Row, Dimensional Modeling Techniques, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-2/"
 evidence:

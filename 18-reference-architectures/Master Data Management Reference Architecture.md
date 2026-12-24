@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: annual
-review_date: 2027-06-14
+review_cycle: biennial
+review_date: 2027-11-01
 sources: []
 evidence: []
 summary: Reference architecture for managing shared master data with a hub, stewardship workflow, reference data management and distribution.

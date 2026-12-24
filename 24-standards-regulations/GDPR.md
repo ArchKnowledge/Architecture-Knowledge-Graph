@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-04-12
+review_cycle: biennial
+review_date: 2027-03-15
 sources:
 - Regulation (EU) 2016/679, Official Journal of the European Union, https://eur-lex.europa.eu/eli/reg/2016/679/oj
 evidence:

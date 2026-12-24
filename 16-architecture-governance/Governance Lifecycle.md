@@ -15,8 +15,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: annual
-review_date: 2027-08-09
+review_cycle: biennial
+review_date: 2028-01-17
 sources: []
 evidence: []
 summary: The lifecycle states of governed artifacts and knowledge objects, the allowed and invalid transitions, and who may perform each transition.

@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-02-22
+review_cycle: annual
+review_date: 2027-05-17
 sources:
   - "Sandhu, Coyne, Feinstein & Youman, Role-Based Access Control Models, IEEE Computer 29(2), 1996, https://csrc.nist.gov/csrc/media/projects/role-based-access-control/documents/sandhu96.pdf"
 evidence:

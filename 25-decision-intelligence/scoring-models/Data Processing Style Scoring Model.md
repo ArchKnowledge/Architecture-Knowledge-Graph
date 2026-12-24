@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-01
+review_cycle: annual
+review_date: 2027-05-31
 sources: []
 evidence: []
 summary: Comparison of batch, small batches and streaming on delay, correct results, repair, skills and running cost.

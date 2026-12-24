@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-08
+review_cycle: annual
+review_date: 2027-07-05
 sources:
   - "Armbrust, Ghodsi, Xin & Zaharia, Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics, CIDR 2021, https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf"
   - "Jain et al., Analyzing and Comparing Lakehouse Storage Systems, CIDR 2023, https://www.cidrdb.org/cidr2023/papers/p92-jain.pdf"

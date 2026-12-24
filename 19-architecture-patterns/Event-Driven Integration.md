@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-15
+review_cycle: annual
+review_date: 2027-07-26
 sources:
   - "Microsoft, Event-driven architecture style, Azure Architecture Center, page dated 2026-03-06, https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven"
   - "Kreps, Narkhede & Rao, Kafka: a Distributed Messaging System for Log Processing, NetDB 2011, https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf"

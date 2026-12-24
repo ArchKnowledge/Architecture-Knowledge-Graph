@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-22
+review_cycle: annual
+review_date: 2027-05-03
 sources: []
 evidence: []
 summary: Reusable decision record for choosing between one central data team and business teams that own their data products.

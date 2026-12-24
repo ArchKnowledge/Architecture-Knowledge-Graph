@@ -15,8 +15,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: annual
-review_date: 2027-04-05
+review_cycle: biennial
+review_date: 2027-01-18
 sources: []
 evidence: []
 summary: The overall model of how data and architecture decisions are governed — layered decision rights, roles, lifecycle, controls and change process — treated as a first-class architectural layer.

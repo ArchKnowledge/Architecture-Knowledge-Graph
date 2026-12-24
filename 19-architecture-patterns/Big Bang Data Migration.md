@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-08
+review_cycle: annual
+review_date: 2027-07-05
 sources:
   - "AWS Prescriptive Guidance, Best practices for cutting over network traffic during a migration, Cutover stage, https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practices-migration-cutover/cutover-stage.html"
   - "Microsoft, Migrate from Amazon Cognito to Microsoft Entra External ID, https://learn.microsoft.com/en-us/entra/external-id/customers/migrate-from-cognito-to-external-id"

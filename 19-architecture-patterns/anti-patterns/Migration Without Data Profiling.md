@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-08
+review_cycle: annual
+review_date: 2027-06-21
 sources:
   - "Microsoft, Suggested workflow for a complex data migration, https://learn.microsoft.com/en-us/power-platform/architecture/key-concepts/data-migration/workflow-complex-data-migration"
   - "The National Archives (UK), Migrating information between records management systems, 2017, https://cdn.nationalarchives.gov.uk/documents/information-management/edrms.pdf"

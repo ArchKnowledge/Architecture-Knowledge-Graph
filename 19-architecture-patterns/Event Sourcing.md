@@ -16,7 +16,7 @@ authority: unreviewed
 version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
+review_cycle: annual
 review_date: 2027-01-18
 sources:
   - "Microsoft, Event Sourcing pattern, Azure Architecture Center, page dated 2026-03-27, https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing"

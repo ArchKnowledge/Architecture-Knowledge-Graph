@@ -15,8 +15,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: annual
-review_date: 2027-08-16
+review_cycle: biennial
+review_date: 2028-02-21
 sources: []
 evidence: []
 summary: Architect responsible for data platform capabilities, technical standards and technology lifecycle.

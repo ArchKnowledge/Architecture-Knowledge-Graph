@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.3.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-02-01
+review_cycle: annual
+review_date: 2027-03-15
 sources: []
 evidence: []
 summary: Guides the choice of an integration style based on copy permission, latency and the need for business intent.

@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-08-23
+review_cycle: biennial
+review_date: 2028-03-13
 sources:
   - "DAMA International, DAMA Data Management Body of Knowledge, https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/"
 evidence:

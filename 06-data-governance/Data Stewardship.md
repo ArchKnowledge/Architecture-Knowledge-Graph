@@ -17,8 +17,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-08-02
+review_cycle: biennial
+review_date: 2028-01-10
 sources:
   - "UK Government, Data ownership model, https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model"
 evidence:

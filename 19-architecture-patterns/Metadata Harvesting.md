@@ -15,8 +15,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-01-25
+review_cycle: annual
+review_date: 2027-02-15
 sources:
   - "DataHub, Metadata Ingestion, https://docs.datahub.com/docs/metadata-ingestion"
   - "Open Archives Initiative, Protocol for Metadata Harvesting (OAI-PMH) 2.0, https://www.openarchives.org/OAI/openarchivesprotocol.html"
