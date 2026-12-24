@@ -26,7 +26,18 @@ Objects are listed if their `domain` is **Data Quality** or they live in `07-dat
 
 ### Patterns
 
+- [[Check Before Publishing]] `DA-PAT-0067` · proposed — Load new data where users cannot see it, check it as a whole, and only then let it replace the old data.
+- [[Check at Entry]] `DA-PAT-0066` · proposed — Check data at the moment that somebody enters it, when the person who knows the answer is still there.
 - [[Data Quality Gate]] `DA-PAT-0010` · proposed — Validate data against explicit quality rules at defined points in a data flow and block, quarantine or flag data that fails, with evidenc...
+- [[Data Quality Monitoring]] `DA-PAT-0068` · proposed — Let data through, measure its quality regularly, and warn somebody when it differs from normal.
+
+### Anti-Patterns
+
+- [[Repair in Every Report]] `DA-APT-0014` · proposed — Everyone who uses the data repairs the same mistakes again, each in their own way, and the source stays wrong.
+
+### Decisions
+
+- [[Select Where Data Quality Is Checked]] `DA-ADR-0026` · proposed — Reusable decision record for choosing at which point data is checked, and what happens when a check fails.
 
 ### Assessment Criteria
 
