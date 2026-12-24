@@ -1185,3 +1185,41 @@ scenarios:
   facts: {}
   expect: {options: [], asks: hosting.cloud_not_possible}
   because: "First whether something is not possible."
+
+# ---------------------------------------------------------------- backup and recovery (DA-ADR-0042)
+- id: recovery-index
+  decision: DA-ADR-0042
+  situation: "A search index is filled from the shop database. Filling it again takes twenty minutes, and was done last month."
+  facts: {recovery.can_be_rebuilt: true}
+  expect: {options: [Rebuild From the Source]}
+  because: "Everything in it comes from somewhere else."
+- id: recovery-school
+  decision: DA-ADR-0042
+  situation: "A school changes its records a few times a day, and can type one day again. A day without the system is no disaster."
+  facts: {recovery.can_be_rebuilt: false, recovery.day_may_be_lost: true, recovery.must_continue: false}
+  expect: {options: [Backup Kept Apart], avoid: [A Second Copy Instead of a Backup]}
+  because: "One day of loss is acceptable."
+- id: recovery-shop
+  decision: DA-ADR-0042
+  situation: "A web shop may not lose a day of orders. It can be closed for a few hours."
+  facts: {recovery.can_be_rebuilt: false, recovery.day_may_be_lost: false, recovery.must_continue: false}
+  expect: {options: [Recovery to Any Moment], avoid: [A Second Copy Instead of a Backup]}
+  because: "Loss matters more than time."
+- id: recovery-hospital
+  decision: DA-ADR-0042
+  situation: "An emergency room may not lose any treatment data, and has to continue within minutes."
+  facts: {recovery.can_be_rebuilt: false, recovery.day_may_be_lost: false, recovery.must_continue: true}
+  expect: {options: [Recovery to Any Moment, Standby Copy That Takes Over], avoid: [A Second Copy Instead of a Backup]}
+  because: "Two limits, so two measures beside each other."
+- id: recovery-website
+  decision: DA-ADR-0042
+  situation: "A public website with opening hours changes once a week, and must always be reachable."
+  facts: {recovery.can_be_rebuilt: false, recovery.day_may_be_lost: true, recovery.must_continue: true}
+  expect: {options: [Backup Kept Apart, Standby Copy That Takes Over], avoid: [A Second Copy Instead of a Backup]}
+  because: "Little to lose, but it has to continue."
+- id: recovery-start
+  decision: DA-ADR-0042
+  situation: "We have never thought about losing our data. Where do we start?"
+  facts: {}
+  expect: {options: [], asks: recovery.can_be_rebuilt}
+  because: "First whether the data can be built again."

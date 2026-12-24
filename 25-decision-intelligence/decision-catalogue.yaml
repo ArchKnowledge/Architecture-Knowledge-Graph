@@ -54,3 +54,4 @@ decisions:
 - {decision: Select One Application or Separate Services, often: rarely, hard_to_reverse: hard, general_advice: partly, guides: [azure, aws]}
 - {decision: Select Build or Buy, often: sometimes, hard_to_reverse: hard, general_advice: partly}
 - {decision: Select Cloud or Own Data Centre, often: rarely, hard_to_reverse: hard, general_advice: "no", guides: [azure]}
+- {decision: Select Backup and Recovery Approach, often: often, hard_to_reverse: medium, general_advice: "yes", guides: [azure, aws]}

@@ -25,6 +25,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Architecture Checks in the Delivery Pipeline]] `DA-PAT-0119` · proposed — Test a few architecture rules automatically at the moment that somebody changes something, and leave the rest to a conversation.
 - [[Asynchronous Request and Reply]] `DA-PAT-0057` · proposed — The receiver confirms at once that it has the request, and the sender gets the result later.
 - [[Attribute-Based Access Control]] `DA-PAT-0021` · proposed — Decide on access with rules that compare properties of the user, the data and the situation.
+- [[Backup Kept Apart]] `DA-PAT-0120` · proposed — Copy the data at fixed times to a place that an accident or attacker in the first place cannot reach.
 - [[Batch Extract-Transform-Load]] `DA-PAT-0006` · proposed — Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).
 - [[Big Bang Data Migration]] `DA-PAT-0016` · proposed — Migrate all data in a single cut-over event after rehearsals, switching all users from source to target at once.
 - [[Bitemporal Data Model]] `DA-PAT-0001` · proposed — Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.
@@ -105,6 +106,8 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Published Source Format]] `DA-PAT-0086` · proposed — The owner of the data publishes it in one described format, and each receiver translates that to its own.
 - [[Questions Turned into Queries]] `DA-PAT-0042` · proposed — Let the model turn the question into a query on governed data, run it, and show the result together with the query.
 - [[Ready-Made Software]] `DA-PAT-0070` · proposed — Take a product that many others use, adjust only its settings, and adapt your way of working to it.
+- [[Rebuild From the Source]] `DA-PAT-0123` · proposed — Do not make backups of derived data, but keep the source and the steps, and build it again.
+- [[Recovery to Any Moment]] `DA-PAT-0121` · proposed — Keep a full copy and the log of all changes since, so that you can return to the moment just before a mistake.
 - [[Reference Data Hub]] `DA-PAT-0013` · proposed — Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.
 - [[Relational Database]] `DA-PAT-0049` · proposed — Keep data in tables with rules that the database guards, and ask any question with SQL.
 - [[Repeatable Load Step]] `DA-PAT-0099` · proposed — Build each step so that running it again gives the same result, without double or half data.
@@ -125,6 +128,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Shared Exchange Model]] `DA-PAT-0087` · proposed — Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.
 - [[Shared List of Data Sets]] `DA-PAT-0101` · proposed — Keep one simple list with a few facts about each important data set, and a person who answers questions.
 - [[Slowly Changing Dimension Type 2]] `DA-PAT-0003` · proposed — In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effectiv...
+- [[Standby Copy That Takes Over]] `DA-PAT-0122` · proposed — Keep a second, running copy up to date in another place, so that it can take over within minutes.
 - [[Start When Data Arrives]] `DA-PAT-0098` · proposed — Start processing as soon as the data is there, instead of at a fixed time.
 - [[Stream Processing]] `DA-PAT-0027` · proposed — Process each record as it arrives, without waiting for a complete set of data.
 - [[System-Versioned History Table]] `DA-PAT-0002` · proposed — Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states ca...
@@ -140,6 +144,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 ### Anti-Patterns
 
 - [[A New Database for Every Need]] `DA-APT-0011` · proposed — Each new need gets its own kind of database, until the team runs more products than it can look after.
+- [[A Second Copy Instead of a Backup]] `DA-APT-0027` · proposed — A running second copy counts as the backup, until a mistake is copied along.
 - [[Catalogue That Nobody Uses]] `DA-APT-0022` · proposed — An organisation buys a catalogue, loads all tables into it, and expects people to come.
 - [[Chain of Waiting Calls]] `DA-APT-0012` · proposed — One request goes through a row of systems that all wait for each other, so that the slowest or weakest one stops them all.
 - [[Data Sent Without an Agreement]] `DA-APT-0020` · proposed — Somebody sends data to another organisation because it was asked for, without agreeing what it may be used for.

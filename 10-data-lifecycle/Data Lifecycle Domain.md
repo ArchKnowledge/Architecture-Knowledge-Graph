@@ -18,6 +18,7 @@ Objects are listed if their `domain` is **Data Lifecycle** or they live in `10-d
 ### Concepts
 
 - [[Data Lifecycle]] `DA-CON-0023` · proposed — The sequence of stages data passes through — creation or acquisition, storage, use, change, sharing, archiving and disposal — together wi...
+- [[Recovery Objectives]] `DA-CON-0046` · proposed — How much recent data may be lost after an accident, and how long recovery may take.
 - [[Retention Period]] `DA-CON-0041` · proposed — The time for which a kind of data is kept, with the moment at which it starts, the reason for it, and what happens at the end.
 
 ### Principles
@@ -26,17 +27,23 @@ Objects are listed if their `domain` is **Data Lifecycle** or they live in `10-d
 
 ### Patterns
 
+- [[Backup Kept Apart]] `DA-PAT-0120` · proposed — Copy the data at fixed times to a place that an accident or attacker in the first place cannot reach.
 - [[Deletion on Schedule]] `DA-PAT-0073` · proposed — Let the system delete data by itself when its retention period ends, everywhere, and record that it happened.
 - [[Legal Hold]] `DA-PAT-0076` · proposed — Stop the deletion of data that is needed for a dispute or an investigation, until somebody lifts the stop.
 - [[Old Data Kept in Place]] `DA-PAT-0075` · proposed — Keep old data in the same system, but divided by age, so that daily work is not slowed down and a whole period can be removed at once.
+- [[Rebuild From the Source]] `DA-PAT-0123` · proposed — Do not make backups of derived data, but keep the source and the steps, and build it again.
+- [[Recovery to Any Moment]] `DA-PAT-0121` · proposed — Keep a full copy and the log of all changes since, so that you can return to the moment just before a mistake.
 - [[Separate Archive]] `DA-PAT-0074` · proposed — Move data that is rarely needed to a cheap, separate place where nobody changes it, with everything that is needed to understand it.
+- [[Standby Copy That Takes Over]] `DA-PAT-0122` · proposed — Keep a second, running copy up to date in another place, so that it can take over within minutes.
 
 ### Anti-Patterns
 
+- [[A Second Copy Instead of a Backup]] `DA-APT-0027` · proposed — A running second copy counts as the backup, until a mistake is copied along.
 - [[Keep Everything Forever]] `DA-APT-0016` · proposed — Nothing is ever deleted, because storage is cheap and the data may be useful one day.
 
 ### Decisions
 
+- [[Select Backup and Recovery Approach]] `DA-ADR-0042` · proposed — Reusable decision record for choosing how to get data back after a mistake, a failure or an attack.
 - [[Select Retention and Archiving Approach]] `DA-ADR-0028` · proposed — Reusable decision record for choosing what happens to data when it is no longer in daily use — keep it at hand, archive it, make it anony...
 
 ### Assessment Criteria
