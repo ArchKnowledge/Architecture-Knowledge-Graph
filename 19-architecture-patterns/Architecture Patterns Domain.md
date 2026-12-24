@@ -40,12 +40,14 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Crypto-Shredding]] `DA-PAT-0025` · proposed — Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.
 - [[Custom Part Beside a Product]] `DA-PAT-0072` · proposed — Buy a product for the common part, leave it unchanged, and build only what sets you apart next to it.
 - [[Custom Software]] `DA-PAT-0071` · proposed — Have software made for your own need, by your own people or by a supplier, and look after it for as long as it is used.
+- [[Data Clean Room]] `DA-PAT-0093` · proposed — Bring data of two organisations together in a closed environment, from which only agreed results come out.
 - [[Data Contract]] `DA-PAT-0008` · proposed — Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality...
 - [[Data Lake]] `DA-PAT-0018` · proposed — Store raw data of any kind in its original format on low-cost storage, and give it structure only when it is read.
 - [[Data Lakehouse]] `DA-PAT-0019` · proposed — Keep data in open file formats on low-cost storage and add a table layer with transactions, versions and indexes, so that reports and mac...
 - [[Data Masking]] `DA-PAT-0024` · proposed — Show users only a part of a sensitive value, or none of it, while the stored data stays complete.
 - [[Data Quality Gate]] `DA-PAT-0010` · proposed — Validate data against explicit quality rules at defined points in a data flow and block, quarantine or flag data that fails, with evidenc...
 - [[Data Quality Monitoring]] `DA-PAT-0068` · proposed — Let data through, measure its quality regularly, and warn somebody when it differs from normal.
+- [[Data Space]] `DA-PAT-0094` · proposed — Let a group of organisations share data under common rules, while each keeps its own data and decides who gets it.
 - [[Data Vault]] `DA-PAT-0031` · proposed — Split the data of an integration layer into keys, connections and dated descriptions, so that sources can be added and every delivery can...
 - [[Data Virtualization]] `DA-PAT-0007` · proposed — Provide an integrated, queryable view over multiple sources at query time without physically copying the data.
 - [[Data Warehouse]] `DA-PAT-0017` · proposed — Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.
@@ -57,6 +59,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Event Sourcing]] `DA-PAT-0004` · proposed — Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.
 - [[Event-Driven Integration]] `DA-PAT-0028` · proposed — Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.
 - [[Federated Data Ownership]] `DA-PAT-0035` · proposed — Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared...
+- [[File Exchange]] `DA-PAT-0090` · proposed — Hand over a file at agreed moments, in an agreed format, through a protected place.
 - [[Governed Metric Definition]] `DA-PAT-0036` · proposed — Give every important metric one definition, one owner and a version, and announce changes before they take effect.
 - [[Graph Database]] `DA-PAT-0052` · proposed — Store connections as data of their own, so that following many of them stays fast.
 - [[Human Review of Doubtful Matches]] `DA-PAT-0080` · proposed — Let a person decide about the pairs that a program is not sure of, with enough information to do it well.
@@ -64,6 +67,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Key-Value Store]] `DA-PAT-0051` · proposed — Keep every value under one key, and get it back very fast with that key.
 - [[Layered Data Refinement]] `DA-PAT-0009` · proposed — Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and gover...
 - [[Legal Hold]] `DA-PAT-0076` · proposed — Stop the deletion of data that is needed for a dispute or an investigation, until somebody lifts the stop.
+- [[Live Data Share]] `DA-PAT-0092` · proposed — Give the receiver the right to read a chosen part of your tables where they are, without sending a copy.
 - [[Master Data Hub]] `DA-PAT-0012` · proposed — Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distrib...
 - [[Matching by Score]] `DA-PAT-0079` · proposed — Give each pair of records points for what agrees and what differs, and link them above a limit that you choose.
 - [[Matching on a Shared Identifier]] `DA-PAT-0077` · proposed — Link records that carry the same number from a recognised body, such as a company registration number.
@@ -79,6 +83,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Object Storage]] `DA-PAT-0055` · proposed — Keep files as whole objects in cheap, almost unlimited storage, and keep what you know about them in a database.
 - [[Old Data Kept in Place]] `DA-PAT-0075` · proposed — Keep old data in the same system, but divided by age, so that daily work is not slowed down and a whole period can be removed at once.
 - [[Parallel Change]] `DA-PAT-0062` · proposed — Offer the old and the new form together for a while, let users move, and then remove the old form.
+- [[Partner Interface]] `DA-PAT-0091` · proposed — Let the partner ask a question and get just the answer it is allowed to see.
 - [[Phased Data Migration]] `DA-PAT-0015` · proposed — Migrate data in successive waves (by product, region or entity), with source and target coexisting and synchronised during the transition.
 - [[Property Graph Model]] `DA-PAT-0033` · proposed — Store things and the connections between them as equals, so that questions can follow a path of any length.
 - [[Pseudonymisation]] `DA-PAT-0022` · proposed — Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.
@@ -111,6 +116,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 
 - [[A New Database for Every Need]] `DA-APT-0011` · proposed — Each new need gets its own kind of database, until the team runs more products than it can look after.
 - [[Chain of Waiting Calls]] `DA-APT-0012` · proposed — One request goes through a row of systems that all wait for each other, so that the slowest or weakest one stops them all.
+- [[Data Sent Without an Agreement]] `DA-APT-0020` · proposed — Somebody sends data to another organisation because it was asked for, without agreeing what it may be used for.
 - [[Data Silos by Design]] `DA-APT-0009` · proposed — Every team builds its own data in its own way, without shared rules, so the data of two teams can no longer be combined.
 - [[Data Swamp]] `DA-APT-0007` · proposed — Data is collected in a data lake without recording its origin, meaning, owner or quality, so nobody can find it or trust it.
 - [[Governance as Afterthought]] `DA-APT-0004` · proposed — Governance is applied as a documentation and approval step at the end of delivery, instead of being embedded in the architecture and work...

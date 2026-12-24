@@ -31,6 +31,7 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 - [[Data Platform Architecture Decision Tree]] `DA-DTR-0006` · proposed — Guides the choice between a warehouse, a lakehouse, a lake, a lake with a warehouse, and leaving the data in the sources.
 - [[Data Processing Style Decision Tree]] `DA-DTR-0009` · proposed — Guides the choice between batch, small batches and streaming, and the need for an event log.
 - [[Data Quality Check Decision Tree]] `DA-DTR-0018` · proposed — Guides the choice between checking at the entry, setting records aside, holding back a load, and watching.
+- [[Data Sharing Decision Tree]] `DA-DTR-0024` · proposed — Guides the choice of how another organisation gets data, from not sharing at all to a file, an interface, reading along, a clean room or...
 - [[Data Store Decision Tree]] `DA-DTR-0015` · proposed — Guides the choice between a relational database and more specialised stores, and asks for proof before adding one.
 - [[Database History Pattern Decision Tree]] `DA-DTR-0001` · proposed — Guides the choice of a history mechanism from explicit reconstruction requirements.
 - [[Exchange Model Decision Tree]] `DA-DTR-0023` · proposed — Guides the choice between a direct translation, a format published by the source, a shared model and an industry standard, and shows when...

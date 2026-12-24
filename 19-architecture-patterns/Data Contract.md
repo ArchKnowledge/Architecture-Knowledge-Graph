@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.2
+version: 0.2.3
 created: 2026-09-29
 updated: 2026-12-24
 sources:
@@ -88,6 +88,7 @@ Schema registry only (weaker). A [[Shared Exchange Model]] answers another quest
 
 - [[Select Schema Change Policy]]: what the contract says about changes.
 - [[Select Data Integration Style]]
+- [[Select Data Sharing Between Organisations]]: with another organisation, a [[Data Sharing Agreement]] is needed too.
 - [[Select Canonical Model or Direct Mappings]]
 
 ## Open Questions
