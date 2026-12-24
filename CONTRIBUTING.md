@@ -54,7 +54,7 @@ A person gives the first review of every object; AI assistance never counts as o
 
 The next review is due **two years after the last one was accepted** (owner decision, 2026-12-24). Nothing is due before the first review. A new MINOR or MAJOR version needs a new look earlier, because the content changed. `dakb.py stats` lists what to review first and what is due again. Nothing of this blocks other pull requests.
 
-One review of a decision covers its record, its decision tree and, if the reviewer judged the scores, its scoring model. The options that it recommends have their own reviews.
+One review of a decision covers its record, its decision tree and, if the reviewer judged the scores, its scoring model. Add the review to `evidence` of each of these, with that object's own version; a decision whose tree has no review stays on the list of first reviews. The options that it recommends have their own reviews.
 
 A review is not an approval. Approval needs a governance record.
 
