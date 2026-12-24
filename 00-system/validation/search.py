@@ -23,6 +23,7 @@ GENERATED = re.compile(r"<!-- BEGIN GENERATED -->.*?<!-- END GENERATED -->", re.
 LENGTH_EFFECT = 0.75  # how much a word counts less in a long text; the usual value in BM25
 REPEAT_LIMIT = 1.2  # how soon it stops counting that a word is repeated in a text; the usual value in BM25
 EVERYDAY = 0.5  # how much a word counts that was found through everyday-words.yaml
+BORROWED = 0.7  # how much the words of its options and situations count for a decision when nobody asked for a decision: more leaves less room for other topics
 LEAST_SIMILAR = 0.2  # below this, an object is about something else: questions about bread or football stay under it
 RANK_OFFSET = 60  # how little the exact place in a ranking counts when two are combined; the usual value
 BEST_OF_EACH = 60  # how many objects of each ranking take part
@@ -79,12 +80,14 @@ def graph():
     return cfg, g, index
 
 
-@functools.lru_cache(maxsize=1)
-def weights() -> dict[str, dict[int, float]]:
+@functools.lru_cache(maxsize=2)
+def weights(borrowed: float = 1) -> dict[str, dict[int, float]]:
     """Per word stem, the objects that have it and how much it says about each: in a title more than in a text, in a short
-    text more than in a long one, and more when few objects have the word."""
+    text more than in a long one, and more when few objects have the word. `borrowed` is for the words of a decision that
+    come from its options and example situations."""
     index, found = graph()[2], collections.defaultdict(dict)
     for field, weight in FIELD_WEIGHTS.items():
+        weight *= borrowed if field in ("logic", "situations") else 1
         lengths = [fields[field].total() for _, fields in index]
         usual = sum(lengths) / max(1, sum(1 for n in lengths if n))
         for i, (_, fields) in enumerate(index):
@@ -110,12 +113,13 @@ def search(query: str, type: str | None = None, by_meaning: bool = False) -> tup
     `by_meaning` combines this with the ranking of the model; it needs embeddings.ready().
     """
     _, _, index = graph()
+    per_word = weights(1 if type == "decision" else BORROWED)
     plain = list(dict.fromkeys(words(query)))
     asked = [w for w in plain if w not in STOPWORDS] or plain
     points, matched, unknown = {}, {}, []
     for w in asked:
         hits = {}
-        for hit, counts in [(weights().get(stem(w), {}), 1)] + [(weights().get(s, {}), EVERYDAY) for s in everyday().get(stem(w), [])]:
+        for hit, counts in [(per_word.get(stem(w), {}), 1)] + [(per_word.get(s, {}), EVERYDAY) for s in everyday().get(stem(w), [])]:
             for i, value in hit.items():
                 hits[i] = max(hits.get(i, (0, 0)), (value * counts, counts))
         if not hits:
@@ -131,9 +135,9 @@ def search(query: str, type: str | None = None, by_meaning: bool = False) -> tup
         elif i in points and fields["title"].keys() <= {stem(w) for w in asked}:  # the whole title was asked for
             points[i] *= 1.5
     ranked = sorted(points, key=lambda i: (-points[i], index[i][0].stem))
-    # a scoring model repeats the words of its decision and options: show it only when it was asked for
+    # a decision tree and a scoring model repeat the words of their decision and options: show them only when asked for
     def wanted(i) -> bool:
-        return type == index[i][0].otype or (type is None and (index[i][0].otype != "scoring-model" or points.get(i) == math.inf))
+        return type == index[i][0].otype or (type is None and (index[i][0].otype not in ("decision-tree", "scoring-model") or points.get(i) == math.inf))
 
     shown = [i for i in ranked if wanted(i)]
     if by_meaning:
