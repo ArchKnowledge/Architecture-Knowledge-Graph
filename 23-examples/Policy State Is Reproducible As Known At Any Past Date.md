@@ -13,8 +13,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: biennial
-review_date: 2028-02-14
 sources: []
 evidence: []
 summary: 'Fictitious example requirement: the policy administration must reproduce any policy as it was valid on a date and as it was recorded at another date.'

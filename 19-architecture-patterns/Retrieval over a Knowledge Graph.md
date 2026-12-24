@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: quarterly
-review_date: 2027-03-22
 sources:
   - "Edge et al., From Local to Global: A GraphRAG Approach to Query-Focused Summarization, 2025 version, https://arxiv.org/abs/2404.16130"
 evidence:

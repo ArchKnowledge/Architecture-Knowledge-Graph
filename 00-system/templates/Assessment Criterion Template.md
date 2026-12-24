@@ -15,8 +15,6 @@ confidence: medium
 epistemic_status: expert-interpretation
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
-review_cycle: semiannual
-review_date: YYYY-MM-DD
 sources: []
 evidence: []
 summary: One-sentence summary.

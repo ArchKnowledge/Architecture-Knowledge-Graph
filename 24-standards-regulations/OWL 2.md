@@ -13,8 +13,6 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-09-27
 sources:
   - "W3C, OWL 2 Web Ontology Language Document Overview (Second Edition), Recommendation of 11 December 2012, https://www.w3.org/TR/owl2-overview/"
   - "W3C, OWL 2 Web Ontology Language Primer (Second Edition), https://www.w3.org/TR/owl2-primer/"

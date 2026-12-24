@@ -15,8 +15,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: biennial
-review_date: 2028-01-10
 sources: []
 evidence: []
 summary: Names of concepts, model elements and objects conform to the naming standard and controlled terminology.

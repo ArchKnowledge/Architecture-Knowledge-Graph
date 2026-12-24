@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-06-21
 sources: []
 evidence: []
 summary: Reusable decision record for choosing how records are identified, with an existing code, a sequence number, a UUID or a separate public identifier.

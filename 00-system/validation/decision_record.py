@@ -83,7 +83,7 @@ def draft(g, a: dict, title: str, today: dt.date) -> str:
     meta = {"id": next_id(g), "type": "decision", "title": title, "domain": archetype.meta["domain"], "layer": archetype.meta["layer"],
             "status": "proposed", "quality": "draft", "confidence": "low", "epistemic_status": "recommendation",
             "owner": "unassigned", "reviewer": "unassigned", "authority": "unreviewed", "version": "0.1.0",
-            "created": today, "updated": today, "review_cycle": "semiannual", "review_date": today + dt.timedelta(days=182),
+            "created": today, "updated": today,
             "sources": [], "evidence": [], "summary": f"Draft decision for one situation, based on the advice for {archetype.stem}. The decision is still open.",
             "decision_status": "proposed", "specializes": [f"[[{archetype.stem}]]"]}
     if roles:

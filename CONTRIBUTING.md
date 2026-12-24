@@ -45,6 +45,17 @@ branch → change → automated validation → review → governance decisions p
 - **Approval is never a field edit.** Moving an object to `approved`, `published`, `implemented`, `deprecated` or `retired` requires a governance record in `00-system/governance/records/` added in the same pull request, with one decision per governance level required by the object's layers, by members of approver roles (`roles.yaml`, `decision-rights.yaml`) who are neither the proposer nor the owner. Records are append-only.
 - Code owners review every pull request (`.github/CODEOWNERS`).
 
+## Reviews
+
+A person gives the first review of every object; AI assistance never counts as one. A review counts when all of this is true:
+
+- the reviewer is listed under `reviewer` in `00-system/governance/roles.yaml`; only the owner adds people there;
+- the owner has accepted it, by merging a pull request that adds it to `evidence`: `{type: review, by: <GitHub name>, date: <day accepted>, version: <version reviewed>, ref: <issue>}`.
+
+The next review is due **two years after the last one was accepted** (owner decision, 2026-12-24). Nothing is due before the first review. A new MINOR or MAJOR version needs a new look earlier, because the content changed. `dakb.py stats` lists what to review first and what is due again. Nothing of this blocks other pull requests.
+
+A review is not an approval. Approval needs a governance record.
+
 ## Changes to `00-system/`
 
 Maintainer review is required. Run `dakb.py generate` after schema or vocabulary changes; keep the test suite green; document new rule codes in `rules.yaml`.

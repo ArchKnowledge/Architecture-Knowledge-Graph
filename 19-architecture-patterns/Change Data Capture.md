@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.3.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-01-25
 sources:
   - "Microsoft, What is change data capture (CDC)?, SQL Server documentation, page dated 2023-10-19, https://learn.microsoft.com/en-us/sql/relational-databases/track-changes/about-change-data-capture-sql-server"
   - "Debezium documentation, https://debezium.io/documentation/reference/stable/index.html"

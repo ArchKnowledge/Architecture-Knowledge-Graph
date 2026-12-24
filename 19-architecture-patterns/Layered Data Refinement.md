@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-04-05
 sources:
   - "Microsoft, What is the medallion lakehouse architecture?, https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion"
 evidence:

@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-10-04
 sources:
   - "Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, https://doi.org/10.14778/3229863.3229867"
   - "Apache Iceberg documentation, Branching and tagging, https://iceberg.apache.org/docs/latest/branching/"

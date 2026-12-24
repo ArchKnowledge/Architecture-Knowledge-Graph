@@ -45,13 +45,6 @@
       "@id": "akg:updated",
       "@type": "http://www.w3.org/2001/XMLSchema#date"
     },
-    "review_cycle": {
-      "@id": "akg:reviewCycle"
-    },
-    "review_date": {
-      "@id": "akg:reviewDate",
-      "@type": "http://www.w3.org/2001/XMLSchema#date"
-    },
     "sources": {
       "@id": "akg:sources",
       "@container": "@set"

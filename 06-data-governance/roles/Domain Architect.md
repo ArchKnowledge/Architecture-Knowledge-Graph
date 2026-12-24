@@ -15,8 +15,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: biennial
-review_date: 2028-06-19
 sources: []
 evidence: []
 summary: Architect accountable for coherent architecture within one business domain, aligned with enterprise principles.

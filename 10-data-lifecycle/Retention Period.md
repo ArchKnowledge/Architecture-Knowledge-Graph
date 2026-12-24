@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-10-04
 sources:
   - "Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, https://eur-lex.europa.eu/eli/reg/2016/679/oj"
   - "The National Archives (UK), Disposing of records, https://www.nationalarchives.gov.uk/information-management/manage-information/policy-process/disposal/"

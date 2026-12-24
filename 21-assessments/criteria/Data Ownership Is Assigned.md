@@ -13,8 +13,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: biennial
-review_date: 2027-12-20
 sources: []
 evidence: []
 summary: Do all governed data sets and key concepts have an accountable owner with real decision authority?

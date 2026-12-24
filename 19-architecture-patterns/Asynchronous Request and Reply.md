@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-10-11
 sources:
   - "Microsoft, Asynchronous Request-Reply pattern, Azure Architecture Center, page dated 2026-03-30, https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply"
   - "IETF, RFC 9110, HTTP Semantics, 2022, https://www.rfc-editor.org/rfc/rfc9110.html"

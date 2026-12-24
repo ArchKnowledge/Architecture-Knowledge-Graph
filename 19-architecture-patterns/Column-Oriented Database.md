@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-10-11
 sources:
   - "AWS, Amazon Redshift Developer Guide, Columnar storage, https://docs.aws.amazon.com/redshift/latest/dg/c_columnar_storage_disk_mem_mgmnt.html"
   - "Microsoft, Online analytical processing, Azure Architecture Center, https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing"

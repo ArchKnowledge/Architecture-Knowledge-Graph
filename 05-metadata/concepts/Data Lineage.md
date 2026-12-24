@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: biennial
-review_date: 2027-08-09
 sources:
   - "OpenLineage, About OpenLineage, https://openlineage.io/docs/"
   - "W3C, PROV-Overview, 2013, https://www.w3.org/TR/prov-overview/"

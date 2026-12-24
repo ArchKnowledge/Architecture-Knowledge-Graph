@@ -15,8 +15,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-08-23
 sources:
   - "MongoDB, Best practices for data modeling, https://www.mongodb.com/docs/manual/data-modeling/best-practices/"
   - "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview"

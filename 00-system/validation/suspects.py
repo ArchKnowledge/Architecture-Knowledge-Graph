@@ -8,7 +8,7 @@ Two checks that found real mistakes when they were tried on 23 December 2026 (is
 - Pattern A names B as an alternative, but B never mentions A. Often that is fine; sometimes the two disagree.
 
 They are not validation warnings, because most findings are no mistake. The end of support of a product and overdue
-reviews are certain, so validation warns about those (W030, W032).
+reviews are certain, so validation warns about those (W032).
 """
 from __future__ import annotations
 

@@ -18,8 +18,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: biennial
-review_date: 2027-10-25
 sources: []
 evidence: []
 summary: Derive models layer by layer - governed concepts, then information model, then logical, then physical - keeping a traceability link at every step.

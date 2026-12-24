@@ -15,8 +15,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: biennial
-review_date: 2027-11-22
 sources: []
 evidence: []
 summary: Changes above the agreed threshold are reviewed for architectural validity against principles, layers and patterns.

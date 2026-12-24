@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: biennial
-review_date: 2027-06-21
 sources:
   - "Pras & Schoenwaelder, On the Difference between Information Models and Data Models, RFC 3444, IETF, 2003, https://www.rfc-editor.org/rfc/rfc3444"
 evidence:

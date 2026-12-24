@@ -44,8 +44,6 @@ authority: {authority}
 version: 0.1.0
 created: 2026-01-01
 updated: 2026-01-01
-review_cycle: semiannual
-review_date: 2026-06-01
 sources: []
 evidence: {evidence}
 definition: A test concept.
@@ -80,7 +78,7 @@ def technology(support_ends):
     return title, text.replace("sources: []", "sources: [the supplier's page]")
 
 
-APPROVED = dict(status="approved", owner="carol", authority="domain-owner", evidence='[{type: review, ref: "PR 1"}]')
+APPROVED = dict(status="approved", owner="carol", authority="domain-owner", evidence='[{type: expert-judgement, ref: "PR 1"}]')
 
 
 def record(obj_id="DA-CON-9001", decisions=None, proposed="@alice", to="approved", frm="validated", kind="approval"):
@@ -140,7 +138,7 @@ CASES = {
     "W012-likely-duplicate": [obj("Data Quality Rules", "DA-CON-9001", extra='related-to: ["[[Data Quality Rule]]"]'), obj("Data Quality Rule", "DA-CON-9002")],
     "E107-support-dates": [technology("[{version: '1', date: soon}]")],
     "W032-support-ending": [technology("[{version: '1', date: 2020-01-01}, {version: '2', date: 2021-01-01}]")],
-    "W031-review-cycle": [("A", obj("A", "DA-CON-9001")[1].replace("review_cycle: semiannual", "review_cycle: quarterly"))],
+    "E108-review-record": [obj("A", "DA-CON-9001", evidence='[{type: review, by: ghost, date: 2026-01-10, version: 0.1.0, ref: "issue 1"}]')],
     # governance
     "E060-no-owner": [obj("A", "DA-CON-9001", status="under-review")],
     "E070-quality-status": [obj("A", "DA-CON-9001", quality="authoritative", owner="Jane")],
@@ -380,7 +378,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, coverage_tests, catalogue_tests, suspect_tests, review_sheet_tests, vocabulary_tests, question_tests, meaning_tests,  advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, suspect_tests, review_sheet_tests, vocabulary_tests, question_tests, meaning_tests,  advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -473,22 +471,56 @@ def decision_record_tests() -> list:
     return res
 
 
+def review_tests() -> list:
+    """The next review is due two years after the last one was accepted, and new content needs a new look."""
+    import datetime as dt
+    import types
+    import dakb
+    import governance_engine
+    import reviews
+
+    def thing(version, *found):
+        return types.SimpleNamespace(meta={"version": version, "evidence": [{"type": "review", "by": "x", "ref": "issue 1", "date": d, "version": v} for d, v in found]})
+
+    def problems(by="@Ann", date="2026-01-10", version="0.1.0"):
+        found = []
+        v = types.SimpleNamespace(cfg=types.SimpleNamespace(roles={"repository_roles": {"reviewer": {"members": ["ann"]}}}), today=dt.date(2026, 1, 15),
+                                  err=lambda code, d, text: found.append(text))
+        d = thing("0.1.3", (date, version))
+        d.meta["evidence"][0]["by"] = by
+        reviews.check(v, [d])
+        return len(found)
+    once = thing("0.1.3", ("2027-01-20", "0.1.0"))
+    states = [reviews.state(thing("0.1.0"), dt.date(2100, 1, 1)), reviews.state(once, dt.date(2029, 1, 19)), reviews.state(once, dt.date(2029, 1, 20)),
+              reviews.state(thing("0.2.0", ("2027-01-20", "0.1.0")), dt.date(2027, 2, 1)),
+              reviews.state(thing("0.10.0", ("2029-02-01", "0.10.0"), ("2027-01-20", "0.2.0")), dt.date(2030, 1, 1))]
+    bad = [problems(by="ghost"), problems(by=None), problems(date="2026-02-01"), problems(date=None), problems(version="0.2.0"), problems(version=None)]
+    members = governance_engine.role_members(dakb.Config(), "reviewer")
+    real = [e for d in dakb.load_docs().docs if d.is_object for e in reviews.reviews(d)]
+    return [(states == ["first", "done", "due", "changed", "done"], "reviews: first, done, due after two years, and changed content", states),
+            (reviews.next_review(thing("0.1.0", ("2028-02-29", "0.1.0"))) == dt.date(2030, 2, 28), "reviews: a review on 29 February has a next date", ""),
+            (problems() == 0 and bad == [1] * 6, "reviews: need a listed reviewer, a past date and an existing version", bad),
+            (all(governance_engine.norm(e["by"]) in members for e in real), "reviews: every review in the graph is by a listed reviewer", real)]
+
+
 def coverage_tests() -> list:
     """The trust overview counts every object once and follows the source policy."""
     import datetime as dt
     import coverage
     import dakb
+    import reviews
     cfg, g = dakb.build_graph()
     c = coverage.coverage(cfg, g)
     keys = [k for k, _ in coverage.COLUMNS]
     sums = all(sum(r[k] for r in c[part]) == c["total"][k] for part in ("domains", "types") for k in keys)
     late = coverage.coverage(cfg, g, dt.date(2100, 1, 1))["total"]
+    unreviewed = sum(not reviews.reviews(d) for d in g.docs if d.is_object)
     rows = [r for r in (dakb.SYSTEM / "governance" / "source-policy.md").read_text(encoding="utf-8").splitlines() if r.startswith("| ")]
     needs, free = (" ".join(r.split("|")[1].lower().replace(" ", "-") for r in rows if ("| None" in r) is none) for none in (False, True))
     policy = all(t in needs and t not in free.split(",-") for t in coverage.NEED_SOURCE)
     r = run_tool("stats", "--json")
-    return [(sums and c["total"]["objects"] == len([d for d in g.docs if d.is_object]) and late["overdue"] == late["objects"],
-             "stats: every object counts once per domain and per type, overdue reviews are found", str(c["total"]) + str(late)),
+    return [(sums and c["total"]["objects"] == len([d for d in g.docs if d.is_object]) and late["due"] <= late["objects"] - unreviewed,
+             "stats: every object counts once per domain and per type, and nothing is due before a first review", str(c["total"]) + str(late)),
             (policy, "stats: the types that need a source are those of the source policy", needs + " / " + free),
             (r.returncode == 0 and json.loads(r.stdout)["total"] == c["total"], "stats: JSON output", r.stdout[:300] + r.stderr)]
 

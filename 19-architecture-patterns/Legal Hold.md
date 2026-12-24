@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-10-18
 sources:
   - "AWS, Locking objects with Object Lock, Amazon S3 User Guide, https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
   - "United States, Federal Rules of Civil Procedure, Rule 37(e) with committee notes of 2006, https://www.law.cornell.edu/rules/frcp/rule_37"

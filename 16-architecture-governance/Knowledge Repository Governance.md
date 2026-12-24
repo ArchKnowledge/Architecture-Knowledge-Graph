@@ -12,11 +12,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
-review_cycle: biennial
-review_date: 2027-05-17
+updated: 2026-12-24
 sources: []
 evidence: []
 summary: How this knowledge base itself is governed — repository roles, Git workflow, automated validation, human-in-the-loop approval and rules for LLM contributions.
@@ -51,7 +49,7 @@ Machine-readable in `00-system/governance/roles.yaml` (repository roles and gove
 | Maintainer | `00-system`, tooling, CI | change schemas, vocabularies, validation |
 | LLM assistant | nothing | discover, extract, propose, classify, link, validate — **never** approve, publish or overwrite authoritative knowledge |
 
-Every important object carries `owner`, `reviewer`, `version`, `created`, `updated`, `review_date` and `status` (approval status is derived from `status`, see [[Separate Lifecycle Status from Knowledge Quality]]).
+Every important object carries `owner`, `reviewer`, `version`, `created`, `updated` and `status` (approval status is derived from `status`, see [[Separate Lifecycle Status from Knowledge Quality]]).
 
 ## Git Workflow
 

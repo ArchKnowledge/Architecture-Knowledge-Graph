@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-11-15
 sources: []
 evidence: []
 summary: Reusable decision record for choosing what happens to data when it is no longer in daily use — keep it at hand, archive it, make it anonymous or delete it.

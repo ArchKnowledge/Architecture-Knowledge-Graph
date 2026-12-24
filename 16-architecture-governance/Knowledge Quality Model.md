@@ -12,11 +12,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
-review_cycle: biennial
-review_date: 2027-11-29
+updated: 2026-12-24
 sources: []
 evidence: []
 summary: Quality criteria and quality statuses for knowledge objects, and how quality relates to lifecycle status, confidence and epistemic status.
@@ -45,7 +43,7 @@ All knowledge objects.
 | Completeness | Are required sections and metadata present? | yes: required fields/sections |
 | Consistency | Consistent terminology and relationships? | partly: terminology, link resolution |
 | Traceability | Traceable to sources and related objects? | partly: sources, relationships |
-| Currency | Up to date? | yes: `review_date` |
+| Currency | Up to date? | partly: the date of the last review |
 | Applicability | Context and limits stated? | partly: "When not to use", "Exceptions" sections |
 | Clarity | Understandable? | — (review) |
 | Reusability | Reusable across contexts? | — (review) |

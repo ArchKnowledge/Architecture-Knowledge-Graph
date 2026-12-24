@@ -18,8 +18,6 @@ authority: unreviewed
 version: 0.1.2
 created: 2026-09-29
 updated: 2026-12-24
-review_cycle: biennial
-review_date: 2027-04-05
 sources: []
 evidence: []
 definition: The combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.

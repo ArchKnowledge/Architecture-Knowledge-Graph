@@ -15,8 +15,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: biennial
-review_date: 2027-08-23
 sources: []
 evidence: []
 summary: The governed process for architecture changes from change request through impact analysis, validation, governance decision, approval, artifact generation, implementation, verification and closure, with distinct change statuses.

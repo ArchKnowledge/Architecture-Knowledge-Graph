@@ -17,8 +17,6 @@ authority: unreviewed
 version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: biennial
-review_date: 2027-07-19
 sources: []
 evidence: []
 definition: The integrated set of technical capabilities — storage, processing, integration, metadata, security and operations — on which data is stored, transformed and served.

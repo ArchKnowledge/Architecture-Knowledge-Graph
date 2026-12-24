@@ -198,7 +198,7 @@ PLACEHOLDER = {"id": "DA-XXX-0000", "title": "Same As File Name", "domain": "One
                "layer": ["conceptual"], "status": "draft", "quality": "draft", "version": "0.1.0", "owner": "unassigned",
                "reviewer": "unassigned", "authority": "unreviewed", "confidence": "medium",
                "epistemic_status": "expert-interpretation", "created": "YYYY-MM-DD",
-               "updated": "YYYY-MM-DD", "review_cycle": "semiannual", "review_date": "YYYY-MM-DD", "sources": [],
+               "updated": "YYYY-MM-DD", "sources": [],
                "evidence": [], "definition": "One-sentence definition.", "summary": "One-sentence summary.", "maturity": 1,
                "decision_status": "proposed", "scoring": "qualitative", "lifecycle_status": "unknown", "schema_ref": "none"}
 EXAMPLES = {

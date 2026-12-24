@@ -13,8 +13,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-11-29
 sources: []
 evidence: []
 summary: Comparison of four ways to get software on speed, fit, freedom to change, own work and leaving.

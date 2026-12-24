@@ -13,8 +13,6 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-07-26
 sources: []
 evidence: []
 summary: If a data interface is used across teams or by several consumers, recommend governing it with a data contract.

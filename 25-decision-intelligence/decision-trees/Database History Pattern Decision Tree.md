@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.5.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-02-08
 sources: []
 evidence: []
 summary: Guides the choice of a history mechanism from explicit reconstruction requirements.

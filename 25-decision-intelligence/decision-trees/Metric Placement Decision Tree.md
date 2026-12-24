@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-05-03
 sources: []
 evidence: []
 summary: Guides the choice between metrics in the reporting tool, in a shared semantic layer or in prepared tables.

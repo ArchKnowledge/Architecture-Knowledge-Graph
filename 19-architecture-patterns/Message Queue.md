@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-10-25
 sources:
   - "Hohpe & Woolf, Enterprise Integration Patterns, Point-to-Point Channel, https://www.enterpriseintegrationpatterns.com/patterns/messaging/PointToPointChannel.html"
   - "Microsoft, Queue-Based Load Leveling pattern, Azure Architecture Center, page dated 2026-06-09, https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling"

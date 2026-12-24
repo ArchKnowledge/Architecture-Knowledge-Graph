@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-08-09
 sources:
   - "Chaudhuri & Dayal, An Overview of Data Warehousing and OLAP Technology, ACM SIGMOD Record 26(1), 1997, https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/sigrecord.pdf"
   - "Armbrust, Ghodsi, Xin & Zaharia, Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics, CIDR 2021, https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf"

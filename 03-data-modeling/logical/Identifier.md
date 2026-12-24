@@ -15,8 +15,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: biennial
-review_date: 2027-10-18
 sources:
   - "Kimball Group, Natural, Durable, and Supernatural Keys, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/natural-durable-supernatural-key/"
 evidence:

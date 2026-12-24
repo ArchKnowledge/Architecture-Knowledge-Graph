@@ -13,8 +13,6 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: biennial
-review_date: 2028-09-25
 sources:
   - "Debezium documentation, Features, https://debezium.io/documentation/reference/stable/features.html"
   - "Debezium documentation, Architecture, https://debezium.io/documentation/reference/stable/architecture.html"
