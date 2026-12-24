@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "Kimball Group, Natural, Durable, and Supernatural Keys, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/natural-durable-supernatural-key/"
   - "Kimball Group, Dimension Surrogate Keys, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/dimension-surrogate-key/"
@@ -87,3 +87,4 @@ Recognised body → code → your records and those of others
 ## Related Decisions
 
 - [[Select Identifier Strategy]]
+- [[Select Reference Data Management Style]]

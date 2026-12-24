@@ -206,6 +206,13 @@ questions:
 - {id: two-mistakes, kind: explain, question: "What can go wrong when we decide that two records are the same customer?", cite: [Record Matching], mistake: "Nothing, if the software is good."}
 - {id: d-find-duplicates, kind: decide, question: "How should we find duplicate customers in our systems?", cite: [Select Record Matching Approach], mistake: "Buy a tool and merge everything that looks alike."}
 - {id: d-rules-or-ai, kind: decide, question: "Should we use fixed rules or machine learning to recognise the same supplier?", cite: [Select Record Matching Approach], mistake: "Machine learning is always better."}
+- {id: country-gone, kind: explain, question: "A country no longer exists. Can we remove it from our list?", cite: [Retired Code], mistake: "Yes, delete it."}
+- {id: holland-nl, kind: explain, question: "One system says Holland, another NL and a third 31. What is going wrong here?", cite: [Own Code List in Every System], mistake: "Nothing, people understand it."}
+- {id: own-or-iso, kind: explain, question: "Should we make our own list of currencies or use the one from ISO?", cite: [Adopted Standard Code List], mistake: "Make our own, then we can decide."}
+- {id: old-package-codes, kind: explain, question: "The bookkeeping software has its own codes that we cannot change. How do we connect it to the rest?", cite: [Code List Mapping], mistake: "Put the translation in the code of each interface."}
+- {id: small-team-list, kind: explain, question: "How can a small team share a list of departments with six systems without buying anything?", cite: [Published Code List], mistake: "Mail a spreadsheet around."}
+- {id: d-who-keeps-list, kind: decide, question: "Who should look after our lists of codes, and how do all systems get the changes?", cite: [Select Reference Data Management Style], mistake: "Every system looks after its own."}
+- {id: d-need-hub, kind: decide, question: "Do we need a special system to manage our code lists?", cite: [Select Reference Data Management Style], mistake: "Yes, always."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}

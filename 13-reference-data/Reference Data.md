@@ -15,9 +15,9 @@ maturity: 2
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "IBM, What is master data management (MDM)?, https://www.ibm.com/think/topics/master-data-management"
 evidence:
@@ -42,9 +42,9 @@ Reference Data are sets of permissible values — codes and their meanings — u
 
 ## Explanation
 
-Reference data typically realizes a [[Controlled Vocabulary]] or [[Taxonomy]] at the data level. Architectural concerns: authoritative source per code list, versioning and validity periods of codes, mappings between code lists, and distribution ([[Reference Data Hub]]).
+Reference data typically realizes a [[Controlled Vocabulary]] or [[Taxonomy]] at the data level. Architectural concerns: authoritative source per code list, versioning and validity periods of codes, mappings between code lists, and distribution; see [[Select Reference Data Management Style]].
 
-Codes change over time: a code can be retired while historical data still uses it. Code lists therefore need their own [[Temporal Data Management|temporal management]].
+Codes change over time: a code can be retired while historical data still uses it ([[Retired Code]]). Code lists therefore need their own [[Temporal Data Management|temporal management]].
 
 ## Distinctions
 

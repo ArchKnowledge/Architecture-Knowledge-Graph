@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "European Commission, Guidelines for the Use of Code Lists v1.00, 2018, https://interoperable-europe.ec.europa.eu/sites/default/files/document/2018-05/Guidelines%20for%20the%20Use%20of%20Code%20Lists%20v1.00.pdf"
 evidence:
@@ -74,7 +74,7 @@ Steward → Reference Data Hub (versions, mappings) → publish → systems / pl
 
 ## Alternatives
 
-[[Master Data Hub]] (if the tool covers reference data), static published files.
+[[Master Data Hub]] (if the tool covers reference data), static published files ([[Published Code List]]).
 
 ## Examples
 
@@ -83,3 +83,4 @@ Steward → Reference Data Hub (versions, mappings) → publish → systems / pl
 ## Related Decisions
 
 - [[Select Master Data Hub Style]]
+- [[Select Reference Data Management Style]]
