@@ -26,7 +26,19 @@ Objects are listed if their `domain` is **Metadata Management** or they live in 
 
 ### Patterns
 
+- [[Connected Catalogues]] `DA-PAT-0103` · proposed — Let each organisation or part keep its own catalogue, and make them searchable together with one common description.
+- [[Data Catalogue]] `DA-PAT-0102` · proposed — Use a product that collects technical facts from all systems by itself, and lets people add the meaning.
+- [[Descriptions Beside the Data]] `DA-PAT-0100` · proposed — Keep the description of a data set in the same place as the data or its code.
 - [[Metadata Harvesting]] `DA-PAT-0011` · proposed — Automatically extract technical, operational and lineage metadata from source systems, pipelines and tools into a central metadata reposi...
+- [[Shared List of Data Sets]] `DA-PAT-0101` · proposed — Keep one simple list with a few facts about each important data set, and a person who answers questions.
+
+### Anti-Patterns
+
+- [[Catalogue That Nobody Uses]] `DA-APT-0022` · proposed — An organisation buys a catalogue, loads all tables into it, and expects people to come.
+
+### Decisions
+
+- [[Select Metadata Catalogue Approach]] `DA-ADR-0034` · proposed — Reusable decision record for choosing how people find out which data exists, what it means and whom to ask.
 
 ### Reference Architectures
 

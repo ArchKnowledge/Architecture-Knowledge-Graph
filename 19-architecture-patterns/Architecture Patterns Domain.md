@@ -36,10 +36,12 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Column-Oriented Database]] `DA-PAT-0053` · proposed — Store the values of each column together, so that adding up millions of rows reads only the columns it needs.
 - [[Compatible Changes Only]] `DA-PAT-0061` · proposed — Change shared data only in ways that existing users do not notice, and let a tool refuse the rest.
 - [[Concept-to-Model Traceability]] `DA-PAT-0014` · proposed — Link every model element at each layer to the governed concept it represents and to the model element it realizes, so meaning and impact...
+- [[Connected Catalogues]] `DA-PAT-0103` · proposed — Let each organisation or part keep its own catalogue, and make them searchable together with one common description.
 - [[Coordinated Change]] `DA-PAT-0064` · proposed — Change the data and everything that uses it together, in one release.
 - [[Crypto-Shredding]] `DA-PAT-0025` · proposed — Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.
 - [[Custom Part Beside a Product]] `DA-PAT-0072` · proposed — Buy a product for the common part, leave it unchanged, and build only what sets you apart next to it.
 - [[Custom Software]] `DA-PAT-0071` · proposed — Have software made for your own need, by your own people or by a supplier, and look after it for as long as it is used.
+- [[Data Catalogue]] `DA-PAT-0102` · proposed — Use a product that collects technical facts from all systems by itself, and lets people add the meaning.
 - [[Data Clean Room]] `DA-PAT-0093` · proposed — Bring data of two organisations together in a closed environment, from which only agreed results come out.
 - [[Data Contract]] `DA-PAT-0008` · proposed — Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality...
 - [[Data Lake]] `DA-PAT-0018` · proposed — Store raw data of any kind in its original format on low-cost storage, and give it structure only when it is read.
@@ -52,6 +54,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Data Virtualization]] `DA-PAT-0007` · proposed — Provide an integrated, queryable view over multiple sources at query time without physically copying the data.
 - [[Data Warehouse]] `DA-PAT-0017` · proposed — Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.
 - [[Deletion on Schedule]] `DA-PAT-0073` · proposed — Let the system delete data by itself when its retention period ends, everywhere, and record that it happened.
+- [[Descriptions Beside the Data]] `DA-PAT-0100` · proposed — Keep the description of a data set in the same place as the data or its code.
 - [[Dimensional Model]] `DA-PAT-0030` · proposed — Arrange data for reports as measurements surrounded by the things people want to group them by.
 - [[Direct Mapping]] `DA-PAT-0085` · proposed — Translate straight from the format of one system to that of the other, with one translation per connection.
 - [[Document Database]] `DA-PAT-0050` · proposed — Keep each item as one document that may have its own structure, and find it by any of its fields.
@@ -106,6 +109,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Separate Timers]] `DA-PAT-0095` · proposed — Start each job at its own fixed time, independent of all others.
 - [[Sequence Number]] `DA-PAT-0046` · proposed — Let the database give each new record the next number.
 - [[Shared Exchange Model]] `DA-PAT-0087` · proposed — Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.
+- [[Shared List of Data Sets]] `DA-PAT-0101` · proposed — Keep one simple list with a few facts about each important data set, and a person who answers questions.
 - [[Slowly Changing Dimension Type 2]] `DA-PAT-0003` · proposed — In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effectiv...
 - [[Start When Data Arrives]] `DA-PAT-0098` · proposed — Start processing as soon as the data is there, instead of at a fixed time.
 - [[Stream Processing]] `DA-PAT-0027` · proposed — Process each record as it arrives, without waiting for a complete set of data.
@@ -120,6 +124,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 ### Anti-Patterns
 
 - [[A New Database for Every Need]] `DA-APT-0011` · proposed — Each new need gets its own kind of database, until the team runs more products than it can look after.
+- [[Catalogue That Nobody Uses]] `DA-APT-0022` · proposed — An organisation buys a catalogue, loads all tables into it, and expects people to come.
 - [[Chain of Waiting Calls]] `DA-APT-0012` · proposed — One request goes through a row of systems that all wait for each other, so that the slowest or weakest one stops them all.
 - [[Data Sent Without an Agreement]] `DA-APT-0020` · proposed — Somebody sends data to another organisation because it was asked for, without agreeing what it may be used for.
 - [[Data Silos by Design]] `DA-APT-0009` · proposed — Every team builds its own data in its own way, without shared rules, so the data of two teams can no longer be combined.

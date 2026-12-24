@@ -262,6 +262,12 @@ questions:
 - {id: one-overview-jobs, kind: explain, question: "We have jobs in five different tools and no overview of what failed. What helps?", cite: [Separate Orchestrator], mistake: "A shared mailbox for error messages."}
 - {id: d-night-jobs, kind: decide, question: "How should we start and order the jobs that run every night?", cite: [Select Pipeline Orchestration], mistake: "Give each job its own time."}
 - {id: d-need-scheduler-tool, kind: decide, question: "Do we need a separate tool to manage our data workflows?", cite: [Select Pipeline Orchestration], mistake: "Yes, always."}
+- {id: find-right-table, kind: explain, question: "Analysts find nine tables with turnover and do not know which one to trust. What helps them?", cite: [Data Catalogue], mistake: "Ask the oldest colleague."}
+- {id: empty-tool, kind: explain, question: "We bought a tool that lists all our tables, but after a month nobody opens it. What went wrong?", cite: [Catalogue That Nobody Uses], mistake: "People need more training."}
+- {id: simple-start-list, kind: explain, question: "What is a simple way to start showing which data we have?", cite: [Shared List of Data Sets], mistake: "Buy the best product first."}
+- {id: search-five-at-once, kind: explain, question: "Five companies in our group each have their own catalogue. How can we search them all?", cite: [Connected Catalogues], mistake: "Force everyone to use one product."}
+- {id: d-which-data-exists, kind: decide, question: "How do we let people find out which data we have?", cite: [Select Metadata Catalogue Approach], mistake: "Send an e-mail around."}
+- {id: d-buy-catalogue, kind: decide, question: "Should we buy a data catalogue?", cite: [Select Metadata Catalogue Approach], mistake: "Yes, everyone has one."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}

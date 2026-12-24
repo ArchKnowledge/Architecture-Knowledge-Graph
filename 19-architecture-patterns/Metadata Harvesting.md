@@ -12,9 +12,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "DataHub, Metadata Ingestion, https://docs.datahub.com/docs/metadata-ingestion"
   - "Open Archives Initiative, Protocol for Metadata Harvesting (OAI-PMH) 2.0, https://www.openarchives.org/OAI/openarchivesprotocol.html"
@@ -86,4 +86,4 @@ Manual curation; metadata-driven development (generate pipelines from metadata).
 
 ## Related Decisions
 
-- None yet; candidate decision "Metadata Architecture" (see recommended next batch).
+- [[Select Metadata Catalogue Approach]]

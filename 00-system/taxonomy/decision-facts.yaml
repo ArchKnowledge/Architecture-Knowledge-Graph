@@ -10,7 +10,7 @@
 #   {type: number, unit: minutes, min: 0, max: 1440, question: "..."}           min and max are optional
 # Every fact can also be answered `unknown`; the engine then explores each answer.
 # Trees and rules test numbers with at_least / at_most (see decision_engine.py).
-version: 1.18.0
+version: 1.19.0
 facts:
   history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
   history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}
@@ -87,6 +87,10 @@ facts:
   sharing.many_organisations:       {type: boolean, question: "Do many organisations want to share data with each other for a longer time, under common rules?"}
   sharing.one_item_at_a_time:       {type: boolean, question: "Does the receiver ask for one item at a time, such as the status of one order?"}
   sharing.can_read_in_place:        {type: boolean, question: "Can the receiver read chosen tables on your data platform directly, without a copy?"}
+  metadata.question_known:          {type: boolean, question: "Do you know which questions people have about data that they cannot answer now?"}
+  metadata.others_search:           {type: boolean, question: "Do people outside the team that makes the data search for it?"}
+  metadata.own_catalogues:          {type: boolean, question: "Do several parts already have their own catalogue, which will remain?"}
+  metadata.many_or_changing:        {type: boolean, question: "Are there more than about fifty data sets, or do they change nearly every week?"}
   pipeline.steps_repeatable:        {type: boolean, question: "Can each step run again after a failure, without leaving double or half data?"}
   pipeline.arrival_unpredictable:   {type: boolean, question: "Does the data arrive at changing moments, or when another team is ready?"}
   pipeline.steps_depend:            {type: boolean, question: "Do steps need the result of other steps?"}

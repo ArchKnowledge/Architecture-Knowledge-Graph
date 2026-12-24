@@ -48,7 +48,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 02 | Architecture ★ | 23 | [[Architecture Domain]] |
 | 03 | Data Modeling ★ | 25 | [[Data Modeling Domain]] |
 | 04 | Semantic Architecture ★ | 14 | [[Semantic Architecture Domain]] |
-| 05 | Metadata Management ★ | 8 | [[Metadata Management Domain]] |
+| 05 | Metadata Management ★ | 14 | [[Metadata Management Domain]] |
 | 06 | Data Governance ★ | 37 | [[Data Governance Domain]] |
 | 07 | Data Quality ★ | 11 | [[Data Quality Domain]] |
 | 08 | Data Platforms ★ | 27 | [[Data Platforms Domain]] |
@@ -60,26 +60,26 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 14 | Analytics & BI | 8 | [[Analytics & BI Domain]] |
 | 15 | Data Security & Privacy | 12 | [[Data Security & Privacy Domain]] |
 | 16 | Architecture Governance ★ | 27 | [[Architecture Governance Domain]] |
-| 17 | Technologies | 17 | [[Technologies Domain]] |
+| 17 | Technologies | 18 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 3 | [[Reference Architectures Domain]] |
-| 19 | Architecture Patterns | 120 | [[Architecture Patterns Domain]] |
-| 20 | Architecture Decisions | 33 | [[Architecture Decisions Domain]] |
+| 19 | Architecture Patterns | 125 | [[Architecture Patterns Domain]] |
+| 20 | Architecture Decisions | 34 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
 | 23 | Examples & Case Studies | 2 | [[Examples & Case Studies Domain]] |
 | 24 | Standards & Regulations | 10 | [[Standards & Regulations Domain]] |
-| 25 | Decision Intelligence | 57 | [[Decision Intelligence Domain]] |
+| 25 | Decision Intelligence | 59 | [[Decision Intelligence Domain]] |
 
 | Type | Count |
 |---|---|
 | Concepts | 45 |
 | Principles | 10 |
-| Patterns | 99 |
-| Anti-Patterns | 21 |
-| Decisions | 33 |
-| Decision Trees | 25 |
+| Patterns | 103 |
+| Anti-Patterns | 22 |
+| Decisions | 34 |
+| Decision Trees | 26 |
 | Reference Architectures | 3 |
-| Technologies | 17 |
+| Technologies | 18 |
 | Standards | 10 |
 | Governance Models & Processes | 8 |
 | Roles | 15 |
@@ -90,5 +90,5 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Templates | 4 |
 | Requirements | 1 |
 | Examples | 1 |
-| **Total knowledge objects** | **350** |
+| **Total knowledge objects** | **359** |
 <!-- END GENERATED -->
