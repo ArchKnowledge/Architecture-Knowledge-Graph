@@ -295,10 +295,17 @@ questions:
 - {id: d-leave-data-centre, kind: decide, question: "Our data centre contract ends next year. Where should our applications run?", cite: [Select Cloud or Own Data Centre], mistake: "Sign for another ten years."}
 - {id: systems-drift, kind: explain, question: "Our systems no longer look like the design we agreed on. How do we notice that earlier?", cite: [Architecture Checks in the Delivery Pipeline], mistake: "Write a longer document."}
 - {id: which-rules-automatic, kind: explain, question: "Which architecture rules can a computer check for us?", cite: [Architecture Checks in the Delivery Pipeline], mistake: "All of them."}
+- {id: replica-is-backup, kind: explain, question: "We have two copies of the database that are always the same. Is that enough as a backup?", cite: [A Second Copy Instead of a Backup], mistake: "Yes, two copies are safe."}
+- {id: before-the-mistake, kind: explain, question: "Someone deleted the wrong orders this afternoon. Can we go back to just before that?", cite: [Recovery to Any Moment], mistake: "Restore last night and accept the loss."}
+- {id: how-much-loss, kind: explain, question: "How do we agree on how much data we may lose and how long we may be down?", cite: [Recovery Objectives], mistake: "Nothing and never."}
+- {id: ransomware-copy, kind: explain, question: "How do we keep a copy that ransomware cannot destroy?", cite: [Backup Kept Apart], mistake: "Copy it to another folder."}
+- {id: d-lost-data, kind: decide, question: "How do we make sure that we get our data back after a crash?", cite: [Select Backup and Recovery Approach], mistake: "Copy everything to a second server."}
+- {id: d-backup-how, kind: decide, question: "What kind of backup does our system need?", cite: [Select Backup and Recovery Approach], mistake: "The most expensive one."}
+- {id: failover, kind: explain, question: "How do we set up failover to a second hosting provider?", cite: [Standby Copy That Takes Over], mistake: "A backup is the same."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-embedding-model, kind: not-covered, question: "Which embedding model works best for Dutch text?", missing: [dutch]}
-- {id: n-failover, kind: not-covered, question: "How do we set up failover to a second hosting provider?", missing: [failover, hosting]}
+- {id: n-emergency-power, kind: not-covered, question: "How often should we replace the batteries of our emergency power supply?", missing: [batteries]}
 - {id: n-price, kind: not-covered, question: "What does Snowflake cost per month?", missing: [snowflake, cost]}
 - {id: n-pci, kind: not-covered, question: "Does PCI DSS allow us to store card numbers?", missing: [pci, dss]}
 - {id: n-react, kind: not-covered, question: "Should our frontend use React or Angular?", missing: [react, angular, frontend]}

@@ -53,7 +53,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 07 | Data Quality ★ | 11 | [[Data Quality Domain]] |
 | 08 | Data Platforms ★ | 39 | [[Data Platforms Domain]] |
 | 09 | Data Integration | 48 | [[Data Integration Domain]] |
-| 10 | Data Lifecycle ★ | 10 | [[Data Lifecycle Domain]] |
+| 10 | Data Lifecycle ★ | 17 | [[Data Lifecycle Domain]] |
 | 11 | Data Migration ★ | 6 | [[Data Migration Domain]] |
 | 12 | Master Data | 12 | [[Master Data Domain]] |
 | 13 | Reference Data | 9 | [[Reference Data Domain]] |
@@ -62,22 +62,22 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 16 | Architecture Governance ★ | 28 | [[Architecture Governance Domain]] |
 | 17 | Technologies | 26 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 3 | [[Reference Architectures Domain]] |
-| 19 | Architecture Patterns | 145 | [[Architecture Patterns Domain]] |
-| 20 | Architecture Decisions | 41 | [[Architecture Decisions Domain]] |
+| 19 | Architecture Patterns | 150 | [[Architecture Patterns Domain]] |
+| 20 | Architecture Decisions | 42 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
 | 23 | Examples & Case Studies | 6 | [[Examples & Case Studies Domain]] |
 | 24 | Standards & Regulations | 10 | [[Standards & Regulations Domain]] |
-| 25 | Decision Intelligence | 73 | [[Decision Intelligence Domain]] |
+| 25 | Decision Intelligence | 75 | [[Decision Intelligence Domain]] |
 
 | Type | Count |
 |---|---|
-| Concepts | 45 |
+| Concepts | 46 |
 | Principles | 10 |
-| Patterns | 119 |
-| Anti-Patterns | 26 |
-| Decisions | 41 |
-| Decision Trees | 30 |
+| Patterns | 123 |
+| Anti-Patterns | 27 |
+| Decisions | 42 |
+| Decision Trees | 31 |
 | Reference Architectures | 3 |
 | Technologies | 26 |
 | Standards | 10 |
@@ -90,5 +90,5 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Templates | 4 |
 | Requirements | 1 |
 | Examples | 5 |
-| **Total knowledge objects** | **410** |
+| **Total knowledge objects** | **419** |
 <!-- END GENERATED -->

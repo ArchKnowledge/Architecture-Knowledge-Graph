@@ -10,7 +10,7 @@
 #   {type: number, unit: minutes, min: 0, max: 1440, question: "..."}           min and max are optional
 # Every fact can also be answered `unknown`; the engine then explores each answer.
 # Trees and rules test numbers with at_least / at_most (see decision_engine.py).
-version: 1.23.0
+version: 1.24.0
 facts:
   history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
   history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}
@@ -91,6 +91,9 @@ facts:
   hosting.proven_cheaper:           {type: boolean, question: "Is the load steady, and does a full calculation over five years, with people and leaving included, show that fixed servers are clearly cheaper?"}
   hosting.can_run_servers:          {type: boolean, question: "Do you have the people to run servers day and night, for years?"}
   hosting.needs_local_system:       {type: boolean, question: "Does the application need a system all the time that will stay in your own data centre?"}
+  recovery.can_be_rebuilt:          {type: boolean, question: "Can you build this data again from another source, completely and fast enough, and has somebody tried that?"}
+  recovery.day_may_be_lost:         {type: boolean, question: "May the changes of a whole day be lost after an accident?"}
+  recovery.must_continue:           {type: boolean, question: "Must people be able to continue within minutes when the system or its location fails?"}
   division.teams_wait:              {type: boolean, question: "Do several teams regularly wait for each other to release their work?"}
   division.borders_stable:          {type: boolean, question: "Are the borders between the parts clear, and have they hardly moved in the past year?"}
   division.releases_automatic:      {type: boolean, question: "Can a team test, release and watch its own software within a day, mostly automated?"}
