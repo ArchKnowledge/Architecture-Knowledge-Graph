@@ -14,11 +14,13 @@ maturity: 2
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-09-29
-updated: 2026-12-23
-sources: []
-evidence: []
+updated: 2026-12-24
+sources:
+- IBM, What is a data platform?, https://www.ibm.com/think/topics/data-platform
+evidence:
+  - {type: source-check, ref: "IBM, What is a data platform?", date: 2026-12-24, note: "Grade C, a vendor on a wide subject. Supports the definition for the largest part: a technology solution to collect, store, transform, analyse and govern data. It names five layers, and our list of capabilities is longer. Checked by an AI assistant."}
 definition: The integrated set of technical capabilities — storage, processing, integration, metadata, security and operations — on which data is stored, transformed and served.
 part-of:
 - '[[Data Architecture]]'

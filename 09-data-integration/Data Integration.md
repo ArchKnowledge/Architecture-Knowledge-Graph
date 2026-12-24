@@ -15,11 +15,15 @@ maturity: 2
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.2
+version: 0.1.3
 created: 2026-09-29
 updated: 2026-12-24
-sources: []
-evidence: []
+sources:
+- IBM, What is data integration?, https://www.ibm.com/think/topics/data-integration
+- AWS, What is data integration?, https://aws.amazon.com/what-is/data-integration/
+evidence:
+  - {type: source-check, ref: "IBM, What is data integration?", date: 2026-12-24, note: "Grade C, a vendor on a wide subject. Supports the definition: combining data from several sources into one coherent form for a purpose. The table of styles is not from this source. Checked by an AI assistant."}
+  - {type: source-check, ref: "AWS, What is data integration?", date: 2026-12-24, note: "Grade C, a vendor on a wide subject. Supports: data can be moved to one place, or combined virtually without moving it. Checked by an AI assistant."}
 definition: The combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.
 part-of:
 - '[[Data Architecture]]'
