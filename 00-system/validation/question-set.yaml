@@ -121,6 +121,10 @@ questions:
 - {id: photos-in-db, kind: explain, question: "Where should we keep the photos that customers upload?", cite: [Object Storage], mistake: "In a column of the customer table."}
 - {id: typo-search, kind: explain, question: "How do we let customers find products when they make typing errors?", cite: [Search Index], mistake: "Compare the text with LIKE."}
 - {id: d-sql-nosql, kind: decide, question: "Should our new application use SQL or NoSQL?", cite: [Select Data Store], mistake: "NoSQL, because it is faster."}
+- {id: one-down-all-down, kind: explain, question: "One small system goes down and then the whole web shop stops. What is going on?", cite: [Chain of Waiting Calls], mistake: "Buy a larger server."}
+- {id: paid-twice, kind: explain, question: "How do we prevent that a customer pays twice when a message is sent again?", cite: [Idempotent Receiver], mistake: "Never send anything again."}
+- {id: partner-news, kind: explain, question: "How do we tell a partner over the internet that an order has shipped?", cite: [Webhook], mistake: "Give the partner access to our database."}
+- {id: d-api-queue, kind: decide, question: "Should our systems call each other's API or put messages in a queue?", cite: [Select Interaction Style Between Systems], mistake: "Always use a queue."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}

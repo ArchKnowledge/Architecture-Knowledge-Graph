@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 review_cycle: annual
 review_date: 2027-07-26
 sources:
@@ -77,7 +77,7 @@ Publisher → event channel or log → consumer A
 
 ## Risks
 
-- An event can arrive twice, or in another order. Consumers have to cope with both.
+- An event can arrive twice, or in another order. Consumers have to cope with both; see [[Idempotent Receiver]].
 - Without agreements on content, every change breaks an unknown consumer.
 
 ## When to Use
@@ -86,8 +86,9 @@ Publisher → event channel or log → consumer A
 
 ## When Not to Use
 
-- One system asks another a question and waits for the answer.
+- One system asks another a question and waits for the answer → [[Request and Response]].
 - All systems must show the same data at the same moment.
+- One receiver that has to do some work → [[Message Queue]].
 - One consumer and one simple transfer.
 
 ## Alternatives
@@ -100,5 +101,6 @@ Publisher → event channel or log → consumer A
 
 ## Related Decisions
 
+- [[Select Interaction Style Between Systems]]
 - [[Select Data Processing Style]]
 - [[Select Data Integration Style]]

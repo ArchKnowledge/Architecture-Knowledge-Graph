@@ -597,3 +597,41 @@ scenarios:
   facts: {}
   expect: {options: [], asks: datastore.large_files}
   because: "First find out what will be stored."
+
+# ---------------------------------------------------------------- interaction style between systems (DA-ADR-0024)
+- id: interact-postcode
+  decision: DA-ADR-0024
+  situation: "A form looks up the street for a postcode."
+  facts: {interaction.result_needed: true, interaction.takes_long: false}
+  expect: {options: [Request and Response]}
+  because: "A short answer that the form needs."
+- id: interact-medical-report
+  decision: DA-ADR-0024
+  situation: "An insurer asks a partner for a medical report, which takes two days."
+  facts: {interaction.result_needed: true, interaction.takes_long: true}
+  expect: {options: [Asynchronous Request and Reply]}
+  because: "The result is needed, but nobody can keep a connection open for two days."
+- id: interact-payment-news
+  decision: DA-ADR-0024
+  situation: "A payment provider tells web shops that a payment has arrived."
+  facts: {interaction.result_needed: false, interaction.outside_receiver: true}
+  expect: {options: [Webhook]}
+  because: "The receivers are other organisations."
+- id: interact-order-cancelled
+  decision: DA-ADR-0024
+  situation: "The warehouse, finance and customer service must react when an order is cancelled."
+  facts: {interaction.result_needed: false, interaction.outside_receiver: false, interaction.several_receivers: true}
+  expect: {options: [Event-Driven Integration]}
+  because: "Several systems react to the same event."
+- id: interact-confirmation-mail
+  decision: DA-ADR-0024
+  situation: "A web shop sends confirmation e-mails, and the mail system is sometimes down."
+  facts: {interaction.result_needed: false, interaction.outside_receiver: false, interaction.several_receivers: false}
+  expect: {options: [Message Queue]}
+  because: "One receiver, and the shop does not have to wait."
+- id: interact-start
+  decision: DA-ADR-0024
+  situation: "Two teams argue about an API or a queue."
+  facts: {}
+  expect: {options: [], asks: interaction.result_needed}
+  because: "What the sender needs comes first."

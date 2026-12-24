@@ -15,9 +15,9 @@ maturity: 2
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-24
 review_cycle: biennial
 review_date: 2027-04-05
 sources: []
@@ -52,6 +52,7 @@ The semantic side of integration (do these fields mean the same?) is often the h
 
 ## Distinctions
 
+- Integration vs [[Interaction Style]]: bringing data together, or one system that needs something from another.
 - Integration vs [[Data Migration]]: permanent vs transitional.
 
 ## Examples
