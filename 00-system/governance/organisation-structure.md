@@ -16,7 +16,7 @@ Three repositories, each with one job (decision of the owner):
 
 ```text
 Architecture-Knowledge-Graph                .github                         archknowledge.github.io
-  publish-site.yml (manual, main) ──calls──► deploy-site.yml ──pushes site──► GitHub Pages
+  publish-site.yml (each merge)   ──calls──► deploy-site.yml ──pushes site──► GitHub Pages
   secret SITE_TOKEN ───────passed to────────►
 ```
 

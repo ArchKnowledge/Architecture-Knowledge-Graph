@@ -3,9 +3,13 @@ name: publish-site
 # validates this repository, builds the site and pushes only the generated files to
 # ArchKnowledge/archknowledge.github.io (https://archknowledge.github.io).
 #
-# Manual only: publication is a deliberate human act.
+# Runs after every merge into main (owner decision, 2026-12-24), and by hand when needed.
+# A pull request only merges when its checks are green, and the deployment validates and
+# builds again before it pushes: if either fails, the live site stays as it is.
 # Setup (once): see website/README.md, section "Publish on GitHub Pages".
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
