@@ -52,6 +52,7 @@ import dakb  # noqa: E402
 import decision_engine  # noqa: E402
 import governance_engine  # noqa: E402
 import review_sheet  # noqa: E402
+import search  # noqa: E402
 
 E = html.escape
 
@@ -804,25 +805,27 @@ def build() -> list[str]:
 
 # --------------------------------------------------------------------------- search index
 def write_search_index(site: Site) -> None:
-    """search-index.json: published objects, domains and main pages. Matched client-side (assets/search.js)."""
-    entries = []
+    """For assets/search.js: search-index.json lists the published objects, domains and main pages; search-words.json has the
+    weight of every word per published object, from the same code that searches for the MCP server."""
+    entries, place = [], {}
+    by_id = {d.meta["id"]: n for n, (d, _) in enumerate(search.graph()[2])}
     for d in site.objects:
         if not site.is_pub(d):
             continue
         m = d.meta
-        text = re.sub(r"<!--.*?-->|```.*?```|\[\[([^\]|]+)(?:\|([^\]]*))?\]\]|[#*_`|>]", lambda x: x.group(2) or x.group(1) or " ",
-                      d.body, flags=re.S)
-        entries.append({"u": f"knowledge/{m['id'].lower()}.html", "t": m["title"], "k": TYPE_LABEL[d.otype],
-                        "d": m["domain"], "a": m.get("aliases") or [], "id": m["id"],
-                        "s": " ".join(str(m.get("definition") or m.get("summary") or "").split()),
-                        "x": " ".join(text.split())[:1500]})
+        place[by_id[m["id"]]] = len(entries)
+        entries.append({"u": f"knowledge/{m['id'].lower()}.html", "t": m["title"], "k": TYPE_LABEL[d.otype], "d": m["domain"], "id": m["id"],
+                        "s": " ".join(str(m.get("definition") or m.get("summary") or "").split())} | ({"h": 1} if d.otype in search.REPEATS else {}))
     for dom in site.domains:
-        entries.append({"u": f"explore/{slug(dom['name'])}.html", "t": dom["name"], "k": "Domain", "d": dom["name"],
-                        "a": [], "id": "", "s": dom["description"], "x": ""})
+        entries.append({"u": f"explore/{slug(dom['name'])}.html", "t": dom["name"], "k": "Domain", "d": dom["name"], "id": "", "s": dom["description"]})
     for href, label in NAV:
         if href != "search.html":
-            entries.append({"u": href, "t": label, "k": "Page", "d": "", "a": [], "id": "", "s": "", "x": ""})
-    (DIST / "search-index.json").write_text(json.dumps(entries, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            entries.append({"u": href, "t": label, "k": "Page", "d": "", "id": "", "s": ""})
+    weights = {s: [x for n, w in hits.items() if n in place for x in (place[n], round(w * 100))] for s, hits in search.weights(search.BORROWED).items()}
+    table = {"weights": {s: w for s, w in weights.items() if w}, "everyday": search.everyday(), "everyday_counts": search.EVERYDAY,
+             "stopwords": sorted(search.STOPWORDS), "endings": search.SUFFIXES, "page_points": 100 * max(search.FIELD_WEIGHTS.values())}
+    for name, data in (("search-index.json", entries), ("search-words.json", table)):
+        (DIST / name).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 # --------------------------------------------------------------------------- static API (phase-1 precursor of the Knowledge Graph API)

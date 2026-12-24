@@ -1,4 +1,5 @@
-"""Search over the knowledge objects, used by the MCP server and measured by `dakb.py questions`.
+"""Search over the knowledge objects, used by the MCP server and measured by `dakb.py questions`. The website searches
+with the same weights (website/src/assets/search.js).
 
 Search uses keywords. A decision is also found by the words of its options and of its example situations, and
 everyday words also find what the graph calls it (everyday-words.yaml). With the optional model of
@@ -24,6 +25,7 @@ LENGTH_EFFECT = 0.75  # how much a word counts less in a long text; the usual va
 REPEAT_LIMIT = 1.2  # how soon it stops counting that a word is repeated in a text; the usual value in BM25
 EVERYDAY = 0.5  # how much a word counts that was found through everyday-words.yaml
 BORROWED = 0.7  # how much the words of its options and situations count for a decision when nobody asked for a decision: more leaves less room for other topics
+REPEATS = ("decision-tree", "scoring-model")  # repeat the words of their decision and options: shown only when asked for
 LEAST_SIMILAR = 0.2  # below this, an object is about something else: questions about bread or football stay under it
 RANK_OFFSET = 60  # how little the exact place in a ranking counts when two are combined; the usual value
 BEST_OF_EACH = 60  # how many objects of each ranking take part
@@ -135,9 +137,8 @@ def search(query: str, type: str | None = None, by_meaning: bool = False) -> tup
         elif i in points and fields["title"].keys() <= {stem(w) for w in asked}:  # the whole title was asked for
             points[i] *= 1.5
     ranked = sorted(points, key=lambda i: (-points[i], index[i][0].stem))
-    # a decision tree and a scoring model repeat the words of their decision and options: show them only when asked for
     def wanted(i) -> bool:
-        return type == index[i][0].otype or (type is None and (index[i][0].otype not in ("decision-tree", "scoring-model") or points.get(i) == math.inf))
+        return type == index[i][0].otype or (type is None and (index[i][0].otype not in REPEATS or points.get(i) == math.inf))
 
     shown = [i for i in ranked if wanted(i)]
     if by_meaning:

@@ -322,11 +322,38 @@ def website_tests() -> list:
         total, page = coverage.coverage(*dakb.build_graph())["total"], (dist / "governance.html").read_text(encoding="utf-8")
         results.append((f'{total["have_source"]} of the {total["need_source"]} objects that need a source have one' in page and "Review these first" in page,
                         "website: the governance page shows where trust is missing", str(total)))
+        results += site_search_tests(dist)
         results += decide_page_tests(dist)
         results += review_page_tests(dist)
     except ImportError:
         print("SKIP website test (pip install markdown)")
     return results
+
+
+def site_search_tests(dist: Path) -> list:
+    """The search box of the website finds the same topics as the search for the MCP server, and helps while someone types."""
+    node = shutil.which("node")
+    if not node:
+        return []
+    from search import search
+    qs = [q["question"] for q in yaml.safe_load((HERE.parent / "question-set.yaml").read_text(encoding="utf-8"))["questions"]]
+    typed = ["bitem", "DA-PAT-0001", "Record Matching Decision Tree", "Master Data", "xyzzy", "constructor", "roadmap"]
+    script = """const [, js, dir, asked] = process.argv, fs = require('fs'), read = f => JSON.parse(fs.readFileSync(dir + '/' + f));
+const {find} = require(js), index = read('search-index.json'), table = read('search-words.json');
+console.log(JSON.stringify(JSON.parse(asked).map(q => find(q, index, table)).map(r => ({top: r.found.slice(0, 8).map(e => [e.k, e.t]), unknown: r.unknown}))))"""
+    r = subprocess.run([node, "-e", script, str(dist / "assets" / "search.js"), str(dist), json.dumps(qs + typed)], capture_output=True, text=True)
+    if r.returncode:
+        return [(False, "website: the search box runs", r.stderr[-800:])]
+    got = json.loads(r.stdout)
+    differ = [(q, mine[:5], [t for _, t in g["top"]][:5]) for q, g in zip(qs, got) if g["unknown"] == search(q)[1]
+              and [t for k, t in g["top"] if k not in ("Domain", "Page")][:5] != (mine := [d.stem for d in search(q)[0]])[:5]]
+    first = {q: g["top"][0] if g["top"] else None for q, g in zip(typed, got[len(qs):])}
+    return [(len(differ) <= 0.02 * len(qs) and sum(  # rounded weights may swap two topics that score the same
+        g["unknown"] == search(q)[1] for q, g in zip(qs, got)) > 0.9 * len(qs),
+             "website: the search box finds the same topics as the search for the MCP server", str(differ[:3])),
+            ("Bitemporal" in first["bitem"][1] and first["DA-PAT-0001"][1] == "Bitemporal Data Model" and first["Record Matching Decision Tree"][0] == "Decision tree"
+             and first["Master Data"][1] == "Master Data" and first["xyzzy"] is None and first["constructor"] is None and first["roadmap"][0] == "Page" and not got[len(qs) + 1]["unknown"],
+             "website: the search box finds unfinished words, numbers, whole titles and pages", str(first))]
 
 
 def review_page_tests(dist: Path) -> list:
