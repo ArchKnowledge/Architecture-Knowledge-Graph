@@ -111,6 +111,9 @@ questions:
 - {id: semantic-layer, kind: explain, question: "What is a semantic layer in reporting?", cite: [Semantic Layer], mistake: "It is the same as an ontology."}
 - {id: two-revenues, kind: explain, question: "Two reports show a different revenue for the same month. How do we prevent that?", cite: [Governed Metric Definition], mistake: "Pick the report that people like best."}
 - {id: d-metric-place, kind: decide, question: "Should we define our KPIs in Power BI or in a central place?", cite: [Select Where Metrics Are Defined], mistake: "Always in the reporting tool."}
+- {id: email-as-key, kind: explain, question: "Can we use the e-mail address to identify a customer?", cite: [Natural Identifier], mistake: "Yes, it is unique."}
+- {id: guess-invoice, kind: explain, question: "Customers can open other invoices by changing the number in the web address. What should we do?", cite: [Separate Public Identifier], mistake: "Use longer numbers."}
+- {id: d-identifiers, kind: decide, question: "Should our primary keys be numbers or UUIDs?", cite: [Select Identifier Strategy], mistake: "Always use random UUIDs."}
 - {id: grounding, kind: explain, question: "How do we stop an AI assistant from making things up?", cite: [Grounding], mistake: "Tell it not to make things up."}
 - {id: train-own-docs, kind: explain, question: "Should we train a language model on our own documents so it knows our rules?", cite: [Training a Model to Teach It Facts], mistake: "Yes, then it knows them."}
 - {id: d-rag-graph, kind: decide, question: "Should our chatbot use RAG or a knowledge graph?", cite: [Select How AI Answers Are Grounded], mistake: "Always RAG."}
