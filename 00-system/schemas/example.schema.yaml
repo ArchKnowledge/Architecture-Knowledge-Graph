@@ -3,7 +3,8 @@ version: 0.1.0
 extends: ../metadata/metadata-schema.yaml
 required_fields:
 - summary
-optional_fields: []
+optional_fields:
+- steps  # decisions in order: {decision, situation, facts, advice}; `scenarios` tests them
 required_sections:
 - Context
 - Illustration

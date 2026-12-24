@@ -471,7 +471,9 @@ def scenario_tests() -> list:
     import dakb
     import scenarios
     res, g = [], dakb.load_docs()
-    listed = dakb.load_yaml(scenarios.FILE)["scenarios"]
+    examples = scenarios.from_examples(g)
+    listed = dakb.load_yaml(scenarios.FILE)["scenarios"] + examples
+    res.append((len({s["id"].rsplit("-", 1)[0] for s in examples}) >= 3, "scenarios: the steps of the worked examples are tested too", str(examples)[:300]))
     ran = scenarios.run(g, listed)
     wrong = [f"{s['id']}: expected {s['expect']}, got {s['got']}" for s in ran if s["state"] == "failed"] \
         + [f"{s['id']}: the advice is right now, remove known_gap" for s in ran if s["state"] == "closed"]
