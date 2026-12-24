@@ -10,20 +10,23 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
 updated: 2026-12-24
 sources:
   - "OpenSearch, Introduction to OpenSearch, https://docs.opensearch.org/latest/getting-started/intro/"
   - "OpenSearch, Release Schedule and Maintenance Policy, https://opensearch.org/releases/"
+  - "OpenSearch documentation, Vector search, https://docs.opensearch.org/latest/vector-search/"
 evidence:
   - {type: source-check, ref: "OpenSearch, Introduction", date: 2026-12-24, note: "Grade A for the product itself. Supports: documents in an index that maps words to documents, ranking of results, and spreading over servers with copies. Checked by an AI assistant."}
   - {type: source-check, ref: "OpenSearch, Maintenance Policy", date: 2026-12-24, note: "Grade A. Supports: version 3 is current, and version 2 is maintained until version 4.0 comes out. Checked by an AI assistant."}
+  - {type: source-check, ref: "OpenSearch, Vector search", date: 2026-12-24, note: "Grade A for the product itself. Supports: stores and searches vectors beside the existing data. Checked by an AI assistant."}
 summary: Open-source engine for searching and analysing text and other documents.
 vendor: OpenSearch project (open source)
 technology_version: OpenSearch 3.10 (November 2026)
 lifecycle_status: current
 implements:
+- '[[Vectors in the Search Index]]'
 - '[[Search Index]]'
 ---
 
@@ -35,6 +38,7 @@ Find the best matching texts, also when the words differ a little.
 
 ## Capabilities
 
+- Searches by meaning as well, with vectors beside the text.
 - Looks up which documents contain a word, and ranks them by how well they fit.
 - Spreads an index over servers, and keeps copies.
 
@@ -49,7 +53,7 @@ Searchable copy beside the main database.
 
 ## Applicable Patterns
 
-[[Search Index]]
+[[Vectors in the Search Index]], [[Search Index]]
 
 ## Alternatives
 
