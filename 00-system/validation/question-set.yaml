@@ -287,6 +287,12 @@ questions:
 - {id: one-heavy-part, kind: explain, question: "One part of our application needs far more computing power than the rest. What can we do?", cite: [One Part as a Separate Service], mistake: "Rewrite the whole application."}
 - {id: d-microservices, kind: decide, question: "Should we use microservices?", cite: [Select One Application or Separate Services], mistake: "Yes, that is the modern way."}
 - {id: d-split-application, kind: decide, question: "Is it time to split up our big application?", cite: [Select One Application or Separate Services], mistake: "Yes, every large application must be split."}
+- {id: cloud-more-expensive, kind: explain, question: "We copied our servers to the cloud and now pay more than before. What went wrong?", cite: [Moved to the Cloud Unchanged], mistake: "The cloud is always more expensive."}
+- {id: nobody-for-servers, kind: explain, question: "We may not use the public cloud, but we have nobody who can run servers. What can we do?", cite: [Servers Run by a Hosting Partner], mistake: "Use the cloud anyway."}
+- {id: partly-cloud, kind: explain, question: "Can part of our systems stay in the building while the rest goes to the cloud?", cite: [Cloud and Own Data Centre Together], mistake: "No, it is all or nothing."}
+- {id: when-own-servers, kind: explain, question: "When is it sensible to have your own servers?", cite: [Own Data Centre], mistake: "Never any more."}
+- {id: d-to-the-cloud, kind: decide, question: "Should we move to the cloud?", cite: [Select Cloud or Own Data Centre], mistake: "Yes, everyone does."}
+- {id: d-leave-data-centre, kind: decide, question: "Our data centre contract ends next year. Where should our applications run?", cite: [Select Cloud or Own Data Centre], mistake: "Sign for another ten years."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-embedding-model, kind: not-covered, question: "Which embedding model works best for Dutch text?", missing: [dutch]}

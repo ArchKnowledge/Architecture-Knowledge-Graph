@@ -31,6 +31,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Change Data Capture]] `DA-PAT-0005` · proposed — Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to ta...
 - [[Check Before Publishing]] `DA-PAT-0067` · proposed — Load new data where users cannot see it, check it as a whole, and only then let it replace the old data.
 - [[Check at Entry]] `DA-PAT-0066` · proposed — Check data at the moment that somebody enters it, when the person who knows the answer is still there.
+- [[Cloud and Own Data Centre Together]] `DA-PAT-0118` · proposed — Run some applications in the cloud and others in your own data centre, with a planned connection between them.
 - [[Code List Inside One Application]] `DA-PAT-0081` · proposed — Keep a short list of values inside the only application that uses it, without a separate process.
 - [[Code List Mapping]] `DA-PAT-0084` · proposed — Keep a table that says which code in one list stands for which code in the other, and how well they match.
 - [[Column-Oriented Database]] `DA-PAT-0053` · proposed — Store the values of each column together, so that adding up millions of rows reads only the columns it needs.
@@ -91,12 +92,14 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Old Data Kept in Place]] `DA-PAT-0075` · proposed — Keep old data in the same system, but divided by age, so that daily work is not slowed down and a whole period can be removed at once.
 - [[One Application with Modules]] `DA-PAT-0112` · proposed — Build and release one application, with firm borders between the parts inside it.
 - [[One Part as a Separate Service]] `DA-PAT-0113` · proposed — Keep one application, and move only the part that has very different needs to a service of its own.
+- [[Own Data Centre]] `DA-PAT-0117` · proposed — Run the application on your own equipment, in your own building or a rented room, with your own people.
 - [[Own Keys in the Key Service]] `DA-PAT-0105` · proposed — Make your own keys in the key service of the platform, and decide yourself who may use them and when they stop.
 - [[Parallel Change]] `DA-PAT-0062` · proposed — Offer the old and the new form together for a while, let users move, and then remove the old form.
 - [[Partner Interface]] `DA-PAT-0091` · proposed — Let the partner ask a question and get just the answer it is allowed to see.
 - [[Phased Data Migration]] `DA-PAT-0015` · proposed — Migrate data in successive waves (by product, region or entity), with source and target coexisting and synchronised during the transition.
 - [[Property Graph Model]] `DA-PAT-0033` · proposed — Store things and the connections between them as equals, so that questions can follow a path of any length.
 - [[Pseudonymisation]] `DA-PAT-0022` · proposed — Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.
+- [[Public Cloud with Managed Services]] `DA-PAT-0115` · proposed — Run the application at a large cloud supplier, and let that supplier manage as much as possible.
 - [[Published Code List]] `DA-PAT-0083` · proposed — One owner keeps the list, and publishes it in one known place, from which the systems take a copy.
 - [[Published Source Format]] `DA-PAT-0086` · proposed — The owner of the data publishes it in one described format, and each receiver translates that to its own.
 - [[Questions Turned into Queries]] `DA-PAT-0042` · proposed — Let the model turn the question into a query on governed data, run it, and show the result together with the query.
@@ -117,6 +120,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Separate Timers]] `DA-PAT-0095` · proposed — Start each job at its own fixed time, independent of all others.
 - [[Separate Vector Database]] `DA-PAT-0111` · proposed — Run a database that is made for vectors, beside the database that holds the records.
 - [[Sequence Number]] `DA-PAT-0046` · proposed — Let the database give each new record the next number.
+- [[Servers Run by a Hosting Partner]] `DA-PAT-0116` · proposed — Let a hosting company run servers that are only for you, in its own building.
 - [[Shared Exchange Model]] `DA-PAT-0087` · proposed — Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.
 - [[Shared List of Data Sets]] `DA-PAT-0101` · proposed — Keep one simple list with a few facts about each important data set, and a person who answers questions.
 - [[Slowly Changing Dimension Type 2]] `DA-PAT-0003` · proposed — In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effectiv...
@@ -147,6 +151,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Key Stored Beside the Data]] `DA-APT-0023` · proposed — The data is encrypted, but the key is in the same database, the same backup or the code.
 - [[Merging Without a Way Back]] `DA-APT-0017` · proposed — Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.
 - [[Migration Without Data Profiling]] `DA-APT-0005` · proposed — Migration mappings are designed from documentation and schema only, without profiling the actual source data.
+- [[Moved to the Cloud Unchanged]] `DA-APT-0026` · proposed — The old servers are copied to a cloud one by one, and everyone waits for the savings.
 - [[One Model for the Whole Enterprise]] `DA-APT-0019` · proposed — One model has to describe every customer, order and product for all departments, before systems may exchange data.
 - [[Overloaded Attribute]] `DA-APT-0002` · proposed — One attribute carries different meanings depending on context, record type or time, instead of separate, well-defined attributes.
 - [[Own Code List in Every System]] `DA-APT-0018` · proposed — Each system keeps its own version of the same list, so the same code means different things, or the same thing has different codes.

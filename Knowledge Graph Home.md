@@ -51,7 +51,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 05 | Metadata Management ★ | 14 | [[Metadata Management Domain]] |
 | 06 | Data Governance ★ | 37 | [[Data Governance Domain]] |
 | 07 | Data Quality ★ | 11 | [[Data Quality Domain]] |
-| 08 | Data Platforms ★ | 33 | [[Data Platforms Domain]] |
+| 08 | Data Platforms ★ | 39 | [[Data Platforms Domain]] |
 | 09 | Data Integration | 48 | [[Data Integration Domain]] |
 | 10 | Data Lifecycle ★ | 10 | [[Data Lifecycle Domain]] |
 | 11 | Data Migration ★ | 6 | [[Data Migration Domain]] |
@@ -62,22 +62,22 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 16 | Architecture Governance ★ | 27 | [[Architecture Governance Domain]] |
 | 17 | Technologies | 18 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 3 | [[Reference Architectures Domain]] |
-| 19 | Architecture Patterns | 139 | [[Architecture Patterns Domain]] |
-| 20 | Architecture Decisions | 38 | [[Architecture Decisions Domain]] |
+| 19 | Architecture Patterns | 144 | [[Architecture Patterns Domain]] |
+| 20 | Architecture Decisions | 39 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
 | 23 | Examples & Case Studies | 5 | [[Examples & Case Studies Domain]] |
 | 24 | Standards & Regulations | 10 | [[Standards & Regulations Domain]] |
-| 25 | Decision Intelligence | 65 | [[Decision Intelligence Domain]] |
+| 25 | Decision Intelligence | 67 | [[Decision Intelligence Domain]] |
 
 | Type | Count |
 |---|---|
 | Concepts | 45 |
 | Principles | 10 |
-| Patterns | 114 |
-| Anti-Patterns | 25 |
-| Decisions | 38 |
-| Decision Trees | 29 |
+| Patterns | 118 |
+| Anti-Patterns | 26 |
+| Decisions | 39 |
+| Decision Trees | 30 |
 | Reference Architectures | 3 |
 | Technologies | 18 |
 | Standards | 10 |
@@ -90,5 +90,5 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Templates | 4 |
 | Requirements | 1 |
 | Examples | 4 |
-| **Total knowledge objects** | **386** |
+| **Total knowledge objects** | **394** |
 <!-- END GENERATED -->
