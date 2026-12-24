@@ -23,6 +23,7 @@ Objects are listed if their `domain` is **Technologies** or they live in `17-tec
 - [[Apache Kafka]] `DA-TEC-0010` · proposed — Open-source platform on which systems publish events, and others read them at their own pace.
 - [[Apache Spark Structured Streaming]] `DA-TEC-0013` · proposed — Part of Apache Spark that processes a stream as a series of small batches.
 - [[ClickHouse]] `DA-TEC-0009` · proposed — Database that stores tables by column, for adding up very many rows quickly.
+- [[DataHub]] `DA-TEC-0018` · proposed — Open-source data catalogue that collects metadata from many systems and makes it searchable.
 - [[Debezium]] `DA-TEC-0003` · proposed — Open-source, log-based change data capture platform, commonly deployed on Kafka Connect, emitting row-level change events from databases.
 - [[MongoDB]] `DA-TEC-0005` · proposed — Document database that stores each item as a JSON-like document with a flexible structure.
 - [[Neo4j]] `DA-TEC-0008` · proposed — Graph database that stores things and the connections between them, and searches along those connections.

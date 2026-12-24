@@ -989,3 +989,41 @@ scenarios:
   facts: {}
   expect: {options: [], asks: pipeline.steps_repeatable}
   because: "First whether a step can safely run again."
+
+# ---------------------------------------------------------------- metadata catalogue (DA-ADR-0034)
+- id: metadata-buy-first
+  decision: DA-ADR-0034
+  situation: "The board wants a data catalogue, because other companies have one. Nobody can say what is missing now."
+  facts: {metadata.question_known: false}
+  expect: {options: [], avoid: [Catalogue That Nobody Uses]}
+  because: "First the question, then the tool."
+- id: metadata-one-team
+  decision: DA-ADR-0034
+  situation: "A team of six makes and uses its own tables. New colleagues do not understand the columns."
+  facts: {metadata.question_known: true, metadata.others_search: false}
+  expect: {options: [Descriptions Beside the Data]}
+  because: "Nobody else searches, so the description can stay with the data."
+- id: metadata-municipality
+  decision: DA-ADR-0034
+  situation: "A municipality has about forty data sets. Colleagues ask around for weeks to find the right one."
+  facts: {metadata.question_known: true, metadata.others_search: true, metadata.own_catalogues: false, metadata.many_or_changing: false}
+  expect: {options: [Shared List of Data Sets], avoid: [Catalogue That Nobody Uses]}
+  because: "A list by hand can keep up with forty."
+- id: metadata-large-bank
+  decision: DA-ADR-0034
+  situation: "A bank has thousands of tables in thirty systems. Analysts do not know which table is right."
+  facts: {metadata.question_known: true, metadata.others_search: true, metadata.own_catalogues: false, metadata.many_or_changing: true}
+  expect: {options: [Data Catalogue], avoid: [Catalogue That Nobody Uses]}
+  because: "By hand this cannot be kept current."
+- id: metadata-group
+  decision: DA-ADR-0034
+  situation: "A group has five companies, each with its own catalogue. The head office wants to search in all of them."
+  facts: {metadata.question_known: true, metadata.others_search: true, metadata.own_catalogues: true}
+  expect: {options: [Connected Catalogues], avoid: [Catalogue That Nobody Uses]}
+  because: "The catalogues remain, so connect them."
+- id: metadata-start
+  decision: DA-ADR-0034
+  situation: "A data team wants to do something about metadata."
+  facts: {}
+  expect: {options: [], asks: metadata.question_known}
+  because: "First which questions people have."
