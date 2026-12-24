@@ -22,17 +22,25 @@ Objects are listed if their `domain` is **Technologies** or they live in `17-tec
 - [[Apache Iceberg]] `DA-TEC-0002` · proposed — Open table format for large analytic datasets providing snapshots, time travel, schema evolution and hidden partitioning on file/object s...
 - [[Apache Kafka]] `DA-TEC-0010` · proposed — Open-source platform on which systems publish events, and others read them at their own pace.
 - [[Apache Spark Structured Streaming]] `DA-TEC-0013` · proposed — Part of Apache Spark that processes a stream as a series of small batches.
+- [[Ceph]] `DA-TEC-0024` · proposed — Open-source storage system that offers object storage on your own servers.
 - [[ClickHouse]] `DA-TEC-0009` · proposed — Database that stores tables by column, for adding up very many rows quickly.
+- [[Cube]] `DA-TEC-0026` · proposed — Semantic layer in which you define metrics once for several tools.
 - [[DataHub]] `DA-TEC-0018` · proposed — Open-source data catalogue that collects metadata from many systems and makes it searchable.
 - [[Debezium]] `DA-TEC-0003` · proposed — Open-source, log-based change data capture platform, commonly deployed on Kafka Connect, emitting row-level change events from databases.
+- [[Delta Sharing]] `DA-TEC-0025` · proposed — Open protocol for giving other organisations access to live tables.
+- [[Great Expectations]] `DA-TEC-0021` · proposed — Open-source Python library that tests data against rules that you write down.
 - [[MongoDB]] `DA-TEC-0005` · proposed — Document database that stores each item as a JSON-like document with a flexible structure.
 - [[Neo4j]] `DA-TEC-0008` · proposed — Graph database that stores things and the connections between them, and searches along those connections.
 - [[Open Policy Agent]] `DA-TEC-0015` · proposed — Open-source engine that decides on access with rules, separate from the application that asks.
+- [[OpenBao]] `DA-TEC-0023` · proposed — Open-source service that keeps keys and encrypts values for applications.
 - [[OpenLineage]] `DA-TEC-0016` · proposed — Open standard with which data processing tools report which data they read and wrote.
 - [[OpenSearch]] `DA-TEC-0007` · proposed — Open-source engine for searching and analysing text and other documents.
 - [[PostgreSQL]] `DA-TEC-0004` · proposed — Open-source relational database that follows the SQL standard closely and can be extended.
+- [[Qdrant]] `DA-TEC-0020` · proposed — Open-source database made for storing and searching vectors.
 - [[RabbitMQ]] `DA-TEC-0011` · proposed — Open-source message broker that keeps messages in queues until a receiver has handled them.
 - [[SQL Server Temporal Tables]] `DA-TEC-0001` · proposed — Microsoft SQL Server / Azure SQL feature that implements system-versioned (transaction-time) tables with automatic history tables and FOR...
+- [[Splink]] `DA-TEC-0022` · proposed — Open-source Python library that calculates how likely it is that two records are about the same thing.
 - [[Trino]] `DA-TEC-0014` · proposed — Open-source engine that queries several sources with SQL, without first copying the data.
 - [[Valkey]] `DA-TEC-0006` · proposed — Open-source store that keeps data in memory and finds each value by its key.
+- [[pgvector]] `DA-TEC-0019` · proposed — Open-source extension that stores and searches vectors in PostgreSQL.
 <!-- END GENERATED -->

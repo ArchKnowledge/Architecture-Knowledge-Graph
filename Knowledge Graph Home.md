@@ -59,10 +59,10 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 13 | Reference Data | 9 | [[Reference Data Domain]] |
 | 14 | Analytics & BI | 8 | [[Analytics & BI Domain]] |
 | 15 | Data Security & Privacy | 18 | [[Data Security & Privacy Domain]] |
-| 16 | Architecture Governance ★ | 27 | [[Architecture Governance Domain]] |
-| 17 | Technologies | 18 | [[Technologies Domain]] |
+| 16 | Architecture Governance ★ | 28 | [[Architecture Governance Domain]] |
+| 17 | Technologies | 26 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 3 | [[Reference Architectures Domain]] |
-| 19 | Architecture Patterns | 144 | [[Architecture Patterns Domain]] |
+| 19 | Architecture Patterns | 145 | [[Architecture Patterns Domain]] |
 | 20 | Architecture Decisions | 41 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
@@ -74,12 +74,12 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 |---|---|
 | Concepts | 45 |
 | Principles | 10 |
-| Patterns | 118 |
+| Patterns | 119 |
 | Anti-Patterns | 26 |
 | Decisions | 41 |
 | Decision Trees | 30 |
 | Reference Architectures | 3 |
-| Technologies | 18 |
+| Technologies | 26 |
 | Standards | 10 |
 | Governance Models & Processes | 8 |
 | Roles | 15 |
@@ -90,5 +90,5 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Templates | 4 |
 | Requirements | 1 |
 | Examples | 5 |
-| **Total knowledge objects** | **401** |
+| **Total knowledge objects** | **410** |
 <!-- END GENERATED -->

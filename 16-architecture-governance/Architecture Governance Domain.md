@@ -20,6 +20,10 @@ Objects are listed if their `domain` is **Architecture Governance** or they live
 - [[Architecture Decisions Are Traceable]] `DA-PRI-0007` · proposed — Significant architecture decisions are recorded with their context, options and rationale, and are traceable from source knowledge to imp...
 - [[Governance Is Embedded in Delivery]] `DA-PRI-0009` · proposed — Governance controls are built into the delivery workflow as automated and review steps, rather than applied as a separate documentation p...
 
+### Patterns
+
+- [[Architecture Checks in the Delivery Pipeline]] `DA-PAT-0119` · proposed — Test a few architecture rules automatically at the moment that somebody changes something, and leave the rest to a conversation.
+
 ### Anti-Patterns
 
 - [[Governance as Afterthought]] `DA-APT-0004` · proposed — Governance is applied as a documentation and approval step at the end of delivery, instead of being embedded in the architecture and work...

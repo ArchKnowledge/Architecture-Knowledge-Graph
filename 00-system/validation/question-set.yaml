@@ -293,6 +293,8 @@ questions:
 - {id: when-own-servers, kind: explain, question: "When is it sensible to have your own servers?", cite: [Own Data Centre], mistake: "Never any more."}
 - {id: d-to-the-cloud, kind: decide, question: "Should we move to the cloud?", cite: [Select Cloud or Own Data Centre], mistake: "Yes, everyone does."}
 - {id: d-leave-data-centre, kind: decide, question: "Our data centre contract ends next year. Where should our applications run?", cite: [Select Cloud or Own Data Centre], mistake: "Sign for another ten years."}
+- {id: systems-drift, kind: explain, question: "Our systems no longer look like the design we agreed on. How do we notice that earlier?", cite: [Architecture Checks in the Delivery Pipeline], mistake: "Write a longer document."}
+- {id: which-rules-automatic, kind: explain, question: "Which architecture rules can a computer check for us?", cite: [Architecture Checks in the Delivery Pipeline], mistake: "All of them."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-embedding-model, kind: not-covered, question: "Which embedding model works best for Dutch text?", missing: [dutch]}
