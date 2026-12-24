@@ -710,6 +710,13 @@ def render_markdown(d) -> str | None:
     if d.otype == "framework" and m.get("stages"):
         return "\n".join(f"{i}. **{s['name']}** — {s.get('question', '')}" + (f" *(output: {s['output']})*" if s.get("output") else "")
                          for i, s in enumerate(m["stages"], 1)) + "\n"
+    if d.otype == "example" and m.get("steps"):
+        lines = []
+        for i, s in enumerate(m["steps"], 1):
+            lines += [f"{i}. **[[{targets([s['decision']])[0]}]]**. {s['situation']}",
+                      *(f"    - {question(f)} **{ {True: 'Yes', False: 'No'}.get(v, v) }**" for f, v in s["facts"].items()),
+                      f"    - Advice: {', '.join(f'[[{a}]]' for a in s['advice']) or 'none yet'}"]
+        return "\n".join(lines) + "\n"
     if d.otype == "assessment" and m.get("levels"):
         return "\n".join(f"| {l['level']} | **{l['name']}** | {l['description']} |" for l in m["levels"]).join(
             ["| Level | Name | Description |\n|---|---|---|\n", "\n"])

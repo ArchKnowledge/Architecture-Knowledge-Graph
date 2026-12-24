@@ -236,6 +236,9 @@
       "type": "string",
       "description": "Editorial notes."
     },
+    "steps": {
+      "description": "type-specific field of example"
+    },
     "related-to": {
       "type": "array",
       "items": {

@@ -21,7 +21,7 @@ from pathlib import Path
 
 import dakb
 from advisor import advisable, advise, linked_logic, logic_facts
-from decision_engine import candidates, conditions_on
+from decision_engine import candidates, conditions_on, targets
 
 FILE = dakb.SYSTEM / "validation" / "decision-scenarios.yaml"
 
@@ -38,6 +38,12 @@ def text(s: dict) -> str:
     parts = [" + ".join(s["options"]) or "no option", "" if not s["avoid"] else f"avoid {', '.join(s['avoid'])}",
              "" if not s["asks"] else f"asks {s['asks']}"]
     return "; ".join(p for p in parts if p) + f" ({', '.join(s['outcomes']) or 'no outcome yet'})"
+
+
+def from_examples(g) -> list[dict]:
+    """The steps of the worked examples: their advice has to stay right as well."""
+    return [{"id": f"{d.meta['id'].lower()}-{i}", "decision": targets([s["decision"]])[0], "situation": s["situation"], "facts": s["facts"],
+             "expect": {"options": s["advice"]}} for d in g.docs if d.is_object for i, s in enumerate(d.meta.get("steps") or [], 1)]
 
 
 def run(g, scenarios: list[dict]) -> list[dict]:
@@ -66,7 +72,7 @@ def situations(g) -> dict[str, dict]:
 
 def snapshot() -> dict:
     g = dakb.load_docs()
-    return {"situations": situations(g), "scenarios": run(g, dakb.load_yaml(FILE)["scenarios"]) if FILE.exists() else []}
+    return {"situations": situations(g), "scenarios": run(g, dakb.load_yaml(FILE)["scenarios"] + from_examples(g)) if FILE.exists() else []}
 
 
 def snapshot_at(ref: str) -> dict:
@@ -118,7 +124,8 @@ def render(c: dict, md: bool = False) -> str:
 
 
 def cmd_scenarios(args) -> int:
-    res = run(dakb.load_docs(), dakb.load_yaml(FILE)["scenarios"])
+    g = dakb.load_docs()
+    res = run(g, dakb.load_yaml(FILE)["scenarios"] + from_examples(g))
     comparison = compare(args.base) if args.base else None
     if args.json:
         print(json.dumps({"scenarios": res, "comparison": comparison}, indent=2, ensure_ascii=False))

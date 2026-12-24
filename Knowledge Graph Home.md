@@ -66,7 +66,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 20 | Architecture Decisions | 38 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
-| 23 | Examples & Case Studies | 2 | [[Examples & Case Studies Domain]] |
+| 23 | Examples & Case Studies | 5 | [[Examples & Case Studies Domain]] |
 | 24 | Standards & Regulations | 10 | [[Standards & Regulations Domain]] |
 | 25 | Decision Intelligence | 65 | [[Decision Intelligence Domain]] |
 
@@ -89,6 +89,6 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Assessment Criteria | 10 |
 | Templates | 4 |
 | Requirements | 1 |
-| Examples | 1 |
-| **Total knowledge objects** | **383** |
+| Examples | 4 |
+| **Total knowledge objects** | **386** |
 <!-- END GENERATED -->
