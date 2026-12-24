@@ -302,6 +302,8 @@ questions:
 - {id: d-lost-data, kind: decide, question: "How do we make sure that we get our data back after a crash?", cite: [Select Backup and Recovery Approach], mistake: "Copy everything to a second server."}
 - {id: d-backup-how, kind: decide, question: "What kind of backup does our system need?", cite: [Select Backup and Recovery Approach], mistake: "The most expensive one."}
 - {id: failover, kind: explain, question: "How do we set up failover to a second hosting provider?", cite: [Standby Copy That Takes Over], mistake: "A backup is the same."}
+- {id: migration-parts, kind: explain, question: "Which building blocks do we need to move all data from the old system to the new one?", cite: [Data Migration Reference Architecture], mistake: "One script on the day itself."}
+- {id: migration-steps, kind: explain, question: "What does a good migration process look like, from copying to the go or stop moment?", cite: [Data Migration Reference Architecture], mistake: "Copy, and see what happens."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-embedding-model, kind: not-covered, question: "Which embedding model works best for Dutch text?", missing: [dutch]}

@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-24
 sources: []
 evidence: []
 summary: Reusable decision record for choosing between big-bang and phased migration, including history migration and reconciliation strategy.
@@ -68,4 +68,4 @@ Reconciliation and [[Data Quality Gate|quality gates]] are mandatory in both app
 
 ## Related Architecture
 
-- None yet; candidate reference architecture "Data Migration Factory" (next batch).
+- [[Data Migration Reference Architecture]]: the steps and building blocks that every approach needs.

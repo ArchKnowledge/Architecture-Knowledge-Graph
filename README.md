@@ -115,10 +115,10 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 | governance | 8 |
 | architecture-rule | 6 |
 | example | 5 |
+| reference-architecture | 4 |
 | template | 4 |
 | assessment | 3 |
 | governance-rule | 3 |
-| reference-architecture | 3 |
 | capability | 2 |
 | recommendation-rule | 2 |
 | framework | 1 |
@@ -126,7 +126,7 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 | process | 1 |
 | requirement | 1 |
 
-**425 knowledge objects · 1076 typed relationships · 59 relationship types · 25 domains · 76 validation rules.** Lifecycle: 425 proposed.
+**426 knowledge objects · 1081 typed relationships · 59 relationship types · 25 domains · 76 validation rules.** Lifecycle: 426 proposed.
 <!-- END GENERATED -->
 
 </details>
