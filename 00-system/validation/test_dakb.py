@@ -373,6 +373,23 @@ def review_page_tests(dist: Path) -> list:
         covers = ", ".join(f"{x.meta['id']} version {x.meta['version']}" for x in [d, *logic["decision-tree"], *logic["scoring-model"]])
         if f'data-covers="{covers}"' not in page or page.count("<fieldset") < 3 or 'id="missing"' not in page or f"review/{d.meta['id'].lower()}.html" not in overview:
             wrong.append(d.stem)
+    # what needs a review or a check: the same list on the page, in the file for programs and in Python
+    import datetime as dt
+    import coverage
+    file = dist / "api" / "review.json"
+    published = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+    items = published.get("decisions", []) + published.get("check", [])
+    bare = {k: [{a: b for a, b in x.items() if a != "page"} for x in v] if isinstance(v, list) else v for k, v in published.items() if k != "note"}
+    made = dt.date.fromisoformat(published.get("date", "2000-01-01"))
+    work = coverage.work_list(g, *website_decisions(g), made)
+    same = bare == work and 0 <= (dt.date.today() - made).days <= 1 and list(published)[:1] == ["note"] and "unreviewed draft" in published["note"]
+    no_page = [x["id"] for x in items if not x.get("page") or not (dist / x["page"]).is_file()]
+    section = (re.findall(r'<section id="check".*?</section>', overview, re.S) or [""])[0]
+    closed = re.findall(r"<details[^>]*>", section)
+    titles = [x["title"] for x in work["check"] if x["title"] not in html.unescape(section)]
+    # only the topics of the list: the one-way alternatives of `dakb.py suspects` are not for visitors
+    others = set(re.findall(r'href="knowledge/([^"]+)\.html"', overview)) ^ {x["id"].lower() for x in work["check"]}
+    marked = [p.name for p in (dist / "review").glob("*.html") if 'id="check"' in p.read_text(encoding="utf-8")]
     form = yaml.safe_load((REPO / ".github/ISSUE_TEMPLATE/review.yml").read_text(encoding="utf-8"))
     fields = {x.get("id") for x in form["body"]}
     node, got = shutil.which("node"), {}
@@ -386,7 +403,11 @@ console.log(JSON.stringify({text, all: r.compose('D v1, T v2, S v3', [], {verdic
         and "Covers: D v1, T v2, S v3" in got["all"] and got["short"]["filled"] and "&object=D%20%26%20E&review=Verdict" in got["short"]["href"] \
         and not got["long"]["filled"] and "&review=" not in got["long"]["href"]
     return [(decisions and not wrong and {"object", "review"} <= fields, "website: every decision has a review page for its present version", str(wrong) + str(fields)),
-            (ok, "website: a review names what was judged and fits in the address of the form", str(got)[:800])]
+            (ok, "website: a review names what was judged and fits in the address of the form", str(got)[:800]),
+            (same and not no_page, "website: api/review.json is the work list, and every page in it exists", f"exists={file.exists()} no page={no_page} {str(published)[:800]}"),
+            (section and len(closed) == bool(work["check"]) and not any(re.search(r"\bopen\b", x) for x in closed) and not titles and not others,
+             "website: the review page has what to check in a closed list, and nothing else", f"section={bool(section)} details={closed} missing={titles} other topics={others}"),
+            (not marked, "website: the page of a review does not show what to check", str(marked))]
 
 
 def decide_page_tests(dist: Path) -> list:
@@ -562,13 +583,27 @@ def review_tests() -> list:
     states = [reviews.state(thing("0.1.0"), dt.date(2100, 1, 1)), reviews.state(once, dt.date(2029, 1, 19)), reviews.state(once, dt.date(2029, 1, 20)),
               reviews.state(thing("0.2.0", ("2027-01-20", "0.1.0")), dt.date(2027, 2, 1)),
               reviews.state(thing("0.10.0", ("2029-02-01", "0.10.0"), ("2027-01-20", "0.2.0")), dt.date(2030, 1, 1))]
+    day, old, new = dt.date(2029, 1, 20), once, thing("0.1.0", ("2028-01-20", "0.1.0"))
+    together = [reviews.state_together(parts, day) for parts in (
+        [new, thing("0.2.0", ("2028-01-20", "0.1.0"))], [new, thing("0.1.0")], [thing("0.2.0", ("2028-01-20", "0.1.0")), thing("0.1.0")],
+        [new, old], [thing("0.2.0", ("2028-01-20", "0.1.0")), old], [new, new])]
     bad = [problems(by="ghost"), problems(by=None), problems(date="2026-02-01"), problems(date=None), problems(version="0.2.0"), problems(version=None)]
     members = governance_engine.role_members(dakb.Config(), "reviewer")
     real = [e for d in dakb.load_docs().docs if d.is_object for e in reviews.reviews(d)]
     return [(states == ["first", "done", "due", "changed", "done"], "reviews: first, done, due after two years, and changed content", states),
+            (together == ["changed", "first", "first", "due", "changed", "done"], "reviews: a decision and its tree have one state, what is most needed", together),
             (reviews.next_review(thing("0.1.0", ("2028-02-29", "0.1.0"))) == dt.date(2030, 2, 28), "reviews: a review on 29 February has a next date", ""),
             (problems() == 0 and bad == [1] * 6, "reviews: need a listed reviewer, a past date and an existing version", bad),
             (all(governance_engine.norm(e["by"]) in members for e in real), "reviews: every review in the graph is by a listed reviewer", real)]
+
+
+def website_decisions(g) -> tuple[list, set]:
+    """What the website gives to `coverage.work_list`: the published decisions with their tree, and all published titles."""
+    from advisor import advisable, linked_logic
+    statuses = yaml.safe_load((REPO / "website" / "site.config.yaml").read_text(encoding="utf-8"))["publish_statuses"]
+    published = {d.stem for d in g.docs if d.is_object and d.meta["status"] in statuses}
+    pairs = [(d, t) for d in advisable(g) for t in linked_logic(g, d)["decision-tree"] if {d.stem, t.stem} <= published]
+    return pairs, published
 
 
 def coverage_tests() -> list:
@@ -587,7 +622,31 @@ def coverage_tests() -> list:
     needs, free = (" ".join(r.split("|")[1].lower().replace(" ", "-") for r in rows if ("| None" in r) is none) for none in (False, True))
     policy = all(t in needs and t not in free.split(",-") for t in coverage.NEED_SOURCE)
     r = run_tool("stats", "--json")
-    return [(sums and c["total"]["objects"] == len([d for d in g.docs if d.is_object]) and late["due"] <= late["objects"] - unreviewed,
+
+    pairs, published = website_decisions(g)
+    order, day = [d.meta["id"] for d in coverage.by_importance(g)], dt.date(2029, 1, 20)
+    work = coverage.work_list(g, pairs[::-1], published, day)
+    ids = [x["id"] for x in work["decisions"]]
+    listed = len(ids) == len(pairs) > 20 and ids == [i for i in order if i in {d.meta["id"] for d, _ in pairs}] and work["date"] == "2029-01-20"
+    hidden = work["check"][0]["title"] if work["check"] else ""
+    fewer = coverage.work_list(g, pairs, published - {hidden}, day)["check"]
+
+    def after(*accepted) -> tuple:
+        """State and next review of the first decision, once it and its tree have these reviews. In memory only."""
+        for d, date in zip(pairs[0], accepted):
+            d.meta["evidence"] = [{"type": "review", "by": "x", "ref": "issue 1", "date": date, "version": d.meta["version"]}] if date else []
+        w = coverage.work_list(g, pairs, published, day)
+        json.dumps(w)  # no `default`: dates must be text
+        return next((x["state"], x["next_review"]) for x in w["decisions"] if x["id"] == pairs[0][0].meta["id"])
+    kept = [d.meta.get("evidence") for d in pairs[0]]
+    states = [after("2028-05-01", "2028-03-01"), after(dt.date(2028, 5, 1), dt.date(2027, 1, 20)), after("2028-05-01", None)]
+    for d, evidence in zip(pairs[0], kept):
+        d.meta["evidence"] = evidence
+    return [(listed, "work list: every decision once, the most important first", str(ids)),
+            (json.loads(json.dumps(work)) == work and (not hidden or [x["title"] for x in fewer] == [x["title"] for x in work["check"][1:]]),
+             "work list: plain JSON, without topics that are not published", str(work["check"]) + str(fewer)),
+            (states == [("done", "2030-03-01"), ("due", "2029-01-20"), ("first", None)], "work list: the next review is the earliest of a decision and its tree", str(states)),
+            (sums and c["total"]["objects"] == len([d for d in g.docs if d.is_object]) and late["due"] <= late["objects"] - unreviewed,
              "stats: every object counts once per domain and per type, and nothing is due before a first review", str(c["total"]) + str(late)),
             (policy, "stats: the types that need a source are those of the source policy", needs + " / " + free),
             (r.returncode == 0 and json.loads(r.stdout)["total"] == c["total"], "stats: JSON output", r.stdout[:300] + r.stderr)]
@@ -799,16 +858,26 @@ def suspect_tests() -> list:
         is_object, otype = True, "pattern"
 
         def __init__(self, id_, stem, alternatives, text="", **meta):
-            self.stem, self.body, self.meta = stem, body.format(alternatives, text), {"id": id_, **meta}
+            self.stem, self.body, self.meta = stem, body.format(alternatives, text), {"id": id_, "version": "0.1.0", **meta}
 
     class Graph:
         docs = [Doc("1", "A", "[[B]], [[C|see]]"), Doc("2", "B", "None."), Doc("3", "C", "None.", "Compare [[A]]."),
-                Doc("4", "D", "None.", sources=["Guideline, version for public consultation"]), Doc("5", "E", "None.", standard_version="2 (to verify)")]
+                Doc("4", "D", "None.", sources=["Guideline, version for public consultation"]), Doc("5", "E", "None.", standard_version="2 (to verify)"),
+                Doc("6", "F", "None.", "Fine. The [[A]] list is to be verified. Fine too.\n- First point\n- Second, to verify!\n"),
+                Doc("7", "G", "None.", "Connectors to be verified per version. To verify per installed version.",
+                    evidence=[{"type": "source-check", "note": "A consultation version, to verify."}]),
+                Doc("8", "H", "None.", "To verify.", sources=["Final", "A working draft"], standard_date="to verify"),
+                Doc("9", "I", "None.", "To verify.", standard_version=2, standard_date="to verify"),
+                Doc("10", "J", "None.", "- Year to verify\n")]
 
     one_way, open_ends = suspects.one_way_alternatives(Graph), suspects.provisional(Graph)
     r = run_tool("suspects")
     return [([(x["title"], x["names"]) for x in one_way] == [("A", "B")], "suspects: an alternative that is named one way only", str(one_way)),
-            ([x["title"] for x in open_ends] == ["D", "E"], "suspects: a consultation version and an unchecked edition", str(open_ends)),
+            ({x["title"]: (x["reason"], x["quote"]) for x in open_ends} == {
+                "D": ("source", "Guideline, version for public consultation"), "E": ("edition", "2 (to verify)"), "F": ("text", "The [[A]] list is to be verified."),
+                "H": ("source", "A working draft"), "I": ("edition", "to verify"), "J": ("text", "Year to verify")},
+             "suspects: the first place that is not final (source, edition, text), but no lasting advice and no evidence notes", str(open_ends)),
+            (all(list(x) == ["id", "title", "type", "version", "reason", "quote"] for x in open_ends), "suspects: every item has the same keys", str(open_ends)),
             (r.returncode == 0 and "A person has to look" in r.stdout, "suspects: readable list", r.stdout + r.stderr)]
 
 
