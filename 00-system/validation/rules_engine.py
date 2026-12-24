@@ -11,14 +11,14 @@ An architecture rule (type `architecture-rule`) carries a `rule` block:
         target_types: [pattern]       # optional
       severity: warning               # warning | error
 
-Today rules are evaluated against this knowledge graph itself. The same shape
-is intended for the architectures of an organisation once they are represented as graphs
-(architecture-as-code), the last phase of the roadmap.
+These rules are evaluated against this knowledge graph itself. Rules with `scope: architecture`
+check the described architecture of an organisation instead: see conformance.py.
 """
 from __future__ import annotations
 
 from collections import defaultdict
 
+import conformance
 import dakb
 
 SEVERITIES = {"warning", "error"}
@@ -34,7 +34,8 @@ def neighbours(cfg, graph) -> dict:
 
 
 def rules(graph) -> list:
-    return [d for d in graph.docs if d.is_object and d.otype == "architecture-rule"]
+    """The rules about this graph itself."""
+    return [d for d in graph.docs if d.is_object and d.otype == "architecture-rule" and (d.meta.get("rule") or {}).get("scope") != "architecture"]
 
 
 def evaluate(v) -> list[tuple]:
@@ -59,6 +60,10 @@ def evaluate(v) -> list[tuple]:
 
 def check(v) -> None:
     cfg = v.cfg
+    for rd in conformance.rules(v.g):
+        wrong = conformance.rule_problem(rd.meta["rule"])
+        if wrong:
+            v.err("E100-architecture-rule", rd, wrong)
     for rd in rules(v.g):
         rule = rd.meta.get("rule")
         a = (rule or {}).get("assert") or {}

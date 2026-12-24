@@ -1,0 +1,72 @@
+---
+id: DA-EXA-0005
+type: example
+title: Architecture Check Example
+domain: Examples & Case Studies
+status: proposed
+quality: draft
+confidence: medium
+epistemic_status: hypothesis
+owner: unassigned
+reviewer: unassigned
+authority: unreviewed
+version: 0.1.0
+created: 2026-12-24
+updated: 2026-12-24
+sources: []
+evidence: []
+summary: Fictitious worked example of checking the systems, data and flows of a web shop against four architecture rules.
+consumes:
+- '[[Data Set Names One Owner]]'
+- '[[Data Set Names One Source]]'
+- '[[Every Copy Comes From the Source]]'
+- '[[Personal Data Stays in Approved Systems]]'
+---
+
+# Architecture Check Example
+
+## Context
+
+**Fictitious.** A web shop has six systems and four sets of data. It wrote down on one page which data goes where. No real organisation or data is described.
+
+## Illustration
+
+The description is in `23-examples/architecture-check/web-shop.yaml`. Three lines from it:
+
+```yaml
+data:
+  Customer: {personal: true, owner: Head of Sales, source: Shop}
+flows:
+- {from: Reporting, to: Newsletter tool, data: [Customer]}
+```
+
+This command checks it:
+
+```bash
+python 00-system/validation/dakb.py conformance 23-examples/architecture-check/web-shop.yaml
+```
+
+The answer:
+
+```text
+DA-ARL-0003 Data Set Names One Owner
+  ERROR: Stock: `owner` is empty; needed: exactly 1
+DA-ARL-0004 Data Set Names One Source
+  ERROR: Order: `source` has 2 values (Shop, Warehouse); needed: exactly 1
+DA-ARL-0005 Every Copy Comes From the Source
+  EXCEPTED: Price: the copy in Old price list does not come from the source, Shop. Exception until 2099-12-31, decided by Head of Purchasing: The old list is switched off after the summer sale
+  ERROR: Price: the copy in Reporting does not come from the source, Shop
+DA-ARL-0006 Personal Data Stays in Approved Systems
+  ERROR: Customer: is in Newsletter tool, where `may_hold_personal_data` is false
+  UNKNOWN: Order: the file does not say whether `may_hold_personal_data` is true for Parcel service
+4 rules checked: 4 violations, 1 accepted exceptions, 1 unknown
+```
+
+A test compares this answer with the real one after each change.
+
+## Lessons
+
+- Customer data reached the newsletter tool through a report. Nobody decided that, and each step looked harmless.
+- "Unknown" is useful as well: it shows the next question to ask, here about the parcel service.
+- An exception with an end date keeps the list short without hiding anything.
+- The check only knows the flows that somebody wrote down. A file sent by e-mail each month is not in it.

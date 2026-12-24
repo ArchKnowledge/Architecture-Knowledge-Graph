@@ -1,0 +1,44 @@
+---
+id: DA-ARL-0005
+type: architecture-rule
+title: Every Copy Comes From the Source
+domain: Decision Intelligence
+status: proposed
+quality: draft
+confidence: medium
+epistemic_status: recommendation
+owner: unassigned
+reviewer: unassigned
+authority: unreviewed
+version: 0.1.0
+created: 2026-12-24
+updated: 2026-12-24
+sources: []
+evidence: []
+summary: Every system with a copy of data received it from the authoritative source, directly or through other systems.
+rule:
+  scope: architecture
+  for_type: data
+  assert: {traceable_to: source}
+  severity: error
+realizes:
+- '[[Each Data Element Has an Authoritative Source]]'
+---
+
+# Every Copy Comes From the Source
+
+## Rule
+
+Follow the flows from the source. Every system that has the data is reached.
+
+## Rationale
+
+[[Each Data Element Has an Authoritative Source]]: a copy that does not come from the source is a second truth, which nobody corrects.
+
+## Enforcement
+
+`dakb.py conformance FILE` checks a described architecture on your own computer. The rule does not apply to this knowledge graph itself.
+
+## Exceptions
+
+Data that you buy from another party can come in twice. Write an exception in the file, with the reason, who decided it and an end date. After that date, it counts as a violation again.

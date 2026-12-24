@@ -1,0 +1,204 @@
+"""Check a described architecture against the architecture rules with `scope: architecture`.
+
+    dakb.py conformance my-architecture.yaml [--json]
+
+The file stays where it is: it is read on this computer, and nothing is stored or sent. Never add the
+architecture of a real organisation to this repository. The file describes three things:
+
+    systems:    {Shop: {may_hold_personal_data: true}}
+    data:       {Customer: {personal: true, owner: Head of Sales, source: Shop}}
+    flows:      [{from: Shop, to: Reporting, data: [Customer]}]
+    exceptions: [{rule: DA-ARL-0006, data: Customer, system: Reporting, reason: "...", decided_by: "...", until: 2027-06-30}]
+
+A rule makes one of three assertions about every set of data, or only about those that meet `when`:
+
+    assert: {field: owner, min: 1, max: 1}               # how many values a field has
+    assert: {traceable_to: source}                       # each system with a copy got it, directly or not, from the source
+    assert: {held_in: {may_hold_personal_data: true}}    # each system with a copy has this value
+
+What the file does not say is reported as unknown, and not as right or wrong.
+Exit code: 0 nothing with severity error, 1 violations with severity error, 2 the file cannot be read as an architecture.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+
+import yaml
+
+import dakb
+
+TOP = {"name", "systems", "data", "flows", "exceptions"}
+FIELDS = {"systems": {"may_hold_personal_data": bool, "note": str}, "data": {"personal": bool, "owner": (str, list), "source": (str, list), "note": str}}
+FLOW, EXCEPTION = {"from", "to", "data"}, {"rule", "data", "system", "reason", "decided_by", "until"}
+
+
+def values(x) -> list:
+    return [] if x in (None, "") else x if isinstance(x, list) else [x]
+
+
+def rules(g) -> list:
+    return sorted((d for d in g.docs if d.is_object and d.otype == "architecture-rule" and (d.meta.get("rule") or {}).get("scope") == "architecture"),
+                  key=lambda d: d.meta["id"])
+
+
+def rule_problem(rule: dict) -> str | None:
+    """What is wrong with the rule itself."""
+    a, when = rule.get("assert") or {}, rule.get("when") or {}
+    known = FIELDS["data"]
+    if rule.get("for_type") != "data" or rule.get("severity") not in ("warning", "error"):
+        return "a rule with `scope: architecture` needs `for_type: data` and a severity (warning, error)"
+    if not isinstance(when, dict) or any(known.get(k) is not bool or not isinstance(v, bool) for k, v in when.items()):
+        return f"`when` compares a yes/no field of data ({', '.join(k for k, t in known.items() if t is bool)}) with true or false"
+    if set(a) <= {"field", "min", "max"} and a.get("field") in known and {"min", "max"} & set(a) and all(type(a[k]) is int for k in ("min", "max") if k in a):
+        return None
+    if a == {"traceable_to": "source"}:
+        return None
+    if set(a) == {"held_in"} and isinstance(a["held_in"], dict) and a["held_in"] and all(k in FIELDS["systems"] and isinstance(v, bool) for k, v in a["held_in"].items()):
+        return None
+    return "`assert` must be {field, min and/or max}, {traceable_to: source} or {held_in: {field of a system: true/false}}"
+
+
+def problems(a, rule_ids: set[str]) -> list[str]:
+    """Why a file is not a usable description. Unknown words are refused, so that a typing mistake cannot hide a finding."""
+    if not isinstance(a, dict):
+        return ["the file must be a list of names with values, starting with `systems:` and `data:`"]
+    out = [f"unknown part `{k}`; known are {', '.join(sorted(TOP))}" for k in a if k not in TOP]
+    for part in ("systems", "data"):
+        if not isinstance(a.get(part), dict) or not a[part]:
+            out.append(f"`{part}` must list at least one name")
+            continue
+        for name, spec in a[part].items():
+            if not isinstance(name, str) or not isinstance(spec if spec is not None else {}, dict):
+                out.append(f"{part}: `{name}` must be a text, followed by its fields")
+                continue
+            for k, v in (spec or {}).items():
+                if k not in FIELDS[part]:
+                    out.append(f"{part}: `{name}` has an unknown field `{k}`; known are {', '.join(FIELDS[part])}")
+                elif v is not None and (not isinstance(v, FIELDS[part][k]) or isinstance(v, list) and not all(isinstance(x, str) for x in v)):
+                    out.append(f"{part}: `{name}`: `{k}` must be {'true or false' if FIELDS[part][k] is bool else 'a text or a list of texts'}")
+    for part in ("flows", "exceptions"):
+        if not isinstance(a.get(part) or [], list) or not all(isinstance(x, dict) for x in a.get(part) or []):
+            out.append(f"`{part}` must be a list")
+    if out:
+        return out
+    systems, data = a["systems"], a["data"]
+    for name, spec in data.items():
+        out += [f"data: `{name}` has source `{s}`, which is not under systems" for s in values((spec or {}).get("source")) if s not in systems]
+    for i, f in enumerate(a.get("flows") or [], 1):
+        if set(f) != FLOW or not all(isinstance(x, str) for x in [f["from"], f["to"], *values(f["data"])]) or not values(f["data"]):
+            out.append(f"flow {i} needs exactly from, to and data")
+            continue
+        out += [f"flow {i}: `{s}` is not under systems" for s in (f["from"], f["to"]) if s not in systems]
+        out += [f"flow {i}: `{d}` is not under data" for d in values(f["data"]) if d not in data]
+    for i, x in enumerate(a.get("exceptions") or [], 1):
+        missing = [k for k in ("rule", "data", "reason", "decided_by", "until") if not x.get(k)]
+        if missing or set(x) - EXCEPTION:
+            out.append(f"exception {i}: " + (f"needs {', '.join(missing)}" if missing else f"unknown field {', '.join(sorted(set(x) - EXCEPTION))}"))
+            continue
+        if type(x["until"]) is not dt.date:
+            out.append(f"exception {i}: `until` must be a date, such as 2027-06-30")
+        if x["rule"] not in rule_ids:
+            out.append(f"exception {i}: there is no rule `{x['rule']}`; known are {', '.join(sorted(rule_ids))}")
+        if x["data"] not in data or x.get("system") not in (None, *systems):
+            out.append(f"exception {i}: its data or system is not in this file")
+    return out
+
+
+def holders(a: dict, name: str) -> list[str]:
+    """The systems with a copy of this data, the source included."""
+    found = values((a["data"][name] or {}).get("source")) + [s for f in a.get("flows") or [] if name in values(f["data"]) for s in (f["from"], f["to"])]
+    return list(dict.fromkeys(found))
+
+
+def reached(a: dict, name: str) -> set[str]:
+    """The systems that this data reaches from its source, also through other systems."""
+    todo, seen = values((a["data"][name] or {}).get("source")), set()
+    while todo:
+        s = todo.pop()
+        if s not in seen:
+            seen.add(s)
+            todo += [f["to"] for f in a.get("flows") or [] if f["from"] == s and name in values(f["data"])]
+    return seen
+
+
+def judge(a: dict, rule: dict, name: str) -> list[tuple[str, str | None, str]]:
+    """(violation or unknown, system, text) for one rule and one set of data."""
+    spec, check = a["data"][name] or {}, rule["assert"]
+    for k, v in (rule.get("when") or {}).items():
+        if spec.get(k) is None:
+            return [("unknown", None, f"the file does not say whether `{k}` is true or false")]
+        if spec[k] != v:
+            return []
+    if "field" in check:
+        have, least, most = values(spec.get(check["field"])), check.get("min", 0), check.get("max")
+        if len(have) >= least and (most is None or len(have) <= most):
+            return []
+        wanted = f"exactly {least}" if least == most else f"at least {least}" if most is None else f"{least} to {most}"
+        return [("violation", None, (f"`{check['field']}` has {len(have)} value{'s' * (len(have) > 1)} ({', '.join(have)})" if have else f"`{check['field']}` is empty") + f"; needed: {wanted}")]
+    if "traceable_to" in check:
+        if not values(spec.get("source")):
+            return [("unknown", None, "the file does not name a source, so copies cannot be traced")]
+        ok = reached(a, name)
+        return [("violation", s, f"the copy in {s} does not come from the source, {' or '.join(values(spec['source']))}") for s in holders(a, name) if s not in ok]
+    out = []
+    for s in holders(a, name):
+        for k, v in check["held_in"].items():
+            has = (a["systems"][s] or {}).get(k)
+            if has is None:
+                out.append(("unknown", s, f"the file does not say whether `{k}` is true for {s}"))
+            elif has != v:
+                out.append(("violation", s, f"is in {s}, where `{k}` is {str(has).lower()}"))
+    return out
+
+
+def check(g, a: dict, today: dt.date) -> dict:
+    exceptions, used, findings = a.get("exceptions") or [], set(), []
+    for d in rules(g):
+        for name in a["data"]:
+            for state, system, text in judge(a, d.meta["rule"], name):
+                f = {"rule": d.meta["id"], "title": d.meta["title"], "severity": d.meta["rule"]["severity"], "data": name, "system": system, "state": state, "finding": text}
+                for i, x in enumerate(exceptions):
+                    if state == "violation" and x["rule"] == f["rule"] and x["data"] == name and x.get("system") in (None, system):
+                        used.add(i)
+                        f["exception"] = {"reason": x["reason"], "decided_by": x["decided_by"], "until": x["until"].isoformat()}
+                        if x["until"] >= today:
+                            f["state"] = "excepted"
+                            break
+                findings.append(f)
+    return {"architecture": a.get("name"), "graph_version": dakb.graph_version(g), "rules": [d.meta["id"] for d in rules(g)], "findings": findings,
+            "unused_exceptions": [i + 1 for i in range(len(exceptions)) if i not in used]}
+
+
+def render(res: dict) -> str:
+    out, count = [], {s: sum(f["state"] == s for f in res["findings"]) for s in ("violation", "excepted", "unknown")}
+    for rid in res["rules"]:
+        mine = [f for f in res["findings"] if f["rule"] == rid]
+        if not mine:
+            continue
+        out.append(f"{rid} {mine[0]['title']}")
+        for f in mine:
+            label = f["severity"].upper() if f["state"] == "violation" else f["state"].upper()
+            x = f.get("exception")
+            note = "" if not x else f". Exception until {x['until']}, decided by {x['decided_by']}: {x['reason']}" if f["state"] == "excepted" else f". The exception ended on {x['until']}"
+            out.append(f"  {label}: {f['data']}: {f['finding']}{note}")
+    out += [f"Exception {i} matches no finding, and can be removed." for i in res["unused_exceptions"]]
+    return "\n".join(out + [f"{len(res['rules'])} rules checked: {count['violation']} violations, {count['excepted']} accepted exceptions, {count['unknown']} unknown"])
+
+
+def cmd_conformance(args) -> int:
+    g = dakb.load_docs()
+    try:
+        a = dakb.load_yaml(Path(args.file))
+    except (OSError, UnicodeDecodeError, yaml.YAMLError) as e:
+        print(f"cannot read {args.file}: {' '.join(str(e).split())}", file=sys.stderr)
+        return 2
+    wrong = problems(a, {d.meta["id"] for d in rules(g)})
+    if wrong:
+        print("\n".join([f"{args.file} is not a usable description:"] + [f"  - {w}" for w in wrong]), file=sys.stderr)
+        return 2
+    res = check(g, a, dt.date.today())
+    print(json.dumps(res, indent=2, ensure_ascii=False) if args.json else render(res))
+    return 1 if any(f["state"] == "violation" and f["severity"] == "error" for f in res["findings"]) else 0

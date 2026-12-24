@@ -63,12 +63,12 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 17 | Technologies | 18 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 3 | [[Reference Architectures Domain]] |
 | 19 | Architecture Patterns | 144 | [[Architecture Patterns Domain]] |
-| 20 | Architecture Decisions | 39 | [[Architecture Decisions Domain]] |
+| 20 | Architecture Decisions | 41 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
-| 23 | Examples & Case Studies | 5 | [[Examples & Case Studies Domain]] |
+| 23 | Examples & Case Studies | 6 | [[Examples & Case Studies Domain]] |
 | 24 | Standards & Regulations | 10 | [[Standards & Regulations Domain]] |
-| 25 | Decision Intelligence | 67 | [[Decision Intelligence Domain]] |
+| 25 | Decision Intelligence | 73 | [[Decision Intelligence Domain]] |
 
 | Type | Count |
 |---|---|
@@ -76,7 +76,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Principles | 10 |
 | Patterns | 118 |
 | Anti-Patterns | 26 |
-| Decisions | 39 |
+| Decisions | 41 |
 | Decision Trees | 30 |
 | Reference Architectures | 3 |
 | Technologies | 18 |
@@ -89,6 +89,6 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Assessment Criteria | 10 |
 | Templates | 4 |
 | Requirements | 1 |
-| Examples | 4 |
-| **Total knowledge objects** | **394** |
+| Examples | 5 |
+| **Total knowledge objects** | **401** |
 <!-- END GENERATED -->

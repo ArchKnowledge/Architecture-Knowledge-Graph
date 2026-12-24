@@ -1,0 +1,44 @@
+---
+id: DA-ARL-0004
+type: architecture-rule
+title: Data Set Names One Source
+domain: Decision Intelligence
+status: proposed
+quality: draft
+confidence: medium
+epistemic_status: recommendation
+owner: unassigned
+reviewer: unassigned
+authority: unreviewed
+version: 0.1.0
+created: 2026-12-24
+updated: 2026-12-24
+sources: []
+evidence: []
+summary: Every set of data in a described architecture names exactly one authoritative source system.
+rule:
+  scope: architecture
+  for_type: data
+  assert: {field: source, min: 1, max: 1}
+  severity: error
+realizes:
+- '[[Each Data Element Has an Authoritative Source]]'
+---
+
+# Data Set Names One Source
+
+## Rule
+
+Every set of data has exactly one system in `source`: the system whose version counts when copies differ.
+
+## Rationale
+
+[[Each Data Element Has an Authoritative Source]]: with two sources, two different answers can both be right.
+
+## Enforcement
+
+`dakb.py conformance FILE` checks a described architecture on your own computer. The rule does not apply to this knowledge graph itself.
+
+## Exceptions
+
+During a move from an old to a new system, there can be two for a short time. Write an exception in the file, with the reason, who decided it and an end date. After that date, it counts as a violation again.

@@ -1,0 +1,44 @@
+---
+id: DA-ARL-0003
+type: architecture-rule
+title: Data Set Names One Owner
+domain: Decision Intelligence
+status: proposed
+quality: draft
+confidence: medium
+epistemic_status: recommendation
+owner: unassigned
+reviewer: unassigned
+authority: unreviewed
+version: 0.1.0
+created: 2026-12-24
+updated: 2026-12-24
+sources: []
+evidence: []
+summary: Every set of data in a described architecture names exactly one accountable owner.
+rule:
+  scope: architecture
+  for_type: data
+  assert: {field: owner, min: 1, max: 1}
+  severity: error
+realizes:
+- '[[Data Has an Accountable Owner]]'
+---
+
+# Data Set Names One Owner
+
+## Rule
+
+Every set of data has exactly one value in `owner`.
+
+## Rationale
+
+[[Data Has an Accountable Owner]]: without one owner, nobody decides what the data means and who may use it.
+
+## Enforcement
+
+`dakb.py conformance FILE` checks a described architecture on your own computer. The rule does not apply to this knowledge graph itself.
+
+## Exceptions
+
+No good reason is known for having no owner. Write an exception in the file, with the reason, who decided it and an end date. After that date, it counts as a violation again.

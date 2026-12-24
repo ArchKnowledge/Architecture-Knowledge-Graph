@@ -21,6 +21,7 @@ Objects are listed if their `domain` is **Examples & Case Studies** or they live
 
 ### Examples
 
+- [[Architecture Check Example]] `DA-EXA-0005` · proposed — Fictitious worked example of checking the systems, data and flows of a web shop against four architecture rules.
 - [[Growing Web Shop Example]] `DA-EXA-0002` · proposed — Fictitious worked example of a web shop with one team that keeps its architecture simple while it grows, in five decisions.
 - [[Insurance Policy History Example]] `DA-EXA-0001` · proposed — Fictitious worked example: taking a history-strategy decision for policy data from requirement to recommendation, using the decision tree...
 - [[Merged Clinics Patient Data Example]] `DA-EXA-0003` · proposed — Fictitious worked example of three merged clinics that bring their patient data together with care for safety and privacy, in six decisions.
