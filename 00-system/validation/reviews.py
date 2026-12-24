@@ -59,6 +59,12 @@ def state(d, today: dt.date) -> str:
     return "changed" if not is_reviewed(d) else "due" if next_review(d) <= today else "done"
 
 
+def state_together(parts: list, today: dt.date) -> str:
+    """One state for objects that are reviewed together, such as a decision and its tree: what is most needed."""
+    found = {state(d, today) for d in parts}
+    return next((s for s in ("first", "changed", "due") if s in found), "done")
+
+
 def check(v, objs: list) -> None:
     """A review names a person whom the owner listed as reviewer, the day and the version (E108)."""
     from governance_engine import norm, role_members

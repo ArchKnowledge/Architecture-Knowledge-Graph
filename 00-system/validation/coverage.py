@@ -3,7 +3,7 @@
     dakb.py stats            # counts, trust per domain and type, and what to review first
     dakb.py stats --json
 
-The website shows the same tables on its governance page.
+The website shows the same tables on its governance page, and `work_list` on its review page and in api/review.json.
 """
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from collections import Counter
 
 import dakb
 import reviews
+import suspects
 from advisor import advisable, linked_logic
 from decision_engine import targets
 
@@ -69,6 +70,22 @@ def coverage(cfg, g, today: dt.date | None = None, first: int = 10) -> dict:
                            and not any(rel == "implements" and s.otype == "technology" and t is d for s, rel, t in g.edges)],
             "due_again": [{"id": d.meta["id"], "title": d.stem, "since": reviews.next_review(d).isoformat()}
                           for d in sorted(objs, key=lambda d: str(reviews.next_review(d))) if reviews.state(d, today) == "due"]}
+
+
+def work_list(g, decisions: list[tuple], published: set[str], today: dt.date | None = None) -> dict:
+    """What a person can do: the decisions with the state of their review, the most important first, and what to check.
+
+    `decisions` holds pairs of a decision and its tree, `published` the titles that may be shown. Only plain JSON values.
+    """
+    today = today or dt.date.today()
+    order = {d.meta["id"]: i for i, d in enumerate(by_importance(g))}
+
+    def entry(d, tree) -> dict:
+        state = reviews.state_together([d, tree], today)
+        again = min(map(reviews.next_review, (d, tree))).isoformat() if state in ("due", "done") else None
+        return {"id": d.meta["id"], "title": d.stem, "version": str(d.meta["version"]), "state": state, "next_review": again}
+    return {"date": today.isoformat(), "decisions": [entry(*pair) for pair in sorted(decisions, key=lambda x: order[x[0].meta["id"]])],
+            "check": [x for x in suspects.provisional(g) if x["title"] in published]}
 
 
 def table(title: str, rows: list[dict]) -> str:
