@@ -38,6 +38,7 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 - [[Master Data Architecture Decision Tree]] `DA-DTR-0003` · proposed — Guides the choice between no MDM, reference data hub and the four master data hub styles.
 - [[Metric Placement Decision Tree]] `DA-DTR-0012` · proposed — Guides the choice between metrics in the reporting tool, in a shared semantic layer or in prepared tables.
 - [[Personal Data Protection Decision Tree]] `DA-DTR-0008` · proposed — Guides the choice between anonymisation, pseudonymisation, masking and identifiable data, and how data can be deleted.
+- [[Retention and Archiving Decision Tree]] `DA-DTR-0020` · proposed — Guides the choice between a hold, keeping data in place, an archive, anonymous totals and deletion.
 - [[Schema Change Decision Tree]] `DA-DTR-0017` · proposed — Guides the choice between compatible changes, one joint release, a period with both forms, and versions side by side.
 - [[Semantic Modeling Approach Decision Tree]] `DA-DTR-0005` · proposed — Guides the choice of semantic model formality — controlled vocabulary, SKOS taxonomy/thesaurus or OWL ontology.
 

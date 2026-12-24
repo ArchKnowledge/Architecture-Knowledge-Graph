@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 review_cycle: annual
 review_date: 2027-07-19
 sources:
@@ -96,6 +96,7 @@ Keep personal data in a normal table and store only a reference in the event. [[
 
 ## Related Decisions
 
+- [[Select Retention and Archiving Approach]]
 - [[Select Personal Data Protection Technique]]
 - [[Select Historical Data Strategy]]
 

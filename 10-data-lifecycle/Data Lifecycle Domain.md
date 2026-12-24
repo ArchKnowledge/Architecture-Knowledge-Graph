@@ -18,10 +18,26 @@ Objects are listed if their `domain` is **Data Lifecycle** or they live in `10-d
 ### Concepts
 
 - [[Data Lifecycle]] `DA-CON-0023` · proposed — The sequence of stages data passes through — creation or acquisition, storage, use, change, sharing, archiving and disposal — together wi...
+- [[Retention Period]] `DA-CON-0041` · proposed — The time for which a kind of data is kept, with the moment at which it starts, the reason for it, and what happens at the end.
 
 ### Principles
 
 - [[Historical Requirements Are Explicit]] `DA-PRI-0010` · proposed — Requirements for history — which data, which time dimensions, which reconstruction questions and retention — are stated explicitly at the...
+
+### Patterns
+
+- [[Deletion on Schedule]] `DA-PAT-0073` · proposed — Let the system delete data by itself when its retention period ends, everywhere, and record that it happened.
+- [[Legal Hold]] `DA-PAT-0076` · proposed — Stop the deletion of data that is needed for a dispute or an investigation, until somebody lifts the stop.
+- [[Old Data Kept in Place]] `DA-PAT-0075` · proposed — Keep old data in the same system, but divided by age, so that daily work is not slowed down and a whole period can be removed at once.
+- [[Separate Archive]] `DA-PAT-0074` · proposed — Move data that is rarely needed to a cheap, separate place where nobody changes it, with everything that is needed to understand it.
+
+### Anti-Patterns
+
+- [[Keep Everything Forever]] `DA-APT-0016` · proposed — Nothing is ever deleted, because storage is cheap and the data may be useful one day.
+
+### Decisions
+
+- [[Select Retention and Archiving Approach]] `DA-ADR-0028` · proposed — Reusable decision record for choosing what happens to data when it is no longer in daily use — keep it at hand, archive it, make it anony...
 
 ### Assessment Criteria
 

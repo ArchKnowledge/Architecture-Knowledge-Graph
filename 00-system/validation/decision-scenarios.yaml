@@ -743,3 +743,41 @@ scenarios:
   facts: {}
   expect: {options: [], asks: sourcing.exists_already}
   because: "Look first at what is already there."
+
+# ---------------------------------------------------------------- retention and archiving (DA-ADR-0028)
+- id: retention-accident
+  decision: DA-ADR-0028
+  situation: "An insurer would delete the calls about a claim this month, but the customer has started a court case about it."
+  facts: {retention.on_hold: true}
+  expect: {options: [Legal Hold], avoid: [Keep Everything Forever]}
+  because: "The case goes before the normal period."
+- id: retention-bank-payments
+  decision: DA-ADR-0028
+  situation: "A bank has to keep payments for years, and customers look them up in the app every day."
+  facts: {retention.on_hold: false, retention.reason_to_keep: true, retention.needed_often: true}
+  expect: {options: [Old Data Kept in Place], avoid: [Keep Everything Forever]}
+  because: "A duty to keep, and people who need it at once."
+- id: retention-closed-files
+  decision: DA-ADR-0028
+  situation: "A tax law requires old invoices to be kept. Somebody asks for one about twice a year, and may wait a day."
+  facts: {retention.on_hold: false, retention.reason_to_keep: true, retention.needed_often: false}
+  expect: {options: [Separate Archive], avoid: [Keep Everything Forever]}
+  because: "A duty to keep, but hardly any use."
+- id: retention-travel
+  decision: DA-ADR-0028
+  situation: "A bus company no longer needs the journeys of single passengers, but wants to know how busy each line was."
+  facts: {retention.on_hold: false, retention.reason_to_keep: false, retention.totals_are_useful: true}
+  expect: {options: [Anonymisation], avoid: [Keep Everything Forever]}
+  because: "The totals are useful, the passengers are not."
+- id: retention-applicants
+  decision: DA-ADR-0028
+  situation: "A company still has letters from people who were not hired years ago. Nobody uses them."
+  facts: {retention.on_hold: false, retention.reason_to_keep: false, retention.totals_are_useful: false}
+  expect: {options: [Deletion on Schedule], avoid: [Keep Everything Forever]}
+  because: "No duty, no purpose and no useful total."
+- id: retention-start
+  decision: DA-ADR-0028
+  situation: "A manager asks whether an old system can be emptied."
+  facts: {}
+  expect: {options: [], asks: retention.on_hold}
+  because: "First make sure that nothing is needed as evidence."

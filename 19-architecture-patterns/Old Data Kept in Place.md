@@ -1,0 +1,92 @@
+---
+id: DA-PAT-0075
+type: pattern
+title: Old Data Kept in Place
+domain: Data Lifecycle
+layer:
+- logical
+- technical
+status: proposed
+quality: draft
+confidence: medium
+epistemic_status: common-practice
+owner: unassigned
+reviewer: unassigned
+authority: unreviewed
+version: 0.1.0
+created: 2026-12-24
+updated: 2026-12-24
+review_cycle: annual
+review_date: 2027-10-25
+sources:
+  - "PostgreSQL documentation, Table Partitioning, https://www.postgresql.org/docs/current/ddl-partitioning.html"
+evidence:
+  - {type: source-check, ref: "PostgreSQL, Table Partitioning", date: 2026-12-24, note: "Grade A for PostgreSQL. Supports: a table can be divided by time; queries then skip the parts that they do not need, and an old part can be removed or taken apart in one step. Checked by an AI assistant."}
+summary: Keep old data in the same system, but divided by age, so that daily work is not slowed down and a whole period can be removed at once.
+realizes:
+- '[[Data Lifecycle]]'
+aliases:
+- Time Partitioning
+- Partitioning by Date
+---
+
+# Old Data Kept in Place
+
+## Problem
+
+People still look at old data regularly, but daily work gets slower with each year that is added.
+
+## Context
+
+Databases with orders, measurements or bookings, where most questions are about recent data.
+
+## Forces
+
+- Everything at hand vs. speed for daily work.
+
+## Solution
+
+Divide the table by month or year. The database then opens only the parts that a question is about. Show recent data first, and older data only when somebody asks for it. Give fewer people access to old personal data. At the end of the period, remove a whole part in one step.
+
+## Architecture
+
+```text
+Orders 2026 | Orders 2025 | Orders 2024 | Orders 2019 → end of the period → removed in one step
+     ↑ daily work            ↑ on request
+```
+
+## Advantages
+
+- Nothing changes for the user, and answers stay quick.
+- Removing a year takes seconds.
+
+## Disadvantages
+
+- Stays on expensive storage.
+- Questions about all years stay slow.
+
+## Risks
+
+- The data is divided by the wrong date. Use the date on which the period starts, or the date that most questions use.
+- Because it is still there, nobody asks whether it may be.
+
+## When to Use
+
+- There is a duty or a purpose to keep data, and people need it regularly or at once.
+
+## When Not to Use
+
+- Hardly anybody looks at it → [[Separate Archive]].
+- Each record has its own end date. Then a whole part can never go at once.
+
+## Alternatives
+
+Copy old data to the data platform, and delete it from the system in use.
+
+## Examples
+
+- A bank shows customers their payments of the last years at once. Each January, the oldest year is removed.
+
+## Related Decisions
+
+- [[Select Retention and Archiving Approach]]

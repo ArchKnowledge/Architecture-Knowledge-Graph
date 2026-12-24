@@ -192,6 +192,13 @@ questions:
 - {id: extend-crm, kind: explain, question: "The product does nearly everything, but our own way of pricing is missing. How do we add it without touching the product?", cite: [Custom Part Beside a Product], mistake: "Ask the supplier to change the program for us."}
 - {id: d-make-or-purchase, kind: decide, question: "Should we develop this application ourselves or purchase a package?", cite: [Select Build or Buy], mistake: "Always build, because it is cheaper."}
 - {id: d-off-the-shelf, kind: decide, question: "Is standard software good enough for us, or do we need something of our own?", cite: [Select Build or Buy], mistake: "Standard software is always good enough."}
+- {id: storage-is-cheap, kind: explain, question: "Storage costs almost nothing, so why should we not simply keep all our data?", cite: [Keep Everything Forever], mistake: "There is no reason, keep it all."}
+- {id: court-case, kind: explain, question: "We are being sued. What must we do with the job that cleans up old e-mails?", cite: [Legal Hold], mistake: "Let it run, because rules are rules."}
+- {id: read-in-ten-years, kind: explain, question: "How do we make sure that we can still read old files in ten years?", cite: [Separate Archive], mistake: "A backup is enough."}
+- {id: empty-old-year, kind: explain, question: "How can we get rid of a whole year of bookings without slowing down the database?", cite: [Old Data Kept in Place], mistake: "Delete the rows one by one."}
+- {id: how-long-keep, kind: explain, question: "What should we write down about how long we keep something?", cite: [Retention Period], mistake: "Only the number of years."}
+- {id: d-old-customers, kind: decide, question: "What should we do with data about customers who left years ago?", cite: [Select Retention and Archiving Approach], mistake: "Keep it, because they may come back."}
+- {id: d-cold-data, kind: decide, question: "Should data that is hardly ever used go to cheaper storage or be thrown away?", cite: [Select Retention and Archiving Approach], mistake: "Always move it to cheaper storage."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}

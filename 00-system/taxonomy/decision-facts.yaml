@@ -10,7 +10,7 @@
 #   {type: number, unit: minutes, min: 0, max: 1440, question: "..."}           min and max are optional
 # Every fact can also be answered `unknown`; the engine then explores each answer.
 # Trees and rules test numbers with at_least / at_most (see decision_engine.py).
-version: 1.12.0
+version: 1.13.0
 facts:
   history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
   history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}
@@ -73,6 +73,10 @@ facts:
   sourcing.product_fits:            {type: boolean, question: "Is there a product that does most of what is needed with settings alone, without changes to its program?"}
   sourcing.special_to_us:           {type: boolean, question: "Is this task what makes you better than others, or something that only you have to do?"}
   sourcing.can_maintain:            {type: boolean, question: "Do you have the people and the money to maintain your own software for years?"}
+  retention.on_hold:                {type: boolean, question: "Is the data needed for a running or expected dispute, investigation or audit?"}
+  retention.reason_to_keep:         {type: boolean, question: "Is there still a legal duty to keep the data, or a purpose that is written down?"}
+  retention.needed_often:           {type: boolean, question: "Do people need the data regularly, or must they have it within seconds?"}
+  retention.totals_are_useful:      {type: boolean, question: "Are figures still useful in which nobody can be recognised?"}
   modeling.follows_paths:           {type: boolean, question: "Do the main questions follow connections of unknown length, such as who is linked to whom through others?"}
   modeling.for_analysis:            {type: boolean, question: "Is the model mainly for reports and analysis?"}
   modeling.many_changing_sources:   {type: boolean, question: "Does it combine many changing sources, and must you show later what each source delivered?"}
