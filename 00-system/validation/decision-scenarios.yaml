@@ -1071,3 +1071,41 @@ scenarios:
   facts: {}
   expect: {options: [], asks: keys.supplier_must_not_read}
   because: "The strictest demand first."
+
+# ---------------------------------------------------------------- vector search (DA-ADR-0037)
+- id: vector-no-test
+  decision: DA-ADR-0037
+  situation: "A team wants a vector database for its handbook. It has not tried normal search yet."
+  facts: {vector.words_miss_too_much: false}
+  expect: {options: [Search Index], avoid: [Search by Meaning Alone]}
+  because: "No proof yet that words are not enough."
+- id: vector-handbook
+  decision: DA-ADR-0037
+  situation: "A handbook has two thousand passages. A test shows that search on words misses a third of the questions."
+  facts: {vector.words_miss_too_much: true, vector.small_collection: true}
+  expect: {options: [Compare All Vectors], avoid: [Search by Meaning Alone]}
+  because: "Small enough to compare everything."
+- id: vector-technicians
+  decision: DA-ADR-0037
+  situation: "Technicians search in manuals, tickets and mails, with codes as well as whole sentences. There is a search engine."
+  facts: {vector.words_miss_too_much: true, vector.small_collection: false, vector.search_engine: true}
+  expect: {options: [Vectors in the Search Index], avoid: [Search by Meaning Alone]}
+  because: "Codes need words, sentences need meaning."
+- id: vector-help-desk
+  decision: DA-ADR-0037
+  situation: "A help desk has 300,000 solved questions in PostgreSQL. A test with vectors is fast enough."
+  facts: {vector.words_miss_too_much: true, vector.small_collection: false, vector.search_engine: false, vector.database_fast_enough: true}
+  expect: {options: [Vectors in the Existing Database], avoid: [Search by Meaning Alone]}
+  because: "No extra system needed."
+- id: vector-photos
+  decision: DA-ADR-0037
+  situation: "A photo service wants to find similar pictures among 200 million. The database is too slow in a test."
+  facts: {vector.words_miss_too_much: true, vector.small_collection: false, vector.search_engine: false, vector.database_fast_enough: false}
+  expect: {options: [Separate Vector Database], avoid: [Search by Meaning Alone]}
+  because: "The test shows that a special system is needed."
+- id: vector-start
+  decision: DA-ADR-0037
+  situation: "A team asks where to put its vectors."
+  facts: {}
+  expect: {options: [], asks: vector.words_miss_too_much}
+  because: "First whether vectors are needed."

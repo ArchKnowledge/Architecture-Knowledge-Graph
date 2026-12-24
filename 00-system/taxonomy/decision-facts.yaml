@@ -10,7 +10,7 @@
 #   {type: number, unit: minutes, min: 0, max: 1440, question: "..."}           min and max are optional
 # Every fact can also be answered `unknown`; the engine then explores each answer.
 # Trees and rules test numbers with at_least / at_most (see decision_engine.py).
-version: 1.20.0
+version: 1.21.0
 facts:
   history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
   history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}
@@ -87,6 +87,10 @@ facts:
   sharing.many_organisations:       {type: boolean, question: "Do many organisations want to share data with each other for a longer time, under common rules?"}
   sharing.one_item_at_a_time:       {type: boolean, question: "Does the receiver ask for one item at a time, such as the status of one order?"}
   sharing.can_read_in_place:        {type: boolean, question: "Can the receiver read chosen tables on your data platform directly, without a copy?"}
+  vector.words_miss_too_much:       {type: boolean, question: "Did a test with real questions show that search on words misses too much, or are you searching pictures or sound?"}
+  vector.small_collection:          {type: boolean, question: "Are there fewer than about ten thousand passages, and few searches at the same time?"}
+  vector.search_engine:             {type: boolean, question: "Do you already have a search engine that supports vectors, or do you need one search over several sources?"}
+  vector.database_fast_enough:      {type: boolean, question: "Does your existing database support vectors, and is it fast enough in a test with your own numbers?"}
   keys.supplier_must_not_read:      {type: boolean, question: "Must the party that stores the data be unable to read it, even its administrators?"}
   keys.must_stay_outside:           {type: boolean, question: "Does a law or contract say that the keys must stay outside the platform that stores the data?"}
   keys.own_control:                 {type: boolean, question: "Must you be able to block the key yourself, or show who used it?"}

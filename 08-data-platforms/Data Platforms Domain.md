@@ -26,6 +26,7 @@ Objects are listed if their `domain` is **Data Platforms** or they live in `08-d
 - [[All Sources in the Prompt]] `DA-PAT-0043` · proposed — Give the model the complete set of sources with every question, without a search step.
 - [[Answers Within User Rights]] `DA-PAT-0044` · proposed — Give the model only what the person who asks may see, by filtering before the model gets the sources.
 - [[Column-Oriented Database]] `DA-PAT-0053` · proposed — Store the values of each column together, so that adding up millions of rows reads only the columns it needs.
+- [[Compare All Vectors]] `DA-PAT-0108` · proposed — Keep the vectors in a file or in memory, and compare the question with every one of them.
 - [[Data Lake]] `DA-PAT-0018` · proposed — Store raw data of any kind in its original format on low-cost storage, and give it structure only when it is read.
 - [[Data Lakehouse]] `DA-PAT-0019` · proposed — Keep data in open file formats on low-cost storage and add a table layer with transactions, versions and indexes, so that reports and mac...
 - [[Data Warehouse]] `DA-PAT-0017` · proposed — Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.
@@ -39,11 +40,15 @@ Objects are listed if their `domain` is **Data Platforms** or they live in `08-d
 - [[Retrieval from Documents]] `DA-PAT-0040` · proposed — Look up the passages that fit the question, give them to the model, and let it answer from those passages with a reference to each.
 - [[Retrieval over a Knowledge Graph]] `DA-PAT-0041` · proposed — Store things and their connections in a graph, and let the model follow the connections or use summaries of groups.
 - [[Search Index]] `DA-PAT-0054` · proposed — Keep a searchable copy of text beside the main database, with ranking, word forms and tolerance for typing errors.
+- [[Separate Vector Database]] `DA-PAT-0111` · proposed — Run a database that is made for vectors, beside the database that holds the records.
+- [[Vectors in the Existing Database]] `DA-PAT-0109` · proposed — Store the vector in the same database as the record, and search it there.
+- [[Vectors in the Search Index]] `DA-PAT-0110` · proposed — Store the vectors in the search engine, and combine search by words with search by meaning in one result.
 
 ### Anti-Patterns
 
 - [[A New Database for Every Need]] `DA-APT-0011` · proposed — Each new need gets its own kind of database, until the team runs more products than it can look after.
 - [[Data Swamp]] `DA-APT-0007` · proposed — Data is collected in a data lake without recording its origin, meaning, owner or quality, so nobody can find it or trust it.
+- [[Search by Meaning Alone]] `DA-APT-0024` · proposed — Search by meaning replaces search by words, without a test, because it is newer.
 - [[Training a Model to Teach It Facts]] `DA-APT-0010` · proposed — A model gets extra training on company documents so that it knows the facts, after which nobody can update, trace or shield them.
 
 ### Decisions
@@ -51,6 +56,7 @@ Objects are listed if their `domain` is **Data Platforms** or they live in `08-d
 - [[Select Data Platform Architecture]] `DA-ADR-0012` · proposed — Reusable decision record for choosing between a data warehouse, a data lakehouse, a data lake, a lake with a warehouse, and leaving the d...
 - [[Select Data Store]] `DA-ADR-0023` · proposed — Reusable decision record for choosing the kind of database for an application, or for staying with the database that is already there.
 - [[Select How AI Answers Are Grounded]] `DA-ADR-0019` · proposed — Reusable decision record for choosing how an AI assistant gets its facts, from documents, a knowledge graph, queries on data, or all sour...
+- [[Select Vector Search Placement]] `DA-ADR-0037` · proposed — Reusable decision record for choosing where vectors for search by meaning are stored and compared.
 
 ### Reference Architectures
 
