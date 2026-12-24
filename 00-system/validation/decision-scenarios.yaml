@@ -857,3 +857,47 @@ scenarios:
   facts: {}
   expect: {options: [], asks: refdata.used_by_several}
   because: "First find out who will use it."
+
+# ---------------------------------------------------------------- exchange format (DA-ADR-0031)
+- id: exchange-hospital
+  decision: DA-ADR-0031
+  situation: "A hospital sends test results to dozens of general practitioners. Nearly all their systems can read FHIR."
+  facts: {exchange.industry_standard: true, exchange.strange_structure: false}
+  expect: {options: [Adopted Industry Exchange Model]}
+  because: "The parties already share a standard."
+- id: exchange-retailer-orders
+  decision: DA-ADR-0031
+  situation: "Seven systems of a retailer send each other orders. The teams agree on what an order is, and one of them wants to look after the format."
+  facts: {exchange.industry_standard: false, exchange.many_send_and_receive: true, exchange.agree_on_meaning: true, exchange.strange_structure: false}
+  expect: {options: [Shared Exchange Model], avoid: [One Model for the Whole Enterprise]}
+  because: "With seven systems, a translation for each pair is too much work, and there is agreement."
+- id: exchange-customer-dispute
+  decision: DA-ADR-0031
+  situation: "Eight systems exchange customer data, but sales and finance mean something different by a customer."
+  facts: {exchange.industry_standard: false, exchange.many_send_and_receive: true, exchange.agree_on_meaning: false, exchange.strange_structure: false}
+  expect: {options: [Published Source Format], avoid: [One Model for the Whole Enterprise]}
+  because: "Without agreement on the meaning, a shared model does not hold."
+- id: exchange-staff-list
+  decision: DA-ADR-0031
+  situation: "Five systems need the list of employees from the staff system. None of them sends anything back."
+  facts: {exchange.industry_standard: false, exchange.many_send_and_receive: false, exchange.several_receivers: true, exchange.strange_structure: false}
+  expect: {options: [Published Source Format], avoid: [One Model for the Whole Enterprise]}
+  because: "One source with several receivers."
+- id: exchange-one-tool
+  decision: DA-ADR-0031
+  situation: "Only the planning tool needs data from the staff system."
+  facts: {exchange.industry_standard: false, exchange.many_send_and_receive: false, exchange.several_receivers: false, exchange.strange_structure: false}
+  expect: {options: [Direct Mapping]}
+  because: "One connection needs one translation."
+- id: exchange-mainframe
+  decision: DA-ADR-0031
+  situation: "A new claims system is the only one that reads policies from a mainframe, which is full of old codes and will be replaced later."
+  facts: {exchange.industry_standard: false, exchange.many_send_and_receive: false, exchange.several_receivers: false, exchange.strange_structure: true}
+  expect: {options: [Direct Mapping, Translation Layer at the Border]}
+  because: "The old structure must not spread through the new system."
+- id: exchange-start
+  decision: DA-ADR-0031
+  situation: "A project asks which format to use for the exchange of product data."
+  facts: {}
+  expect: {options: [], asks: exchange.industry_standard}
+  because: "First look for a standard that the parties already use."

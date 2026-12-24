@@ -17,6 +17,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 <!-- BEGIN GENERATED -->
 ### Patterns
 
+- [[Adopted Industry Exchange Model]] `DA-PAT-0088` · proposed — Exchange data in the format that the industry has already agreed on, and add only what is missing.
 - [[Adopted Standard Code List]] `DA-PAT-0082` · proposed — Use the list of a recognised body as it is, such as ISO country codes, and take over its changes.
 - [[All Sources in the Prompt]] `DA-PAT-0043` · proposed — Give the model the complete set of sources with every question, without a search step.
 - [[Anonymisation]] `DA-PAT-0023` · proposed — Change or combine data so that nobody can be identified any more, not even with other data.
@@ -50,6 +51,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Data Warehouse]] `DA-PAT-0017` · proposed — Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.
 - [[Deletion on Schedule]] `DA-PAT-0073` · proposed — Let the system delete data by itself when its retention period ends, everywhere, and record that it happened.
 - [[Dimensional Model]] `DA-PAT-0030` · proposed — Arrange data for reports as measurements surrounded by the things people want to group them by.
+- [[Direct Mapping]] `DA-PAT-0085` · proposed — Translate straight from the format of one system to that of the other, with one translation per connection.
 - [[Document Database]] `DA-PAT-0050` · proposed — Keep each item as one document that may have its own structure, and find it by any of its fields.
 - [[Document Model]] `DA-PAT-0032` · proposed — Store what belongs together as one document with its own structure, instead of spreading it over tables.
 - [[Event Sourcing]] `DA-PAT-0004` · proposed — Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.
@@ -81,6 +83,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Property Graph Model]] `DA-PAT-0033` · proposed — Store things and the connections between them as equals, so that questions can follow a path of any length.
 - [[Pseudonymisation]] `DA-PAT-0022` · proposed — Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.
 - [[Published Code List]] `DA-PAT-0083` · proposed — One owner keeps the list, and publishes it in one known place, from which the systems take a copy.
+- [[Published Source Format]] `DA-PAT-0086` · proposed — The owner of the data publishes it in one described format, and each receiver translates that to its own.
 - [[Questions Turned into Queries]] `DA-PAT-0042` · proposed — Let the model turn the question into a query on governed data, run it, and show the result together with the query.
 - [[Ready-Made Software]] `DA-PAT-0070` · proposed — Take a product that many others use, adjust only its settings, and adapt your way of working to it.
 - [[Reference Data Hub]] `DA-PAT-0013` · proposed — Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.
@@ -94,11 +97,13 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Separate Archive]] `DA-PAT-0074` · proposed — Move data that is rarely needed to a cheap, separate place where nobody changes it, with everything that is needed to understand it.
 - [[Separate Public Identifier]] `DA-PAT-0048` · proposed — Keep a short number inside, and show outsiders a second, random identifier.
 - [[Sequence Number]] `DA-PAT-0046` · proposed — Let the database give each new record the next number.
+- [[Shared Exchange Model]] `DA-PAT-0087` · proposed — Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.
 - [[Slowly Changing Dimension Type 2]] `DA-PAT-0003` · proposed — In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effectiv...
 - [[Stream Processing]] `DA-PAT-0027` · proposed — Process each record as it arrives, without waiting for a complete set of data.
 - [[System-Versioned History Table]] `DA-PAT-0002` · proposed — Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states ca...
 - [[Time-Ordered UUID]] `DA-PAT-0047` · proposed — Let every place create its own identifiers of 128 bits that start with the time, so that they do not clash and stay fast in a database.
 - [[Tolerant Reader]] `DA-PAT-0065` · proposed — The reader uses only the fields that it needs, and ignores everything that it does not know.
+- [[Translation Layer at the Border]] `DA-PAT-0089` · proposed — Put one separate part between your system and a system with a strange structure, and translate only there.
 - [[Versions Side by Side]] `DA-PAT-0063` · proposed — Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.
 - [[Webhook]] `DA-PAT-0059` · proposed — A system calls an address that the receiver gave it, as soon as something happens.
 
@@ -113,6 +118,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Keep Everything Forever]] `DA-APT-0016` · proposed — Nothing is ever deleted, because storage is cheap and the data may be useful one day.
 - [[Merging Without a Way Back]] `DA-APT-0017` · proposed — Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.
 - [[Migration Without Data Profiling]] `DA-APT-0005` · proposed — Migration mappings are designed from documentation and schema only, without profiling the actual source data.
+- [[One Model for the Whole Enterprise]] `DA-APT-0019` · proposed — One model has to describe every customer, order and product for all departments, before systems may exchange data.
 - [[Overloaded Attribute]] `DA-APT-0002` · proposed — One attribute carries different meanings depending on context, record type or time, instead of separate, well-defined attributes.
 - [[Own Code List in Every System]] `DA-APT-0018` · proposed — Each system keeps its own version of the same list, so the same code means different things, or the same thing has different codes.
 - [[Ownership in Name Only]] `DA-APT-0008` · proposed — Teams are declared owners of their data, but get no time, people or authority for it, so nothing changes except the words.
