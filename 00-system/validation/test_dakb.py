@@ -822,6 +822,11 @@ def advisor_tests() -> list:
     top = a["advice"][0]["options"][0]
     res.append((r.returncode == 0 and top["id"] == "DA-PAT-0001" and top["rests_on"] == ["DA-PAT-0001", "DA-DTR-0001", "DA-RRL-0001", "DA-PRI-0010"]
                 and top["disadvantages"] and not top["trust"]["reviewed"], "advise: history decision from start to finish", r.stdout + r.stderr))
+    graph = dakb.load_docs()
+    products = lambda name: [p["title"] for p in de.option_record(graph, name)["example_products"]]
+    graph.by_stem["valkey"][0].meta["lifecycle_status"] = "end-of-support"
+    res.append((products("Message Queue") == ["RabbitMQ"] and not products("Key-Value Store") and not products("Data Contract"),
+                "advise: an option names example products, and none that is out of support", str(products("Message Queue"))))
     res.append((a["comparison"][0]["ranking"][0]["because"]["effort"] and not a["conflicts"],
                 "advise: scores come with reasons, and the default weights do not count as a disagreement", str(a["conflicts"])))
     r = run_tool("advise", hist, *[x for f in known for x in ("--fact", f)], "--weight", "effort=9", "--json")

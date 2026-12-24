@@ -579,6 +579,9 @@ def decision_data(site: Site, d, tree) -> dict:
             rec |= {"href": site.obj_href(o, ""), "summary": " ".join(str(o.meta.get("summary") or o.meta.get("definition") or "").split()),
                     "trust": f"{TYPE_LABEL[o.otype]}, " + advisor.trust_text({"trust": advisor.trust([o, tree]), "sources": len(o.meta.get("sources") or [])}),
                     **{k: more[k] for k in ("disadvantages", "risks", "consequences", "remediation") if more.get(k)}}
+            products = [site.by_title[p["title"]] for p in more["example_products"]]
+            if products := [{"title": p.stem, "href": site.obj_href(p, "")} for p in products if site.is_pub(p)]:
+                rec["example_products"] = products
         return rec
     logic = tree.meta["decision_logic"]
     data = decision_engine.portable_logic(logic)

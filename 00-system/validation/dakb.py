@@ -713,7 +713,7 @@ TYPE_ORDER = ["concept", "principle", "pattern", "anti-pattern", "decision", "de
               "governance-decision"]
 TYPE_LABEL = {t: t.replace("-", " ").title() + ("es" if t.endswith("process") else "s") for t in TYPE_ORDER}
 TYPE_LABEL.update({"anti-pattern": "Anti-Patterns", "decision-tree": "Decision Trees",
-                   "reference-architecture": "Reference Architectures", "assessment-criterion": "Assessment Criteria",
+                   "reference-architecture": "Reference Architectures", "assessment-criterion": "Assessment Criteria", "technology": "Technologies",
                    "governance": "Governance Models & Processes", "governance-decision": "Governance Decisions"})
 
 

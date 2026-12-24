@@ -508,6 +508,8 @@ def option_record(g, name: str) -> dict:
     mitigations = targets(d.meta.get("mitigated-by"))
     mitigations += [o.stem for o in g.docs if o.is_object and d.stem.lower() in (t.lower() for t in targets(o.meta.get("mitigates")))]
     rec["mitigated_by"] = [ref_record(g, n) for n in dict.fromkeys(mitigations)]
+    rec["example_products"] = [ref_record(g, o.stem) for o in g.docs if o.is_object and o.otype == "technology" and o.meta.get("lifecycle_status") != "end-of-support"
+                               and d.stem.lower() in (t.lower() for t in targets(o.meta.get("implements")))]
     return rec
 
 
