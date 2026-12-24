@@ -26,6 +26,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Bitemporal Data Model]] `DA-PAT-0001` · proposed — Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.
 - [[Central Data Team]] `DA-PAT-0034` · proposed — One team collects, prepares and delivers data for the whole organisation, while business owners stay accountable for its meaning.
 - [[Change Data Capture]] `DA-PAT-0005` · proposed — Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to ta...
+- [[Column-Oriented Database]] `DA-PAT-0053` · proposed — Store the values of each column together, so that adding up millions of rows reads only the columns it needs.
 - [[Concept-to-Model Traceability]] `DA-PAT-0014` · proposed — Link every model element at each layer to the governed concept it represents and to the model element it realizes, so meaning and impact...
 - [[Crypto-Shredding]] `DA-PAT-0025` · proposed — Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.
 - [[Data Contract]] `DA-PAT-0008` · proposed — Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality...
@@ -37,11 +38,14 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Data Virtualization]] `DA-PAT-0007` · proposed — Provide an integrated, queryable view over multiple sources at query time without physically copying the data.
 - [[Data Warehouse]] `DA-PAT-0017` · proposed — Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.
 - [[Dimensional Model]] `DA-PAT-0030` · proposed — Arrange data for reports as measurements surrounded by the things people want to group them by.
+- [[Document Database]] `DA-PAT-0050` · proposed — Keep each item as one document that may have its own structure, and find it by any of its fields.
 - [[Document Model]] `DA-PAT-0032` · proposed — Store what belongs together as one document with its own structure, instead of spreading it over tables.
 - [[Event Sourcing]] `DA-PAT-0004` · proposed — Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.
 - [[Event-Driven Integration]] `DA-PAT-0028` · proposed — Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.
 - [[Federated Data Ownership]] `DA-PAT-0035` · proposed — Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared...
 - [[Governed Metric Definition]] `DA-PAT-0036` · proposed — Give every important metric one definition, one owner and a version, and announce changes before they take effect.
+- [[Graph Database]] `DA-PAT-0052` · proposed — Store connections as data of their own, so that following many of them stays fast.
+- [[Key-Value Store]] `DA-PAT-0051` · proposed — Keep every value under one key, and get it back very fast with that key.
 - [[Layered Data Refinement]] `DA-PAT-0009` · proposed — Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and gover...
 - [[Master Data Hub]] `DA-PAT-0012` · proposed — Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distrib...
 - [[Metadata Harvesting]] `DA-PAT-0011` · proposed — Automatically extract technical, operational and lineage metadata from source systems, pipelines and tools into a central metadata reposi...
@@ -51,14 +55,17 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Micro-Batch Processing]] `DA-PAT-0026` · proposed — Process new data in small groups every few minutes, with the tools and habits of batch processing.
 - [[Natural Identifier]] `DA-PAT-0045` · proposed — Use a number or code that already exists outside your systems, such as a country code.
 - [[Normalised Model]] `DA-PAT-0029` · proposed — Store every fact once, in the table where it belongs, so that a change is made in one place.
+- [[Object Storage]] `DA-PAT-0055` · proposed — Keep files as whole objects in cheap, almost unlimited storage, and keep what you know about them in a database.
 - [[Phased Data Migration]] `DA-PAT-0015` · proposed — Migrate data in successive waves (by product, region or entity), with source and target coexisting and synchronised during the transition.
 - [[Property Graph Model]] `DA-PAT-0033` · proposed — Store things and the connections between them as equals, so that questions can follow a path of any length.
 - [[Pseudonymisation]] `DA-PAT-0022` · proposed — Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.
 - [[Questions Turned into Queries]] `DA-PAT-0042` · proposed — Let the model turn the question into a query on governed data, run it, and show the result together with the query.
 - [[Reference Data Hub]] `DA-PAT-0013` · proposed — Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.
+- [[Relational Database]] `DA-PAT-0049` · proposed — Keep data in tables with rules that the database guards, and ask any question with SQL.
 - [[Retrieval from Documents]] `DA-PAT-0040` · proposed — Look up the passages that fit the question, give them to the model, and let it answer from those passages with a reference to each.
 - [[Retrieval over a Knowledge Graph]] `DA-PAT-0041` · proposed — Store things and their connections in a graph, and let the model follow the connections or use summaries of groups.
 - [[Role-Based Access Control]] `DA-PAT-0020` · proposed — Give permissions to roles that follow from a job, and give people roles instead of separate permissions.
+- [[Search Index]] `DA-PAT-0054` · proposed — Keep a searchable copy of text beside the main database, with ranking, word forms and tolerance for typing errors.
 - [[Separate Public Identifier]] `DA-PAT-0048` · proposed — Keep a short number inside, and show outsiders a second, random identifier.
 - [[Sequence Number]] `DA-PAT-0046` · proposed — Let the database give each new record the next number.
 - [[Slowly Changing Dimension Type 2]] `DA-PAT-0003` · proposed — In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effectiv...
@@ -68,6 +75,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 
 ### Anti-Patterns
 
+- [[A New Database for Every Need]] `DA-APT-0011` · proposed — Each new need gets its own kind of database, until the team runs more products than it can look after.
 - [[Data Silos by Design]] `DA-APT-0009` · proposed — Every team builds its own data in its own way, without shared rules, so the data of two teams can no longer be combined.
 - [[Data Swamp]] `DA-APT-0007` · proposed — Data is collected in a data lake without recording its origin, meaning, owner or quality, so nobody can find it or trust it.
 - [[Governance as Afterthought]] `DA-APT-0004` · proposed — Governance is applied as a documentation and approval step at the end of delivery, instead of being embedded in the architecture and work...

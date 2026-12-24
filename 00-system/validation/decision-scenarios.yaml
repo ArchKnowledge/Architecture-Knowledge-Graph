@@ -541,3 +541,59 @@ scenarios:
   facts: {}
   expect: {options: [], asks: ai.asks_for_figures}
   because: "First find out what people will ask."
+
+# ---------------------------------------------------------------- data store (DA-ADR-0023)
+- id: store-claim-photos
+  decision: DA-ADR-0023
+  situation: "Customers send photos of the damage with a claim."
+  facts: {datastore.large_files: true}
+  expect: {options: [Object Storage]}
+  because: "Large files do not belong in the database, but the claim does."
+- id: store-sales-reports
+  decision: DA-ADR-0023
+  situation: "Analysts compare the sales of all shops over five years."
+  facts: {datastore.large_files: false, modeling.for_analysis: true}
+  expect: {options: [Column-Oriented Database]}
+  because: "Totals over many rows, with a few columns."
+- id: store-new-app
+  decision: DA-ADR-0023
+  situation: "A small team starts a new application for appointments and thinks about a document database."
+  facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: false}
+  expect: {options: [Relational Database]}
+  because: "There is no proof that a relational database is not enough."
+- id: store-fraud
+  decision: DA-ADR-0023
+  situation: "A bank follows payments through any number of accounts. A test showed that this takes minutes in the current database."
+  facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: true}
+  expect: {options: [Graph Database]}
+  because: "Paths of unknown length, with proof."
+- id: store-carts
+  decision: DA-ADR-0023
+  situation: "A large web shop reads millions of shopping carts by session number. The database cannot keep up."
+  facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: false, datastore.only_by_key: true}
+  expect: {options: [Key-Value Store]}
+  because: "The key is always known."
+- id: store-product-search
+  decision: DA-ADR-0023
+  situation: "Customers search products with typing errors. The search of the current database gives poor results."
+  facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: false, datastore.only_by_key: false, datastore.text_search: true}
+  expect: {options: [Search Index]}
+  because: "The index is a copy, the database stays."
+- id: store-marketplace
+  decision: DA-ADR-0023
+  situation: "Millions of products, each kind with its own properties. A JSON column was tested and was too slow."
+  facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: false, datastore.only_by_key: false, datastore.text_search: false, modeling.read_as_whole: true}
+  expect: {options: [Document Database]}
+  because: "Items are read as a whole and differ in structure."
+- id: store-slow-orders
+  decision: DA-ADR-0023
+  situation: "The order system is slow in a test. The questions are ordinary."
+  facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: false, datastore.only_by_key: false, datastore.text_search: false, modeling.read_as_whole: false}
+  expect: {options: [Relational Database]}
+  because: "Another kind of store does not solve this. Look for the cause first."
+- id: store-start
+  decision: DA-ADR-0023
+  situation: "A team asks whether it should use SQL or NoSQL."
+  facts: {}
+  expect: {options: [], asks: datastore.large_files}
+  because: "First find out what will be stored."

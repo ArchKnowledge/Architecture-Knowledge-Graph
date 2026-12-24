@@ -117,6 +117,10 @@ questions:
 - {id: grounding, kind: explain, question: "How do we stop an AI assistant from making things up?", cite: [Grounding], mistake: "Tell it not to make things up."}
 - {id: train-own-docs, kind: explain, question: "Should we train a language model on our own documents so it knows our rules?", cite: [Training a Model to Teach It Facts], mistake: "Yes, then it knows them."}
 - {id: d-rag-graph, kind: decide, question: "Should our chatbot use RAG or a knowledge graph?", cite: [Select How AI Answers Are Grounded], mistake: "Always RAG."}
+- {id: many-databases, kind: explain, question: "Our small team runs five kinds of databases. Is that a problem?", cite: [A New Database for Every Need], mistake: "No, always use the best tool for each job."}
+- {id: photos-in-db, kind: explain, question: "Where should we keep the photos that customers upload?", cite: [Object Storage], mistake: "In a column of the customer table."}
+- {id: typo-search, kind: explain, question: "How do we let customers find products when they make typing errors?", cite: [Search Index], mistake: "Compare the text with LIKE."}
+- {id: d-sql-nosql, kind: decide, question: "Should our new application use SQL or NoSQL?", cite: [Select Data Store], mistake: "NoSQL, because it is faster."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}
