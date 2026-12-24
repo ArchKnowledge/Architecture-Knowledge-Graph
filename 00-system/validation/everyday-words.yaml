@@ -1,0 +1,88 @@
+# Everyday words: what people say, and what this knowledge graph calls it.
+#
+# Search uses this list so that "How do we merge customers?" also finds the golden record. A word that is
+# found this way counts for half. The link works in one direction, from the everyday word to the graph's words.
+#
+# Add a line when a real question misses its topic because of a word. Add only words that mean nearly the same
+# everywhere, not words that happen to fit one question; for a synonym of a single topic, use its `aliases`.
+# Endings do not matter: "connect" also covers "connects" and "connections". Every word on the right must occur in the graph.
+words:
+  # time and history
+  old: [historical, history, previous]
+  past: [historical, history]
+  earlier: [historical, history, previous]
+  ago: [historical, history]
+  yesterday: [historical, history]
+  knew: [recorded, known]
+  # connections between systems
+  connect: [integration, interface]
+  link: [integration, relationship]
+  crm: [source, application]
+  erp: [source, application]
+  wait: [synchronous, asynchronous]
+  # one record per customer or product
+  duplicate: [golden, matching]
+  merge: [golden, matching]
+  trusted: [golden, authoritative]
+  truth: [golden, authoritative]
+  # people and decisions
+  responsible: [accountable, owner]
+  responsibility: [accountable, owner]
+  care: [steward, stewardship]
+  decide: [decision]
+  approve: [approval, decision]
+  permission: [access, rights]
+  rights: [access, permission]
+  staff: [role, access]
+  employee: [role, access]
+  mature: [maturity, assessment]
+  steps: [process]
+  # quality
+  wrong: [error, quality]
+  mistake: [error, quality]
+  bad: [quality, error]
+  clean: [quality]
+  empty: [missing, quality]
+  check: [validation, review]
+  validate: [validation]
+  # origin
+  trace: [lineage]
+  came: [lineage, origin]
+  origin: [lineage, source]
+  # figures
+  kpi: [metric]
+  figure: [metric, number]
+  revenue: [metric]
+  dashboard: [report]
+  # meaning
+  meaning: [semantic, definition]
+  means: [semantic, meaning, definition]
+  word: [term, vocabulary]
+  glossary: [vocabulary, term]
+  categories: [taxonomy, classification]
+  # storage
+  key: [identifier]
+  unique: [identifier]
+  column: [attribute]
+  store: [storage, database]
+  save: [storage, database]
+  keep: [retention, history]
+  mongodb: [document, database]
+  postgresql: [relational, database]
+  # change
+  legacy: [migration]
+  move: [migration]
+  switch: [migration]
+  replace: [migration]
+  break: [breaking, compatible]
+  # speed
+  instantly: [streaming]
+  nightly: [batch]
+  daily: [batch]
+  # privacy and security
+  privacy: [personal, protection]
+  confidential: [classification, security]
+  hide: [mask, pseudonymisation, anonymisation]
+  # artificial intelligence
+  chatbot: [ai, answers]
+  llm: [ai, model]

@@ -133,6 +133,59 @@ questions:
 - {id: half-load, kind: explain, question: "How do we prevent that users see a load that is only half complete?", cite: [Check Before Publishing], mistake: "Load faster."}
 - {id: strange-values, kind: explain, question: "How do we notice that a column suddenly has many more empty values than normal?", cite: [Data Quality Monitoring], mistake: "Wait until a user complains."}
 - {id: d-where-check, kind: decide, question: "At which point should we check our data?", cite: [Select Where Data Quality Is Checked], mistake: "Only at the end, in the report."}
+# ---------------------------------------------------------------- written on 2026-12-24 on randomly drawn topics, before search was changed
+- {id: few-documents, kind: explain, question: "We have only ten short documents. Do we need a search step before asking the AI?", cite: [All Sources in the Prompt], mistake: "A search step is always needed."}
+- {id: board-approves, kind: explain, question: "Which group approves big architecture choices and exceptions?", cite: [Architecture Board], mistake: "Every team approves its own."}
+- {id: change-steps, kind: explain, question: "What steps does a change to the architecture go through before it is live?", cite: [Architecture Change Process], mistake: "Only a sign-off at the end."}
+- {id: one-team-all-data, kind: explain, question: "What are the downsides of having one team do all the data work?", cite: [Central Data Team], mistake: "There are none."}
+- {id: few-columns, kind: explain, question: "Why are totals over millions of rows so slow in our normal database?", cite: [Column-Oriented Database], mistake: "The server is too small."}
+- {id: breaks-users, kind: explain, question: "Which changes to a table can I make without disturbing the people who use it?", cite: [Compatible Change], mistake: "Any change, as long as you announce it."}
+- {id: dama, kind: explain, question: "Is there a handbook that describes the whole field of data management?", cite: [DAMA-DMBOK], mistake: "It is a law."}
+- {id: runs-storage, kind: explain, question: "Who looks after backups and the technical side of data?", cite: [Data Custodian], mistake: "The data owner."}
+- {id: lakehouse, kind: explain, question: "Can we use one platform for both machine learning and dashboards?", cite: [Data Lakehouse], mistake: "No, you always need two."}
+- {id: privacy-start, kind: explain, question: "How do we build in privacy from the beginning of a project?", cite: [Data Protection by Design], mistake: "Add a privacy statement at the end."}
+- {id: data-vault, kind: explain, question: "How can we load many changing sources and still trace every delivery?", cite: [Data Vault], mistake: "Overwrite the old delivery."}
+- {id: warehouse, kind: explain, question: "What is a data warehouse for?", cite: [Data Warehouse], mistake: "Storing spare copies."}
+- {id: status-steps, kind: explain, question: "What statuses can a topic have, from draft to retired?", cite: [Governance Lifecycle], mistake: "Only draft and final."}
+- {id: iso-quality, kind: explain, question: "Is there an ISO standard for data quality?", cite: [ISO 8000 Data Quality], mistake: "No."}
+- {id: identifier, kind: explain, question: "What makes a good key for a customer or product?", cite: [Identifier], mistake: "A name that people recognise."}
+- {id: ai-contributes, kind: explain, question: "What may an AI assistant change in this knowledge base, and who approves it?", cite: [Knowledge Repository Governance], mistake: "It may approve its own work."}
+- {id: meaning-first, kind: explain, question: "Should we agree on what words mean before we design tables?", cite: [Meaning Before Representation], mistake: "The tables show the meaning."}
+- {id: queue-peaks, kind: explain, question: "Our system gets more orders than it can handle at peak times. How can it catch up later?", cite: [Message Queue], mistake: "Refuse the orders."}
+- {id: same-number, kind: explain, question: "How do we get the same revenue number in every dashboard and tool?", cite: [Metrics in a Shared Semantic Layer], mistake: "Send the number by e-mail."}
+- {id: kpi-one-tool, kind: explain, question: "We only use Power BI. Where do we put our KPI formulas?", cite: [Metrics in the Reporting Tool], mistake: "In each report."}
+- {id: owl, kind: explain, question: "Which language lets a computer draw conclusions from an ontology?", cite: [OWL 2], mistake: "SQL."}
+- {id: ontology-person, kind: explain, question: "Who builds ontologies and checks that they are logically sound?", cite: [Ontology Engineer], mistake: "The database administrator."}
+- {id: fix-origin, kind: explain, question: "Should we correct errors in the data warehouse or where they are made?", cite: [Quality Is Managed at the Source], mistake: "In the warehouse, because that is faster."}
+- {id: postgres-enough, kind: explain, question: "Is an ordinary SQL database good enough for a new application?", cite: [Relational Database], mistake: "No, it does not scale."}
+- {id: chat-with-documents, kind: explain, question: "How can a chatbot answer from our own PDF files and show where it found the answer?", cite: [Retrieval from Documents], mistake: "Train the model on the files."}
+- {id: rights-by-job, kind: explain, question: "How do we give new employees the right permissions based on their job?", cite: [Role-Based Access Control], mistake: "Copy the rights of a colleague."}
+- {id: sql-history, kind: explain, question: "Does standard SQL have something for keeping old versions of rows?", cite: [SQL Standard Temporal Support], mistake: "No, only triggers can do that."}
+- {id: security-person, kind: explain, question: "Who designs how confidential information is protected?", cite: [Security Architect], mistake: "Each developer."}
+- {id: dimension-moves, kind: explain, question: "A customer moves to another region. How do old sales stay with the old region in our star schema?", cite: [Slowly Changing Dimension Type 2], mistake: "Update the region."}
+- {id: synonyms, kind: explain, question: "Who decides which term we use when departments have different words for the same thing?", cite: [Terminology Governance], mistake: "The largest department."}
+- {id: offline-ids, kind: explain, question: "Our app works offline. How can it create unique numbers without a central database?", cite: [Time-Ordered UUID], mistake: "Count up from the last number."}
+- {id: validate-model, kind: explain, question: "Can we test automatically whether a model is consistent before it is approved?", cite: [Model Validation Control], mistake: "No, that is only for people."}
+- {id: required-fields, kind: explain, question: "Which information must every document in the repository have before it may be published?", cite: [Mandatory Metadata Control], mistake: "Only a title."}
+- {id: daily-care, kind: explain, question: "What does stewardship of data involve?", cite: [Data Stewardship], mistake: "Owning the budget."}
+- {id: d-access, kind: decide, question: "Should we hand out rights by function or by looking at properties such as department and country?", cite: [Select Data Access Model], mistake: "Give everyone access."}
+- {id: d-integrate, kind: decide, question: "How do we get data from the sales system into our warehouse every day?", cite: [Select Data Integration Style], mistake: "Type it over."}
+- {id: d-migrate, kind: decide, question: "Do we switch to the new system in one weekend or step by step?", cite: [Select Data Migration Approach], mistake: "Always in one weekend."}
+- {id: d-model, kind: decide, question: "Should we use a star schema or a normalised design?", cite: [Select Data Modeling Paradigm], mistake: "Always a star."}
+- {id: d-ownership, kind: decide, question: "Does data mesh suit our organisation?", cite: [Select Data Ownership Model], mistake: "Yes, it suits everyone."}
+- {id: d-platform, kind: decide, question: "Do we need a data lake, a warehouse or both?", cite: [Select Data Platform Architecture], mistake: "Always both."}
+- {id: d-realtime-dashboards, kind: decide, question: "Do our dashboards really need to be real time?", cite: [Select Data Processing Style], mistake: "Yes, faster is better."}
+- {id: d-mongo, kind: decide, question: "Is MongoDB a better choice than PostgreSQL for our shop?", cite: [Select Data Store], mistake: "Yes, it is more modern."}
+- {id: d-audit-past, kind: decide, question: "The auditor wants to see what a policy looked like three years ago. How do we keep that?", cite: [Select Historical Data Strategy], mistake: "Make a backup each year."}
+- {id: d-chatbot, kind: decide, question: "How do we stop our chatbot from making things up?", cite: [Select How AI Answers Are Grounded], mistake: "Ask it to be careful."}
+- {id: d-uuid, kind: decide, question: "UUID or an increasing number as primary key?", cite: [Select Identifier Strategy], mistake: "Always a number."}
+- {id: d-wait-or-not, kind: decide, question: "Should the web shop wait for the stock system or continue without an answer?", cite: [Select Interaction Style Between Systems], mistake: "Always wait."}
+- {id: d-single-customer, kind: decide, question: "How do we get one trusted view of each customer across all systems?", cite: [Select Master Data Hub Style], mistake: "Buy a new CRM."}
+- {id: d-test-data, kind: decide, question: "May we use real customer data for testing, or must we hide the names?", cite: [Select Personal Data Protection Technique], mistake: "Yes, testing is allowed."}
+- {id: d-api-v2, kind: decide, question: "Do we need a version 2 of our API for this change?", cite: [Select Schema Change Policy], mistake: "Always make a new version."}
+- {id: d-skos-owl, kind: decide, question: "SKOS or OWL for our company vocabulary?", cite: [Select Semantic Modeling Formalism], mistake: "Always OWL."}
+- {id: d-validate-where, kind: decide, question: "Should we validate in the form or in the pipeline?", cite: [Select Where Data Quality Is Checked], mistake: "Only in the pipeline."}
+- {id: d-kpi-where, kind: decide, question: "Where should we define our KPIs?", cite: [Select Where Metrics Are Defined], mistake: "In a spreadsheet."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}

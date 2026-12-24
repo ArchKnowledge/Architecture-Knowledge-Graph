@@ -12,14 +12,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.0
+version: 0.4.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 review_cycle: annual
 review_date: 2027-12-20
 sources: []
 evidence: []
-summary: Let assistants search the knowledge graph by keyword, with a decision also findable by the words of its options, and offer a small embedding model as an optional extra now that a measurement shows that it is worth its cost.
+summary: Let assistants search the knowledge graph by keyword, with a decision also findable by its options and example situations and with a list of everyday words, and offer a small embedding model as an optional extra now that a measurement shows that it is worth its cost.
 decision_status: proposed
 governed-by:
 - '[[Knowledge Repository Governance]]'
@@ -40,7 +40,7 @@ Which search method gives an assistant the objects it needs, at an acceptable co
 ## Options
 
 1. Keyword search, as it was.
-2. Keyword search in which a decision is also found by the words of its options, and in which objects with more of the asked words go first.
+2. Keyword search in which a decision is also found by the words of its options, and in which objects with more of the asked words go first. Since 24 December 2026 a decision is also found by its example situations, and a list of everyday words links what people say to what the graph calls it.
 3. Option 2 combined with a small embedding model (all-MiniLM-L6-v2) that runs locally.
 
 BM25, a common ranking formula, and following relationships to neighbouring objects were also measured. Neither did better than option 2 at first. When the graph had grown to 195 objects, counting how often a word occurs, as BM25 does, did better. It is now part of option 2.
@@ -84,6 +84,19 @@ With 204 objects, option 3 was built and measured in the tool itself, with a com
 
 The cost is now a 23 MB model instead of 90 MB, about 130 MB of libraries, and about 5 seconds at the first question.
 
+With 271 objects, option 2 was improved again on 24 December 2026: long summaries count for less, and the example situations and the everyday words were added. Before the change, 52 new questions on randomly drawn topics were written. All 165 questions, before and after:
+
+| Option | To explain something | To decide something | Right |
+|---|---|---|---|
+| 2. Keyword, before | 81 of 115 | 34 of 50 | 115 of 165 |
+| 2. Keyword, after | 90 of 115 | 44 of 50 | 134 of 165 |
+| 3. With embeddings, before | 100 of 115 | 38 of 50 | 138 of 165 |
+| 3. With embeddings, after | 101 of 115 | 42 of 50 | 143 of 165 |
+
+The list of everyday words was made after those 52 questions, by the same assistant, so part of the gain may not hold for other people. Without the list, option 2 has 125 of 165 right.
+
+As a check from outside, 60 questions that people asked on Stack Exchange were labelled before search was run on them. An answer counted when one fitting object was in the first five. Option 2 went from 39 to 40 right and option 3 from 45 to 47. These questions already use technical words, so the list hardly helps there.
+
 ## Decision
 
 Proposed: option 2 for everyone, and option 3 as an optional extra for people who run the MCP server.
@@ -100,6 +113,7 @@ Proposed: option 2 for everyone, and option 3 as an optional extra for people wh
 ## Assumptions
 
 - The questions resemble real ones. They were written with AI assistance and the numbers are small, so a difference of a few questions can be chance.
+- The everyday words mean nearly the same to everyone who asks.
 - The later questions helped to choose between the variants, so they are no longer an independent test.
 
 ## Constraints
@@ -112,6 +126,6 @@ Proposed: option 2 for everyone, and option 3 as an optional extra for people wh
 
 ## Open Questions
 
-- With 203 objects, keyword search had 65 of 88 questions right, and with embeddings 74. Of the 25 decision questions, 18 were right (72%). Sixteen more variants of keyword search, with other weights for length and rare words, gave 17 to 19. Keyword search seems to have reached its limit.
+- With 203 objects, keyword search had 65 of 88 questions right, and with embeddings 74. Of the 25 decision questions, 18 were right (72%). Sixteen more variants of keyword search, with other weights for length and rare words, gave 17 to 19. Keyword search then seemed to have reached its limit. What helped later was not another weight but more words: example situations and everyday words.
 - Keyword search gets worse as the graph grows, because more objects share the same words. If the model turns out to be easy to install, should it become the standard?
 - Measure again when there are real questions from users, or when the graph has grown to several hundred objects.
