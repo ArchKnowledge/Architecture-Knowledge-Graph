@@ -46,6 +46,7 @@ DIST = SITE / "dist"
 sys.path.insert(0, str(REPO / "00-system" / "validation"))
 import advisor  # noqa: E402
 import coverage  # noqa: E402
+import reviews  # noqa: E402
 import dakb  # noqa: E402
 import decision_engine  # noqa: E402
 
@@ -458,7 +459,7 @@ def fragments(site: Site, prefix: str) -> dict:
     f["review_first"] = "".join(f'<li>{site.ref(o["title"], prefix)}{", no source yet" if o["lacks_source"] else ""}</li>' for o in cov["review_first"])
     total = cov["total"]
     f["trust_lead"] = (f'{total["have_source"]} of the {total["need_source"]} objects that need a source have one. '
-                       f'A person has reviewed {total["reviewed"]} of all {total["objects"]} objects. {total["overdue"]} reviews are overdue.')
+                       f'A person has reviewed {total["reviewed"]} of all {total["objects"]} objects. {total["due"]} are due for a new review.')
     lc = site.kcfg.lifecycle
     main = ["draft", "proposed", "under-review", "validated", "approved", "published", "deprecated", "retired"]
     f["lifecycle_flow"] = "".join(
@@ -515,8 +516,9 @@ def object_page(site: Site, d) -> str:
     lead = m.get("definition") or m.get("summary") or ""
     draft = ""
     if m.get("status") not in ("approved", "published", "implemented"):
+        seen = f'A person reviewed it on {E(str(reviews.last_review(d)["date"]))}, but nobody has approved it.' if reviews.is_reviewed(d) else "Not yet reviewed or approved by a human architect."
         draft = (f'<p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>{E(m["status"])}</code>, '
-                 f'quality <code>{E(m["quality"])}</code>. Not yet reviewed or approved by a human architect.</p>')
+                 f'quality <code>{E(m["quality"])}</code>. {seen}</p>')
     decide = "".join(f'<p><a class="btn btn-primary" href="{prefix}{decide_path(x)}">Answer the questions</a></p>' for x, t in site.decisions if d in (x, t))
     sources = m.get("sources") or []
     src_html = ("<ul>" + "".join(f"<li>{E(str(s))}</li>" for s in sources) + "</ul>") if sources else \

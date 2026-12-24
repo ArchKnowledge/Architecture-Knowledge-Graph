@@ -15,8 +15,6 @@ authority: unreviewed
 version: 0.4.0
 created: 2026-12-23
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-12-20
 sources: []
 evidence: []
 summary: Let assistants search the knowledge graph by keyword, with a decision also findable by its options and example situations and with a list of everyday words, and offer a small embedding model as an optional extra now that a measurement shows that it is worth its cost.

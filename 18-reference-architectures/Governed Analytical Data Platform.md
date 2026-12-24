@@ -17,8 +17,6 @@ authority: unreviewed
 version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: biennial
-review_date: 2027-02-08
 sources: []
 evidence: []
 summary: Reference architecture for an analytical data platform with layered refinement, embedded quality gates, metadata and lineage, and governance built in.

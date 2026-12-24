@@ -18,8 +18,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: biennial
-review_date: 2027-11-15
 sources: []
 evidence: []
 definition: The structuring of information — its meaning, organisation, classification and relationships — so that people and processes can find, understand and use it consistently.

@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-11-01
 sources:
   - "Microsoft, Access tiers for blob data, https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview"
   - "CCSDS, Reference Model for an Open Archival Information System (OAIS), CCSDS 650.0-M-3, https://public.ccsds.org/Pubs/650x0m3.pdf"

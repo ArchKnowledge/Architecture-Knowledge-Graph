@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.1
 created: 2026-12-23
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-07-12
 sources:
   - "Article 29 Working Party, Opinion 05/2014 on Anonymisation Techniques (WP216), 2014, https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf"
   - "Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, https://eur-lex.europa.eu/eli/reg/2016/679/oj"

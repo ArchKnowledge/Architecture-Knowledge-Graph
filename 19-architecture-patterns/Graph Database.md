@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-10-25
 sources:
   - "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models"
   - "Neo4j documentation, Comparing relational to graph database, https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/graphdb-vs-rdbms/"

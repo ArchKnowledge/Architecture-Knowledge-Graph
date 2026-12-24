@@ -15,8 +15,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: biennial
-review_date: 2028-06-26
 sources: []
 evidence: []
 summary: Governance body that approves architecture decisions above the agreed threshold and decides on exceptions and cross-domain conflicts.

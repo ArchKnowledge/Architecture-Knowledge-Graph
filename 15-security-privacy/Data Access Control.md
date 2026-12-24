@@ -15,8 +15,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: biennial
-review_date: 2027-11-22
 sources:
   - "NIST, Computer Security Resource Center Glossary, Access Control (from CNSSI 4009), https://csrc.nist.gov/glossary/term/access_control"
 evidence:

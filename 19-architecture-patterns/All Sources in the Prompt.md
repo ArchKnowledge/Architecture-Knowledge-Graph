@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: quarterly
-review_date: 2027-03-22
 sources:
   - "Liu et al., Lost in the Middle: How Language Models Use Long Contexts, 2023 version, https://arxiv.org/abs/2307.03172"
 evidence:

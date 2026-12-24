@@ -15,8 +15,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: biennial
-review_date: 2028-08-28
 sources:
   - "Department for Communities and Local Government (UK), Multi-criteria analysis: a manual, 2009, https://eprints.lse.ac.uk/12761/1/Multi-criteria_Analysis.pdf"
 evidence:

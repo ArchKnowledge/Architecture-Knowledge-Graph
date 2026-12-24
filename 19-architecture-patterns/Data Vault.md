@@ -15,8 +15,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-08-23
 sources:
   - "Scalefree, What is Data Vault 2, https://www.scalefree.com/consulting/what-is-data-vault-2/"
   - "Microsoft Tech Community, Data Vault 2.0 using Databricks Lakehouse Architecture on Azure, 2023, https://techcommunity.microsoft.com/blog/analyticsonazure/data-vault-2-0-using-databricks-lakehouse-architecture-on-azure/3797493"

@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: quarterly
-review_date: 2027-03-22
 sources:
   - "Sequeda et al., A Benchmark to Understand the Role of Knowledge Graphs on LLM Accuracy for Question Answering on Enterprise SQL Databases, 2023, https://arxiv.org/abs/2311.07509"
 evidence:

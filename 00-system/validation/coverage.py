@@ -1,4 +1,4 @@
-"""Where trust is missing: sources, checks, human review and overdue reviews per domain and type.
+"""Where trust is missing: sources, checks and human review per domain and type, and what is due for review again.
 
     dakb.py stats            # counts, trust per domain and type, and what to review first
     dakb.py stats --json
@@ -12,13 +12,14 @@ import json
 from collections import Counter
 
 import dakb
+import reviews
 from advisor import advisable, linked_logic
 from decision_engine import targets
 
 # the kinds of object that need a source according to 00-system/governance/source-policy.md
 NEED_SOURCE = {"standard", "technology", "concept", "pattern", "anti-pattern", "method", "reference-architecture"}
 COLUMNS = [("objects", "Objects"), ("need_source", "Need a source"), ("have_source", "Have one"), ("checked", "Source checked"),
-           ("reviewed", "Reviewed by a person"), ("overdue", "Review overdue")]
+           ("reviewed", "Reviewed by a person"), ("due", "Due again")]
 
 
 def in_decisions(g) -> set[str]:
@@ -47,8 +48,8 @@ def row(objs: list, today: dt.date) -> dict:
     need = [d for d in objs if d.otype in NEED_SOURCE]
     return {"objects": len(objs), "need_source": len(need), "have_source": sum(bool(d.meta.get("sources")) for d in need),
             "checked": sum(any(e.get("type") == "source-check" for e in d.meta.get("evidence") or [] if isinstance(e, dict)) for d in objs),
-            "reviewed": sum(d.meta.get("authority") != "unreviewed" for d in objs),
-            "overdue": sum(bool((r := dakb.as_date(d.meta.get("review_date"))) and r < today) for d in objs)}
+            "reviewed": sum(map(reviews.is_reviewed, objs)),
+            "due": sum(reviews.state(d, today) == "due" for d in objs)}
 
 
 def coverage(cfg, g, today: dt.date | None = None, first: int = 10) -> dict:
@@ -58,13 +59,14 @@ def coverage(cfg, g, today: dt.date | None = None, first: int = 10) -> dict:
     def grouped(field, order) -> list[dict]:
         groups = {name: [d for d in objs if d.meta.get(field) == name] for name in order}
         return [{"name": n, **row(ds, today)} for n, ds in groups.items() if ds]
-    todo = [d for d in by_importance(g) if d.meta.get("authority") == "unreviewed"]
+    todo = [d for d in by_importance(g) if not reviews.is_reviewed(d)]
     decisive = in_decisions(g)
     return {"date": today.isoformat(), "total": row(objs, today), "domains": grouped("domain", [d["name"] for d in cfg.domains]),
             "types": grouped("type", list(cfg.types)),
             "review_first": [{"id": d.meta["id"], "title": d.stem, "type": d.otype, "in_decisions": d.meta["id"] in decisive,
                               "lacks_source": d.otype in NEED_SOURCE and not d.meta.get("sources")} for d in todo[:first]],
-            "reviews_per_month": dict(sorted(Counter(str(d.meta["review_date"])[:7] for d in objs).items()))}
+            "due_again": [{"id": d.meta["id"], "title": d.stem, "since": reviews.next_review(d).isoformat()}
+                          for d in sorted(objs, key=lambda d: str(reviews.next_review(d))) if reviews.state(d, today) == "due"]}
 
 
 def table(title: str, rows: list[dict]) -> str:
@@ -85,6 +87,7 @@ def cmd_stats(args) -> int:
     print("\n" + table("DOMAIN", c["domains"] + total) + "\n\n" + table("TYPE", c["types"] + total))
     print("\nREVIEW FIRST  (decision advice rests on these, or many objects link to them)")
     print("\n".join(f"  {o['title']} [{o['id']}]" + (", no source yet" if o["lacks_source"] else "") for o in c["review_first"]))
-    print("\nREVIEWS PLANNED\n" + "\n".join(f"  {m}  {n}" for m, n in c["reviews_per_month"].items()))
+    print(f"\nDUE AGAIN  ({reviews.AGAIN_AFTER_YEARS} years after the last review was accepted)")
+    print("\n".join(f"  {o['title']} [{o['id']}], since {o['since']}" for o in c["due_again"]) or "  none")
     print(f"\ntotal objects={c['total']['objects']} relationships={len(g.edges)}")
     return 0

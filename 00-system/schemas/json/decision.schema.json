@@ -19,8 +19,6 @@
     "epistemic_status",
     "created",
     "updated",
-    "review_cycle",
-    "review_date",
     "sources",
     "evidence",
     "summary",
@@ -166,21 +164,6 @@
       "type": "string",
       "format": "date",
       "description": "Date of the last content change (ISO)."
-    },
-    "review_cycle": {
-      "enum": [
-        "quarterly",
-        "semiannual",
-        "annual",
-        "biennial",
-        "on-change"
-      ],
-      "description": "How often the object must be reviewed."
-    },
-    "review_date": {
-      "type": "string",
-      "format": "date",
-      "description": "Next scheduled review."
     },
     "sources": {
       "type": "array",

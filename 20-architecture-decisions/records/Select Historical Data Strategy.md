@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-02-22
 sources: []
 evidence: []
 summary: Reusable decision record for choosing how history is kept for a data set — none, system-versioned, SCD2, bitemporal or event-sourced — based on explicit reconstruction requirements.

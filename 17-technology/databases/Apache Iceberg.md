@@ -13,8 +13,6 @@ authority: unreviewed
 version: 0.3.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: biennial
-review_date: 2028-04-03
 sources:
   - "Apache Iceberg documentation, version 1.12.0, https://iceberg.apache.org/docs/latest/"
   - "Apache Iceberg, Table Spec, https://iceberg.apache.org/spec/"

@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.1
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-07-12
 sources:
   - "Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, https://eur-lex.europa.eu/eli/reg/2016/679/oj"
   - "EDPB, Guidelines 01/2025 on Pseudonymisation, version for public consultation, 2025, https://www.edpb.europa.eu/system/files/2025-01/edpb_guidelines_202501_pseudonymisation_en.pdf"

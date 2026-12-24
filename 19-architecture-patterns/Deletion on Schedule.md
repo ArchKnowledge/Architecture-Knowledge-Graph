@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-10-11
 sources:
   - "AWS, Managing the lifecycle of objects, Amazon S3 User Guide, https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
   - "PostgreSQL documentation, Table Partitioning, https://www.postgresql.org/docs/current/ddl-partitioning.html"

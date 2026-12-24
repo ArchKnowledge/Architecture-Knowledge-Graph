@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: quarterly
-review_date: 2027-03-22
 sources:
   - "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, 2021 version, https://arxiv.org/abs/2005.11401"
   - "Liu et al., Evaluating Verifiability in Generative Search Engines, 2023 version, https://arxiv.org/abs/2304.09848"

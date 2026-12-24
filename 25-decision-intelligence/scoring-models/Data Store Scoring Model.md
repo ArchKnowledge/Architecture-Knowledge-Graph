@@ -13,8 +13,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-12-20
 sources: []
 evidence: []
 summary: Comparison of seven kinds of data stores on new questions, guarded rules, speed for their main task, growth and the work to run them.

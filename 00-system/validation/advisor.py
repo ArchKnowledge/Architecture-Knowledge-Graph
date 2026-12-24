@@ -21,6 +21,7 @@ import random
 import sys
 
 import dakb
+import reviews
 from decision_engine import (UNKNOWN, ask, candidates, combine, condition_text, conditions_on, describe, expected, explore, facts_vocabulary,
                              find_object, first_place, first_place_text, option_label, option_record, parse_pairs, question, read_facts, ref_record, rule_applies, score, scored_option, targets, weak_on)
 
@@ -123,7 +124,7 @@ def trust(docs) -> dict:
     """As strong as the weakest object the advice rests on."""
     docs = [d for d in docs if d is not None]
     return {"confidence": min((d.meta["confidence"] for d in docs), key=CONFIDENCE.index),
-            "reviewed": all(d.meta.get("authority") != "unreviewed" for d in docs),
+            "reviewed": all(reviews.is_reviewed(d) for d in docs),
             "approved": all(d.meta.get("status") in APPROVED for d in docs)}
 
 

@@ -15,8 +15,6 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: annual
-review_date: 2027-03-01
 sources: []
 evidence: []
 summary: Guides the choice of semantic model formality — controlled vocabulary, SKOS taxonomy/thesaurus or OWL ontology.

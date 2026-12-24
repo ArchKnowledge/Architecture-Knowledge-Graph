@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-11-01
 sources:
   - "UK Government, Share, reuse and collaborate (Technology Code of Practice, point 8), page updated 2026-10-29, https://www.gov.uk/guidance/share-and-reuse-technology"
   - "UK Government, Service Manual, Choosing technology: an introduction, https://www.gov.uk/service-manual/technology/choosing-technology-an-introduction"

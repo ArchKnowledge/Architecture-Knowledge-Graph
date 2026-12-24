@@ -15,8 +15,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: biennial
-review_date: 2028-05-01
 sources: []
 evidence: []
 summary: Track governance lifecycle (`status`) and knowledge quality (`quality`) as two separate fields, reconcile the spec's Draft/Proposed ambiguity with two initial states, and treat the spec's `approval_status` as derived from `status`.

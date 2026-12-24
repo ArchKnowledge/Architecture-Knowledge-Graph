@@ -126,7 +126,7 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 | process | 1 |
 | requirement | 1 |
 
-**289 knowledge objects · 758 typed relationships · 59 relationship types · 25 domains · 75 validation rules.** Lifecycle: 289 proposed.
+**289 knowledge objects · 758 typed relationships · 59 relationship types · 25 domains · 74 validation rules.** Lifecycle: 289 proposed.
 <!-- END GENERATED -->
 
 </details>

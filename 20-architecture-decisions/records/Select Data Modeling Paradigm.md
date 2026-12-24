@@ -15,8 +15,6 @@ authority: unreviewed
 version: 0.1.1
 created: 2026-12-23
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-04-26
 sources: []
 evidence: []
 summary: Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform.

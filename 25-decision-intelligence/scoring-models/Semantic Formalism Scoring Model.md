@@ -13,8 +13,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-05-24
 sources: []
 evidence: []
 summary: Comparison of a controlled vocabulary, a taxonomy and an ontology on machine reasoning, structure, maintenance by business people, exchange and effort.

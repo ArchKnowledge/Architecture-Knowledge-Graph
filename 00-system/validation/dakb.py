@@ -269,9 +269,10 @@ class Validator:
         if self.base:
             self.check_transitions(objs)
         # engines (imported lazily: they import this module)
-        import decision_engine, governance_engine, rules_engine
+        import decision_engine, governance_engine, reviews, rules_engine
         knowledge = [d for d in objs if d.is_object]
         governance_engine.check(self, knowledge)
+        reviews.check(self, knowledge)
         decision_engine.check(self, knowledge)
         rules_engine.check(self)
         return self.findings
@@ -413,17 +414,12 @@ class Validator:
             self.err("E028-invalid-value", d, "maturity must be 1-5")
         if "version" in m and not SEMVER.match(str(m["version"])):
             self.err("E028-invalid-value", d, f"version '{m['version']}' is not MAJOR.MINOR.PATCH")
-        c, u, r = (as_date(m.get(k)) for k in ("created", "updated", "review_date"))
-        for k, v in (("created", c), ("updated", u), ("review_date", r)):
+        c, u = (as_date(m.get(k)) for k in ("created", "updated"))
+        for k, v in (("created", c), ("updated", u)):
             if k in m and v is None:
                 self.err("E030-invalid-date", d, f"{k} '{m.get(k)}' is not an ISO date")
         if c and u and u < c:
             self.err("E030-invalid-date", d, "updated precedes created")
-        if r and r < self.today:
-            self.warn("W030-review-overdue", d, f"review_date {r} has passed")
-        months = {"quarterly": 3, "semiannual": 6, "annual": 12, "biennial": 24}.get(m.get("review_cycle"))
-        if months and u and r and (r - u).days > months * 31 + 1:
-            self.warn("W031-review-cycle", d, f"review_date {r} is more than one {m['review_cycle']} cycle after updated {u}")
         if "support_ends" in m:
             rows = m["support_ends"] if isinstance(m["support_ends"], list) else [None]
             ends = [as_date(x.get("date")) if isinstance(x, dict) and set(x) == {"version", "date"} and x["version"] else None for x in rows]
@@ -640,6 +636,9 @@ def node_record(d: Doc) -> dict:
     keep = ["id", "type", "title", "domain", "layer", "status", "authority", "quality", "confidence",
             "epistemic_status", "owner", "version", "created", "updated", "summary", "definition", "aliases", "tags"]
     rec = {k: m.get(k) for k in keep if m.get(k) is not None}
+    import reviews
+    if last := reviews.last_review(d):
+        rec["last_review"] = {k: last[k] for k in ("by", "date", "version")} | {"next": reviews.next_review(d), "covers_this_version": reviews.is_reviewed(d)}
     rec["path"] = d.rel
     return json.loads(json.dumps(rec, default=str))
 

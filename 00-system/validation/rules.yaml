@@ -28,7 +28,6 @@ rules:
   - {code: E032-unknown-key,          level: ERROR,   stage: metadata,      rule: "Every key is a schema field or a relationship type (invalid relationship types).", spec: "§21"}
   - {code: E033-schema-ref,           level: ERROR,   stage: structure,      rule: "Practice templates reference an existing canonical schema or 'none'."}
   - {code: W020-missing-section,      level: WARNING, stage: metadata,      rule: "Required body section missing."}
-  - {code: W030-review-overdue,       level: WARNING, stage: metadata,      rule: "review_date has passed (source/knowledge not reviewed recently).", spec: "§23"}
   # relationships
   - {code: E040-relationship-format,  level: ERROR,   stage: relationships, rule: "Relationship values are lists of wikilinks."}
   - {code: E041-broken-relationship,  level: ERROR,   stage: relationships, rule: "Relationship points to nonexistent object.", spec: "§23"}
@@ -63,7 +62,7 @@ rules:
   - {code: E082-template-type,        level: ERROR,   stage: structure,      rule: "Template type matches its schema."}
   # added in version 1.0 of the metamodel
   - {code: W012-likely-duplicate,     level: WARNING, stage: quality,        rule: "Title or alias very similar to another object's label (fuzzy match): likely duplicate concept."}
-  - {code: W031-review-cycle,         level: WARNING, stage: quality,        rule: "review_date lies further from `updated` than the review_cycle allows."}
+  - {code: E108-review-record,        level: ERROR,   stage: governance,     rule: "A review in `evidence` names a listed reviewer, the day on which it was accepted and the version."}
   - {code: E107-support-dates,        level: ERROR,   stage: metadata,       rule: "support_ends of a technology lists a version and an ISO date per item, and has a source."}
   - {code: W032-support-ending,       level: WARNING, stage: quality,        rule: "Support of every listed version of a technology has ended or ends within a year.", spec: "§23"}
   - {code: E048-relationship-direction, level: ERROR, stage: relationships,  rule: "Relationship source/target types allowed by the vocabulary (checked in canonical direction)."}

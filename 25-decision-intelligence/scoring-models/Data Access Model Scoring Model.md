@@ -13,8 +13,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-08-02
 sources: []
 evidence: []
 summary: Comparison of role-based and attribute-based access on precision, explanation, change, required data and effort.

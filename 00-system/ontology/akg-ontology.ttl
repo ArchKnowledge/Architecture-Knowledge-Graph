@@ -11,7 +11,7 @@
 
 <https://w3id.org/akg/ontology> a owl:Ontology ;
     rdfs:label "Architecture Knowledge Graph ontology"@en ;
-    owl:versionInfo "2.0.0" ;
+    owl:versionInfo "3.0.0" ;
     rdfs:comment "Metamodel of the Architecture Knowledge Graph: knowledge object types, relationship types, metadata and controlled vocabularies."@en .
 
 akg:KnowledgeObject a owl:Class ;
@@ -645,17 +645,6 @@ akg:updated a owl:DatatypeProperty ;
     rdfs:label "updated"@en ;
     rdfs:comment "Date of the last content change (ISO)."@en ;
     rdfs:subPropertyOf dcterms:modified ;
-    skos:note "requirement: mandatory" ;
-    rdfs:range xsd:date .
-
-akg:reviewCycle a owl:AnnotationProperty ;
-    rdfs:label "review_cycle"@en ;
-    rdfs:comment "How often the object must be reviewed."@en ;
-    skos:note "requirement: mandatory" .
-
-akg:reviewDate a owl:DatatypeProperty ;
-    rdfs:label "review_date"@en ;
-    rdfs:comment "Next scheduled review."@en ;
     skos:note "requirement: mandatory" ;
     rdfs:range xsd:date .
 

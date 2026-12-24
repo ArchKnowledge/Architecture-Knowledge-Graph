@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: biennial
-review_date: 2027-12-13
 sources: []
 evidence: []
 summary: Architect responsible for the design of a specific solution within enterprise and data architecture constraints.

@@ -15,8 +15,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: biennial
-review_date: 2027-10-25
 sources: []
 evidence: []
 summary: Metadata is produced as part of designing and delivering data assets, preferably automatically, rather than documented afterwards.

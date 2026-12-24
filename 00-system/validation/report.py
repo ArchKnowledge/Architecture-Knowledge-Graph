@@ -16,6 +16,7 @@ from pathlib import Path
 
 import dakb
 import governance_engine
+import reviews
 import scenarios
 
 SECTIONS = [("STRUCTURE", {"structure"}), ("METADATA", {"metadata"}), ("RELATIONSHIPS", {"relationships"}),
@@ -64,7 +65,8 @@ def object_report(v, d, findings, nb, cfg) -> dict:
         q.append("⚠ no evidence attached yet")
     if not m.get("sources"):
         q.append("⚠ no verified sources")
-    q.append(f"review {m.get('review_cycle')}, next {m.get('review_date')}")
+    last = reviews.last_review(d)
+    q.append(f"reviewed by {last['by']} on {last['date']}, version {last['version']}" if last else "not reviewed by a person yet")
     errors = sum(len(s["errors"]) for s in sec.values())
     warnings = sum(len(s["warnings"]) for s in sec.values())
     result = ("BLOCKED" if errors else

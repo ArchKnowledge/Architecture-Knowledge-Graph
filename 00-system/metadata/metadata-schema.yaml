@@ -14,7 +14,7 @@
 # spec_name records the name used in the master build instruction where it differs,
 # so that consumers using those names can map them. The field names below are the
 # canonical, stored names; aliases are never accepted as keys (one name per field).
-version: 2.0.0
+version: 3.0.0
 id_pattern: '^DA-[A-Z]{3}-[0-9]{4}$'
 
 fields:
@@ -103,17 +103,6 @@ fields:
     spec_name: modified
     rule: "E030 - on or after created"
     description: "Date of the last content change (ISO)."
-  review_cycle:
-    requirement: mandatory
-    datatype: enum
-    allowed_values: [quarterly, semiannual, annual, biennial, on-change]
-    rule: "E028; W031 - review_date must not lie further from `updated` than the cycle"
-    description: "How often the object must be reviewed."
-  review_date:
-    requirement: mandatory
-    datatype: date
-    rule: "E030, W030 (overdue), W031"
-    description: "Next scheduled review."
   sources:
     requirement: mandatory
     datatype: list[string | wikilink]
@@ -126,13 +115,18 @@ fields:
     datatype: list[evidence-item]
     empty_allowed: true
     condition_nonempty: "status in [validated, approved, published, implemented]"
-    rule: "E031 (format), E094 (non-empty when validated or later)"
+    rule: "E031 (format), E094 (non-empty when validated or later), E108 (reviews)"
     description: "What supports the content and its governance state (sources checked, reviews, validation runs, decision records, usage)."
     item:
       type: {allowed_values: [source-check, review, validation-run, governance-record, usage, expert-judgement, test]}
       ref: {datatype: string, description: "Citation, PR, CI run, record id or other reference."}
       date: {datatype: date, optional: true}
       note: {datatype: string, optional: true}
+      by: {datatype: string, optional: true, description: "Reviews only, and required there: GitHub name of the person, a member of the role `reviewer`."}
+      version: {datatype: string, optional: true, description: "Reviews only, and required there: the version that the person reviewed."}
+      # The date of a review is the day on which the owner accepted it. The next review is due this many years
+      # later (owner decision, 2026-12-24). Nothing is due before the first review.
+      review_again_after_years: 2
   definition:
     requirement: conditional
     condition: "type == concept"

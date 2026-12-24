@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 import dakb
+import reviews
 from advisor import advisable, advise, linked_logic
 from coverage import in_decisions
 from decision_engine import facts_vocabulary, find_object, option_label, targets
@@ -78,8 +79,8 @@ def sheet(g, d) -> str:
     parts = sections(d)
     questions = next((t for h, t in parts if h == "Open Questions"), "")
     out = [f"# Review sheet: {d.stem}", "",
-           f"{m['id']}, version {m['version']}, {m['type'].replace('-', ' ')}. Written with AI assistance and not reviewed by a person." if m["authority"] == "unreviewed"
-           else f"{m['id']}, version {m['version']}, {m['type'].replace('-', ' ')}. Authority: {m['authority']}.", "",
+           f"{m['id']}, version {m['version']}, {m['type'].replace('-', ' ')}. Written with AI assistance and not reviewed by a person." if not (last := reviews.last_review(d))
+           else f"{m['id']}, version {m['version']}, {m['type'].replace('-', ' ')}. Last reviewed on {last['date']}, version {last['version']}.", "",
            *weight, "", "Tick what fits and write short remarks. \"I cannot judge this\" is a useful answer. You do not have to finish the sheet.", "",
            "Reviewer (optional): ______  Date: ______  Experience with this subject: ______", "",
            "## In short", "", plain(str(m.get("definition") or m.get("summary") or "")), "", CHECK, "", "Remark: ______", "",

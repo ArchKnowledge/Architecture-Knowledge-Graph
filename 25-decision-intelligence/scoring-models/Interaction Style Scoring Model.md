@@ -13,8 +13,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-12-06
 sources: []
 evidence: []
 summary: Comparison of five interaction styles on knowing the result, going on without the receiver, adding receivers, and ease of building and following.

@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-03-08
 sources: []
 evidence: []
 summary: Reusable decision record for choosing between batch ETL/ELT, change data capture, event-based integration and data virtualization for a data flow.

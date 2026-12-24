@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
 updated: 2026-12-24
-review_cycle: annual
-review_date: 2027-11-22
 sources: []
 evidence: []
 summary: Reusable decision record for how to change the structure or meaning of data that others use, without breaking their work.

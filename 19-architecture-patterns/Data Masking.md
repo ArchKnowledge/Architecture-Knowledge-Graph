@@ -16,8 +16,6 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: annual
-review_date: 2027-07-19
 sources:
   - "Microsoft, Dynamic data masking, SQL Server documentation, page dated 2026-11-24, https://learn.microsoft.com/en-us/sql/relational-databases/security/dynamic-data-masking"
 evidence:

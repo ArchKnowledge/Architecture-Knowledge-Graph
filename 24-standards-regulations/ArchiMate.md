@@ -13,8 +13,6 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: biennial
-review_date: 2028-09-18
 sources:
   - "The Open Group, The Open Group Announces ArchiMate 4 Specification, https://www.opengroup.org/The-Open-Group-Announces-ArchiMate%C2%AE-4-Specification"
   - "The Open Group, ArchiMate Licensed Downloads, https://www.opengroup.org/archimate-licensed-downloads"
