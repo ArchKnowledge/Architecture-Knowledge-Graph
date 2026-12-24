@@ -71,7 +71,7 @@ The built site — and only the built site — is pushed to a separate repositor
 ```text
 ArchKnowledge/Architecture-Knowledge-Graph                   ArchKnowledge/archknowledge.github.io
   knowledge + engines + website source                         generated HTML/JSON only
-        │  workflow publish-site (manual)                              │
+        │  workflow publish-site (after each merge)                     │
         │  calls deploy-site.yml in ArchKnowledge/.github              │
         └── validate → build → link and publication check → push ────►│──► GitHub Pages → https://archknowledge.github.io
 ```
@@ -96,7 +96,7 @@ The token can only read and write the public site repository.
 
 ### Publishing
 
-In the knowledge repository: *Actions → publish-site → Run workflow* (branch `main`). The workflow validates the knowledge graph, builds the site, runs the link and publication checks, and pushes the result; the site is live a few minutes later. Republishing an unchanged site is a no-op. A custom domain can be added later in the public repository's Pages settings (its `CNAME` file is preserved by the workflow).
+Publishing happens by itself: every merge into `main` starts the workflow `publish-site`. To publish by hand, for example after renewing the token: *Actions → publish-site → Run workflow* (branch `main`). The workflow validates the knowledge graph, builds the site, runs the link and publication checks, and pushes the result; the site is live a few minutes later. Republishing an unchanged site is a no-op. A custom domain can be added later in the public repository's Pages settings (its `CNAME` file is preserved by the workflow).
 
 The `build` job of the `ci` workflow builds and checks the site on every pull request without publishing.
 
