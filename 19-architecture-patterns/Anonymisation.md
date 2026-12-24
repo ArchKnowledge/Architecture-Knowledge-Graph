@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 review_cycle: annual
 review_date: 2027-07-12
 sources:
@@ -90,4 +90,5 @@ Personal data → combine, generalise or add noise → test for recognisable per
 
 ## Related Decisions
 
+- [[Select Retention and Archiving Approach]]
 - [[Select Personal Data Protection Technique]]

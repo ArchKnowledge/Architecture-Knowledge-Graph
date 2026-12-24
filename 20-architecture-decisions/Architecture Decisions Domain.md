@@ -36,6 +36,7 @@ Objects are listed if their `domain` is **Architecture Decisions** or they live 
 - [[Select Interaction Style Between Systems]] `DA-ADR-0024` · proposed — Reusable decision record for choosing how one system asks or tells another something, and whether it waits for the answer.
 - [[Select Master Data Hub Style]] `DA-ADR-0008` · proposed — Reusable decision record for choosing a master data implementation style — registry, consolidation, coexistence or centralized.
 - [[Select Personal Data Protection Technique]] `DA-ADR-0014` · proposed — Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.
+- [[Select Retention and Archiving Approach]] `DA-ADR-0028` · proposed — Reusable decision record for choosing what happens to data when it is no longer in daily use — keep it at hand, archive it, make it anony...
 - [[Select Schema Change Policy]] `DA-ADR-0025` · proposed — Reusable decision record for how to change the structure or meaning of data that others use, without breaking their work.
 - [[Select Semantic Modeling Formalism]] `DA-ADR-0010` · proposed — Reusable decision record for choosing the formality of a semantic model — controlled vocabulary, SKOS taxonomy/thesaurus, or OWL ontology...
 - [[Select Where Data Quality Is Checked]] `DA-ADR-0026` · proposed — Reusable decision record for choosing at which point data is checked, and what happens when a check fails.

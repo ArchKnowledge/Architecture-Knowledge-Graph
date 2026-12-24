@@ -14,9 +14,9 @@ maturity: 2
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-24
 review_cycle: biennial
 review_date: 2027-10-18
 sources:
@@ -43,7 +43,7 @@ Architecturally relevant lifecycle decisions:
 
 - **Change**: is history kept, and which kind? → [[Temporal Data Management]].
 - **Retention**: how long must data be kept (legal, business), and how long may it be kept (privacy: storage limitation under [[GDPR]])?
-- **Archiving**: when does data move to cheaper, less accessible storage, and can it still be queried?
+- **Archiving**: when does data move to cheaper, less accessible storage, and can it still be queried? → [[Select Retention and Archiving Approach]].
 - **Disposal**: deletion, anonymisation or pseudonymisation; proving it happened.
 
 Retention *obligations* and deletion *obligations* can conflict (e.g. audit history vs. right to erasure). Such conflicts must be flagged and decided by the [[Data Owner]] with the [[Privacy Specialist]], not silently resolved in design.
