@@ -125,6 +125,10 @@ questions:
 - {id: paid-twice, kind: explain, question: "How do we prevent that a customer pays twice when a message is sent again?", cite: [Idempotent Receiver], mistake: "Never send anything again."}
 - {id: partner-news, kind: explain, question: "How do we tell a partner over the internet that an order has shipped?", cite: [Webhook], mistake: "Give the partner access to our database."}
 - {id: d-api-queue, kind: decide, question: "Should our systems call each other's API or put messages in a queue?", cite: [Select Interaction Style Between Systems], mistake: "Always use a queue."}
+- {id: reports-empty, kind: explain, question: "A column was renamed last night and this morning all reports were empty. What went wrong?", cite: [Unannounced Breaking Change], mistake: "The reports are badly built."}
+- {id: split-column, kind: explain, question: "How do we split a column in two without breaking the teams that use it?", cite: [Parallel Change], mistake: "Send an e-mail and change it on Friday."}
+- {id: unknown-field, kind: explain, question: "Why should our program ignore fields that it does not know?", cite: [Tolerant Reader], mistake: "Refuse the message, because it is wrong."}
+- {id: d-change-shared, kind: decide, question: "How do we change a table that other teams use?", cite: [Select Schema Change Policy], mistake: "Never change it."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}

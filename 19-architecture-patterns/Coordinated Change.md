@@ -1,0 +1,92 @@
+---
+id: DA-PAT-0064
+type: pattern
+title: Coordinated Change
+domain: Data Integration
+layer:
+- logical
+- technical
+status: proposed
+quality: draft
+confidence: medium
+epistemic_status: common-practice
+owner: unassigned
+reviewer: unassigned
+authority: unreviewed
+version: 0.1.0
+created: 2026-12-24
+updated: 2026-12-24
+review_cycle: annual
+review_date: 2027-10-18
+sources:
+  - "Google, AIP-180 Backwards compatibility, https://google.aip.dev/180"
+  - "Microsoft, Web API design best practices, Azure Architecture Center, page dated 2025-03-27, https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+evidence:
+  - {type: source-check, ref: "Google, AIP-180", date: 2026-12-24, note: "Grade C, a company about its own rules. Supports: when one team makes both the interface and all programs that use it, lighter rules can be enough. Checked by an AI assistant."}
+  - {type: source-check, ref: "Microsoft, Web API design, section on versioning", date: 2026-12-24, note: "Grade C, a supplier. Supports: working without versions is the simplest way and can be enough for some internal interfaces. Checked by an AI assistant."}
+summary: Change the data and everything that uses it together, in one release.
+realizes:
+- '[[Compatible Change]]'
+aliases:
+- Lockstep Change
+- Big Bang Schema Change
+---
+
+# Coordinated Change
+
+## Problem
+
+A change breaks the users, but all users are in the hands of the same team.
+
+## Context
+
+One application with its own database, or a few programs that are always released together.
+
+## Forces
+
+- Simple and clean vs. everything has to go right at once.
+
+## Solution
+
+Change the data and all programs in one release. Test them together, with a copy of the real data. Prepare how to go back. Convert old data that is kept, or make sure that it can still be read.
+
+## Architecture
+
+```text
+release 41: [ table + program A + program B ]  →  release 42: [ table + program A + program B ]
+```
+
+## Advantages
+
+- No old forms stay behind.
+- Little to agree on.
+
+## Disadvantages
+
+- Everything has to be ready at the same time.
+- It often needs a moment when the system is down.
+
+## Risks
+
+- There is one more user than you thought, such as a report or a spreadsheet.
+- Going back is hard once new data has been saved.
+
+## When to Use
+
+- One team owns the data and everything that reads it.
+
+## When Not to Use
+
+- Other teams use the data too → [[Parallel Change]].
+
+## Alternatives
+
+[[Parallel Change]], also inside one team, when the system may not go down.
+
+## Examples
+
+- A team renames a column in the database of its own application, and changes the program in the same release.
+
+## Related Decisions
+
+- [[Select Schema Change Policy]]

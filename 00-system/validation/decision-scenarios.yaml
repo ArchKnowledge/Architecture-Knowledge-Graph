@@ -635,3 +635,35 @@ scenarios:
   facts: {}
   expect: {options: [], asks: interaction.result_needed}
   because: "What the sender needs comes first."
+
+# ---------------------------------------------------------------- schema change (DA-ADR-0025)
+- id: schema-new-field
+  decision: DA-ADR-0025
+  situation: "A team wants to add an optional delivery window to its order messages."
+  facts: {schema.users_unaffected: true}
+  expect: {options: [Compatible Changes Only]}
+  because: "Nobody has to do anything."
+- id: schema-own-database
+  decision: DA-ADR-0025
+  situation: "A team renames a column in the database of its own application. Nobody else reads it."
+  facts: {schema.users_unaffected: false, schema.all_users_at_once: true}
+  expect: {options: [Coordinated Change]}
+  because: "One team owns the data and all programs."
+- id: schema-split-name
+  decision: DA-ADR-0025
+  situation: "The customer name is split into two fields. Six teams inside the company use it."
+  facts: {schema.users_unaffected: false, schema.all_users_at_once: false, schema.users_will_move: true}
+  expect: {options: [Parallel Change]}
+  because: "Known users who need some time."
+- id: schema-public-api
+  decision: DA-ADR-0025
+  situation: "A public interface needs another structure for addresses. Hundreds of unknown programs use it."
+  facts: {schema.users_unaffected: false, schema.all_users_at_once: false, schema.users_will_move: false}
+  expect: {options: [Versions Side by Side]}
+  because: "Unknown users cannot be asked to move."
+- id: schema-start
+  decision: DA-ADR-0025
+  situation: "A data owner asks for rules on changing tables that others use."
+  facts: {}
+  expect: {options: [], asks: schema.users_unaffected}
+  because: "First see which changes users do not notice."
