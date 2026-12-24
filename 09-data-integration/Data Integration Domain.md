@@ -18,23 +18,31 @@ Objects are listed if their `domain` is **Data Integration** or they live in `09
 ### Concepts
 
 - [[Data Integration]] `DA-CON-0029` · proposed — The combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.
+- [[Interaction Style]] `DA-CON-0038` · proposed — The way in which one system asks or tells another something, in particular whether it waits for the answer.
 
 ### Patterns
 
+- [[Asynchronous Request and Reply]] `DA-PAT-0057` · proposed — The receiver confirms at once that it has the request, and the sender gets the result later.
 - [[Batch Extract-Transform-Load]] `DA-PAT-0006` · proposed — Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).
 - [[Change Data Capture]] `DA-PAT-0005` · proposed — Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to ta...
 - [[Data Contract]] `DA-PAT-0008` · proposed — Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality...
 - [[Data Virtualization]] `DA-PAT-0007` · proposed — Provide an integrated, queryable view over multiple sources at query time without physically copying the data.
 - [[Event-Driven Integration]] `DA-PAT-0028` · proposed — Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.
+- [[Idempotent Receiver]] `DA-PAT-0060` · proposed — The receiver recognises a message that it already handled, so that sending it again does no harm.
+- [[Message Queue]] `DA-PAT-0058` · proposed — The sender puts work in a queue and goes on, and one receiver handles each message at its own pace.
 - [[Micro-Batch Processing]] `DA-PAT-0026` · proposed — Process new data in small groups every few minutes, with the tools and habits of batch processing.
+- [[Request and Response]] `DA-PAT-0056` · proposed — The sender calls another system and waits for the answer before it goes on.
 - [[Stream Processing]] `DA-PAT-0027` · proposed — Process each record as it arrives, without waiting for a complete set of data.
+- [[Webhook]] `DA-PAT-0059` · proposed — A system calls an address that the receiver gave it, as soon as something happens.
 
 ### Anti-Patterns
 
+- [[Chain of Waiting Calls]] `DA-APT-0012` · proposed — One request goes through a row of systems that all wait for each other, so that the slowest or weakest one stops them all.
 - [[Point-to-Point Integration Sprawl]] `DA-APT-0003` · proposed — Systems are integrated through many individually built point-to-point interfaces, each with its own mapping, semantics and quality handling.
 
 ### Decisions
 
 - [[Select Data Integration Style]] `DA-ADR-0007` · proposed — Reusable decision record for choosing between batch ETL/ELT, change data capture, event-based integration and data virtualization for a d...
 - [[Select Data Processing Style]] `DA-ADR-0015` · proposed — Reusable decision record for choosing between batch, small batches and streaming, and for deciding whether an event log is needed.
+- [[Select Interaction Style Between Systems]] `DA-ADR-0024` · proposed — Reusable decision record for choosing how one system asks or tells another something, and whether it waits for the answer.
 <!-- END GENERATED -->

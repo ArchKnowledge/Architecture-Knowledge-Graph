@@ -20,6 +20,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[All Sources in the Prompt]] `DA-PAT-0043` · proposed — Give the model the complete set of sources with every question, without a search step.
 - [[Anonymisation]] `DA-PAT-0023` · proposed — Change or combine data so that nobody can be identified any more, not even with other data.
 - [[Answers Within User Rights]] `DA-PAT-0044` · proposed — Give the model only what the person who asks may see, by filtering before the model gets the sources.
+- [[Asynchronous Request and Reply]] `DA-PAT-0057` · proposed — The receiver confirms at once that it has the request, and the sender gets the result later.
 - [[Attribute-Based Access Control]] `DA-PAT-0021` · proposed — Decide on access with rules that compare properties of the user, the data and the situation.
 - [[Batch Extract-Transform-Load]] `DA-PAT-0006` · proposed — Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).
 - [[Big Bang Data Migration]] `DA-PAT-0016` · proposed — Migrate all data in a single cut-over event after rehearsals, switching all users from source to target at once.
@@ -45,9 +46,11 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Federated Data Ownership]] `DA-PAT-0035` · proposed — Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared...
 - [[Governed Metric Definition]] `DA-PAT-0036` · proposed — Give every important metric one definition, one owner and a version, and announce changes before they take effect.
 - [[Graph Database]] `DA-PAT-0052` · proposed — Store connections as data of their own, so that following many of them stays fast.
+- [[Idempotent Receiver]] `DA-PAT-0060` · proposed — The receiver recognises a message that it already handled, so that sending it again does no harm.
 - [[Key-Value Store]] `DA-PAT-0051` · proposed — Keep every value under one key, and get it back very fast with that key.
 - [[Layered Data Refinement]] `DA-PAT-0009` · proposed — Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and gover...
 - [[Master Data Hub]] `DA-PAT-0012` · proposed — Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distrib...
+- [[Message Queue]] `DA-PAT-0058` · proposed — The sender puts work in a queue and goes on, and one receiver handles each message at its own pace.
 - [[Metadata Harvesting]] `DA-PAT-0011` · proposed — Automatically extract technical, operational and lineage metadata from source systems, pipelines and tools into a central metadata reposi...
 - [[Metrics as Prepared Tables]] `DA-PAT-0039` · proposed — Calculate metrics beforehand and store them in tables that every tool can read.
 - [[Metrics in a Shared Semantic Layer]] `DA-PAT-0038` · proposed — Define metrics once in a layer that all tools query, so that each tool gets the same number for any grouping.
@@ -62,6 +65,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Questions Turned into Queries]] `DA-PAT-0042` · proposed — Let the model turn the question into a query on governed data, run it, and show the result together with the query.
 - [[Reference Data Hub]] `DA-PAT-0013` · proposed — Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.
 - [[Relational Database]] `DA-PAT-0049` · proposed — Keep data in tables with rules that the database guards, and ask any question with SQL.
+- [[Request and Response]] `DA-PAT-0056` · proposed — The sender calls another system and waits for the answer before it goes on.
 - [[Retrieval from Documents]] `DA-PAT-0040` · proposed — Look up the passages that fit the question, give them to the model, and let it answer from those passages with a reference to each.
 - [[Retrieval over a Knowledge Graph]] `DA-PAT-0041` · proposed — Store things and their connections in a graph, and let the model follow the connections or use summaries of groups.
 - [[Role-Based Access Control]] `DA-PAT-0020` · proposed — Give permissions to roles that follow from a job, and give people roles instead of separate permissions.
@@ -72,10 +76,12 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Stream Processing]] `DA-PAT-0027` · proposed — Process each record as it arrives, without waiting for a complete set of data.
 - [[System-Versioned History Table]] `DA-PAT-0002` · proposed — Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states ca...
 - [[Time-Ordered UUID]] `DA-PAT-0047` · proposed — Let every place create its own identifiers of 128 bits that start with the time, so that they do not clash and stay fast in a database.
+- [[Webhook]] `DA-PAT-0059` · proposed — A system calls an address that the receiver gave it, as soon as something happens.
 
 ### Anti-Patterns
 
 - [[A New Database for Every Need]] `DA-APT-0011` · proposed — Each new need gets its own kind of database, until the team runs more products than it can look after.
+- [[Chain of Waiting Calls]] `DA-APT-0012` · proposed — One request goes through a row of systems that all wait for each other, so that the slowest or weakest one stops them all.
 - [[Data Silos by Design]] `DA-APT-0009` · proposed — Every team builds its own data in its own way, without shared rules, so the data of two teams can no longer be combined.
 - [[Data Swamp]] `DA-APT-0007` · proposed — Data is collected in a data lake without recording its origin, meaning, owner or quality, so nobody can find it or trust it.
 - [[Governance as Afterthought]] `DA-APT-0004` · proposed — Governance is applied as a documentation and approval step at the end of delivery, instead of being embedded in the architecture and work...
