@@ -527,7 +527,7 @@ def object_page(site: Site, d) -> str:
                  f'quality <code>{E(m["quality"])}</code>. {seen}</p>')
     decide = "".join(f'<p><a class="btn btn-primary" href="{prefix}{decide_path(x)}">Answer the questions</a></p>' for x, t in site.decisions if d in (x, t))
     sources = m.get("sources") or []
-    src_html = ("<ul>" + "".join(f"<li>{E(str(s))}</li>" for s in sources) + "</ul>") if sources else \
+    src_html = ("<ul>" + "".join(f"<li>{source_html(s)}</li>" for s in sources) + "</ul>") if sources else \
         '<p class="muted">No verified source attached yet.</p>'
     dl = [("ID", f"<code>{E(m['id'])}</code>"), ("Type", E(TYPE_LABEL[d.otype])), ("Domain",
           f'<a href="{prefix}explore/{slug(m["domain"])}.html">{E(m["domain"])}</a>'),
@@ -561,6 +561,11 @@ def object_page(site: Site, d) -> str:
 </article>"""
     return layout(site, title=m["title"], description=str(lead)[:300], body=body,
                   path=f"knowledge/{m['id'].lower()}.html", prefix=prefix, active="explore.html")
+
+
+def source_html(source) -> str:
+    """A source as text, with its address as a link."""
+    return re.sub(r"https?://[^ <]+[^ <.,;)]", lambda u: f'<a href="{u[0]}">{u[0]}</a>', E(str(source)))
 
 
 def decide_path(d) -> str:
@@ -669,7 +674,7 @@ def review_page(site: Site, d, tree) -> str:
     for name in dict.fromkeys(n for o in tree.meta["decision_logic"]["outcomes"].values() for n in decision_engine.targets(o.get("recommends"))):
         x = site.by_title[name]
         notes = [f'<li><strong>{E(e["ref"])}.</strong> {E(review_sheet.plain(e.get("note", "")))}</li>' for e in x.meta["evidence"] if e["type"] == "source-check"]
-        links = [f'<li>{re.sub(r"https?://[^ <]+[^ <.,;)]", lambda u: f"""<a href="{u[0]}">{u[0]}</a>""", E(str(s)))}</li>' for s in x.meta["sources"]]
+        links = [f"<li>{source_html(s)}</li>" for s in x.meta["sources"]]
         found += f'<details><summary>{E(name)}</summary>' + (f'<ul>{"".join(notes)}</ul>' if notes else "<p>No source has been checked.</p>") \
             + (f'<p>Where to find them:</p><ul>{"".join(links)}</ul>' if links else "") + "</details>"
     last = reviews.last_review(d)
