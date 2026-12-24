@@ -12,7 +12,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.1
+version: 0.2.2
 created: 2026-12-23
 updated: 2026-12-23
 review_cycle: annual
@@ -99,5 +99,6 @@ Proposed: option 2. Three more correct answers out of 70 do not yet justify the 
 
 ## Open Questions
 
+- With 203 objects, keyword search had 65 of 88 questions right, and with embeddings 74. Of the 25 decision questions, 18 were right (72%). Sixteen more variants of keyword search, with other weights for length and rare words, gave 17 to 19. Keyword search seems to have reached its limit.
 - Is it time for option 3? The later measurements point that way: keyword search gets worse as the graph grows, because more objects share the same words. The owner decides, because it adds a model of 90 MB.
 - Measure again when there are real questions from users, or when the graph has grown to several hundred objects.
