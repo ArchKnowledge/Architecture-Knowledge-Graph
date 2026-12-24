@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-24
 review_cycle: annual
 review_date: 2027-01-18
 sources:
@@ -88,6 +88,7 @@ Schema registry only (weaker), shared canonical model.
 
 ## Related Decisions
 
+- [[Select Schema Change Policy]]: what the contract says about changes.
 - [[Select Data Integration Style]]
 
 ## Open Questions

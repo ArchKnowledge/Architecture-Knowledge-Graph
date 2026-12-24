@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.1
+version: 0.2.2
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-24
 review_cycle: annual
 review_date: 2027-01-18
 sources:
@@ -66,7 +66,7 @@ Command → Aggregate → Event Store (append-only) → Projections (read models
 ## Disadvantages
 
 - Querying current state requires projections.
-- Event versioning and replay complexity.
+- Event versioning and replay complexity; see [[Select Schema Change Policy]].
 
 ## Risks
 
