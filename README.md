@@ -81,7 +81,7 @@ On Windows, use `.venv\Scripts` instead of `.venv/bin`. Most other assistants ta
   "args": ["/full/path/to/Architecture-Knowledge-Graph/00-system/validation/mcp_server.py"]}}}
 ```
 
-Then ask, for example, *"Do we need bitemporal history?"* The assistant should ask you for the missing facts, and name the objects behind its answer. Restart it after updating the repository: the server reads the graph once, when it starts.
+Then ask, for example, *"Do we need bitemporal history?"* The assistant should ask you for the missing facts, and name the objects behind its answer. Restart it after updating the repository: the server reads the graph once, when it starts. Each answer names the `graph_version` it rests on. What can go wrong, and what is done about it, is in the [threat model](00-system/MCP-THREAT-MODEL.md).
 
 **Optional: search by meaning.** Search looks at words, so it can miss a question that uses other words than the graph. A small language model helps: it raised the questions to explain something from 48 to 55 right, out of 63. Install it once (23 MB, plus about 130 MB of libraries) and restart the assistant. The model runs on your computer and sends nothing anywhere.
 
@@ -102,7 +102,7 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 |---|---|
 | pattern | 103 |
 | concept | 45 |
-| decision | 34 |
+| decision | 35 |
 | decision-tree | 26 |
 | scoring-model | 26 |
 | anti-pattern | 22 |
@@ -126,7 +126,7 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 | process | 1 |
 | requirement | 1 |
 
-**359 knowledge objects · 916 typed relationships · 59 relationship types · 25 domains · 74 validation rules.** Lifecycle: 359 proposed.
+**360 knowledge objects · 919 typed relationships · 59 relationship types · 25 domains · 75 validation rules.** Lifecycle: 360 proposed.
 <!-- END GENERATED -->
 
 </details>

@@ -861,7 +861,7 @@ def write_api(site: Site) -> list[str]:
             if m.get(k) is not None:
                 rec[k] = m[k]
         (api / f"{m['id'].lower()}.json").write_text(json.dumps(rec, indent=2, default=str), encoding="utf-8")
-    graph = {"nodes": [dakb.node_record(d) for d in pub],
+    graph = {"version": dakb.graph_version(site.graph), "nodes": [dakb.node_record(d) for d in pub],
              "edges": [{"source": s_.meta["id"], "type": r, "target": t.meta["id"]} for s_, r, t in site.edges
                        if s_.meta["id"] in pub_ids and t.meta["id"] in pub_ids],
              "context": "https://w3id.org/akg/ontology#",

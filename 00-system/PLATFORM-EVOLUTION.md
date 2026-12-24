@@ -32,7 +32,7 @@ The language model turns a question into facts and an answer into prose. The dec
 | Rules engine | `rules_engine.py`: architecture rules as data | evaluates this graph only, not an organisation's own architecture |
 | Governance engine | `governance_engine.py`: records, decision rights, pull request gateway | not yet exercised by real reviewers |
 | Read-only API | website: `api/graph.json`, `api/objects/<id>.json`, `api/decisions/<id>.json`, `llms.txt` | static; the decision pages run the trees in the browser, without rules and scores |
-| MCP server | `mcp_server.py`: search, objects and advice over stdio, read-only | runs locally from a clone; no release, distribution or threat model yet (#37) |
+| MCP server | `mcp_server.py`: search, objects and advice over stdio, read-only | runs locally from a clone, see the decision "Run the MCP Server Locally" and `MCP-THREAT-MODEL.md`; no numbered releases yet |
 
 ## MCP server
 
@@ -46,7 +46,7 @@ A thin server over the existing engines, in this repository. Read-only: it propo
 | `decide` | "Which option fits our situation?" Returns the next question when a fact is missing | `advise` |
 | `compare_options` | "How do these options compare for us?" | the scoring model of the decision, with the user's weights |
 
-Every answer carries object IDs, `status`, `authority` and `confidence`, so a client can say that an answer rests on unreviewed knowledge.
+Every answer carries object IDs, `status`, `authority` and `confidence`, so a client can say that an answer rests on unreviewed knowledge. It also carries the `graph_version`: the date of the newest object and a fingerprint of all objects. `api/graph.json` on the website has the same field, so you can see whether your copy is equal to the published one.
 
 ## Invariants
 

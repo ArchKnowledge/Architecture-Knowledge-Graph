@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import hashlib
 import json
 import re
 import subprocess
@@ -52,6 +53,8 @@ SKIP_PATHS = {SYSTEM / "templates"}
 WIKILINK = re.compile(r"\[\[([^\]\|#]+)(?:#[^\]\|]*)?(?:\|[^\]]*)?\]\]")
 FENCE = re.compile(r"```.*?```", re.S)
 INLINE_CODE = re.compile(r"`[^`\n]*`")
+HTML = re.compile(r"<!--(?! (?:BEGIN|END) GENERATED -->)|<[?!](?!--)|</?[A-Za-z](?!\w*:)[^>]*>|^ {0,3}\[[^\]^][^\]]*\]:", re.M)  # the last one: [//]: # (a comment)
+INVISIBLE = re.compile("[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff\U000e0000-\U000e007f]")
 HEADING = re.compile(r"^#{2,4}\s+(.+?)\s*$", re.M)
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 GENERATED_BEGIN = "<!-- BEGIN GENERATED -->"
@@ -530,6 +533,9 @@ class Validator:
                 pats.append((re.compile(r"(?<![\w-])" + re.escape(f) + r"(?![\w-])", re.I), f, term["preferred"]))
         for d in objs:
             text = INLINE_CODE.sub("", FENCE.sub("", d.body))
+            # an AI assistant reads the source text, a reviewer reads the page: nothing may show in only one of them
+            if found := HTML.search(text) or INVISIBLE.search(d.body + json.dumps(d.meta, default=str, ensure_ascii=False)):
+                self.err("E109-hidden-text", d, f"{ascii(found.group()[:40])} does not show on the page; put examples of HTML in code marks")
             labels = " ".join(str(a) for a in [d.meta.get("title")] + list(d.meta.get("aliases") or []))
             for rx, f, pref in pats:
                 if rx.search(text) or rx.search(labels):
@@ -629,6 +635,13 @@ def build_graph() -> tuple[Config, Graph]:
     cfg, g = Config(), load_docs()
     Validator(cfg, g, None, dt.date.today()).run()
     return cfg, g
+
+
+def graph_version(g: Graph) -> str:
+    """The date of the newest object and a fingerprint of all objects: equal when the content is equal."""
+    objs = sorted((d for d in g.docs if d.is_object), key=lambda d: d.rel)
+    text = "\0".join(f"{d.rel}\0{json.dumps(d.meta, default=str, sort_keys=True)}\0{d.body}" for d in objs)
+    return f"{max(str(d.meta.get('updated')) for d in objs)}-{hashlib.sha256(text.encode()).hexdigest()[:10]}"
 
 
 def node_record(d: Doc) -> dict:
