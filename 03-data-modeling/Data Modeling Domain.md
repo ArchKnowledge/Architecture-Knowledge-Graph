@@ -19,6 +19,7 @@ Objects are listed if their `domain` is **Data Modeling** or they live in `03-da
 
 - [[Conceptual Data Model]] `DA-CON-0006` · proposed — A data model that identifies the business things of interest and their high-level relationships, without attributes' technical detail and...
 - [[Data Model]] `DA-CON-0005` · proposed — A structured representation of data — its entities, attributes, relationships and constraints — at a stated level of abstraction and for...
+- [[Identifier]] `DA-CON-0036` · proposed — A value that points to exactly one thing in a set and keeps pointing to it, whatever else changes.
 - [[Information Model]] `DA-CON-0007` · proposed — A paradigm-independent model that represents governed meaning as information structures — classes, attributes, relationships, cardinaliti...
 - [[Logical Data Model]] `DA-CON-0008` · proposed — A data model that structures information in a chosen data paradigm (e.g. relational, dimensional, graph, document) with keys, relationshi...
 - [[Physical Data Model]] `DA-CON-0009` · proposed — A data model that specifies how a logical data model is realized in a specific data store, including data types, storage structures, inde...
@@ -31,9 +32,13 @@ Objects are listed if their `domain` is **Data Modeling** or they live in `03-da
 - [[Dimensional Model]] `DA-PAT-0030` · proposed — Arrange data for reports as measurements surrounded by the things people want to group them by.
 - [[Document Model]] `DA-PAT-0032` · proposed — Store what belongs together as one document with its own structure, instead of spreading it over tables.
 - [[Event Sourcing]] `DA-PAT-0004` · proposed — Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.
+- [[Natural Identifier]] `DA-PAT-0045` · proposed — Use a number or code that already exists outside your systems, such as a country code.
 - [[Normalised Model]] `DA-PAT-0029` · proposed — Store every fact once, in the table where it belongs, so that a change is made in one place.
 - [[Property Graph Model]] `DA-PAT-0033` · proposed — Store things and the connections between them as equals, so that questions can follow a path of any length.
+- [[Separate Public Identifier]] `DA-PAT-0048` · proposed — Keep a short number inside, and show outsiders a second, random identifier.
+- [[Sequence Number]] `DA-PAT-0046` · proposed — Let the database give each new record the next number.
 - [[System-Versioned History Table]] `DA-PAT-0002` · proposed — Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states ca...
+- [[Time-Ordered UUID]] `DA-PAT-0047` · proposed — Let every place create its own identifiers of 128 bits that start with the time, so that they do not clash and stay fast in a database.
 
 ### Anti-Patterns
 
@@ -44,6 +49,7 @@ Objects are listed if their `domain` is **Data Modeling** or they live in `03-da
 
 - [[Select Data Modeling Paradigm]] `DA-ADR-0016` · proposed — Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform.
 - [[Select Historical Data Strategy]] `DA-ADR-0006` · proposed — Reusable decision record for choosing how history is kept for a data set — none, system-versioned, SCD2, bitemporal or event-sourced — ba...
+- [[Select Identifier Strategy]] `DA-ADR-0022` · proposed — Reusable decision record for choosing how records are identified, with an existing code, a sequence number, a UUID or a separate public i...
 
 ### Templates
 

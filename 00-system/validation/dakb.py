@@ -861,6 +861,7 @@ def main(argv=None) -> int:
     scn.add_argument("--base", help="git ref to compare the advice with (e.g. origin/main)")
     qs = sub.add_parser("questions", help="measure how well the graph finds the knowledge a question needs")
     qs.add_argument("--answers", metavar="FILE", help="score the written answers in this JSON file instead of search")
+    qs.add_argument("--by-meaning", action="store_true", help="also use the optional model of embeddings.py")
     sus = sub.add_parser("suspects", help="what may be outdated or contradictory, for a person to look at")
     rs = sub.add_parser("review-sheet", help="one page with which an expert can judge an object")
     rs.add_argument("object", help="title or ID")

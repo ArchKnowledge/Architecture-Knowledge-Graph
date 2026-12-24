@@ -12,14 +12,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.1
+version: 0.3.0
 created: 2026-12-23
 updated: 2026-12-23
 review_cycle: annual
 review_date: 2027-08-30
 sources: []
 evidence: []
-summary: Let assistants search the knowledge graph by keyword, with a decision also findable by the words of its options, and add an embedding model only when a measurement shows that it is worth its cost.
+summary: Let assistants search the knowledge graph by keyword, with a decision also findable by the words of its options, and offer a small embedding model as an optional extra now that a measurement shows that it is worth its cost.
 decision_status: proposed
 governed-by:
 - '[[Knowledge Repository Governance]]'
@@ -75,9 +75,22 @@ After 14 more objects and 6 more questions, option 2 without counting repeated w
 
 The lead of option 3 grew from 3 to 8 questions, while the graph grew from 156 to 195 objects.
 
+With 204 objects, option 3 was built and measured in the tool itself, with a compressed version of the same model that gives the same results:
+
+| Option | To explain something | To decide something | Right |
+|---|---|---|---|
+| 2. Keyword | 48 of 63 | 19 of 25 | 67 of 88 |
+| 3. With embeddings | 55 of 63 | 19 of 25 | 74 of 88 |
+
+The cost is now a 23 MB model instead of 90 MB, about 130 MB of libraries, and about 5 seconds at the first question.
+
 ## Decision
 
-Proposed: option 2. Three more correct answers out of 70 do not yet justify the model, the library and results that are harder to explain.
+Proposed: option 2 for everyone, and option 3 as an optional extra for people who run the MCP server.
+
+- Without the model, everything works as before, including all checks.
+- The answer of the server says whether objects were found by words only or also by meaning.
+- An object that is less similar than 0.2 is left out, so that the server can still find nothing. Eight questions on everyday subjects all stayed below that.
 
 ## Consequences
 
@@ -99,5 +112,6 @@ Proposed: option 2. Three more correct answers out of 70 do not yet justify the 
 
 ## Open Questions
 
-- Is it time for option 3? The later measurements point that way: keyword search gets worse as the graph grows, because more objects share the same words. The owner decides, because it adds a model of 90 MB.
+- With 203 objects, keyword search had 65 of 88 questions right, and with embeddings 74. Of the 25 decision questions, 18 were right (72%). Sixteen more variants of keyword search, with other weights for length and rare words, gave 17 to 19. Keyword search seems to have reached its limit.
+- Keyword search gets worse as the graph grows, because more objects share the same words. If the model turns out to be easy to install, should it become the standard?
 - Measure again when there are real questions from users, or when the graph has grown to several hundred objects.

@@ -83,6 +83,13 @@ On Windows, use `.venv\Scripts` instead of `.venv/bin`. Most other assistants ta
 
 Then ask, for example, *"Do we need bitemporal history?"* The assistant should ask you for the missing facts, and name the objects behind its answer. Restart it after updating the repository: the server reads the graph once, when it starts.
 
+**Optional: search by meaning.** Search looks at words, so it can miss a question that uses other words than the graph. A small language model helps: it raised the questions to explain something from 48 to 55 right, out of 63. Install it once (23 MB, plus about 130 MB of libraries) and restart the assistant. The model runs on your computer and sends nothing anywhere.
+
+```bash
+.venv/bin/pip install -r 00-system/validation/requirements-embeddings.txt
+.venv/bin/python 00-system/validation/embeddings.py
+```
+
 **For programs:** the website serves the graph as [`api/graph.json`](https://archknowledge.github.io/api/graph.json), one JSON file per object, and [`llms.txt`](https://archknowledge.github.io/llms.txt). Check `status` and `authority` before relying on an object.
 
 ## What is in it
@@ -93,18 +100,18 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 <!-- BEGIN GENERATED -->
 | Type | Objects |
 |---|---|
-| pattern | 37 |
-| concept | 33 |
-| decision | 19 |
+| pattern | 48 |
+| concept | 36 |
+| decision | 22 |
 | role | 15 |
-| decision-tree | 11 |
-| scoring-model | 11 |
+| decision-tree | 14 |
+| scoring-model | 14 |
+| anti-pattern | 10 |
 | assessment-criterion | 10 |
 | principle | 10 |
 | standard | 10 |
 | control | 8 |
 | governance | 8 |
-| anti-pattern | 7 |
 | template | 4 |
 | assessment | 3 |
 | governance-rule | 3 |
@@ -119,7 +126,7 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 | process | 1 |
 | requirement | 1 |
 
-**206 knowledge objects · 542 typed relationships · 59 relationship types · 25 domains · 75 validation rules.** Lifecycle: 206 proposed.
+**232 knowledge objects · 606 typed relationships · 59 relationship types · 25 domains · 75 validation rules.** Lifecycle: 232 proposed.
 <!-- END GENERATED -->
 
 </details>

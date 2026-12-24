@@ -13,7 +13,7 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-23
 review_cycle: annual
@@ -41,7 +41,7 @@ Data Ownership is the assignment of accountability for a defined set of data —
 
 Ownership is **accountability**, not possession or technical administration. The owning role ([[Data Owner]]) decides; [[Data Stewardship|stewardship]] executes day-to-day care; the [[Data Custodian]] operates the technical environment.
 
-Ownership must be scoped: a data domain, a data set, a [[Business Concept|concept]] or a data product.
+Ownership must be scoped: a data domain, a data set, a [[Business Concept|concept]] or a [[Data Product]]. Whether the owning team also does the work is a separate choice: [[Select Data Ownership Model]].
 
 ## Distinctions
 

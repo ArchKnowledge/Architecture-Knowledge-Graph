@@ -1,0 +1,87 @@
+---
+id: DA-PAT-0043
+type: pattern
+title: All Sources in the Prompt
+domain: Data Platforms
+layer:
+- information
+- logical
+status: proposed
+quality: draft
+confidence: medium
+epistemic_status: common-practice
+owner: unassigned
+reviewer: unassigned
+authority: unreviewed
+version: 0.1.0
+created: 2026-12-23
+updated: 2026-12-23
+review_cycle: quarterly
+review_date: 2027-03-22
+sources:
+  - "Liu et al., Lost in the Middle: How Language Models Use Long Contexts, 2023 version, https://arxiv.org/abs/2307.03172"
+evidence:
+  - {type: source-check, ref: "Liu et al. 2023, Lost in the Middle, abstract", date: 2026-12-23, note: "Grade C, read as a preprint. Supports: in 2023, models used information in the middle of a long text less well than at the start or the end. Newer models were not tested. Checked by an AI assistant."}
+summary: Give the model the complete set of sources with every question, without a search step.
+realizes:
+- '[[Grounding]]'
+aliases:
+- Long-Context Prompting
+---
+
+# All Sources in the Prompt
+
+## Problem
+
+A search step takes work to build, and it can miss the right passage.
+
+## Context
+
+A small set of sources that all belong together, such as one handbook.
+
+## Forces
+
+- Simple vs. the cost and time of sending everything each time.
+
+## Solution
+
+Put all sources in the prompt, each with its name and date, and ask for an answer with a reference. Measure how good the answers are when the answer stands in the middle.
+
+## Architecture
+
+```text
+All sources + question → model → answer with references
+```
+
+## Advantages
+
+- Nothing to build, and nothing is missed by a search.
+
+## Disadvantages
+
+- Every question sends everything, which takes time and money.
+- Stops working when the set grows.
+
+## Risks
+
+- The model overlooks something in a long text.
+
+## When to Use
+
+- The sources fit easily, change little, and every user may see all of them.
+
+## When Not to Use
+
+- The set grows, or users have different rights → [[Retrieval from Documents]].
+
+## Alternatives
+
+[[Retrieval from Documents]].
+
+## Examples
+
+- An assistant for one product, with a manual of forty pages.
+
+## Related Decisions
+
+- [[Select How AI Answers Are Grounded]]

@@ -1,0 +1,88 @@
+---
+id: DA-PAT-0048
+type: pattern
+title: Separate Public Identifier
+domain: Data Modeling
+layer:
+- logical
+- physical
+status: proposed
+quality: draft
+confidence: medium
+epistemic_status: common-practice
+owner: unassigned
+reviewer: unassigned
+authority: unreviewed
+version: 0.1.0
+created: 2026-12-23
+updated: 2026-12-23
+review_cycle: semiannual
+review_date: 2027-03-22
+sources:
+  - "OWASP, Insecure Direct Object Reference Prevention Cheat Sheet, https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html"
+evidence:
+  - {type: source-check, ref: "OWASP, identifier complexity", date: 2026-12-23, note: "Grade B. Supports: a value that is hard to guess makes it harder to find records of others, and checking access stays necessary. Checked by an AI assistant."}
+summary: Keep a short number inside, and show outsiders a second, random identifier.
+realizes:
+- '[[Identifier]]'
+aliases:
+- Public ID
+- External Identifier
+---
+
+# Separate Public Identifier
+
+## Problem
+
+The internal number is practical, but outsiders can read something from it or try the next one.
+
+## Context
+
+Identifiers in web addresses, letters or interfaces for others.
+
+## Forces
+
+- Hide internal numbers vs. one more field to maintain.
+
+## Solution
+
+Give each record a second identifier that is random and has no meaning. Use it everywhere outside, and translate it at the edge of the system. Check for every request whether this person may see the record.
+
+## Architecture
+
+```text
+Outside: random identifier → [access check and translation] → inside: number
+```
+
+## Advantages
+
+- Outsiders cannot estimate volumes or try the next number.
+- The internal number can change without anyone outside noticing.
+
+## Disadvantages
+
+- One more field, one more index and a translation.
+
+## Risks
+
+- It takes the place of the access check. It must not.
+
+## When to Use
+
+- Customers or partners see the identifier.
+
+## When Not to Use
+
+- Only internal systems use the records.
+
+## Alternatives
+
+[[Time-Ordered UUID]] for everything, if it is no problem that the time of creation is visible.
+
+## Examples
+
+- A web address of an invoice contains a random value, and the invoice table uses a number.
+
+## Related Decisions
+
+- [[Select Identifier Strategy]]
