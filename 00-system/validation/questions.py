@@ -1,6 +1,7 @@
 """Question set: does the graph find the right knowledge, and does it show what it does not cover?
 
     dakb.py questions                       # measure search on question-set.yaml
+    dakb.py questions --by-meaning          # the same, with the optional model of embeddings.py
     dakb.py questions --answers FILE.json   # score the written answers of an assistant
 
 An answers file holds, per question id, the ids or titles the answer named and whether it said that
@@ -14,6 +15,7 @@ import sys
 from pathlib import Path
 
 import dakb
+import embeddings
 from search import graph, search, words
 
 FILE = dakb.SYSTEM / "validation" / "question-set.yaml"
@@ -21,12 +23,12 @@ KINDS = ("explain", "decide", "not-covered")
 TOP = 5  # an assistant reads the first results
 
 
-def by_search(q: dict) -> tuple[bool, str]:
+def by_search(q: dict, by_meaning: bool = False) -> tuple[bool, str]:
     """Whether search gives an assistant what it needs for this question, and what it gave."""
     if q["kind"] == "not-covered":  # the only sign is a word that no object mentions
         unknown = search(q["question"])[1]
         return bool({w for m in q["missing"] for w in words(m)} & set(unknown)), "words not in the graph: " + (", ".join(unknown) or "none")
-    top = [d.stem for d in search(q["question"], "decision" if q["kind"] == "decide" else None)[0][:1 if q["kind"] == "decide" else TOP]]
+    top = [d.stem for d in search(q["question"], "decision" if q["kind"] == "decide" else None, by_meaning)[0][:1 if q["kind"] == "decide" else TOP]]
     return set(q["cite"]) <= set(top), "found: " + ("; ".join(top) or "nothing")
 
 
@@ -40,12 +42,12 @@ def by_answer(q: dict, a: dict | None, titles: dict[str, str]) -> tuple[bool, st
     return right, ("says: not covered; " if said else "") + "names: " + ("; ".join(sorted(cited)) or "nothing")
 
 
-def measure(questions: list[dict], answers: dict | None = None) -> dict:
+def measure(questions: list[dict], answers: dict | None = None, by_meaning: bool = False) -> dict:
     _, g, _ = graph()
     titles = {k.lower(): d.stem for d in g.docs if d.is_object for k in (d.meta["id"], d.stem)}
     res = []
     for q in questions:
-        right, got = by_search(q) if answers is None else by_answer(q, answers.get(q["id"]), titles)
+        right, got = by_search(q, by_meaning) if answers is None else by_answer(q, answers.get(q["id"]), titles)
         res.append({**q, "right": right, "got": got})
     scores = {}
     for kind in KINDS:
@@ -59,6 +61,8 @@ def measure(questions: list[dict], answers: dict | None = None) -> dict:
 
 def cmd_questions(args) -> int:
     data = dakb.load_yaml(FILE)
+    if args.by_meaning and not embeddings.ready():
+        sys.exit("the model for search by meaning is not installed; see the top of 00-system/validation/embeddings.py")
     answers = None
     if args.answers:
         try:
@@ -69,7 +73,7 @@ def cmd_questions(args) -> int:
             sys.exit(f"{args.answers} must hold one object per question id")
         if strange := sorted(set(answers) - {q["id"] for q in data["questions"]}):
             sys.exit(f"unknown question ids in {args.answers}: {', '.join(strange)}")
-    m = measure(data["questions"], answers)
+    m = measure(data["questions"], answers, args.by_meaning)
     low = [k for k, s in m["scores"].items() if answers is None and s["of"] and s["percent"] < data["minimum"][k]]
     if args.json:
         print(json.dumps({**m, "below_minimum": low}, indent=2, ensure_ascii=False))

@@ -1,7 +1,8 @@
-"""Keyword search over the knowledge objects, used by the MCP server and measured by `dakb.py questions`.
+"""Search over the knowledge objects, used by the MCP server and measured by `dakb.py questions`.
 
-A decision is also found by the words of its options. Why there are no embeddings: see the decision
-"Search by Keyword Before Adding Embeddings" (DA-ADR-0011).
+Search uses keywords. A decision is also found by the words of its options. With the optional model of
+embeddings.py it also finds objects that say the same in other words. Why that is optional: see the
+decision "Search by Keyword Before Adding Embeddings" (DA-ADR-0011).
 """
 from __future__ import annotations
 
@@ -12,6 +13,7 @@ import re
 import unicodedata
 
 import dakb
+import embeddings
 from advisor import advisable, linked_logic
 from decision_engine import targets
 
@@ -19,6 +21,9 @@ SUFFIXES = ("ations", "ation", "ating", "ated", "ates", "ate", "ings", "ing", "i
 GENERATED = re.compile(r"<!-- BEGIN GENERATED -->.*?<!-- END GENERATED -->", re.S)  # repeats what other fields and objects say
 LENGTH_EFFECT = 0.75  # how much a word counts less in a long body; the usual value in BM25
 REPEAT_LIMIT = 1.2  # how soon it stops counting that a word is repeated in a body; the usual value in BM25
+LEAST_SIMILAR = 0.2  # below this, an object is about something else: questions about bread or football stay under it
+RANK_OFFSET = 60  # how little the exact place in a ranking counts when two are combined; the usual value
+BEST_OF_EACH = 60  # how many objects of each ranking take part
 FIELD_WEIGHTS = {"title": 10, "aliases": 8, "summary": 3, "logic": 3, "body": 1}
 STOPWORDS = set("a an and are as at be between by can could do does for from has have how i if in is it its me my need of on or our "
                 "should tell than that the their there this to us use vs was we what when where which who why will with would you your".split())
@@ -61,8 +66,21 @@ def graph():
     return cfg, g, index
 
 
-def search(query: str, type: str | None = None) -> tuple[list, list[str]]:
-    """Objects by relevance, and the words that occur nowhere in the graph. Rare words count for more."""
+def combined(first: list[int], *rankings: list[int]) -> list[int]:
+    """What stands high in several rankings goes before what stands high in one (reciprocal rank fusion)."""
+    total = {}
+    for ranking in rankings:
+        for place, i in enumerate(ranking[:BEST_OF_EACH]):
+            total[i] = total.get(i, 0) + 1 / (RANK_OFFSET + place)
+    rest = [i for ranking in rankings for i in ranking[BEST_OF_EACH:]]
+    return list(dict.fromkeys([*first, *sorted(total, key=lambda i: -total[i]), *rest]))
+
+
+def search(query: str, type: str | None = None, by_meaning: bool = False) -> tuple[list, list[str]]:
+    """Objects by relevance, and the words that occur nowhere in the graph. Rare words count for more.
+
+    `by_meaning` combines this with the ranking of the model; it needs embeddings.ready().
+    """
     _, _, index = graph()
     asked = list(dict.fromkeys(words(query)))
     asked = [w for w in asked if w not in STOPWORDS] or asked
@@ -91,5 +109,12 @@ def search(query: str, type: str | None = None) -> tuple[list, list[str]]:
             points[i] *= 1.5
     ranked = sorted(points, key=lambda i: (-points[i], index[i][0].stem))
     # a scoring model repeats the words of its decision and options: show it only when it was asked for
-    shown = [i for i in ranked if type == index[i][0].otype or (type is None and (index[i][0].otype != "scoring-model" or points[i] == math.inf))]
+    def wanted(i) -> bool:
+        return type == index[i][0].otype or (type is None and (index[i][0].otype != "scoring-model" or points.get(i) == math.inf))
+
+    shown = [i for i in ranked if wanted(i)]
+    if by_meaning:
+        close = embeddings.similarities(query)
+        similar = [i for i in sorted(range(len(index)), key=lambda i: -close[i]) if close[i] >= LEAST_SIMILAR and wanted(i)]
+        shown = combined([i for i in shown if points[i] == math.inf], shown, similar)
     return [index[i][0] for i in shown], unknown

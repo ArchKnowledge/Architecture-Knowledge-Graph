@@ -17,6 +17,7 @@ from mcp.types import ToolAnnotations
 from pydantic import Field
 
 import dakb
+import embeddings
 from advisor import advisable, advise, linked_logic, logic_facts
 from decision_engine import ask, find_object, first_place, ref_record, score, scored_option, weak_on
 from search import graph, search
@@ -57,13 +58,21 @@ def search_knowledge(
 ) -> dict[str, Any]:
     """Find knowledge objects about a subject, best match first. Returns summaries; use get_object for the full text.
 
-    `words_not_in_graph` lists the words that no object mentions: the graph may not cover that subject.
+    `words_not_in_graph` lists the words that no object mentions: the graph may not cover that subject, also when
+    there are results. `searched_by` says whether objects were found by their words only, or also by their meaning.
     """
     cfg, _, _ = graph()
     if type is not None and type not in cfg.types:
         raise ToolError(f"unknown type '{type}'. Choose one of: {', '.join(sorted(cfg.types))}")
+    searched_by = "words"
     hits, unknown = search(query, type)
-    return {"found": len(hits), "words_not_in_graph": unknown,
+    if embeddings.ready():
+        try:
+            hits, unknown = search(query, type, by_meaning=True)
+            searched_by = "words and meaning"
+        except Exception as e:  # the model is an extra: a broken installation must not stop search
+            searched_by = f"words; the model for meaning failed ({e.__class__.__name__}: {e})"
+    return {"found": len(hits), "searched_by": searched_by, "words_not_in_graph": unknown,
             "results": [{**object_ref(d), "domain": d.meta["domain"], "summary": d.meta.get("summary")} for d in hits[:limit]]}
 
 
