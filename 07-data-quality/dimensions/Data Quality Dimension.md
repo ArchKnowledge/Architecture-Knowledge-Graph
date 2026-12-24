@@ -13,13 +13,15 @@ maturity: 2
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "UK Government, The Government Data Quality Framework, 2020, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework"
+evidence:
+  - {type: source-check, ref: "UK Government 2020, core data quality dimensions", date: 2026-12-23, note: "Grade B. Supports: the same six dimensions as in the table, taken from DAMA UK, used to measure quality. Checked by an AI assistant."}
 definition: A named aspect of data quality — such as completeness, accuracy, consistency, timeliness, validity or uniqueness — along which quality requirements are specified and measured.
 derived-from:
 - '[[ISO IEC 25012 Data Quality Model]]'

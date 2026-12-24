@@ -1,6 +1,6 @@
 /* Decision machine in the browser: asks the questions of one decision tree and shows the advice.
    `explore` and `combine` do the same as the functions with those names in
-   00-system/validation/decision_engine.py; a test compares them for every combination of answers.
+   00-system/validation/decision_engine.py, and `turningPoints` as `turning_points` in advisor.py; a test compares them for every combination of answers.
    The answers live in the part of the address after '#', which a browser does not send to the server. */
 (function () {
   'use strict';
@@ -69,7 +69,36 @@
     };
   }
 
-  if (typeof module !== 'undefined') { module.exports = { explore: explore, combine: combine }; return; }
+  // The answers that the visitor gave and that every route shares, by question of the tree.
+  function steps(routes) {
+    var known = new Map();
+    routes.forEach(function (r) { r.path.forEach(function (s) { if (!s.assumed && !known.has(s.node)) known.set(s.node, s); }); });
+    return known;
+  }
+
+  // For every answer that was used: the outcomes, or the next question, when only that answer is different.
+  function turningPoints(logic, facts) {
+    var routes = explore(logic, facts), now = combine(routes), before = steps(routes), found = [], seen = {}, asked = {};
+    if (now.stops.length) return found;
+    function ids(r) { return r.outcomes.map(function (o) { return o.id; }); }
+    var same = ids(now).sort().join();
+    before.forEach(function (step) {
+      if (asked[step.fact]) return;
+      asked[step.fact] = true;
+      logic.facts[step.fact].candidates.forEach(function (candidate) {
+        var other = Object.assign({}, facts);
+        other[step.fact] = candidate;
+        var newRoutes = explore(logic, other), then = combine(newRoutes);
+        var turn = Array.from(steps(newRoutes).values()).find(function (s) { return s.fact === step.fact && before.has(s.node) && before.get(s.node).answer !== s.answer; });
+        if (!turn || (!then.stops.length && ids(then).sort().join() === same)) return;
+        var point = { node: turn.node, fact: step.fact, other_answer: turn.answer, outcomes: ids(then), stops: then.stops, together: newRoutes.length === 1 }, k = JSON.stringify(point);
+        if (!seen[k]) { seen[k] = true; found.push(point); }
+      });
+    });
+    return found;
+  }
+
+  if (typeof module !== 'undefined') { module.exports = { explore: explore, combine: combine, turningPoints: turningPoints }; return; }
 
   // ------------------------------------------------------------------ page
   function el(tag, attrs, children) {
@@ -110,6 +139,21 @@
       if (value === UNKNOWN) return 'I don’t know';
       if (spec.type === 'number') return value + ' ' + spec.unit;
       return spec.type === 'choice' ? spec.values[value] : value ? 'Yes' : 'No';
+    }
+    // 'no', or for a limit in the tree: 'less than 2 minutes'
+    function otherAnswer(point) {
+      var test = logic.nodes[point.node].test, spec = logic.facts[point.fact], yes = point.other_answer === 'yes';
+      if (!test) return point.other_answer;
+      if ('at_least' in test) return (yes ? 'at least ' : 'less than ') + test.at_least + ' ' + spec.unit;
+      if ('at_most' in test) return (yes ? 'at most ' : 'more than ') + test.at_most + ' ' + spec.unit;
+      var op = Object.keys(test)[0], names = [].concat(test[op]).map(function (v) { return say(point.fact, v); }).join(' or ');
+      return (yes === (op !== 'not_equals') ? '' : 'not ') + names;
+    }
+    function turns(points) {
+      return points.length ? el('ul', { 'class': 'turns muted' }, points.map(function (p) {
+        return el('li', {}, ['If ' + otherAnswer(p) + ': ', p.outcomes.map(function (o) { return logic.outcomes[o].label; })
+          .concat(p.stops.map(function (n) { return 'one more question, “' + logic.facts[logic.nodes[n].fact].question + '”'; })).join(p.together ? '; and ' : '; or ')]);
+      })) : null;
     }
     function link(o) { return o.href ? el('a', { href: root + o.href }, o.title) : document.createTextNode(o.title); }
     function points(title, items) {
@@ -166,11 +210,14 @@
           .concat(result.outcomes.map(advice), el('p', { 'class': 'muted' }, (logic.draft ? 'This is advice from draft knowledge that no architect has approved. ' : 'This is advice. ') + logic.decided_by + ' takes the decision.'))));
       }
       if (given.length) {
+        var points_ = turningPoints(logic, Object.fromEntries(given));
         parts.push(el('section', { 'class': 'given', 'aria-labelledby': 'given' }, [el('h2', { id: 'given' }, 'Your answers'),
+          points_.length ? el('p', { 'class': 'muted' }, 'Under an answer you see what the advice would be if only that answer were different.') : null,
           el('ol', {}, given.map(function (p, i) {
             var q = logic.facts[p[0]].question;
             return el('li', {}, [el('span', {}, q), ' ', el('strong', {}, say(p[0], p[1])), ' ',
-              el('button', { type: 'button', 'class': 'link-button', 'aria-label': 'Change the answer to: ' + q, onclick: function () { go(given.slice(0, i)); } }, 'Change')]);
+              el('button', { type: 'button', 'class': 'link-button', 'aria-label': 'Change the answer to: ' + q, onclick: function () { go(given.slice(0, i)); } }, 'Change'),
+              turns(points_.filter(function (t) { return t.fact === p[0]; }))]);
           })),
           el('button', { type: 'button', 'class': 'btn btn-secondary', onclick: function () { go([]); } }, 'Start again')]));
       }

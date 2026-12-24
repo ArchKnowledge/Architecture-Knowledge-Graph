@@ -67,14 +67,12 @@ scenarios:
   facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: false, history.operational_queries: true, history.change_intent_required: true, history.reproducibility_required: false}
   expect: {options: [Event Sourcing]}
   because: A system-versioned table records that something changed, not why.
-  known_gap: The tree asks about the reason for changes only when no operational system reads the history.
 - id: history-legal-report
   decision: DA-ADR-0006
   situation: A yearly statutory report uses only descriptive attributes from the warehouse. It must be reproducible exactly. Corrections are not backdated.
   facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: true, history.operational_queries: false, history.change_intent_required: false, history.reproducibility_required: true}
   expect: {options: [Bitemporal Data Model]}
   because: Slowly Changing Dimension Type 2 says not to use it for legal reproducibility and refers to the bitemporal model.
-  known_gap: The tree does not ask about reproducibility, and the rule DA-RRL-0001 applies only together with backdated corrections.
 
 # ---------------------------------------------------------------- Select Data Integration Style
 - id: integration-patient-data
@@ -113,11 +111,10 @@ scenarios:
   facts: {integration.copy_allowed: true, integration.low_latency: false, integration.business_events_needed: true, integration.cross_team: true}
   expect: {options: [Event Sourcing, Data Contract]}
   because: A nightly copy of rows does not contain the reason, however long the delay may be.
-  known_gap: The tree asks about business events only when low latency is required.
 - id: integration-latency-open
   decision: DA-ADR-0007
-  situation: The data may be copied. How fresh it must be has not been discussed.
-  facts: {integration.copy_allowed: true}
+  situation: The data may be copied and row changes are enough. How fresh it must be has not been discussed.
+  facts: {integration.copy_allowed: true, integration.business_events_needed: false}
   expect: {options: [], asks: integration.low_latency}
   because: Freshness separates batch from streaming.
 
@@ -196,7 +193,6 @@ scenarios:
   facts: {migration.data_profiled: true, migration.downtime_tolerated: false, migration.partitionable: false, migration.single_event_risk_acceptable: false}
   expect: {options: []}
   because: Phased Data Migration says not to use it for data that cannot be partitioned, and Big Bang Data Migration not without tolerance for downtime. The advice should say that the requirements conflict.
-  known_gap: The tree advises a phased migration as soon as downtime is not tolerated, without asking whether the data can be split.
 
 # ---------------------------------------------------------------- Select Semantic Modeling Formalism
 - id: semantic-inference
@@ -420,6 +416,37 @@ scenarios:
   expect: {options: [], asks: modeling.follows_paths}
   because: "The type of question comes first."
 
+# ---------------------------------------------------------------- data ownership (DA-ADR-0017)
+- id: ownership-small
+  decision: DA-ADR-0017
+  situation: "A company of 80 people has one data analyst. Reports are ready within a day."
+  facts: {ownership.central_bottleneck: false}
+  expect: {options: [Central Data Team]}
+  because: "There is no bottleneck to solve."
+- id: ownership-no-people
+  decision: DA-ADR-0017
+  situation: "Requests take months. The departments have nobody who can build reports or data flows."
+  facts: {ownership.central_bottleneck: true, ownership.capable_teams: false}
+  expect: {options: [Central Data Team], avoid: [Ownership in Name Only]}
+  because: "Responsibility without people changes nothing."
+- id: ownership-own-numbers
+  decision: DA-ADR-0017
+  situation: "Requests take months. Five departments have engineers, and each uses its own customer numbers and tools."
+  facts: {ownership.central_bottleneck: true, ownership.capable_teams: true, ownership.shared_rules: false}
+  expect: {options: [Central Data Team], avoid: [Data Silos by Design]}
+  because: "Without shared rules the data will not fit together."
+- id: ownership-bank
+  decision: DA-ADR-0017
+  situation: "A bank has engineers in every business area, a shared platform and agreed customer numbers. The central team has a waiting list."
+  facts: {ownership.central_bottleneck: true, ownership.capable_teams: true, ownership.shared_rules: true}
+  expect: {options: [Federated Data Ownership]}
+  because: "All conditions are met."
+- id: ownership-fashion
+  decision: DA-ADR-0017
+  situation: "A director wants data mesh because competitors do it."
+  facts: {}
+  expect: {options: [], asks: ownership.central_bottleneck}
+  because: "First find out which problem it should solve."
 # ---------------------------------------------------------------- where metrics are defined (DA-ADR-0018)
 - id: metrics-one-tool
   decision: DA-ADR-0018
@@ -483,3 +510,34 @@ scenarios:
   facts: {}
   expect: {options: [], asks: identifier.recognised_code}
   because: "First check whether the value can change."
+# ---------------------------------------------------------------- how AI answers are grounded (DA-ADR-0019)
+- id: ai-sales-figures
+  decision: DA-ADR-0019
+  situation: "Sales managers ask an assistant for revenue and open orders."
+  facts: {ai.asks_for_figures: true}
+  expect: {options: [Questions Turned into Queries]}
+  because: "Only a database counts reliably."
+- id: ai-one-manual
+  decision: DA-ADR-0019
+  situation: "An assistant for one product, with a manual of forty pages that everyone may read."
+  facts: {ai.asks_for_figures: false, ai.sources_fit_at_once: true}
+  expect: {options: [All Sources in the Prompt]}
+  because: "A search step would only add work."
+- id: ai-policies
+  decision: DA-ADR-0019
+  situation: "Employees ask about thousands of policies, letters and contracts. Not everyone may see all of them."
+  facts: {ai.asks_for_figures: false, ai.sources_fit_at_once: false, ai.connected_questions: false}
+  expect: {options: [Retrieval from Documents]}
+  because: "The answer is in one or a few passages."
+- id: ai-impact
+  decision: DA-ADR-0019
+  situation: "Architects ask which systems are affected when a supplier stops."
+  facts: {ai.asks_for_figures: false, ai.sources_fit_at_once: false, ai.connected_questions: true}
+  expect: {options: [Retrieval over a Knowledge Graph]}
+  because: "The answer follows from connections."
+- id: ai-start
+  decision: DA-ADR-0019
+  situation: "The board wants an AI assistant, but nobody knows for which questions."
+  facts: {}
+  expect: {options: [], asks: ai.asks_for_figures}
+  because: "First find out what people will ask."
