@@ -22,6 +22,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[All Sources in the Prompt]] `DA-PAT-0043` · proposed — Give the model the complete set of sources with every question, without a search step.
 - [[Anonymisation]] `DA-PAT-0023` · proposed — Change or combine data so that nobody can be identified any more, not even with other data.
 - [[Answers Within User Rights]] `DA-PAT-0044` · proposed — Give the model only what the person who asks may see, by filtering before the model gets the sources.
+- [[Architecture Checks in the Delivery Pipeline]] `DA-PAT-0119` · proposed — Test a few architecture rules automatically at the moment that somebody changes something, and leave the rest to a conversation.
 - [[Asynchronous Request and Reply]] `DA-PAT-0057` · proposed — The receiver confirms at once that it has the request, and the sender gets the result later.
 - [[Attribute-Based Access Control]] `DA-PAT-0021` · proposed — Decide on access with rules that compare properties of the user, the data and the situation.
 - [[Batch Extract-Transform-Load]] `DA-PAT-0006` · proposed — Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).
