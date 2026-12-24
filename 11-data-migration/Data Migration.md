@@ -15,11 +15,13 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-09-29
-updated: 2026-12-23
-sources: []
-evidence: []
+updated: 2026-12-24
+sources:
+  - "Prudential Regulation Authority and Financial Conduct Authority, Final Notice to TSB Bank plc, 20 December 2022, https://www.fca.org.uk/publication/final-notices/tsb-bank-plc-2022.pdf"
+evidence:
+  - {type: source-check, ref: "Final Notice 2022, paragraph 4.46", date: 2026-12-24, note: "Grade B, a finding of a public authority. Supports the phases: understand the sources, map, cleanse, extract, transform and load, test these steps, rehearse, and go live. Preserved meaning and traceability in the definition come from practice. Checked by an AI assistant."}
 definition: The controlled, one-time or phased transfer of data from source systems to target systems, including mapping, transformation, cleansing, validation and reconciliation, with preserved meaning and traceability.
 depends-on:
 - '[[Data Lineage]]'

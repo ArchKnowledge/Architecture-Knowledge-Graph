@@ -32,6 +32,10 @@ Objects are listed if their `domain` is **Data Migration** or they live in `11-d
 
 - [[Select Data Migration Approach]] `DA-ADR-0009` · proposed — Reusable decision record for choosing between big-bang and phased migration, including history migration and reconciliation strategy.
 
+### Reference Architectures
+
+- [[Data Migration Reference Architecture]] `DA-RAR-0004` · proposed — Reference architecture for moving data to a new system, with a repeatable run, checks between the steps, a comparison with the source and...
+
 ### Assessment Criteria
 
 - [[Migration Is Reconciled]] `DA-ACR-0010` · proposed — Are migrations reconciled (completeness and correctness) with evidence before go-live?
