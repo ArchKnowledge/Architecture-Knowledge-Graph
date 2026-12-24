@@ -478,3 +478,35 @@ scenarios:
   facts: {}
   expect: {options: [], asks: metrics.several_tools}
   because: "First find out where the numbers are used."
+
+# ---------------------------------------------------------------- how AI answers are grounded (DA-ADR-0019)
+- id: ai-sales-figures
+  decision: DA-ADR-0019
+  situation: "Sales managers ask an assistant for revenue and open orders."
+  facts: {ai.asks_for_figures: true}
+  expect: {options: [Questions Turned into Queries]}
+  because: "Only a database counts reliably."
+- id: ai-one-manual
+  decision: DA-ADR-0019
+  situation: "An assistant for one product, with a manual of forty pages that everyone may read."
+  facts: {ai.asks_for_figures: false, ai.sources_fit_at_once: true}
+  expect: {options: [All Sources in the Prompt]}
+  because: "A search step would only add work."
+- id: ai-policies
+  decision: DA-ADR-0019
+  situation: "Employees ask about thousands of policies, letters and contracts. Not everyone may see all of them."
+  facts: {ai.asks_for_figures: false, ai.sources_fit_at_once: false, ai.connected_questions: false}
+  expect: {options: [Retrieval from Documents]}
+  because: "The answer is in one or a few passages."
+- id: ai-impact
+  decision: DA-ADR-0019
+  situation: "Architects ask which systems are affected when a supplier stops."
+  facts: {ai.asks_for_figures: false, ai.sources_fit_at_once: false, ai.connected_questions: true}
+  expect: {options: [Retrieval over a Knowledge Graph]}
+  because: "The answer follows from connections."
+- id: ai-start
+  decision: DA-ADR-0019
+  situation: "The board wants an AI assistant, but nobody knows for which questions."
+  facts: {}
+  expect: {options: [], asks: ai.asks_for_figures}
+  because: "First find out what people will ask."
