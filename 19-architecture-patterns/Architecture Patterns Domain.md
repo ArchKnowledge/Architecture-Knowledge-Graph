@@ -34,6 +34,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Code List Inside One Application]] `DA-PAT-0081` · proposed — Keep a short list of values inside the only application that uses it, without a separate process.
 - [[Code List Mapping]] `DA-PAT-0084` · proposed — Keep a table that says which code in one list stands for which code in the other, and how well they match.
 - [[Column-Oriented Database]] `DA-PAT-0053` · proposed — Store the values of each column together, so that adding up millions of rows reads only the columns it needs.
+- [[Compare All Vectors]] `DA-PAT-0108` · proposed — Keep the vectors in a file or in memory, and compare the question with every one of them.
 - [[Compatible Changes Only]] `DA-PAT-0061` · proposed — Change shared data only in ways that existing users do not notice, and let a tool refuse the rest.
 - [[Concept-to-Model Traceability]] `DA-PAT-0014` · proposed — Link every model element at each layer to the governed concept it represents and to the model element it realizes, so meaning and impact...
 - [[Connected Catalogues]] `DA-PAT-0103` · proposed — Let each organisation or part keep its own catalogue, and make them searchable together with one common description.
@@ -111,6 +112,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Separate Orchestrator]] `DA-PAT-0097` · proposed — Let one separate tool start the steps in all other tools, in the right order.
 - [[Separate Public Identifier]] `DA-PAT-0048` · proposed — Keep a short number inside, and show outsiders a second, random identifier.
 - [[Separate Timers]] `DA-PAT-0095` · proposed — Start each job at its own fixed time, independent of all others.
+- [[Separate Vector Database]] `DA-PAT-0111` · proposed — Run a database that is made for vectors, beside the database that holds the records.
 - [[Sequence Number]] `DA-PAT-0046` · proposed — Let the database give each new record the next number.
 - [[Shared Exchange Model]] `DA-PAT-0087` · proposed — Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.
 - [[Shared List of Data Sets]] `DA-PAT-0101` · proposed — Keep one simple list with a few facts about each important data set, and a person who answers questions.
@@ -121,6 +123,8 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Time-Ordered UUID]] `DA-PAT-0047` · proposed — Let every place create its own identifiers of 128 bits that start with the time, so that they do not clash and stay fast in a database.
 - [[Tolerant Reader]] `DA-PAT-0065` · proposed — The reader uses only the fields that it needs, and ignores everything that it does not know.
 - [[Translation Layer at the Border]] `DA-PAT-0089` · proposed — Put one separate part between your system and a system with a strange structure, and translate only there.
+- [[Vectors in the Existing Database]] `DA-PAT-0109` · proposed — Store the vector in the same database as the record, and search it there.
+- [[Vectors in the Search Index]] `DA-PAT-0110` · proposed — Store the vectors in the search engine, and combine search by words with search by meaning in one result.
 - [[Versions Side by Side]] `DA-PAT-0063` · proposed — Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.
 - [[Webhook]] `DA-PAT-0059` · proposed — A system calls an address that the receiver gave it, as soon as something happens.
 - [[Workflow Inside the Platform]] `DA-PAT-0096` · proposed — Use the workflow function of the data platform or tool that you already have, for steps that all run there.
@@ -148,6 +152,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Point-to-Point Integration Sprawl]] `DA-APT-0003` · proposed — Systems are integrated through many individually built point-to-point interfaces, each with its own mapping, semantics and quality handling.
 - [[Product Rebuilt to Fit]] `DA-APT-0015` · proposed — A ready-made product is changed so much that it can no longer be updated, and has the disadvantages of buying and of building.
 - [[Repair in Every Report]] `DA-APT-0014` · proposed — Everyone who uses the data repairs the same mistakes again, each in their own way, and the source stays wrong.
+- [[Search by Meaning Alone]] `DA-APT-0024` · proposed — Search by meaning replaces search by words, without a test, because it is newer.
 - [[Training a Model to Teach It Facts]] `DA-APT-0010` · proposed — A model gets extra training on company documents so that it knows the facts, after which nobody can update, trace or shield them.
 - [[Unannounced Breaking Change]] `DA-APT-0013` · proposed — Somebody changes the structure or meaning of shared data, and the users find out when something breaks.
 <!-- END GENERATED -->

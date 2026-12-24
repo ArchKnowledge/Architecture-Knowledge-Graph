@@ -48,6 +48,7 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 - [[Retention and Archiving Decision Tree]] `DA-DTR-0020` · proposed — Guides the choice between a hold, keeping data in place, an archive, anonymous totals and deletion.
 - [[Schema Change Decision Tree]] `DA-DTR-0017` · proposed — Guides the choice between compatible changes, one joint release, a period with both forms, and versions side by side.
 - [[Semantic Modeling Approach Decision Tree]] `DA-DTR-0005` · proposed — Guides the choice of semantic model formality — controlled vocabulary, SKOS taxonomy/thesaurus or OWL ontology.
+- [[Vector Search Placement Decision Tree]] `DA-DTR-0028` · proposed — Guides the choice between comparing all vectors, the existing database, the search index and a separate vector database.
 
 ### Assessments
 

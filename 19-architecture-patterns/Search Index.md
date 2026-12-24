@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
 updated: 2026-12-24
 sources:
@@ -83,7 +83,7 @@ Main database → changes → search index → best results first
 
 ## Alternatives
 
-Text search in the [[Relational Database]]. Searching by meaning is another technique; see [[Retrieval from Documents]].
+Text search in the [[Relational Database]]. Searching by meaning is another technique; see [[Vectors in the Search Index]] and [[Retrieval from Documents]].
 
 ## Examples
 
@@ -92,3 +92,4 @@ Text search in the [[Relational Database]]. Searching by meaning is another tech
 ## Related Decisions
 
 - [[Select Data Store]]
+- [[Select Vector Search Placement]]

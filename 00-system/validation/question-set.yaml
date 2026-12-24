@@ -274,9 +274,16 @@ questions:
 - {id: encryption-default, kind: explain, question: "Is the standard encryption of our cloud database good enough?", cite: [Keys Managed by the Platform], mistake: "No, always use your own keys."}
 - {id: d-who-keeps-keys, kind: decide, question: "Who should keep our encryption keys?", cite: [Select Encryption Key Management], mistake: "Always the cloud supplier."}
 - {id: d-own-encryption-keys, kind: decide, question: "Do we need our own encryption keys in the cloud?", cite: [Select Encryption Key Management], mistake: "Yes, always."}
+- {id: small-meaning-search, kind: explain, question: "We have two thousand passages. Do we need a special database to search them by meaning?", cite: [Compare All Vectors], mistake: "Yes, always a vector database."}
+- {id: codes-not-found, kind: explain, question: "Our new AI search does not find article numbers. Why?", cite: [Search by Meaning Alone], mistake: "The model needs more training."}
+- {id: words-and-meaning, kind: explain, question: "How can one search find exact codes as well as sentences with the same meaning?", cite: [Vectors in the Search Index], mistake: "Choose one of the two."}
+- {id: vectors-beside-records, kind: explain, question: "Can we store vectors in the database that we already have?", cite: [Vectors in the Existing Database], mistake: "No, that is impossible."}
+- {id: d-vector-database, kind: decide, question: "Do we need a vector database?", cite: [Select Vector Search Placement], mistake: "Yes, for every AI application."}
+- {id: d-embeddings-where, kind: decide, question: "Where should we store the embeddings for our AI assistant?", cite: [Select Vector Search Placement], mistake: "In the source code."}
+- {id: d-which-vector-database, kind: decide, question: "Which vector database should we use for embeddings?", cite: [Select Vector Search Placement], mistake: "The fastest one in a benchmark."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
-- {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}
+- {id: n-embedding-model, kind: not-covered, question: "Which embedding model works best for Dutch text?", missing: [dutch]}
 - {id: n-failover, kind: not-covered, question: "How do we set up failover to a second hosting provider?", missing: [failover, hosting]}
 - {id: n-price, kind: not-covered, question: "What does Snowflake cost per month?", missing: [snowflake, cost]}
 - {id: n-pci, kind: not-covered, question: "Does PCI DSS allow us to store card numbers?", missing: [pci, dss]}

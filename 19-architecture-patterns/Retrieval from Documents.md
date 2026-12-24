@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, 2021 version, https://arxiv.org/abs/2005.11401"
   - "Ovadia et al., Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs, 2024 version, https://arxiv.org/abs/2312.05934"
@@ -90,3 +90,4 @@ Question → search (within the user's rights) → passages + question → model
 ## Related Decisions
 
 - [[Select How AI Answers Are Grounded]]
+- [[Select Vector Search Placement]]
