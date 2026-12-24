@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: biennial
+review_date: 2028-04-17
 sources: []
 evidence: []
 summary: Can the origin and transformations of key reported figures be traced to their sources?

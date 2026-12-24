@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: annual
+review_date: 2027-01-25
 sources:
   - "Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, https://doi.org/10.14778/3229863.3229867"
 evidence:

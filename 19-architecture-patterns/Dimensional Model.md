@@ -15,8 +15,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-22
+review_cycle: annual
+review_date: 2027-08-16
 sources:
   - "Kimball Group, Dimensional Modeling Techniques, 2013, https://www.kimballgroup.com/wp-content/uploads/2013/08/2013.09-Kimball-Dimensional-Modeling-Techniques11.pdf"
   - "Microsoft, Understand star schema and the importance for Power BI, page dated 2024-12-30, https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"

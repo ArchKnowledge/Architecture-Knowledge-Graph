@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: annual
+review_date: 2027-02-15
 sources:
   - "Vaughan & Stedman, What is master data management (MDM)?, TechTarget, 2024-07-05, https://www.techtarget.com/searchdatamanagement/definition/master-data-management"
   - "Wolter, Choosing MDM Hub styles, Microsoft Learn archive, 2008-05-27, https://learn.microsoft.com/en-us/archive/blogs/rogerwolterblog/choosing-mdm-hub-styles"

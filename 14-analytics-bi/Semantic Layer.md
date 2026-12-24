@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-22
+review_cycle: biennial
+review_date: 2028-05-15
 sources:
   - "dbt Labs, dbt Semantic Layer, https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl"
   - "Snowflake, Overview of semantic views, https://docs.snowflake.com/en/user-guide/views-semantic/overview"

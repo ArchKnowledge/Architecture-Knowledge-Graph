@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-22
+review_cycle: annual
+review_date: 2027-09-06
 sources:
   - "Kimball Group, Additive, Semi-Additive, and Non-Additive Facts, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/"
   - "Kimball Group, Kimball Dimensional Modeling Techniques, 2013, https://www.kimballgroup.com/wp-content/uploads/2013/08/2013.09-Kimball-Dimensional-Modeling-Techniques11.pdf"

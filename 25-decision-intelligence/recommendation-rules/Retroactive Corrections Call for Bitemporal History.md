@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: annual
+review_date: 2027-05-24
 sources: []
 evidence: []
 summary: If backdated corrections must be reconstructable and past states must be reproducible, recommend a bitemporal data model.

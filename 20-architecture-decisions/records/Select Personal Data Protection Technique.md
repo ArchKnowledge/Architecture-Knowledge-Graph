@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-22
+review_cycle: annual
+review_date: 2027-04-26
 sources: []
 evidence: []
 summary: Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.

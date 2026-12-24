@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: biennial
+review_date: 2028-04-24
 sources: []
 evidence: []
 summary: Are migrations reconciled (completeness and correctness) with evidence before go-live?

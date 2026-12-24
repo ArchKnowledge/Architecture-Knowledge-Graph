@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: biennial
+review_date: 2028-09-11
 sources: []
 evidence: []
 summary: Every pattern realizes at least one concept or principle, keeping solutions traceable to the knowledge they serve.

@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-22
+review_cycle: annual
+review_date: 2027-07-26
 sources: []
 evidence: []
 summary: Comparison of a big bang and a phased data migration on interruption, impact of errors, learning, temporary interfaces, duration and data that cannot be split.

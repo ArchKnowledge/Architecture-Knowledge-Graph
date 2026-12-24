@@ -13,8 +13,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: biennial
+review_date: 2027-12-13
 sources:
   - "W3C, RDF 1.1 Concepts and Abstract Syntax, Recommendation of 25 February 2014, https://www.w3.org/TR/rdf11-concepts/"
   - "W3C, RDF 1.2 Concepts and Abstract Data Model, Candidate Recommendation Draft of 16 November 2026, https://www.w3.org/TR/rdf12-concepts/"

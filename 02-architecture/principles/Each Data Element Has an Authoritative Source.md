@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: annual
+review_date: 2027-02-22
 sources: []
 evidence: []
 summary: For every shared data element, exactly one authoritative source is designated; other copies are derived and traceable to it.

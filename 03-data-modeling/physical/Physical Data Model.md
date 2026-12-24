@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: biennial
+review_date: 2027-09-13
 sources: []
 evidence: []
 definition: A data model that specifies how a logical data model is realized in a specific data store, including data types, storage structures, indexing, partitioning and physical history mechanisms.

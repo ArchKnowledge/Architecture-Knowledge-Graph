@@ -18,8 +18,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
 updated: 2026-09-29
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: biennial
+review_date: 2027-12-06
 sources: []
 evidence: []
 summary: Architecture is expressed in technology-neutral concepts and patterns first; technology-specific choices reference and realize them.

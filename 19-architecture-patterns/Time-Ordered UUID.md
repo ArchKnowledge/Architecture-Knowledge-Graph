@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-22
+review_cycle: annual
+review_date: 2027-09-20
 sources:
   - "IETF, RFC 9562, Universally Unique IDentifiers (UUIDs), 2024, https://www.rfc-editor.org/rfc/rfc9562"
 evidence:

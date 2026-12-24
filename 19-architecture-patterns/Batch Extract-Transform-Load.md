@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: annual
+review_date: 2027-02-08
 sources:
   - "Vassiliadis, A Survey of Extract-Transform-Load Technology, International Journal of Data Warehousing and Mining 5(3), 2009, pp. 1-27, https://doi.org/10.4018/jdwm.2009070101"
 evidence:

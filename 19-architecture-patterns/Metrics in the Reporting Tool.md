@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-22
+review_cycle: annual
+review_date: 2027-09-06
 sources:
   - "Microsoft, Semantic models in the Power BI service, https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-understand"
 evidence:

@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.1.2
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: biennial
+review_date: 2027-03-01
 sources: []
 evidence: []
 definition: A data model that structures information in a chosen data paradigm (e.g. relational, dimensional, graph, document) with keys, relationships and constraints, independent of a specific product.

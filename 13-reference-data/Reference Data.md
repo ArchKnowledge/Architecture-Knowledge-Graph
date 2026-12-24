@@ -18,8 +18,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: biennial
+review_date: 2027-09-27
 sources:
   - "IBM, What is master data management (MDM)?, https://www.ibm.com/think/topics/master-data-management"
 evidence:

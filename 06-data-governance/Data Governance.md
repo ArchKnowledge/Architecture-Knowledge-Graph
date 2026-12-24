@@ -17,8 +17,8 @@ authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: biennial
+review_date: 2027-03-15
 sources:
   - "CNSSI 4009 (2022), definition of data governance, as quoted in the NIST CSRC Glossary, https://csrc.nist.gov/glossary/term/data_governance"
 evidence:

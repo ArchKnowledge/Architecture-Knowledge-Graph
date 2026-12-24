@@ -16,8 +16,8 @@ authority: unreviewed
 version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-23
-review_cycle: semiannual
-review_date: 2027-03-29
+review_cycle: biennial
+review_date: 2027-04-26
 sources:
   - "W3C, SKOS Primer, Working Group Note, 2009, https://www.w3.org/TR/2009/NOTE-skos-primer-20090818/"
   - "W3C, OWL 2 Web Ontology Language Document Overview (Second Edition), Recommendation, 2012, https://www.w3.org/TR/2012/REC-owl2-overview-20121211/"
