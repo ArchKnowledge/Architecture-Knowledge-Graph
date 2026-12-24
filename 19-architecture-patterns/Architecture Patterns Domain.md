@@ -17,11 +17,14 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 <!-- BEGIN GENERATED -->
 ### Patterns
 
+- [[All Sources in the Prompt]] `DA-PAT-0043` · proposed — Give the model the complete set of sources with every question, without a search step.
 - [[Anonymisation]] `DA-PAT-0023` · proposed — Change or combine data so that nobody can be identified any more, not even with other data.
+- [[Answers Within User Rights]] `DA-PAT-0044` · proposed — Give the model only what the person who asks may see, by filtering before the model gets the sources.
 - [[Attribute-Based Access Control]] `DA-PAT-0021` · proposed — Decide on access with rules that compare properties of the user, the data and the situation.
 - [[Batch Extract-Transform-Load]] `DA-PAT-0006` · proposed — Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).
 - [[Big Bang Data Migration]] `DA-PAT-0016` · proposed — Migrate all data in a single cut-over event after rehearsals, switching all users from source to target at once.
 - [[Bitemporal Data Model]] `DA-PAT-0001` · proposed — Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.
+- [[Central Data Team]] `DA-PAT-0034` · proposed — One team collects, prepares and delivers data for the whole organisation, while business owners stay accountable for its meaning.
 - [[Change Data Capture]] `DA-PAT-0005` · proposed — Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to ta...
 - [[Concept-to-Model Traceability]] `DA-PAT-0014` · proposed — Link every model element at each layer to the governed concept it represents and to the model element it realizes, so meaning and impact...
 - [[Crypto-Shredding]] `DA-PAT-0025` · proposed — Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.
@@ -37,6 +40,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Document Model]] `DA-PAT-0032` · proposed — Store what belongs together as one document with its own structure, instead of spreading it over tables.
 - [[Event Sourcing]] `DA-PAT-0004` · proposed — Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.
 - [[Event-Driven Integration]] `DA-PAT-0028` · proposed — Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.
+- [[Federated Data Ownership]] `DA-PAT-0035` · proposed — Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared...
 - [[Governed Metric Definition]] `DA-PAT-0036` · proposed — Give every important metric one definition, one owner and a version, and announce changes before they take effect.
 - [[Layered Data Refinement]] `DA-PAT-0009` · proposed — Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and gover...
 - [[Master Data Hub]] `DA-PAT-0012` · proposed — Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distrib...
@@ -45,23 +49,33 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Metrics in a Shared Semantic Layer]] `DA-PAT-0038` · proposed — Define metrics once in a layer that all tools query, so that each tool gets the same number for any grouping.
 - [[Metrics in the Reporting Tool]] `DA-PAT-0037` · proposed — Define metrics in the data model of the one reporting tool that everybody uses.
 - [[Micro-Batch Processing]] `DA-PAT-0026` · proposed — Process new data in small groups every few minutes, with the tools and habits of batch processing.
+- [[Natural Identifier]] `DA-PAT-0045` · proposed — Use a number or code that already exists outside your systems, such as a country code.
 - [[Normalised Model]] `DA-PAT-0029` · proposed — Store every fact once, in the table where it belongs, so that a change is made in one place.
 - [[Phased Data Migration]] `DA-PAT-0015` · proposed — Migrate data in successive waves (by product, region or entity), with source and target coexisting and synchronised during the transition.
 - [[Property Graph Model]] `DA-PAT-0033` · proposed — Store things and the connections between them as equals, so that questions can follow a path of any length.
 - [[Pseudonymisation]] `DA-PAT-0022` · proposed — Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.
+- [[Questions Turned into Queries]] `DA-PAT-0042` · proposed — Let the model turn the question into a query on governed data, run it, and show the result together with the query.
 - [[Reference Data Hub]] `DA-PAT-0013` · proposed — Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.
+- [[Retrieval from Documents]] `DA-PAT-0040` · proposed — Look up the passages that fit the question, give them to the model, and let it answer from those passages with a reference to each.
+- [[Retrieval over a Knowledge Graph]] `DA-PAT-0041` · proposed — Store things and their connections in a graph, and let the model follow the connections or use summaries of groups.
 - [[Role-Based Access Control]] `DA-PAT-0020` · proposed — Give permissions to roles that follow from a job, and give people roles instead of separate permissions.
+- [[Separate Public Identifier]] `DA-PAT-0048` · proposed — Keep a short number inside, and show outsiders a second, random identifier.
+- [[Sequence Number]] `DA-PAT-0046` · proposed — Let the database give each new record the next number.
 - [[Slowly Changing Dimension Type 2]] `DA-PAT-0003` · proposed — In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effectiv...
 - [[Stream Processing]] `DA-PAT-0027` · proposed — Process each record as it arrives, without waiting for a complete set of data.
 - [[System-Versioned History Table]] `DA-PAT-0002` · proposed — Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states ca...
+- [[Time-Ordered UUID]] `DA-PAT-0047` · proposed — Let every place create its own identifiers of 128 bits that start with the time, so that they do not clash and stay fast in a database.
 
 ### Anti-Patterns
 
+- [[Data Silos by Design]] `DA-APT-0009` · proposed — Every team builds its own data in its own way, without shared rules, so the data of two teams can no longer be combined.
 - [[Data Swamp]] `DA-APT-0007` · proposed — Data is collected in a data lake without recording its origin, meaning, owner or quality, so nobody can find it or trust it.
 - [[Governance as Afterthought]] `DA-APT-0004` · proposed — Governance is applied as a documentation and approval step at the end of delivery, instead of being embedded in the architecture and work...
 - [[Implicit Semantics]] `DA-APT-0001` · proposed — The meaning of data exists only implicitly in column names, application code or people's heads, instead of in governed definitions.
 - [[Migration Without Data Profiling]] `DA-APT-0005` · proposed — Migration mappings are designed from documentation and schema only, without profiling the actual source data.
 - [[Overloaded Attribute]] `DA-APT-0002` · proposed — One attribute carries different meanings depending on context, record type or time, instead of separate, well-defined attributes.
+- [[Ownership in Name Only]] `DA-APT-0008` · proposed — Teams are declared owners of their data, but get no time, people or authority for it, so nothing changes except the words.
 - [[Physical-Model-First Design]] `DA-APT-0006` · proposed — Data structures are designed directly as database tables, skipping the conceptual, semantic and information layers.
 - [[Point-to-Point Integration Sprawl]] `DA-APT-0003` · proposed — Systems are integrated through many individually built point-to-point interfaces, each with its own mapping, semantics and quality handling.
+- [[Training a Model to Teach It Facts]] `DA-APT-0010` · proposed — A model gets extra training on company documents so that it knows the facts, after which nobody can update, trace or shield them.
 <!-- END GENERATED -->

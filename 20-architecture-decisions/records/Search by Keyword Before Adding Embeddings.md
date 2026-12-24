@@ -112,5 +112,6 @@ Proposed: option 2 for everyone, and option 3 as an optional extra for people wh
 
 ## Open Questions
 
+- With 203 objects, keyword search had 65 of 88 questions right, and with embeddings 74. Of the 25 decision questions, 18 were right (72%). Sixteen more variants of keyword search, with other weights for length and rare words, gave 17 to 19. Keyword search seems to have reached its limit.
 - Keyword search gets worse as the graph grows, because more objects share the same words. If the model turns out to be easy to install, should it become the standard?
 - Measure again when there are real questions from users, or when the graph has grown to several hundred objects.

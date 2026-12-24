@@ -241,7 +241,7 @@ def engine_tests() -> list:
     """The commands on the real repository."""
     results = []
     r = run_tool("decide", "Database History Pattern Decision Tree", "--fact", "history.required=true",
-                 "--fact", "history.analytical_attributes_only=false", "--fact", "history.operational_queries=true",
+                 "--fact", "history.analytical_attributes_only=false", "--fact", "history.change_intent_required=false", "--fact", "history.operational_queries=true",
                  "--fact", "history.retroactive_corrections=true")
     results.append((r.returncode == 0 and "Bitemporal Data Model" in r.stdout, "decision engine: bitemporal path", r.stdout + r.stderr))
     r = run_tool("decide", "DA-DTR-0002", "--answer", "q1=yes")
@@ -253,7 +253,8 @@ def engine_tests() -> list:
     out = json.loads(r.stdout)["outcomes"][0]
     results.append((not out["evaluate"] and out["avoid"][0]["id"] == "DA-APT-0005" and out["avoid"][0]["remediation"] and out["avoid"][0]["mitigated_by"],
                     "decision engine: warns against the anti-pattern instead of recommending it", r.stdout + r.stderr))
-    r = run_tool("decide", "DA-DTR-0004", "--fact", "migration.data_profiled=true", "--fact", "migration.downtime_tolerated=false", "--json")
+    r = run_tool("decide", "DA-DTR-0004", "--fact", "migration.data_profiled=true", "--fact", "migration.downtime_tolerated=false",
+                 "--fact", "migration.partitionable=true", "--json")
     opts = json.loads(r.stdout)["outcomes"][0]["evaluate"]
     results.append((opts and all(o["disadvantages"] and o["risks"] for o in opts), "decision engine: options carry disadvantages and risks", r.stdout + r.stderr))
     r = run_tool("recommend", "--fact", "integration.cross_team=true", "--json")
@@ -312,6 +313,12 @@ def website_tests() -> list:
         feedback = "Give feedback on this page" in page_html and "DA-PAT-0001" in page_html.split("Give feedback on this page")[0].rsplit("<a ", 1)[-1]
         results.append((r.returncode == 0 and idx and not missing_pages and not leaked and feedback,
                         "website: search index and feedback links", r.stdout[-800:] + f" missing={missing_pages[:5]} leaked={leaked[:5]} feedback={feedback}"))
+        # sites that show a preview of a shared link need a full address, a real PNG and its true size
+        size = dict(re.findall(r'og:image:(width|height)" content="(\d+)"', page_html))
+        image = re.search(r'og:image" content="(https://[^"]+)"', page_html)
+        png = (dist / "assets" / image[1].rsplit("/", 1)[-1]).read_bytes() if image else b""
+        results.append((png[1:4] == b"PNG" and [int.from_bytes(png[i:i + 4], "big") for i in (16, 20)] == [int(size["width"]), int(size["height"])],
+                        "website: a shared link has a preview image", str((image and image[1], size))))
         import coverage
         import dakb
         total, page = coverage.coverage(*dakb.build_graph())["total"], (dist / "governance.html").read_text(encoding="utf-8")
@@ -326,6 +333,8 @@ def website_tests() -> list:
 def decide_page_tests(dist: Path) -> list:
     """The logic in the browser (assets/decide.js) gives the same result as the Python engine for every combination of answers."""
     import itertools
+    from types import SimpleNamespace
+    import advisor
     import dakb
     import decision_engine as de
     node = shutil.which("node")
@@ -348,17 +357,23 @@ def decide_page_tests(dist: Path) -> list:
             jobs.append({"logic": portable, "given": given})
             for facts in given:
                 _, outcomes, stops = de.combine(de.explore(logic, facts))
-                expected.append((name, facts, {"outcomes": [{"id": o["id"], "only_if": o["only_if"]} for o in outcomes], "stops": stops}))
+                expected.append((name, facts, {"outcomes": [{"id": o["id"], "only_if": o["only_if"]} for o in outcomes], "stops": stops},
+                                 [(t["node"], t["fact"], t["other_answer"], sorted(t["advice"]), sorted(t["asks"]), t["together"])
+                                  for t in advisor.turning_points([SimpleNamespace(meta={"id": name, "decision_logic": logic})], facts)], portable))
     finally:
         de.facts_vocabulary = original
     script = ("const d = require(process.argv[1]), jobs = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
-              "console.log(JSON.stringify(jobs.flatMap(j => j.given.map(f => d.combine(d.explore(j.logic, f))))));")
+              "console.log(JSON.stringify(jobs.flatMap(j => j.given.map(f => [d.combine(d.explore(j.logic, f)), d.turningPoints(j.logic, f)]))));")
     r = subprocess.run([node, "-e", script, str(dist / "assets" / "decide.js")], input=json.dumps(jobs), capture_output=True, text=True)
     got = json.loads(r.stdout) if r.returncode == 0 else []
-    wrong = [(name, facts, want, have) for (name, facts, want), have in zip(expected, got) if want != have]
+    wrong = [(name, facts, want, have) for (name, facts, want, _, _), (have, _) in zip(expected, got) if want != have]
+    turns = lambda points, p: [(t["node"], t["fact"], t["other_answer"], sorted(p["outcomes"][o]["label"] for o in t["outcomes"]),
+                                sorted(p["nodes"][n]["question"] for n in t["stops"]), t["together"]) for t in points]
+    wrong_turns = [(name, facts, want, turns(have, p)) for (name, facts, _, want, p), (_, have) in zip(expected, got) if want != turns(have, p)]
     linked = [o.get("href") for p in pages.values() for out in p["outcomes"].values() for o in out["options"] + out["avoid"]]
     html_ok = all((dist / "decide" / f"{i}.html").exists() and "The whole decision tree as text" in (dist / "decide" / f"{i}.html").read_text(encoding="utf-8") for i in pages)
     return [(len(got) == len(expected) > 2000 and not wrong, "website: decision pages agree with the engine", r.stderr[-500:] + str(wrong[:2])),
+            (len(got) == len(expected) and not wrong_turns, "website: decision pages name the same answers that would change the advice", str(wrong_turns[:2])),
             (html_ok and set(trees) == {p["tree"]["id"] for p in pages.values()} and all(h and (dist / h).exists() for h in linked),
              "website: every decision tree has a page with a text version, and its options have pages", str(linked))]
 
@@ -429,7 +444,7 @@ def decision_record_tests() -> list:
     import dakb
     res = []
     cases = [("DA-ADR-0006", "Keep Claims History", ["history.required=yes", "history.retroactive_corrections=yes"]),
-             ("DA-ADR-0007", "Connect Stock Levels", ["integration.copy_allowed=yes", "integration.low_latency=unknown", "integration.cross_team=yes"]),
+             ("DA-ADR-0007", "Connect Stock Levels", ["integration.copy_allowed=yes", "integration.business_events_needed=no", "integration.low_latency=unknown", "integration.cross_team=yes"]),
              ("DA-ADR-0008", "Manage Supplier Data", []),
              ("DA-ADR-0009", "Move the Pension Records", ["migration.data_profiled=no"]),
              ("DA-ADR-0010", "Describe Our Terms", ["semantic.reasoning_required=no", "semantic.hierarchy_or_mappings=no", "semantic.represented_in_data_models=yes"])]
@@ -727,7 +742,7 @@ def advisor_tests() -> list:
     r = run_tool("advise", "Metadata")
     res.append((r.returncode == 1 and hist in r.stderr, "advise: names the decisions it can advise on", r.stdout + r.stderr))
     r = run_tool("advise", "Select Data Processing Style", "--fact", "processing.max_delay_minutes=10", "--fact", "processing.acts_within_delay=yes")
-    res.append((r.returncode == 0 and r.stdout.count("→ 10 minutes") == 1 and "(at least" not in r.stdout and "Micro-Batch Processing" in r.stdout,
+    res.append((r.returncode == 0 and r.stdout.count("→ 10 minutes") == 1 and "(at least" not in r.stdout.split("\nADVICE")[0] and "Micro-Batch Processing" in r.stdout,
                 "advise: shows a number as it was given, once", r.stdout + r.stderr))
 
     def possible_answers(logic: dict) -> dict:
@@ -775,6 +790,24 @@ def advisor_tests() -> list:
                     and a["certain"] == (len(set(real)) == 1) and shares == sorted(shares, reverse=True)):
                 bad.append((d.stem, given))
     res.append((not bad, "advise: unknown facts give exactly the options that are still possible", str(bad[:3])))
+    # "would change": exactly the answers that lead to another outcome when only that answer is different
+    bad = []
+    for d in advisor.advisable(g):
+        logic = advisor.linked_logic(g, d)
+        possible = {f: de.candidates(f, de.conditions_on(f, [t.meta["decision_logic"] for t in logic["decision-tree"]]))
+                    for t in logic["decision-tree"] for f in [n["fact"] for n in t.meta["decision_logic"]["nodes"].values()]}
+        cases = list(itertools.product(*possible.values()))
+        labels = lambda given: {o["outcome"]["label"] for t in logic["decision-tree"] for o in de.combine(de.explore(t.meta["decision_logic"], given))[1]}
+        for values in pick.sample(cases, min(len(cases), 60)):
+            given = dict(zip(possible, values))
+            listed = {(t["fact"], frozenset(t["advice"])) for t in advisor.turning_points(logic["decision-tree"], given)}
+            real = {(f, frozenset(new)) for f in possible for x in possible[f] if (new := labels({**given, f: x})) != labels(given)}
+            if len(logic["decision-tree"]) == 1 and listed != real:
+                bad.append((d.stem, given, listed ^ real))
+    res.append((not bad, "advise: names exactly the answers that would change the advice", str(bad[:2])))
+    r = run_tool("advise", hist, "--fact", "history.required=yes", "--fact", "history.retroactive_corrections=yes")
+    res.append(("WOULD CHANGE WITH ANOTHER ANSWER" in r.stdout and "one more question: Is history needed only" in r.stdout,
+                "advise: shows what would change the advice, also when that needs one more answer", r.stdout + r.stderr))
     r = run_tool("advise", hist, "--fact", "history.required=yes", "--fact", "history.retroactive_corrections=unknown")
     res.append((r.returncode == 2 and "only if" in r.stdout and "WORTH FINDING OUT" in r.stdout and "NOT DECIDED" in r.stdout and "NEXT QUESTION" in r.stdout,
                 "advise: goes on after 'unknown' and says what is worth finding out", r.stdout + r.stderr))

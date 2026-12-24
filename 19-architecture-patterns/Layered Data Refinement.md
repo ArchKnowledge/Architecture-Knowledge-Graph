@@ -13,13 +13,15 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-23
 review_cycle: semiannual
 review_date: 2027-03-29
-sources: []
-evidence: []
+sources:
+  - "Microsoft, What is the medallion lakehouse architecture?, https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion"
+evidence:
+  - {type: source-check, ref: "Microsoft, medallion architecture", date: 2026-12-23, note: "Grade B. Supports: bronze holds raw data, silver validated data and gold data for business users, with quality improving per layer. Does not mention links to concepts or a gate between layers; those are our addition. Checked by an AI assistant."}
 summary: Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and governance guarantees.
 aliases:
 - Medallion Architecture

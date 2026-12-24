@@ -21,13 +21,16 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 
 ### Decision Trees
 
+- [[AI Grounding Decision Tree]] `DA-DTR-0013` · proposed — Guides the choice between documents, a knowledge graph, queries and all sources in the prompt as the basis for AI answers.
 - [[Data Access Model Decision Tree]] `DA-DTR-0007` · proposed — Guides the choice between access by role and access by attributes.
 - [[Data Integration Pattern Decision Tree]] `DA-DTR-0002` · proposed — Guides the choice of an integration style based on copy permission, latency and the need for business intent.
 - [[Data Migration Approach Decision Tree]] `DA-DTR-0004` · proposed — Guides the choice between big-bang and phased migration and the history scope to migrate.
 - [[Data Modeling Paradigm Decision Tree]] `DA-DTR-0010` · proposed — Guides the choice between normalised, dimensional, Data Vault, document and graph models.
+- [[Data Ownership Model Decision Tree]] `DA-DTR-0011` · proposed — Guides the choice between a central data team and federated ownership, and warns against decentralising too early.
 - [[Data Platform Architecture Decision Tree]] `DA-DTR-0006` · proposed — Guides the choice between a warehouse, a lakehouse, a lake, a lake with a warehouse, and leaving the data in the sources.
 - [[Data Processing Style Decision Tree]] `DA-DTR-0009` · proposed — Guides the choice between batch, small batches and streaming, and the need for an event log.
 - [[Database History Pattern Decision Tree]] `DA-DTR-0001` · proposed — Guides the choice of a history mechanism from explicit reconstruction requirements.
+- [[Identifier Decision Tree]] `DA-DTR-0014` · proposed — Guides the choice between an existing code, a sequence number, a UUID and a separate public identifier.
 - [[Master Data Architecture Decision Tree]] `DA-DTR-0003` · proposed — Guides the choice between no MDM, reference data hub and the four master data hub styles.
 - [[Metric Placement Decision Tree]] `DA-DTR-0012` · proposed — Guides the choice between metrics in the reporting tool, in a shared semantic layer or in prepared tables.
 - [[Personal Data Protection Decision Tree]] `DA-DTR-0008` · proposed — Guides the choice between anonymisation, pseudonymisation, masking and identifiable data, and how data can be deleted.

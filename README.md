@@ -40,7 +40,7 @@ ADVICE
        downside: Complex writes (period splitting) and queries.
 ```
 
-Leave a fact out and it asks the next question. Answer `unknown` and it goes on: it shows under which answers each option holds, and which open question is most worth finding out. If the parts of the knowledge base disagree, the answer says so under `DISAGREEMENT`.
+Leave a fact out and it asks the next question. Answer `unknown` and it goes on: it shows under which answers each option holds, and which open question is most worth finding out. Under `WOULD CHANGE WITH ANOTHER ANSWER` you see which of your answers decide the outcome, and what the advice would be otherwise. If the parts of the knowledge base disagree, the answer says so under `DISAGREEMENT`.
 
 More commands:
 
@@ -100,18 +100,18 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 <!-- BEGIN GENERATED -->
 | Type | Objects |
 |---|---|
-| pattern | 37 |
-| concept | 33 |
-| decision | 19 |
+| pattern | 48 |
+| concept | 36 |
+| decision | 22 |
 | role | 15 |
-| decision-tree | 11 |
-| scoring-model | 11 |
+| decision-tree | 14 |
+| scoring-model | 14 |
+| anti-pattern | 10 |
 | assessment-criterion | 10 |
 | principle | 10 |
 | standard | 10 |
 | control | 8 |
 | governance | 8 |
-| anti-pattern | 7 |
 | template | 4 |
 | assessment | 3 |
 | governance-rule | 3 |
@@ -126,7 +126,7 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 | process | 1 |
 | requirement | 1 |
 
-**206 knowledge objects · 542 typed relationships · 59 relationship types · 25 domains · 75 validation rules.** Lifecycle: 206 proposed.
+**232 knowledge objects · 606 typed relationships · 59 relationship types · 25 domains · 75 validation rules.** Lifecycle: 232 proposed.
 <!-- END GENERATED -->
 
 </details>

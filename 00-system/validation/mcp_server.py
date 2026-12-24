@@ -117,7 +117,8 @@ def decide(
     """Advice for one architecture decision: ranked options with reasons, downsides, trust and the IDs they rest on.
 
     If `complete` is false, ask the user the questions in `missing_facts` (first those with `required: true`) and call again
-    with all facts. `conflicts` lists where the parts of the graph disagree: tell the user.
+    with all facts. `would_change` lists the answers that decide the outcome, each with the advice after another answer:
+    name them, so that the user can check them. `conflicts` lists where the parts of the graph disagree: tell the user.
     """
     _, g, _ = graph()
     return engine(advise, g, decision.strip(), facts or {})
