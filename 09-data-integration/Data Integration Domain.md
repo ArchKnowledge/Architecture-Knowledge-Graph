@@ -30,14 +30,19 @@ Objects are listed if their `domain` is **Data Integration** or they live in `09
 - [[Change Data Capture]] `DA-PAT-0005` · proposed — Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to ta...
 - [[Compatible Changes Only]] `DA-PAT-0061` · proposed — Change shared data only in ways that existing users do not notice, and let a tool refuse the rest.
 - [[Coordinated Change]] `DA-PAT-0064` · proposed — Change the data and everything that uses it together, in one release.
+- [[Data Clean Room]] `DA-PAT-0093` · proposed — Bring data of two organisations together in a closed environment, from which only agreed results come out.
 - [[Data Contract]] `DA-PAT-0008` · proposed — Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality...
+- [[Data Space]] `DA-PAT-0094` · proposed — Let a group of organisations share data under common rules, while each keeps its own data and decides who gets it.
 - [[Data Virtualization]] `DA-PAT-0007` · proposed — Provide an integrated, queryable view over multiple sources at query time without physically copying the data.
 - [[Direct Mapping]] `DA-PAT-0085` · proposed — Translate straight from the format of one system to that of the other, with one translation per connection.
 - [[Event-Driven Integration]] `DA-PAT-0028` · proposed — Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.
+- [[File Exchange]] `DA-PAT-0090` · proposed — Hand over a file at agreed moments, in an agreed format, through a protected place.
 - [[Idempotent Receiver]] `DA-PAT-0060` · proposed — The receiver recognises a message that it already handled, so that sending it again does no harm.
+- [[Live Data Share]] `DA-PAT-0092` · proposed — Give the receiver the right to read a chosen part of your tables where they are, without sending a copy.
 - [[Message Queue]] `DA-PAT-0058` · proposed — The sender puts work in a queue and goes on, and one receiver handles each message at its own pace.
 - [[Micro-Batch Processing]] `DA-PAT-0026` · proposed — Process new data in small groups every few minutes, with the tools and habits of batch processing.
 - [[Parallel Change]] `DA-PAT-0062` · proposed — Offer the old and the new form together for a while, let users move, and then remove the old form.
+- [[Partner Interface]] `DA-PAT-0091` · proposed — Let the partner ask a question and get just the answer it is allowed to see.
 - [[Published Source Format]] `DA-PAT-0086` · proposed — The owner of the data publishes it in one described format, and each receiver translates that to its own.
 - [[Request and Response]] `DA-PAT-0056` · proposed — The sender calls another system and waits for the answer before it goes on.
 - [[Shared Exchange Model]] `DA-PAT-0087` · proposed — Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.
@@ -59,6 +64,7 @@ Objects are listed if their `domain` is **Data Integration** or they live in `09
 - [[Select Canonical Model or Direct Mappings]] `DA-ADR-0031` · proposed — Reusable decision record for choosing the format in which systems exchange data — translated directly, published by the source, a shared...
 - [[Select Data Integration Style]] `DA-ADR-0007` · proposed — Reusable decision record for choosing between batch ETL/ELT, change data capture, event-based integration and data virtualization for a d...
 - [[Select Data Processing Style]] `DA-ADR-0015` · proposed — Reusable decision record for choosing between batch, small batches and streaming, and for deciding whether an event log is needed.
+- [[Select Data Sharing Between Organisations]] `DA-ADR-0032` · proposed — Reusable decision record for choosing how another organisation gets data — as a file, through an interface, by reading along, in a clean...
 - [[Select Interaction Style Between Systems]] `DA-ADR-0024` · proposed — Reusable decision record for choosing how one system asks or tells another something, and whether it waits for the answer.
 - [[Select Schema Change Policy]] `DA-ADR-0025` · proposed — Reusable decision record for how to change the structure or meaning of data that others use, without breaking their work.
 <!-- END GENERATED -->

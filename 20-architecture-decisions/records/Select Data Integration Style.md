@@ -13,7 +13,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.2
+version: 0.1.3
 created: 2026-09-29
 updated: 2026-12-24
 sources: []
@@ -75,3 +75,4 @@ Each style creates obligations: reconciliation (batch), contract on physical sch
 
 - [[Governed Analytical Data Platform]]
 - [[Select Canonical Model or Direct Mappings]]: what the exchanged data looks like.
+- [[Select Data Sharing Between Organisations]]: when the receiver is another organisation.

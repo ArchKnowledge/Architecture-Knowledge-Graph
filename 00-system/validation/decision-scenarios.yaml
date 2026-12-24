@@ -901,3 +901,53 @@ scenarios:
   facts: {}
   expect: {options: [], asks: exchange.industry_standard}
   because: "First look for a standard that the parties already use."
+
+# ---------------------------------------------------------------- sharing data (DA-ADR-0032)
+- id: sharing-just-a-list
+  decision: DA-ADR-0032
+  situation: "A partner asks for a list of customers. Nobody has agreed what it will be used for."
+  facts: {sharing.allowed: false}
+  expect: {options: [], avoid: [Data Sent Without an Agreement]}
+  because: "First the purpose and the conditions, then the data."
+- id: sharing-advertisement
+  decision: DA-ADR-0032
+  situation: "A supermarket and a manufacturer want to know how many buyers saw an advertisement. Neither may see the customers of the other."
+  facts: {sharing.allowed: true, sharing.records_needed: false, sharing.needs_both_sides: true}
+  expect: {options: [Data Clean Room]}
+  because: "The answer needs records of both, but nobody has to see them."
+- id: sharing-region-totals
+  decision: DA-ADR-0032
+  situation: "A municipality asks an energy company for the use of electricity per district."
+  facts: {sharing.allowed: true, sharing.records_needed: false, sharing.needs_both_sides: false}
+  expect: {options: [File Exchange]}
+  because: "Totals are enough, so no records leave."
+- id: sharing-car-parts
+  decision: DA-ADR-0032
+  situation: "Hundreds of car makers and suppliers want to share the origin of parts for years to come."
+  facts: {sharing.allowed: true, sharing.records_needed: true, sharing.many_organisations: true}
+  expect: {options: [Data Space]}
+  because: "An agreement for each pair does not work with so many."
+- id: sharing-parcel
+  decision: DA-ADR-0032
+  situation: "A web shop wants to show its customers where their parcel is. The carrier knows."
+  facts: {sharing.allowed: true, sharing.records_needed: true, sharing.many_organisations: false, sharing.one_item_at_a_time: true}
+  expect: {options: [Partner Interface], avoid: [Data Sent Without an Agreement]}
+  because: "One item at a time, with a fresh answer."
+- id: sharing-supplier-sales
+  decision: DA-ADR-0032
+  situation: "A supplier analyses the daily sales of its own products at a supermarket. Both use a data platform that can share tables."
+  facts: {sharing.allowed: true, sharing.records_needed: true, sharing.many_organisations: false, sharing.one_item_at_a_time: false, sharing.can_read_in_place: true}
+  expect: {options: [Live Data Share], avoid: [Data Sent Without an Agreement]}
+  because: "Large sets, regularly, and the platforms fit together."
+- id: sharing-pension
+  decision: DA-ADR-0032
+  situation: "A small employer sends its new employees to a pension fund every month."
+  facts: {sharing.allowed: true, sharing.records_needed: true, sharing.many_organisations: false, sharing.one_item_at_a_time: false, sharing.can_read_in_place: false}
+  expect: {options: [File Exchange], avoid: [Data Sent Without an Agreement]}
+  because: "A small set once a month, and little technology in common."
+- id: sharing-start
+  decision: DA-ADR-0032
+  situation: "A department wants to work with a partner on data, but has not thought about how."
+  facts: {}
+  expect: {options: [], asks: sharing.allowed}
+  because: "First find out whether it is allowed and for what."

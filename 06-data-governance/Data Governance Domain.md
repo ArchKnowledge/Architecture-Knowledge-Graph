@@ -20,6 +20,7 @@ Objects are listed if their `domain` is **Data Governance** or they live in `06-
 - [[Data Governance]] `DA-CON-0018` · proposed — The exercise of authority, control and shared decision-making over the management of data assets — who may decide what about data, on whi...
 - [[Data Ownership]] `DA-CON-0019` · proposed — The assignment of accountability for a defined set of data — its meaning, quality, access and lifecycle — to a business role with the aut...
 - [[Data Product]] `DA-CON-0032` · proposed — A set of data that a team offers to others and keeps working for them, with an owner, a description, agreed quality and everything needed...
+- [[Data Sharing Agreement]] `DA-CON-0045` · proposed — What two or more organisations have agreed about data that one gives to the other, such as its purpose, protection, reuse and deletion.
 - [[Data Stewardship]] `DA-CON-0020` · proposed — The operational care for data on behalf of its owner — maintaining definitions, metadata, quality rules and issue resolution.
 
 ### Principles
@@ -33,6 +34,7 @@ Objects are listed if their `domain` is **Data Governance** or they live in `06-
 
 ### Anti-Patterns
 
+- [[Data Sent Without an Agreement]] `DA-APT-0020` · proposed — Somebody sends data to another organisation because it was asked for, without agreeing what it may be used for.
 - [[Data Silos by Design]] `DA-APT-0009` · proposed — Every team builds its own data in its own way, without shared rules, so the data of two teams can no longer be combined.
 - [[Ownership in Name Only]] `DA-APT-0008` · proposed — Teams are declared owners of their data, but get no time, people or authority for it, so nothing changes except the words.
 

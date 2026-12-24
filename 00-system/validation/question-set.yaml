@@ -249,6 +249,13 @@ questions:
 - {id: hospital-format, kind: explain, question: "In what form should a hospital send results to family doctors?", cite: [Adopted Industry Exchange Model], mistake: "Design an own format."}
 - {id: d-common-format, kind: decide, question: "Should all our applications speak one common data language or do we translate between each two?", cite: [Select Canonical Model or Direct Mappings], mistake: "One language for everything, always."}
 - {id: d-who-designs-format, kind: decide, question: "Who decides what a message between two departments looks like?", cite: [Select Canonical Model or Direct Mappings], mistake: "The integration tool."}
+- {id: paper-before-data, kind: explain, question: "What should we put on paper before we hand data to another company?", cite: [Data Sharing Agreement], mistake: "Nothing, if we trust them."}
+- {id: no-peeking, kind: explain, question: "Can two companies find out how many customers they have in common without showing each other the names?", cite: [Data Clean Room], mistake: "Just compare the lists."}
+- {id: mailed-list, kind: explain, question: "A colleague mailed a customer list to a partner because they asked for it. Why is that a problem?", cite: [Data Sent Without an Agreement], mistake: "It is not, the partner is reliable."}
+- {id: supplier-reads-along, kind: explain, question: "How can a supplier always see our newest sales figures without us sending anything?", cite: [Live Data Share], mistake: "Give them an account on our database."}
+- {id: whole-industry, kind: explain, question: "A whole industry wants to exchange data, but nobody wants one party to own everything. What is that called?", cite: [Data Space], mistake: "A data warehouse."}
+- {id: d-give-partner, kind: decide, question: "What is the best way to give a partner some of our data?", cite: [Select Data Sharing Between Organisations], mistake: "Send a spreadsheet."}
+- {id: d-authority-monthly, kind: decide, question: "An outside company needs our figures every month. File or connection?", cite: [Select Data Sharing Between Organisations], mistake: "Always a connection."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}
