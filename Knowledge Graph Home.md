@@ -56,28 +56,28 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 10 | Data Lifecycle ★ | 10 | [[Data Lifecycle Domain]] |
 | 11 | Data Migration ★ | 6 | [[Data Migration Domain]] |
 | 12 | Master Data | 12 | [[Master Data Domain]] |
-| 13 | Reference Data | 2 | [[Reference Data Domain]] |
+| 13 | Reference Data | 9 | [[Reference Data Domain]] |
 | 14 | Analytics & BI | 8 | [[Analytics & BI Domain]] |
 | 15 | Data Security & Privacy | 12 | [[Data Security & Privacy Domain]] |
 | 16 | Architecture Governance ★ | 27 | [[Architecture Governance Domain]] |
 | 17 | Technologies | 3 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 3 | [[Reference Architectures Domain]] |
-| 19 | Architecture Patterns | 97 | [[Architecture Patterns Domain]] |
-| 20 | Architecture Decisions | 29 | [[Architecture Decisions Domain]] |
+| 19 | Architecture Patterns | 102 | [[Architecture Patterns Domain]] |
+| 20 | Architecture Decisions | 30 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
 | 23 | Examples & Case Studies | 2 | [[Examples & Case Studies Domain]] |
 | 24 | Standards & Regulations | 10 | [[Standards & Regulations Domain]] |
-| 25 | Decision Intelligence | 49 | [[Decision Intelligence Domain]] |
+| 25 | Decision Intelligence | 51 | [[Decision Intelligence Domain]] |
 
 | Type | Count |
 |---|---|
-| Concepts | 42 |
+| Concepts | 43 |
 | Principles | 10 |
-| Patterns | 80 |
-| Anti-Patterns | 17 |
-| Decisions | 29 |
-| Decision Trees | 21 |
+| Patterns | 84 |
+| Anti-Patterns | 18 |
+| Decisions | 30 |
+| Decision Trees | 22 |
 | Reference Architectures | 3 |
 | Technologys | 3 |
 | Standards | 10 |
@@ -90,5 +90,5 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Templates | 4 |
 | Requirements | 1 |
 | Examples | 1 |
-| **Total knowledge objects** | **298** |
+| **Total knowledge objects** | **307** |
 <!-- END GENERATED -->

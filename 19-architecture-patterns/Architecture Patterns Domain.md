@@ -17,6 +17,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 <!-- BEGIN GENERATED -->
 ### Patterns
 
+- [[Adopted Standard Code List]] `DA-PAT-0082` · proposed — Use the list of a recognised body as it is, such as ISO country codes, and take over its changes.
 - [[All Sources in the Prompt]] `DA-PAT-0043` · proposed — Give the model the complete set of sources with every question, without a search step.
 - [[Anonymisation]] `DA-PAT-0023` · proposed — Change or combine data so that nobody can be identified any more, not even with other data.
 - [[Answers Within User Rights]] `DA-PAT-0044` · proposed — Give the model only what the person who asks may see, by filtering before the model gets the sources.
@@ -29,6 +30,8 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Change Data Capture]] `DA-PAT-0005` · proposed — Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to ta...
 - [[Check Before Publishing]] `DA-PAT-0067` · proposed — Load new data where users cannot see it, check it as a whole, and only then let it replace the old data.
 - [[Check at Entry]] `DA-PAT-0066` · proposed — Check data at the moment that somebody enters it, when the person who knows the answer is still there.
+- [[Code List Inside One Application]] `DA-PAT-0081` · proposed — Keep a short list of values inside the only application that uses it, without a separate process.
+- [[Code List Mapping]] `DA-PAT-0084` · proposed — Keep a table that says which code in one list stands for which code in the other, and how well they match.
 - [[Column-Oriented Database]] `DA-PAT-0053` · proposed — Store the values of each column together, so that adding up millions of rows reads only the columns it needs.
 - [[Compatible Changes Only]] `DA-PAT-0061` · proposed — Change shared data only in ways that existing users do not notice, and let a tool refuse the rest.
 - [[Concept-to-Model Traceability]] `DA-PAT-0014` · proposed — Link every model element at each layer to the governed concept it represents and to the model element it realizes, so meaning and impact...
@@ -77,6 +80,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Phased Data Migration]] `DA-PAT-0015` · proposed — Migrate data in successive waves (by product, region or entity), with source and target coexisting and synchronised during the transition.
 - [[Property Graph Model]] `DA-PAT-0033` · proposed — Store things and the connections between them as equals, so that questions can follow a path of any length.
 - [[Pseudonymisation]] `DA-PAT-0022` · proposed — Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.
+- [[Published Code List]] `DA-PAT-0083` · proposed — One owner keeps the list, and publishes it in one known place, from which the systems take a copy.
 - [[Questions Turned into Queries]] `DA-PAT-0042` · proposed — Let the model turn the question into a query on governed data, run it, and show the result together with the query.
 - [[Ready-Made Software]] `DA-PAT-0070` · proposed — Take a product that many others use, adjust only its settings, and adapt your way of working to it.
 - [[Reference Data Hub]] `DA-PAT-0013` · proposed — Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.
@@ -110,6 +114,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Merging Without a Way Back]] `DA-APT-0017` · proposed — Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.
 - [[Migration Without Data Profiling]] `DA-APT-0005` · proposed — Migration mappings are designed from documentation and schema only, without profiling the actual source data.
 - [[Overloaded Attribute]] `DA-APT-0002` · proposed — One attribute carries different meanings depending on context, record type or time, instead of separate, well-defined attributes.
+- [[Own Code List in Every System]] `DA-APT-0018` · proposed — Each system keeps its own version of the same list, so the same code means different things, or the same thing has different codes.
 - [[Ownership in Name Only]] `DA-APT-0008` · proposed — Teams are declared owners of their data, but get no time, people or authority for it, so nothing changes except the words.
 - [[Physical-Model-First Design]] `DA-APT-0006` · proposed — Data structures are designed directly as database tables, skipping the conceptual, semantic and information layers.
 - [[Point-to-Point Integration Sprawl]] `DA-APT-0003` · proposed — Systems are integrated through many individually built point-to-point interfaces, each with its own mapping, semantics and quality handling.

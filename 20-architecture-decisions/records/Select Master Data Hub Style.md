@@ -13,7 +13,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-09-29
 updated: 2026-12-24
 sources: []
@@ -40,7 +40,7 @@ Which [[Master Data Hub]] style fits the organisation's authoring model and ambi
 
 ## Options
 
-Registry, consolidation, coexistence, centralized — see [[Master Data Hub]]. For code lists: [[Reference Data Hub]].
+Registry, consolidation, coexistence, centralized — see [[Master Data Hub]]. For code lists: [[Reference Data Hub]] or something simpler, see [[Select Reference Data Management Style]].
 
 ## Evaluation Criteria
 

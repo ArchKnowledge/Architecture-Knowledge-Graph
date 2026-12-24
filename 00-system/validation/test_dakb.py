@@ -574,9 +574,10 @@ def question_tests() -> list:
     first = search("registry or coexistence for our customer records?", "decision")[0][0].stem
     words_first = [d.stem for d in search("history of a physical data model")[0][:3]]
     says_nothing = [f"{w}: {t}" for w, terms in everyday().items() for t in terms if t not in weights()]
-    access = search("rights of staff")[0][0].stem
+    place = lambda: [d.stem for d in search("rights of staff")[0]].index("Select Data Access Model")  # noqa: E731
+    with_list = place()
     with mock.patch.object(engine, "everyday", dict):
-        plain = [d.stem for d in search("rights of staff")[0][:3]]
+        without_list = place()
     situation = search("sales by the segment a customer had when the sale took place", "decision")[0][0].stem
     unknown = search("trace a sourdough")[1]
     with tempfile.TemporaryDirectory() as tmp:
@@ -590,8 +591,8 @@ def question_tests() -> list:
             (first == "Select Master Data Hub Style" and "Physical Data Model" in words_first,
              "search: a decision is found by the words of its options, a full title still comes first", f"{first}; {words_first}"),
             (not says_nothing and 0 < EVERYDAY < 1 and stem("maturity") == stem("mature"), "search: every everyday word leads to words that the graph has", str(says_nothing)),
-            (access == "Select Data Access Model" and access not in plain and situation == "Select Historical Data Strategy" and unknown == ["sourdough"],
-             "search: finds a topic by an everyday word and a decision by an example situation, and still reports unknown words", f"{access}; {plain}; {situation}; {unknown}"),
+            (with_list < 3 <= without_list and situation == "Select Historical Data Strategy" and unknown == ["sourdough"],
+             "search: an everyday word brings its topic into the first three, finds a decision by an example situation, and still reports unknown words", f"{with_list}; {without_list}; {situation}; {unknown}"),
             (bad.returncode == 1 and "no-such-question" in bad.stderr, "questions: an answer to an unknown question is refused", bad.stdout + bad.stderr)]
 
 

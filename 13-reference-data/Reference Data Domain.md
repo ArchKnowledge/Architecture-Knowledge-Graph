@@ -18,8 +18,21 @@ Objects are listed if their `domain` is **Reference Data** or they live in `13-r
 ### Concepts
 
 - [[Reference Data]] `DA-CON-0027` · proposed — Sets of permissible values — codes and their meanings — used to classify or categorise other data, often defined by external bodies and s...
+- [[Retired Code]] `DA-CON-0043` · proposed — A code that is no longer used for new data, but keeps its meaning for the data that already has it.
 
 ### Patterns
 
+- [[Adopted Standard Code List]] `DA-PAT-0082` · proposed — Use the list of a recognised body as it is, such as ISO country codes, and take over its changes.
+- [[Code List Inside One Application]] `DA-PAT-0081` · proposed — Keep a short list of values inside the only application that uses it, without a separate process.
+- [[Code List Mapping]] `DA-PAT-0084` · proposed — Keep a table that says which code in one list stands for which code in the other, and how well they match.
+- [[Published Code List]] `DA-PAT-0083` · proposed — One owner keeps the list, and publishes it in one known place, from which the systems take a copy.
 - [[Reference Data Hub]] `DA-PAT-0013` · proposed — Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.
+
+### Anti-Patterns
+
+- [[Own Code List in Every System]] `DA-APT-0018` · proposed — Each system keeps its own version of the same list, so the same code means different things, or the same thing has different codes.
+
+### Decisions
+
+- [[Select Reference Data Management Style]] `DA-ADR-0030` · proposed — Reusable decision record for choosing who keeps a shared list of codes, and how it reaches the systems — inside one application, from a s...
 <!-- END GENERATED -->

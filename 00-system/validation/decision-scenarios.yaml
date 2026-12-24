@@ -819,3 +819,41 @@ scenarios:
   facts: {}
   expect: {options: [], asks: matching.shared_identifier}
   because: "First look at what the records have in common."
+
+# ---------------------------------------------------------------- reference data (DA-ADR-0030)
+- id: refdata-screen-steps
+  decision: DA-ADR-0030
+  situation: "A planning tool shows five steps on its screen. No report or other system uses them."
+  facts: {refdata.used_by_several: false}
+  expect: {options: [Code List Inside One Application]}
+  because: "The values never leave the application."
+- id: refdata-countries
+  decision: DA-ADR-0030
+  situation: "Twelve applications each have their own list of countries, and all of them can be changed."
+  facts: {refdata.used_by_several: true, refdata.standard_fits: true, refdata.systems_can_switch: true}
+  expect: {options: [Adopted Standard Code List], avoid: [Own Code List in Every System]}
+  because: "There is a standard that fits."
+- id: refdata-departments
+  decision: DA-ADR-0030
+  situation: "Six systems need the list of departments, which changes twice a year. All of them can read a new list."
+  facts: {refdata.used_by_several: true, refdata.standard_fits: false, refdata.too_much_by_hand: false, refdata.systems_can_switch: true}
+  expect: {options: [Published Code List], avoid: [Own Code List in Every System]}
+  because: "An own list with few changes needs an owner and one place, not a new system."
+- id: refdata-insurer
+  decision: DA-ADR-0030
+  situation: "An insurer has two hundred lists with changes every week, and steward and suppliers lose track. An old policy system has fixed codes."
+  facts: {refdata.used_by_several: true, refdata.standard_fits: false, refdata.too_much_by_hand: true, refdata.systems_can_switch: false}
+  expect: {options: [Reference Data Hub, Code List Mapping], avoid: [Own Code List in Every System]}
+  because: "Too much to do by hand, and one system needs a translation."
+- id: refdata-old-package
+  decision: DA-ADR-0030
+  situation: "A shop wants to use the standard codes for currencies, but its bookkeeping package has its own numbers."
+  facts: {refdata.used_by_several: true, refdata.standard_fits: true, refdata.systems_can_switch: false}
+  expect: {options: [Adopted Standard Code List, Code List Mapping], avoid: [Own Code List in Every System]}
+  because: "The standard fits, and the package needs a translation."
+- id: refdata-start
+  decision: DA-ADR-0030
+  situation: "A project asks where to put a new list of categories."
+  facts: {}
+  expect: {options: [], asks: refdata.used_by_several}
+  because: "First find out who will use it."
