@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.1
+version: 0.2.2
 created: 2026-09-29
 updated: 2026-12-24
 sources:
@@ -78,7 +78,7 @@ Producer ─publishes→ dataset + contract(vN) ─validated by→ CI & ingestio
 
 ## Alternatives
 
-Schema registry only (weaker), shared canonical model.
+Schema registry only (weaker). A [[Shared Exchange Model]] answers another question: what the format looks like, not what the parties promise.
 
 ## Examples
 
@@ -88,6 +88,7 @@ Schema registry only (weaker), shared canonical model.
 
 - [[Select Schema Change Policy]]: what the contract says about changes.
 - [[Select Data Integration Style]]
+- [[Select Canonical Model or Direct Mappings]]
 
 ## Open Questions
 

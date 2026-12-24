@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-24
 sources: []
 evidence: []
 summary: Reusable decision record for choosing between batch ETL/ELT, change data capture, event-based integration and data virtualization for a data flow.
@@ -74,3 +74,4 @@ Each style creates obligations: reconciliation (batch), contract on physical sch
 ## Related Architecture
 
 - [[Governed Analytical Data Platform]]
+- [[Select Canonical Model or Direct Mappings]]: what the exchanged data looks like.

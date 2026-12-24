@@ -33,6 +33,7 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 - [[Data Quality Check Decision Tree]] `DA-DTR-0018` · proposed — Guides the choice between checking at the entry, setting records aside, holding back a load, and watching.
 - [[Data Store Decision Tree]] `DA-DTR-0015` · proposed — Guides the choice between a relational database and more specialised stores, and asks for proof before adding one.
 - [[Database History Pattern Decision Tree]] `DA-DTR-0001` · proposed — Guides the choice of a history mechanism from explicit reconstruction requirements.
+- [[Exchange Model Decision Tree]] `DA-DTR-0023` · proposed — Guides the choice between a direct translation, a format published by the source, a shared model and an industry standard, and shows when...
 - [[Identifier Decision Tree]] `DA-DTR-0014` · proposed — Guides the choice between an existing code, a sequence number, a UUID and a separate public identifier.
 - [[Interaction Style Decision Tree]] `DA-DTR-0016` · proposed — Guides the choice between waiting for an answer, asking for it later, a queue, events and a webhook.
 - [[Master Data Architecture Decision Tree]] `DA-DTR-0003` · proposed — Guides the choice between no MDM, reference data hub and the four master data hub styles.

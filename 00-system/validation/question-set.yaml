@@ -242,6 +242,13 @@ questions:
 - {id: move-in-waves, kind: explain, question: "Can we move customers to the new system region by region?", cite: [Phased Data Migration], mistake: "No, everything has to go at once."}
 - {id: how-mature, kind: explain, question: "How can we see how far our knowledge base has developed?", cite: [Knowledge Base Maturity Model], mistake: "Count the pages."}
 - {id: model-of-meaning, kind: explain, question: "What do you call a model that describes what things mean instead of how they are stored?", cite: [Semantic Model], mistake: "A physical data model."}
+- {id: customer-two-meanings, kind: explain, question: "Sales and finance both talk about customers but mean something else. Who is right?", cite: [Bounded Context], mistake: "One of them has to give in."}
+- {id: thirty-links, kind: explain, question: "We have six programs that all talk to each other and thirty conversions to maintain. How do we get fewer?", cite: [Shared Exchange Model], mistake: "Buy a faster integration tool."}
+- {id: endless-meetings, kind: explain, question: "We have been discussing one data model for the entire company for a year. Is that wise?", cite: [One Model for the Whole Enterprise], mistake: "Yes, keep going until everyone agrees."}
+- {id: mainframe-codes, kind: explain, question: "How do we keep the strange codes of the mainframe out of our new application?", cite: [Translation Layer at the Border], mistake: "Use the same codes, that is easiest."}
+- {id: hospital-format, kind: explain, question: "In what form should a hospital send results to family doctors?", cite: [Adopted Industry Exchange Model], mistake: "Design an own format."}
+- {id: d-common-format, kind: decide, question: "Should all our applications speak one common data language or do we translate between each two?", cite: [Select Canonical Model or Direct Mappings], mistake: "One language for everything, always."}
+- {id: d-who-designs-format, kind: decide, question: "Who decides what a message between two departments looks like?", cite: [Select Canonical Model or Direct Mappings], mistake: "The integration tool."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}

@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-24
 sources: []
 evidence: []
 summary: Systems are integrated through many individually built point-to-point interfaces, each with its own mapping, semantics and quality handling.
@@ -52,6 +52,7 @@ Every new need creates another direct interface; the number of interfaces grows 
 ## Remediation
 
 - Designate authoritative sources; introduce hubs or shared platforms; govern interfaces with [[Data Contract|contracts]].
+- Choose the format per subject; see [[Select Canonical Model or Direct Mappings]].
 
 ## Alternative Patterns
 
@@ -59,4 +60,4 @@ Every new need creates another direct interface; the number of interfaces grows 
 
 ## When It May Be Acceptable
 
-Very few systems with stable interfaces.
+Very few systems with stable interfaces; see [[Direct Mapping]].

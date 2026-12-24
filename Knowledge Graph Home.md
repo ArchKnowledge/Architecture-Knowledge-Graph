@@ -52,7 +52,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 06 | Data Governance ★ | 35 | [[Data Governance Domain]] |
 | 07 | Data Quality ★ | 11 | [[Data Quality Domain]] |
 | 08 | Data Platforms ★ | 27 | [[Data Platforms Domain]] |
-| 09 | Data Integration | 27 | [[Data Integration Domain]] |
+| 09 | Data Integration | 35 | [[Data Integration Domain]] |
 | 10 | Data Lifecycle ★ | 10 | [[Data Lifecycle Domain]] |
 | 11 | Data Migration ★ | 6 | [[Data Migration Domain]] |
 | 12 | Master Data | 12 | [[Master Data Domain]] |
@@ -62,22 +62,22 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 16 | Architecture Governance ★ | 27 | [[Architecture Governance Domain]] |
 | 17 | Technologies | 3 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 3 | [[Reference Architectures Domain]] |
-| 19 | Architecture Patterns | 102 | [[Architecture Patterns Domain]] |
-| 20 | Architecture Decisions | 30 | [[Architecture Decisions Domain]] |
+| 19 | Architecture Patterns | 108 | [[Architecture Patterns Domain]] |
+| 20 | Architecture Decisions | 31 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
 | 23 | Examples & Case Studies | 2 | [[Examples & Case Studies Domain]] |
 | 24 | Standards & Regulations | 10 | [[Standards & Regulations Domain]] |
-| 25 | Decision Intelligence | 51 | [[Decision Intelligence Domain]] |
+| 25 | Decision Intelligence | 53 | [[Decision Intelligence Domain]] |
 
 | Type | Count |
 |---|---|
-| Concepts | 43 |
+| Concepts | 44 |
 | Principles | 10 |
-| Patterns | 84 |
-| Anti-Patterns | 18 |
-| Decisions | 30 |
-| Decision Trees | 22 |
+| Patterns | 89 |
+| Anti-Patterns | 19 |
+| Decisions | 31 |
+| Decision Trees | 23 |
 | Reference Architectures | 3 |
 | Technologys | 3 |
 | Standards | 10 |
@@ -90,5 +90,5 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Templates | 4 |
 | Requirements | 1 |
 | Examples | 1 |
-| **Total knowledge objects** | **307** |
+| **Total knowledge objects** | **317** |
 <!-- END GENERATED -->
