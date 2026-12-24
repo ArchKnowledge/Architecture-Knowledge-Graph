@@ -12,7 +12,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.4.0
+version: 0.5.0
 created: 2026-12-23
 updated: 2026-12-24
 sources: []
@@ -38,7 +38,7 @@ Which search method gives an assistant the objects it needs, at an acceptable co
 ## Options
 
 1. Keyword search, as it was.
-2. Keyword search in which a decision is also found by the words of its options, and in which objects with more of the asked words go first. Since 24 December 2026 a decision is also found by its example situations, and a list of everyday words links what people say to what the graph calls it.
+2. Keyword search in which a decision is also found by the words of its options, and in which objects with more of the asked words go first. Since 24 December 2026 a decision is also found by its example situations, and a list of everyday words links what people say to what the graph calls it. When nobody asked for a decision, the words that a decision borrows from its options and situations count for 70%, and decision trees are left out, because they repeat their decision.
 3. Option 2 combined with a small embedding model (all-MiniLM-L6-v2) that runs locally.
 
 BM25, a common ranking formula, and following relationships to neighbouring objects were also measured. Neither did better than option 2 at first. When the graph had grown to 195 objects, counting how often a word occurs, as BM25 does, did better. It is now part of option 2.
@@ -94,6 +94,19 @@ With 271 objects, option 2 was improved again on 24 December 2026: long summarie
 The list of everyday words was made after those 52 questions, by the same assistant, so part of the gain may not hold for other people. Without the list, option 2 has 125 of 165 right.
 
 As a check from outside, 60 questions that people asked on Stack Exchange were labelled before search was run on them. An answer counted when one fitting object was in the first five. Option 2 went from 39 to 40 right and option 3 from 45 to 47. These questions already use technical words, so the list hardly helps there.
+
+With 307 objects and 22 decisions, keyword search had become worse again: decisions took up more and more of the first five places, because each one is also found by the words of all its options. Making those words count for less, and leaving out decision trees, helps. Before the change, 29 new questions on randomly drawn topics were written. All 221 questions, before and after:
+
+| Option | To explain something | Of which new | To decide something |
+|---|---|---|---|
+| 2. Keyword, before | 118 of 163 | 22 of 29 | 48 of 58 |
+| 2. Keyword, after | 125 of 163 | 23 of 29 | 48 of 58 |
+| 3. With embeddings, before | 144 of 163 | not measured | 47 of 58 |
+| 3. With embeddings, after | 143 of 163 | not measured | 47 of 58 |
+
+On the new questions the gain is only one, so most of it comes from questions that were already known. The 60 questions from Stack Exchange stayed at 41 with option 2. A stronger reason is what happens while the graph grows. With only the first 8 decisions in the graph, 128 of the 163 questions were right before the change; with all 22 it was 118. After the change this is 129 and 125.
+
+Putting roles first when somebody asks "who" gave three more right answers. It was left out, because that is too few to justify an extra rule.
 
 ## Decision
 

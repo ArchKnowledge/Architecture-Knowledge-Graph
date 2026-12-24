@@ -213,6 +213,35 @@ questions:
 - {id: small-team-list, kind: explain, question: "How can a small team share a list of departments with six systems without buying anything?", cite: [Published Code List], mistake: "Mail a spreadsheet around."}
 - {id: d-who-keeps-list, kind: decide, question: "Who should look after our lists of codes, and how do all systems get the changes?", cite: [Select Reference Data Management Style], mistake: "Every system looks after its own."}
 - {id: d-need-hub, kind: decide, question: "Do we need a special system to manage our code lists?", cite: [Select Reference Data Management Style], mistake: "Yes, always."}
+- {id: concepts-separate, kind: explain, question: "Do we have to agree on business terms apart from the database design?", cite: [Business Concepts Are Governed], mistake: "The database design is enough."}
+- {id: rebuild-past-ability, kind: explain, question: "What must an organisation be able to do to show its data as it was on an earlier date?", cite: [Historical Data Reconstruction Capability], mistake: "Keep a backup."}
+- {id: same-birthday, kind: explain, question: "Can we link two lists when the name, postcode and date of birth are equal?", cite: [Matching with Fixed Rules], mistake: "Only with a machine-learning model."}
+- {id: metadata-setup, kind: explain, question: "What does a complete setup for collecting and sharing metadata look like?", cite: [Metadata Management Reference Architecture], mistake: "A spreadsheet per team."}
+- {id: measure-quality, kind: explain, question: "How can we tell whether our rules for good data are really being measured?", cite: [Data Quality Rules Are Defined and Measured], mistake: "Ask the users whether they are happy."}
+- {id: decisions-across-teams, kind: explain, question: "What does it take for all teams to take and record architecture decisions in the same way?", cite: [Architecture Decision Management Capability], mistake: "A wiki page."}
+- {id: flexible-json, kind: explain, question: "Which kind of database suits items that each have different fields, such as JSON?", cite: [Document Database], mistake: "A relational database with one column per field."}
+- {id: ontology-role, kind: explain, question: "Who is responsible for the structure of our ontologies and vocabularies?", cite: [Semantic Architect], mistake: "The database administrator."}
+- {id: one-project-design, kind: explain, question: "Who designs the solution for one project within the company's architecture?", cite: [Solution Architect], mistake: "The enterprise architect."}
+- {id: who-designs-flows, kind: explain, question: "Who decides how data is stored and flows between systems?", cite: [Data Architect], mistake: "The data steward."}
+- {id: nobody-recognisable, kind: explain, question: "How do we publish figures so that nobody can be recognised, even with other data?", cite: [Anonymisation], mistake: "Remove the names."}
+- {id: migration-proof, kind: explain, question: "How do we prove after a migration that all records arrived correctly?", cite: [Migration Is Reconciled], mistake: "If the program gives no errors, it is right."}
+- {id: mssql-history, kind: explain, question: "Does SQL Server have a built-in way to keep old versions of rows?", cite: [SQL Server Temporal Tables], mistake: "No, you have to build triggers."}
+- {id: report-origin-check, kind: explain, question: "How do we assess whether figures in reports can be followed back to their source?", cite: [Data Lineage Is Available], mistake: "Ask the person who made the report."}
+- {id: answer-later, kind: explain, question: "How can a system confirm a request at once and send the result later?", cite: [Asynchronous Request and Reply], mistake: "Keep the connection open until it is finished."}
+- {id: what-is-data-model, kind: explain, question: "What is a data model?", cite: [Data Model], mistake: "A drawing of the database."}
+- {id: automatic-cleanup, kind: explain, question: "How can old data disappear by itself when the time is up?", cite: [Deletion on Schedule], mistake: "Somebody deletes it once a year."}
+- {id: sign-before-build, kind: explain, question: "Who has to sign off a design decision before we start to build?", cite: [Decision Approval Control], mistake: "Nobody, we can approve it afterwards."}
+- {id: metadata-current, kind: explain, question: "How do we check that descriptions of data stay up to date?", cite: [Metadata Is Captured and Maintained], mistake: "They are written once."}
+- {id: wait-for-answer, kind: explain, question: "What are the downsides of one system calling another and waiting for the reply?", cite: [Request and Response], mistake: "There are none."}
+- {id: every-few-minutes, kind: explain, question: "Is it possible to refresh a dashboard every few minutes without real streaming?", cite: [Micro-Batch Processing], mistake: "No, you need streaming."}
+- {id: triples, kind: explain, question: "What are subject, predicate and object triples?", cite: [RDF 1.1], mistake: "A kind of relational table."}
+- {id: additive-only, kind: explain, question: "How can a tool make sure that we only change shared data in ways nobody notices?", cite: [Compatible Changes Only], mistake: "Tell everyone by e-mail."}
+- {id: findable-information, kind: explain, question: "What is it called when information is organised so that people can find and understand it?", cite: [Information Architecture], mistake: "Data architecture."}
+- {id: order-with-lines, kind: explain, question: "Should an order and its lines be stored together as one whole?", cite: [Document Model], mistake: "No, always in separate tables."}
+- {id: status-in-app, kind: explain, question: "Where do I keep a few status values that only one program uses?", cite: [Code List Inside One Application], mistake: "In a reference data hub."}
+- {id: move-in-waves, kind: explain, question: "Can we move customers to the new system region by region?", cite: [Phased Data Migration], mistake: "No, everything has to go at once."}
+- {id: how-mature, kind: explain, question: "How can we see how far our knowledge base has developed?", cite: [Knowledge Base Maturity Model], mistake: "Count the pages."}
+- {id: model-of-meaning, kind: explain, question: "What do you call a model that describes what things mean instead of how they are stored?", cite: [Semantic Model], mistake: "A physical data model."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-vector, kind: not-covered, question: "Which vector database should we use for embeddings?", missing: [vector, embeddings]}
