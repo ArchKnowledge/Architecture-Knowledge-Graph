@@ -1,0 +1,22 @@
+---
+title: Review
+description: Judge the advice of the Architecture Knowledge Graph in your own field. A person gives the first review of every decision.
+---
+<div class="page-narrow">
+  <p class="eyebrow">Review</p>
+  <h1>Is this good advice?</h1>
+  <p class="lead">All knowledge here was written with AI assistance. Before anyone relies on it, a person who knows the subject has to judge it.</p>
+  <p>Pick a decision from your own field. You see a few situations and say whether you would give the same advice. Then you send your review through GitHub, or through a form if you have no account.</p>
+  <h2>Needs a first review</h2>
+  <p class="muted">Most other knowledge rests on the decisions at the top.</p>
+  <ol class="review-list">
+{{ reviews_todo }}
+  </ol>
+  <h2>Reviewed</h2>
+  <p class="muted">A review is repeated two years after it was accepted, or earlier when the content changes.</p>
+  <ol class="review-list">
+{{ reviews_done }}
+  </ol>
+  <h2>Whose review counts</h2>
+  <p>A review counts when it comes from someone whom the owner of this project has listed as reviewer, and the owner has accepted it. {{ reviewers }} Every other review is welcome as feedback. A review is not an approval.</p>
+</div>

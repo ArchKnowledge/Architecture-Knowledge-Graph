@@ -13,6 +13,7 @@ graph with blocking errors, and generates:
 - one page per published knowledge object (knowledge/<id>.html);
 - one page per domain (explore/<slug>.html);
 - one interactive page per decision with a decision tree (decide/<id>.html);
+- one page per decision on which a person can review it (review/<id>.html);
 - sitemap.xml, robots.txt, 404.html;
 - a link check over everything it wrote.
 
@@ -49,6 +50,8 @@ import coverage  # noqa: E402
 import reviews  # noqa: E402
 import dakb  # noqa: E402
 import decision_engine  # noqa: E402
+import governance_engine  # noqa: E402
+import review_sheet  # noqa: E402
 
 E = html.escape
 
@@ -457,6 +460,7 @@ def fragments(site: Site, prefix: str) -> dict:
     f["trust_domains"] = trust_rows(cov["domains"], lambda n: E(n) if n == "Total" else f'<a href="{prefix}explore/{slug(n)}.html">{E(n)}</a>')
     f["trust_types"] = trust_rows(cov["types"], lambda n: E(TYPE_LABEL.get(n, n)))
     f["review_first"] = "".join(f'<li>{site.ref(o["title"], prefix)}{", no source yet" if o["lacks_source"] else ""}</li>' for o in cov["review_first"])
+    f["reviews_todo"], f["reviews_done"], f["reviewers"] = review_lists(site, prefix)
     total = cov["total"]
     f["trust_lead"] = (f'{total["have_source"]} of the {total["need_source"]} objects that need a source have one. '
                        f'A person has reviewed {total["reviewed"]} of all {total["objects"]} objects. {total["due"]} are due for a new review.')
@@ -516,7 +520,8 @@ def object_page(site: Site, d) -> str:
     lead = m.get("definition") or m.get("summary") or ""
     draft = ""
     if m.get("status") not in ("approved", "published", "implemented"):
-        seen = f'A person reviewed it on {E(str(reviews.last_review(d)["date"]))}, but nobody has approved it.' if reviews.is_reviewed(d) else "Not yet reviewed or approved by a human architect."
+        last = reviews.last_review(d)
+        seen = f'{E(last["by"])} reviewed it on {last["date"]}. Nobody has approved it yet.' if reviews.is_reviewed(d) else "Not yet reviewed or approved by a human architect."
         draft = (f'<p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>{E(m["status"])}</code>, '
                  f'quality <code>{E(m["quality"])}</code>. {seen}</p>')
     decide = "".join(f'<p><a class="btn btn-primary" href="{prefix}{decide_path(x)}">Answer the questions</a></p>' for x, t in site.decisions if d in (x, t))
@@ -600,11 +605,112 @@ def decide_page(site: Site, d, tree) -> str:
   <details id="whole-tree" class="whole-tree" open><summary>The whole decision tree as text</summary>
   {text}
   </details>
+  <p>Do you know this subject well? <a href="{prefix}{review_path(d)}">Review this advice</a>.</p>
   <p class="muted">Based on {site.ref(tree.stem, prefix)}, version {E(str(tree.meta["version"]))}, and {site.ref(d.stem, prefix)}.</p>
 </div>
 <script type="application/json" id="decision-data">{data}</script>"""
     return layout(site, title=f"{d.stem} — advice", description=f"Answer a few questions and get advice: {d.meta['summary']}"[:300], body=body, path=decide_path(d),
                   prefix=prefix, active="decide.html", extra_head=f'<script src="{prefix}assets/decide.js" defer></script>')
+
+
+def review_path(d) -> str:
+    return f"review/{d.meta['id'].lower()}.html"
+
+
+def subject(d) -> str:
+    return review_sheet.plain(d.meta["summary"]).removeprefix("Reusable decision record for ")
+
+
+def review_lists(site: Site, prefix: str) -> tuple[str, str, str]:
+    """The decisions that need a person's review, the most important first; those that had one, the oldest first; and who may review."""
+    order = {d.meta["id"]: i for i, d in enumerate(coverage.by_importance(site.graph))}
+    todo, done, today = [], [], dt.date.today()
+    for d, _ in sorted(site.decisions, key=lambda x: order[x[0].meta["id"]]):
+        state, last, name = reviews.state(d, today), reviews.last_review(d), f'<a href="{prefix}{review_path(d)}">{E(d.stem)}</a>'
+        if state in ("first", "changed"):
+            note = f"Changed since the review of {last['date']}. " if last else ""
+            text = subject(d)
+            todo.append(f'<li><h3>{name}</h3><p>{E(note + text[0].upper() + text[1:])}</p></li>')
+        else:
+            when = reviews.next_review(d)
+            done.append((when, f'<li><h3>{name}</h3><p>Reviewed by {E(last["by"])} on {last["date"]}. {"Due again since" if state == "due" else "Due again on"} {when}.</p></li>'))
+    n = len(governance_engine.role_members(site.kcfg, "reviewer"))
+    return ("".join(todo) or "<li><p>Every decision has been reviewed.</p></li>",
+            "".join(x for _, x in sorted(done)) or "<li><p>Nothing yet. The first review of every decision is still to come.</p></li>",
+            f'{n} {"person is" if n == 1 else "people are"} listed today.' if n else "Nobody is listed yet.")
+
+
+def review_page(site: Site, d, tree) -> str:
+    """The decision as an expert judges it: situations first, what an AI assistant found last. assets/review.js turns the answers into text."""
+    prefix, g = "../", site.graph
+
+    def pick(name: str, options: list[str]) -> str:
+        return f'<div class="pick">{"".join(f"""<label><input type="radio" name="{name}" value="{E(o)}"> {E(o)}</label>""" for o in options)}</div>'
+    cases = "".join(
+        f'<fieldset data-advice="{E(s["advice"])}"><legend>{E(review_sheet.plain(s["situation"]))}</legend>'
+        f'<p><strong>Advice: {E(s["advice"])}.</strong> {E(review_sheet.plain(s["because"]))}</p>{pick(f"s{i}", ["Yes", "It depends", "No", "I cannot judge this"])}'
+        f'<label class="more">What would you advise, or what does it depend on? <input type="text" name="r{i}"></label></fieldset>'
+        for i, s in enumerate(review_sheet.situations(g, d)))
+    parts = [d, tree]
+    scores = ""
+    for m in advisor.linked_logic(g, d)["scoring-model"]:
+        model = m.meta["scoring_model"]
+        parts.append(m)
+        scores += "".join(
+            f'<details><summary>{E(decision_engine.option_label(o))}</summary><ul>'
+            + "".join(f'<li>{E(c["name"])}: <strong>{o["scores"][c["id"]]}</strong>. {E(review_sheet.plain(o["because"][c["id"]]))}</li>' for c in model["criteria"])
+            + "</ul></details>" for o in model["options"])
+    scale = model["scale"]
+    found = ""
+    for name in dict.fromkeys(n for o in tree.meta["decision_logic"]["outcomes"].values() for n in decision_engine.targets(o.get("recommends"))):
+        x = site.by_title[name]
+        notes = [f'<li><strong>{E(e["ref"])}.</strong> {E(review_sheet.plain(e.get("note", "")))}</li>' for e in x.meta["evidence"] if e["type"] == "source-check"]
+        links = [f'<li>{re.sub(r"https?://[^ <]+[^ <.,;)]", lambda u: f"""<a href="{u[0]}">{u[0]}</a>""", E(str(s)))}</li>' for s in x.meta["sources"]]
+        found += f'<details><summary>{E(name)}</summary>' + (f'<ul>{"".join(notes)}</ul>' if notes else "<p>No source has been checked.</p>") \
+            + (f'<p>Where to find them:</p><ul>{"".join(links)}</ul>' if links else "") + "</details>"
+    last = reviews.last_review(d)
+    seen = (f'{E(last["by"])} reviewed version {E(str(last["version"]))} on {last["date"]}.' if last else "Nobody has reviewed it yet.")
+    covers = ", ".join(f"{x.meta['id']} version {x.meta['version']}" for x in parts)
+    fb = site.feedback_link(d.stem, f"Review of {d.meta['id']} - {d.stem}")
+    body = f"""
+<div class="page-narrow review">
+  <p class="eyebrow"><a href="{prefix}review.html">Review</a></p>
+  <h1>{E(d.stem)}</h1>
+  <p class="lead">Is this good advice for {E(subject(d).rstrip("."))}?</p>
+  <p class="notice" role="note">Written with AI assistance. {seen} Your answers stay in your browser until you send them yourself.</p>
+  <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="{E(site.cfg["review_url"])}">the form on GitHub</a>.</p></noscript>
+  <form id="review" data-covers="{E(covers)}" data-object="{E(d.meta["id"])} {E(d.stem)}" data-url="{E(site.cfg["review_url"])}">
+    <section><h2>1. Would you give this advice?</h2>
+      <p class="muted">Choose “I cannot judge this” where you don’t know. That is a useful answer.</p>{cases}</section>
+    <section><h2>2. Are these the right questions?</h2>
+      <p>The advice follows from these questions, in this order. Not every situation needs all of them.</p>
+      <ol>{"".join(f"<li>{E(q)}</li>" for q in review_sheet.tree_questions(tree))}</ol>
+      <label class="more">What is missing, unclear or in the wrong place? <textarea name="questions" rows="2"></textarea></label></section>
+    <section><h2>3. Do you agree with the scores?</h2>
+      <p>From {scale["min"]} (worst) to {scale["max"]} (best). They compare the options in general, not for one situation.</p>{scores}
+      {pick("scores", ["Yes", "Not with all of them", "I did not look at them"])}
+      <label class="more">Which score would you change, and why? <textarea name="score_remarks" rows="2"></textarea></label></section>
+    <section id="findings"><h2>4. What an AI assistant found</h2>
+      <p id="findings-wait" class="muted" hidden>You see this once you have answered every situation in step 1, so that it does not steer your own judgement.</p>
+      <div id="findings-text"><p>These are the sources behind the options. An AI assistant opened them and wrote the notes. Nobody has checked its reading.</p>{found}
+      <label class="more">Is a source wrong, outdated or missing? <textarea name="sources" rows="2"></textarea></label></div></section>
+    <section><h2>5. Your verdict</h2>
+      {pick("verdict", ["Good as it is", "Good after the changes I describe", "Has to be rewritten"])}
+      <label class="more">What else should change? <textarea name="remarks" rows="3"></textarea></label>
+      <label class="more">Your experience with this subject <select name="experience"><option value="">Rather not say</option><option>I do this work regularly</option><option>I have done it once or twice</option><option>I know it from books or courses</option></select></label>
+      <p><button class="btn btn-primary" id="make" disabled>Show my review</button> <span id="make-wait" class="muted">Choose a verdict first.</span></p></section>
+  </form>
+  <section id="result" class="advice" tabindex="-1" hidden>
+    <h2>Your review</h2>
+    <label class="more">Read it once more. You can still change it here. <textarea id="text" rows="16"></textarea></label>
+    <p>On GitHub, your review is <strong>public under your GitHub name</strong>. If the owner accepts it, that name and the date appear with this topic.</p>
+    <div class="answers"><a class="btn btn-primary" id="send" target="_blank" rel="noopener">Continue to GitHub</a> <button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" class="muted" role="status"></span></div>
+    <p id="too-long" class="muted" hidden>Your review is too long to fill in for you. Copy the text first and paste it into the form.</p>
+    <p class="muted">No GitHub account, or rather not in public? Copy the text and send it through <a href="{E(fb)}" target="_blank" rel="noopener">the feedback form</a>. That helps too, but it does not count as the first review.</p>
+  </section>
+</div>"""
+    return layout(site, title=f"Review: {d.stem}", description=f"Judge the advice of the Architecture Knowledge Graph for {subject(d)}"[:300], body=body, path=review_path(d),
+                  prefix=prefix, active="decide.html", extra_head=f'<script src="{prefix}assets/review.js" defer></script>')
 
 
 def domain_page(site: Site, dom: dict) -> str:
@@ -655,6 +761,7 @@ def build() -> list[str]:
     (DIST / "knowledge").mkdir(parents=True)
     (DIST / "explore").mkdir()
     (DIST / "decide").mkdir()
+    (DIST / "review").mkdir()
     shutil.copytree(SRC / "assets", DIST / "assets")
     written = []
     frag_root = fragments(site, "")
@@ -675,7 +782,8 @@ def build() -> list[str]:
         written.append(p)
     for d, tree in site.decisions:
         (DIST / decide_path(d)).write_text(decide_page(site, d, tree), encoding="utf-8")
-        written.append(decide_path(d))
+        (DIST / review_path(d)).write_text(review_page(site, d, tree), encoding="utf-8")
+        written += [decide_path(d), review_path(d)]
     written += write_api(site)
     write_search_index(site)
     base = site.cfg["site_url"].rstrip("/")

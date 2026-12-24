@@ -1,0 +1,34 @@
+name: Review of a decision
+description: Send your judgement of a decision. The review pages on the website fill this in for you.
+title: "[Review] "
+labels: [review]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing. The [review pages](https://archknowledge.github.io/review.html) guide you and fill in this form.
+
+        This issue is public and shows your GitHub name. Leave out anything confidential about yourself, other people or your organisation. To review without being named, use the [feedback form](https://tally.so/r/0QN1YP).
+  - type: input
+    id: object
+    attributes:
+      label: Decision
+      description: Its ID and title, for example DA-ADR-0008 Select Master Data Hub Style.
+    validations:
+      required: true
+  - type: textarea
+    id: review
+    attributes:
+      label: Your review
+      description: Your verdict (good as it is, good after changes, or has to be rewritten), the version you read, and what should change.
+    validations:
+      required: true
+  - type: checkboxes
+    id: own
+    attributes:
+      label: Before you send it
+      options:
+        - label: This is my own judgement, not that of an AI assistant.
+          required: true
+        - label: If the review is accepted, my GitHub name and the date may be shown with the topics that it covers.
+          required: true
