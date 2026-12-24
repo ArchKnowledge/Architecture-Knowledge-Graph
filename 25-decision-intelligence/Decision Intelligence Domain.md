@@ -22,6 +22,7 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 ### Decision Trees
 
 - [[AI Grounding Decision Tree]] `DA-DTR-0013` · proposed — Guides the choice between documents, a knowledge graph, queries and all sources in the prompt as the basis for AI answers.
+- [[Application Division Decision Tree]] `DA-DTR-0029` · proposed — Guides the choice between one application, one part split off and separate services per domain.
 - [[Build or Buy Decision Tree]] `DA-DTR-0019` · proposed — Guides the choice between reusing software, a ready-made product, your own software, and a custom part beside a product.
 - [[Data Access Model Decision Tree]] `DA-DTR-0007` · proposed — Guides the choice between access by role and access by attributes.
 - [[Data Integration Pattern Decision Tree]] `DA-DTR-0002` · proposed — Guides the choice of an integration style based on copy permission, latency and the need for business intent.

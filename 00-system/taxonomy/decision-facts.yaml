@@ -10,7 +10,7 @@
 #   {type: number, unit: minutes, min: 0, max: 1440, question: "..."}           min and max are optional
 # Every fact can also be answered `unknown`; the engine then explores each answer.
 # Trees and rules test numbers with at_least / at_most (see decision_engine.py).
-version: 1.21.0
+version: 1.22.0
 facts:
   history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
   history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}
@@ -87,6 +87,10 @@ facts:
   sharing.many_organisations:       {type: boolean, question: "Do many organisations want to share data with each other for a longer time, under common rules?"}
   sharing.one_item_at_a_time:       {type: boolean, question: "Does the receiver ask for one item at a time, such as the status of one order?"}
   sharing.can_read_in_place:        {type: boolean, question: "Can the receiver read chosen tables on your data platform directly, without a copy?"}
+  division.teams_wait:              {type: boolean, question: "Do several teams regularly wait for each other to release their work?"}
+  division.borders_stable:          {type: boolean, question: "Are the borders between the parts clear, and have they hardly moved in the past year?"}
+  division.releases_automatic:      {type: boolean, question: "Can a team test, release and watch its own software within a day, mostly automated?"}
+  division.part_differs:            {type: boolean, question: "Does one part need something very different from the rest, such as much more load or stricter security?"}
   vector.words_miss_too_much:       {type: boolean, question: "Did a test with real questions show that search on words misses too much, or are you searching pictures or sound?"}
   vector.small_collection:          {type: boolean, question: "Are there fewer than about ten thousand passages, and few searches at the same time?"}
   vector.search_engine:             {type: boolean, question: "Do you already have a search engine that supports vectors, or do you need one search over several sources?"}

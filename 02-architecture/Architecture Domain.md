@@ -32,16 +32,21 @@ Objects are listed if their `domain` is **Architecture** or they live in `02-arc
 
 - [[Custom Part Beside a Product]] `DA-PAT-0072` · proposed — Buy a product for the common part, leave it unchanged, and build only what sets you apart next to it.
 - [[Custom Software]] `DA-PAT-0071` · proposed — Have software made for your own need, by your own people or by a supplier, and look after it for as long as it is used.
+- [[One Application with Modules]] `DA-PAT-0112` · proposed — Build and release one application, with firm borders between the parts inside it.
+- [[One Part as a Separate Service]] `DA-PAT-0113` · proposed — Keep one application, and move only the part that has very different needs to a service of its own.
 - [[Ready-Made Software]] `DA-PAT-0070` · proposed — Take a product that many others use, adjust only its settings, and adapt your way of working to it.
 - [[Reuse of Existing Software]] `DA-PAT-0069` · proposed — Look first at software that the organisation already has or can share, and use that.
+- [[Separate Services per Domain]] `DA-PAT-0114` · proposed — Give each part of the business its own service, with its own data, team and release.
 
 ### Anti-Patterns
 
 - [[Product Rebuilt to Fit]] `DA-APT-0015` · proposed — A ready-made product is changed so much that it can no longer be updated, and has the disadvantages of buying and of building.
+- [[Services That Must Be Released Together]] `DA-APT-0025` · proposed — The application has been divided into services, but one change still touches many of them, so they are released on the same evening.
 
 ### Decisions
 
 - [[Select Build or Buy]] `DA-ADR-0027` · proposed — Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.
+- [[Select One Application or Separate Services]] `DA-ADR-0038` · proposed — Reusable decision record for choosing between one application, one part split off, and separate services per domain.
 
 ### Roles
 

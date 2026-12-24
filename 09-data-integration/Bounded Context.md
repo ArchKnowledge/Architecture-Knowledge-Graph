@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
 updated: 2026-12-24
 sources:
@@ -52,3 +52,4 @@ So do not ask for one meaning everywhere. Ask where the border is within which o
 ## Related Decisions
 
 - [[Select Canonical Model or Direct Mappings]]
+- [[Select One Application or Separate Services]]
