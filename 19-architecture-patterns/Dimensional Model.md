@@ -12,9 +12,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "Kimball Group, Dimensional Modeling Techniques, 2013, https://www.kimballgroup.com/wp-content/uploads/2013/08/2013.09-Kimball-Dimensional-Modeling-Techniques11.pdf"
   - "Microsoft, Understand star schema and the importance for Power BI, page dated 2024-12-30, https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
@@ -27,6 +27,7 @@ realizes:
 aliases:
 - Star Schema
 - Kimball Model
+no_example_product: It is a way to design your data or software, and works with any product.
 ---
 
 # Dimensional Model

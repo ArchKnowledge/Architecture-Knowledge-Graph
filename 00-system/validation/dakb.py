@@ -558,6 +558,13 @@ class Validator:
                 self.warn("W060-decision-status", d, "approved object still has decision_status 'proposed'")
 
     def check_quality(self, objs):
+        implemented = {t.stem for s, rel, t in self.g.edges if rel == "implements" and s.otype == "technology"}
+        for d in objs:
+            why = d.meta.get("no_example_product")
+            if why is not None and (not isinstance(why, str) or len(why.split()) < 3):
+                self.err("E110-no-example-product", d, "no_example_product must say in words why no product is named")
+            elif why and d.stem in implemented:
+                self.err("E110-no-example-product", d, "a technology implements this pattern: remove no_example_product")
         for d in objs:
             q, st = d.meta.get("quality"), d.meta.get("status")
             spec = self.cfg.quality.get(q)

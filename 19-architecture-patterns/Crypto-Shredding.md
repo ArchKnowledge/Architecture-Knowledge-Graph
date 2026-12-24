@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.3
+version: 0.1.4
 created: 2026-12-23
 updated: 2026-12-24
 sources:
@@ -31,6 +31,7 @@ supports:
 - '[[Event Sourcing]]'
 realizes:
 - '[[Data Protection by Design]]'
+no_example_product: It is a way to design your data or software, and works with any product.
 ---
 
 # Crypto-Shredding

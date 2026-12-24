@@ -237,6 +237,9 @@
       "type": "string",
       "description": "Editorial notes."
     },
+    "no_example_product": {
+      "description": "type-specific field of pattern"
+    },
     "related-to": {
       "type": "array",
       "items": {

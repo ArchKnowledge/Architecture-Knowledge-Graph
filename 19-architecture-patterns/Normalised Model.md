@@ -12,9 +12,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "Codd, A Relational Model of Data for Large Shared Data Banks, Communications of the ACM 13(6), 1970, https://doi.org/10.1145/362384.362685"
   - "Microsoft, Database normalization description, page dated 2025-05-26, https://learn.microsoft.com/en-us/troubleshoot/microsoft-365-apps/access/database-normalization-description"
@@ -28,6 +28,7 @@ aliases:
 - Third Normal Form
 - 3NF
 - Relational Model
+no_example_product: It is a way to design your data or software, and works with any product.
 ---
 
 # Normalised Model

@@ -64,6 +64,7 @@ rules:
   - {code: W012-likely-duplicate,     level: WARNING, stage: quality,        rule: "Title or alias very similar to another object's label (fuzzy match): likely duplicate concept."}
   - {code: E108-review-record,        level: ERROR,   stage: governance,     rule: "A review in `evidence` names a listed reviewer, the day on which it was accepted and the version."}
   - {code: E109-hidden-text,          level: ERROR,   stage: quality,        rule: "No HTML, HTML comments or invisible characters in an object outside code: an AI assistant would read what a reviewer does not see."}
+  - {code: E110-no-example-product,   level: ERROR,   stage: metadata,       rule: "no_example_product of a pattern gives a reason in words, and no technology implements the same pattern."}
   - {code: E107-support-dates,        level: ERROR,   stage: metadata,       rule: "support_ends of a technology lists a version and an ISO date per item, and has a source."}
   - {code: W032-support-ending,       level: WARNING, stage: quality,        rule: "Support of every listed version of a technology has ended or ends within a year.", spec: "§23"}
   - {code: E048-relationship-direction, level: ERROR, stage: relationships,  rule: "Relationship source/target types allowed by the vocabulary (checked in canonical direction)."}

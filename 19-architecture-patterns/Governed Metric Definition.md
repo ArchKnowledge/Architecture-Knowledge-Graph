@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "Snowflake, Overview of semantic views, https://docs.snowflake.com/en/user-guide/views-semantic/overview"
 evidence:
@@ -28,6 +28,7 @@ depends-on:
 aliases:
 - Metric Definition
 - KPI Definition
+no_example_product: It is an agreement between systems or teams, and works with any product.
 ---
 
 # Governed Metric Definition

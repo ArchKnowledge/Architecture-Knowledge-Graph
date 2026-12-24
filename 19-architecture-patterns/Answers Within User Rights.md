@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "Microsoft, Design a secure multitenant RAG inferencing solution, https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/secure-multitenant-rag"
   - "OWASP, LLM01 Prompt Injection, https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
@@ -30,6 +30,7 @@ depends-on:
 aliases:
 - Permission-Aware Retrieval
 - Security Trimming
+no_example_product: It is a way to design your data or software, and works with any product.
 ---
 
 # Answers Within User Rights

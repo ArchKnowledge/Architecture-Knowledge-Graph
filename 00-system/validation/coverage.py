@@ -65,6 +65,8 @@ def coverage(cfg, g, today: dt.date | None = None, first: int = 10) -> dict:
             "types": grouped("type", list(cfg.types)),
             "review_first": [{"id": d.meta["id"], "title": d.stem, "type": d.otype, "in_decisions": d.meta["id"] in decisive,
                               "lacks_source": d.otype in NEED_SOURCE and not d.meta.get("sources")} for d in todo[:first]],
+            "no_product": [d.stem for d in objs if d.otype == "pattern" and not d.meta.get("no_example_product")
+                           and not any(rel == "implements" and s.otype == "technology" and t is d for s, rel, t in g.edges)],
             "due_again": [{"id": d.meta["id"], "title": d.stem, "since": reviews.next_review(d).isoformat()}
                           for d in sorted(objs, key=lambda d: str(reviews.next_review(d))) if reviews.state(d, today) == "due"]}
 
@@ -89,5 +91,6 @@ def cmd_stats(args) -> int:
     print("\n".join(f"  {o['title']} [{o['id']}]" + (", no source yet" if o["lacks_source"] else "") for o in c["review_first"]))
     print(f"\nDUE AGAIN  ({reviews.AGAIN_AFTER_YEARS} years after the last review was accepted)")
     print("\n".join(f"  {o['title']} [{o['id']}], since {o['since']}" for o in c["due_again"]) or "  none")
+    print("\nPATTERNS WITHOUT AN EXAMPLE PRODUCT, OR A REASON WHY NOT\n" + ("\n".join(f"  {name}" for name in c["no_product"]) or "  none"))
     print(f"\ntotal objects={c['total']['objects']} relationships={len(g.edges)}")
     return 0

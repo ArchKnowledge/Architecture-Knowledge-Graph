@@ -10,15 +10,17 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
 updated: 2026-12-24
 sources:
   - "MongoDB, What is MongoDB?, https://www.mongodb.com/docs/manual/introduction/"
   - "MongoDB, Software Lifecycle Schedules, https://www.mongodb.com/legal/support-policy/lifecycles"
+  - "MongoDB documentation, Documents, https://www.mongodb.com/docs/manual/core/document/"
 evidence:
   - {type: source-check, ref: "MongoDB manual, introduction", date: 2026-12-24, note: "Grade A for the product itself. Supports: documents with a flexible structure, transactions over several documents, copies for availability and spreading over servers. Checked by an AI assistant."}
   - {type: source-check, ref: "MongoDB, Software Lifecycle Schedules", date: 2026-12-24, note: "Grade A. Supports: the end date per version of MongoDB Server. Checked by an AI assistant."}
+  - {type: source-check, ref: "MongoDB, Documents", date: 2026-12-24, note: "Grade A for the product itself. Supports: a document is the basic unit of data, and is structured like the objects in the application. Checked by an AI assistant."}
 summary: Document database that stores each item as a JSON-like document with a flexible structure.
 vendor: MongoDB
 technology_version: MongoDB 9.0 (September 2026)
@@ -28,6 +30,7 @@ support_ends:
 - {version: MongoDB 8.0, date: 2029-10-31}
 - {version: MongoDB 9.0, date: 2031-10-31}
 implements:
+- '[[Document Model]]'
 - '[[Document Database]]'
 ---
 
@@ -39,6 +42,7 @@ Store items that differ from each other, without changing a table for each new p
 
 ## Capabilities
 
+- Keeps what belongs together in one document.
 - Documents may contain other documents and lists.
 - Transactions over several documents.
 - Copies on several servers, and spreading of large sets.
@@ -54,7 +58,7 @@ Main database for items with a varying structure.
 
 ## Applicable Patterns
 
-[[Document Database]], [[Document Model]]
+[[Document Model]], [[Document Database]], [[Document Model]]
 
 ## Alternatives
 

@@ -537,6 +537,8 @@ def object_page(site: Site, d) -> str:
           ("Updated", E(str(m["updated"]))), ("Source file", site.repo_link(d.rel))]
     if m.get("support_ends"):
         dl.insert(-1, ("Support ends", "<br>".join(E(f"{x['version']}: {x['date']}") for x in m["support_ends"])))
+    if m.get("no_example_product"):
+        dl.insert(-1, ("Example product", "None. " + E(m["no_example_product"])))
     meta_html = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in dl)
     fb = site.feedback_link(f"{m['id']} {m['title']}", f"{m['id']} - {m['title']}")
     feedback_html = (f'<h2>Feedback</h2><p><a href="{E(fb)}">Give feedback on this page</a> — report an error, '
