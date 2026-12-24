@@ -1,0 +1,165 @@
+---
+id: DA-SCM-0019
+type: scoring-model
+title: Build or Buy Scoring Model
+domain: Decision Intelligence
+status: proposed
+quality: draft
+confidence: low
+epistemic_status: expert-interpretation
+owner: unassigned
+reviewer: unassigned
+authority: unreviewed
+version: 0.1.0
+created: 2026-12-24
+updated: 2026-12-24
+review_cycle: annual
+review_date: 2027-11-29
+sources: []
+evidence: []
+summary: Comparison of four ways to get software on speed, fit, freedom to change, own work and leaving.
+scoring_model:
+  scale:
+    min: 1
+    max: 5
+  criteria:
+  - id: speed
+    name: Soon in use
+    weight: 1
+  - id: fit
+    name: Fits a special task
+    weight: 1
+  - id: freedom
+    name: Free to change it
+    weight: 1
+  - id: effort
+    name: Little work and knowledge of your own
+    weight: 1
+  - id: exit
+    name: Easy to leave or replace
+    weight: 1
+  options:
+  - option: '[[Reuse of Existing Software]]'
+    scores:
+      speed: 5
+      fit: 2
+      freedom: 2
+      effort: 4
+      exit: 3
+    because:
+      speed: "It already runs."
+      fit: "It was made for somebody else."
+      freedom: "The owner decides, and others wait too."
+      effort: "The owner does most of the work."
+      exit: "No contract, but your data is in someone else's system."
+  - option: '[[Ready-Made Software]]'
+    scores:
+      speed: 4
+      fit: 1
+      freedom: 2
+      effort: 4
+      exit: 2
+    because:
+      speed: "Set up and connect, without building."
+      fit: "Made for what everybody needs."
+      freedom: "Settings only; the supplier decides the rest."
+      effort: "The supplier maintains it, but you follow its versions."
+      exit: "Depends on how you can get your data out."
+  - option: '[[Custom Part Beside a Product]]'
+    scores:
+      speed: 3
+      fit: 4
+      freedom: 4
+      effort: 2
+      exit: 3
+    because:
+      speed: "The common part is there soon, the special part later."
+      fit: "The special part is made to measure."
+      freedom: "Your own part is free, the product is not."
+      effort: "A product, your own part and a connection."
+      exit: "Each part can be replaced separately."
+  - option: '[[Custom Software]]'
+    scores:
+      speed: 1
+      fit: 5
+      freedom: 5
+      effort: 1
+      exit: 4
+    because:
+      speed: "Everything has to be made first."
+      fit: "Made for this task."
+      freedom: "You decide about every change."
+      effort: "All maintenance and knowledge is yours."
+      exit: "No supplier holds you, but the knowledge is with a few people."
+assesses:
+- '[[Reuse of Existing Software]]'
+- '[[Ready-Made Software]]'
+- '[[Custom Part Beside a Product]]'
+- '[[Custom Software]]'
+supports:
+- '[[Select Build or Buy]]'
+part-of:
+- '[[Architecture Decision Framework]]'
+---
+
+# Build or Buy Scoring Model
+
+## Purpose
+
+Make the trade-offs between ways to get software explicit. The [[Build or Buy Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
+
+## Criteria
+
+<!-- BEGIN GENERATED -->
+| Option | Soon in use (w1) | Fits a special task (w1) | Free to change it (w1) | Little work and knowledge of your own (w1) | Easy to leave or replace (w1) | Weighted |
+|---|---|---|---|---|---|---|
+| [[Reuse of Existing Software]] | 5 | 2 | 2 | 4 | 3 | 64.0% |
+| [[Ready-Made Software]] | 4 | 1 | 2 | 4 | 2 | 52.0% |
+| [[Custom Part Beside a Product]] | 3 | 4 | 4 | 2 | 3 | 64.0% |
+| [[Custom Software]] | 1 | 5 | 5 | 1 | 4 | 64.0% |
+
+Why these scores:
+
+- **[[Reuse of Existing Software]]**
+    - Soon in use, 5: It already runs.
+    - Fits a special task, 2: It was made for somebody else.
+    - Free to change it, 2: The owner decides, and others wait too.
+    - Little work and knowledge of your own, 4: The owner does most of the work.
+    - Easy to leave or replace, 3: No contract, but your data is in someone else's system.
+- **[[Ready-Made Software]]**
+    - Soon in use, 4: Set up and connect, without building.
+    - Fits a special task, 1: Made for what everybody needs.
+    - Free to change it, 2: Settings only; the supplier decides the rest.
+    - Little work and knowledge of your own, 4: The supplier maintains it, but you follow its versions.
+    - Easy to leave or replace, 2: Depends on how you can get your data out.
+- **[[Custom Part Beside a Product]]**
+    - Soon in use, 3: The common part is there soon, the special part later.
+    - Fits a special task, 4: The special part is made to measure.
+    - Free to change it, 4: Your own part is free, the product is not.
+    - Little work and knowledge of your own, 2: A product, your own part and a connection.
+    - Easy to leave or replace, 3: Each part can be replaced separately.
+- **[[Custom Software]]**
+    - Soon in use, 1: Everything has to be made first.
+    - Fits a special task, 5: Made for this task.
+    - Free to change it, 5: You decide about every change.
+    - Little work and knowledge of your own, 1: All maintenance and knowledge is yours.
+    - Easy to leave or replace, 4: No supplier holds you, but the knowledge is with a few people.
+
+Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
+<!-- END GENERATED -->
+
+## Options
+
+Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.
+
+## How to Use
+
+All weights start at 1, because the situation decides what matters. Set your own, for example:
+
+`python 00-system/validation/dakb.py score "Build or Buy Scoring Model" --weight speed=3`
+
+Use the reasons in the discussion rather than the totals, and record the chosen weights in the architecture decision.
+
+## Limitations
+
+Scores are not measurements. An option with a high total can still fail a requirement that the tree asks about.

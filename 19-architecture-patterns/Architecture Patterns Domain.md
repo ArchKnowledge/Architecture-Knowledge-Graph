@@ -34,6 +34,8 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Concept-to-Model Traceability]] `DA-PAT-0014` · proposed — Link every model element at each layer to the governed concept it represents and to the model element it realizes, so meaning and impact...
 - [[Coordinated Change]] `DA-PAT-0064` · proposed — Change the data and everything that uses it together, in one release.
 - [[Crypto-Shredding]] `DA-PAT-0025` · proposed — Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.
+- [[Custom Part Beside a Product]] `DA-PAT-0072` · proposed — Buy a product for the common part, leave it unchanged, and build only what sets you apart next to it.
+- [[Custom Software]] `DA-PAT-0071` · proposed — Have software made for your own need, by your own people or by a supplier, and look after it for as long as it is used.
 - [[Data Contract]] `DA-PAT-0008` · proposed — Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality...
 - [[Data Lake]] `DA-PAT-0018` · proposed — Store raw data of any kind in its original format on low-cost storage, and give it structure only when it is read.
 - [[Data Lakehouse]] `DA-PAT-0019` · proposed — Keep data in open file formats on low-cost storage and add a table layer with transactions, versions and indexes, so that reports and mac...
@@ -69,11 +71,13 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Property Graph Model]] `DA-PAT-0033` · proposed — Store things and the connections between them as equals, so that questions can follow a path of any length.
 - [[Pseudonymisation]] `DA-PAT-0022` · proposed — Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.
 - [[Questions Turned into Queries]] `DA-PAT-0042` · proposed — Let the model turn the question into a query on governed data, run it, and show the result together with the query.
+- [[Ready-Made Software]] `DA-PAT-0070` · proposed — Take a product that many others use, adjust only its settings, and adapt your way of working to it.
 - [[Reference Data Hub]] `DA-PAT-0013` · proposed — Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.
 - [[Relational Database]] `DA-PAT-0049` · proposed — Keep data in tables with rules that the database guards, and ask any question with SQL.
 - [[Request and Response]] `DA-PAT-0056` · proposed — The sender calls another system and waits for the answer before it goes on.
 - [[Retrieval from Documents]] `DA-PAT-0040` · proposed — Look up the passages that fit the question, give them to the model, and let it answer from those passages with a reference to each.
 - [[Retrieval over a Knowledge Graph]] `DA-PAT-0041` · proposed — Store things and their connections in a graph, and let the model follow the connections or use summaries of groups.
+- [[Reuse of Existing Software]] `DA-PAT-0069` · proposed — Look first at software that the organisation already has or can share, and use that.
 - [[Role-Based Access Control]] `DA-PAT-0020` · proposed — Give permissions to roles that follow from a job, and give people roles instead of separate permissions.
 - [[Search Index]] `DA-PAT-0054` · proposed — Keep a searchable copy of text beside the main database, with ranking, word forms and tolerance for typing errors.
 - [[Separate Public Identifier]] `DA-PAT-0048` · proposed — Keep a short number inside, and show outsiders a second, random identifier.
@@ -99,6 +103,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Ownership in Name Only]] `DA-APT-0008` · proposed — Teams are declared owners of their data, but get no time, people or authority for it, so nothing changes except the words.
 - [[Physical-Model-First Design]] `DA-APT-0006` · proposed — Data structures are designed directly as database tables, skipping the conceptual, semantic and information layers.
 - [[Point-to-Point Integration Sprawl]] `DA-APT-0003` · proposed — Systems are integrated through many individually built point-to-point interfaces, each with its own mapping, semantics and quality handling.
+- [[Product Rebuilt to Fit]] `DA-APT-0015` · proposed — A ready-made product is changed so much that it can no longer be updated, and has the disadvantages of buying and of building.
 - [[Repair in Every Report]] `DA-APT-0014` · proposed — Everyone who uses the data repairs the same mistakes again, each in their own way, and the source stays wrong.
 - [[Training a Model to Teach It Facts]] `DA-APT-0010` · proposed — A model gets extra training on company documents so that it knows the facts, after which nobody can update, trace or shield them.
 - [[Unannounced Breaking Change]] `DA-APT-0013` · proposed — Somebody changes the structure or meaning of shared data, and the users find out when something breaks.

@@ -10,7 +10,7 @@
 #   {type: number, unit: minutes, min: 0, max: 1440, question: "..."}           min and max are optional
 # Every fact can also be answered `unknown`; the engine then explores each answer.
 # Trees and rules test numbers with at_least / at_most (see decision_engine.py).
-version: 1.11.0
+version: 1.12.0
 facts:
   history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
   history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}
@@ -69,6 +69,10 @@ facts:
   quality.preventable_at_entry:     {type: boolean, question: "Can the mistake be prevented where the data is created, for example with a check in a form of a system that you can change?"}
   quality.harmful_if_used:          {type: boolean, question: "Does wrong data do so much harm that older or incomplete data is better?"}
   quality.records_judged_alone:     {type: boolean, question: "Can you tell for each record by itself whether it is right?"}
+  sourcing.exists_already:          {type: boolean, question: "Is there software that already does most of what is needed, in your own organisation or shared by others?"}
+  sourcing.product_fits:            {type: boolean, question: "Is there a product that does most of what is needed with settings alone, without changes to its program?"}
+  sourcing.special_to_us:           {type: boolean, question: "Is this task what makes you better than others, or something that only you have to do?"}
+  sourcing.can_maintain:            {type: boolean, question: "Do you have the people and the money to maintain your own software for years?"}
   modeling.follows_paths:           {type: boolean, question: "Do the main questions follow connections of unknown length, such as who is linked to whom through others?"}
   modeling.for_analysis:            {type: boolean, question: "Is the model mainly for reports and analysis?"}
   modeling.many_changing_sources:   {type: boolean, question: "Does it combine many changing sources, and must you show later what each source delivered?"}

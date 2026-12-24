@@ -15,9 +15,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-24
 review_cycle: biennial
 review_date: 2027-12-06
 sources: []
@@ -40,7 +40,7 @@ Technologies change faster than business meaning and architectural intent. Neutr
 ## Implications
 
 - Every [[SQL Server Temporal Tables|technology object]] links to the generic concept or pattern it implements.
-- Requirements are stated as capabilities before product selection.
+- Requirements are stated as capabilities before product selection; see [[Select Build or Buy]].
 
 ## Consequences
 

@@ -1,0 +1,90 @@
+---
+id: DA-ADR-0027
+type: decision
+title: Select Build or Buy
+domain: Architecture
+layer:
+- logical
+- technical
+status: proposed
+quality: draft
+confidence: medium
+epistemic_status: recommendation
+owner: unassigned
+reviewer: unassigned
+authority: unreviewed
+version: 0.1.0
+created: 2026-12-24
+updated: 2026-12-24
+review_cycle: annual
+review_date: 2027-11-15
+sources: []
+evidence: []
+summary: Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.
+aliases:
+- Make or Buy Decision
+- Software Sourcing Strategy
+- Buy Versus Build
+decision_status: proposed
+decided-by:
+- '[[Solution Architect]]'
+supported-by:
+- '[[Build or Buy Decision Tree]]'
+decides:
+- '[[Software Sourcing]]'
+---
+
+# Select Build or Buy
+
+## Context
+
+A task needs software. The same question returns for each part of a system, and the answer binds the organisation for years. Decision archetype.
+
+## Problem
+
+Do we use what is there, take a product, have our own software made, or combine these?
+
+## Options
+
+1. [[Reuse of Existing Software]]
+2. [[Ready-Made Software]]
+3. [[Custom Part Beside a Product]]
+4. [[Custom Software]]
+
+## Evaluation Criteria
+
+How soon it can be used; how well it fits; freedom to change it; work and knowledge that you need yourself; how easily you can leave.
+
+## Trade-offs
+
+A product is quick and maintained by others, but you work the way it wants. Your own software does exactly what you want, but all the work is yours. Combining gives a part of both, and a connection to look after.
+
+## Decision
+
+Pending — per context. Decide for each part, and write down why the special parts are special.
+
+## Consequences
+
+- With a product, somebody follows its versions, its price and its supplier.
+- With your own software, there is a team and a budget for every year that it is used.
+- In both cases, it is arranged how you get your data out.
+
+## Assumptions
+
+- The need is written down as what people must be able to do, not as a product.
+- Costs are compared over the whole life, not only up to the start.
+
+## Constraints
+
+- Rules for purchasing, for example in government.
+- Contracts that already run.
+
+## Related Architecture
+
+- [[Technology-Neutral Architecture First]]
+- [[Select Data Integration Style]] and [[Select Interaction Style Between Systems]]: how a product is connected.
+
+## Open Questions
+
+- Running open source yourself or paying a supplier to run it is a choice of its own. It is not worked out here.
+- The strongest sources are written for governments. Do the same rules hold for a company that is starting up?
