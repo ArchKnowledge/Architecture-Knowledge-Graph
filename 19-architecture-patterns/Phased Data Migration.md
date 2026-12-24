@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "AWS Prescriptive Guidance, Best practices for cutting over network traffic during a migration, Cutover stage, https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practices-migration-cutover/cutover-stage.html"
 evidence:
@@ -30,6 +30,7 @@ alternative-to:
 - '[[Big Bang Data Migration]]'
 depends-on:
 - '[[Change Data Capture]]'
+no_example_product: It is a way to plan the work. The tools are the ones that you already have.
 ---
 
 # Phased Data Migration

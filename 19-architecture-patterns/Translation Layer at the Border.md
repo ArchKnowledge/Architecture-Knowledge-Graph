@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
 updated: 2026-12-24
 sources:
@@ -26,6 +26,7 @@ realizes:
 aliases:
 - Anti-Corruption Layer
 - Adapter Layer
+no_example_product: It is a way to design your data or software, and works with any product.
 ---
 
 # Translation Layer at the Border

@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "Goedegebuure et al., Data Mesh: A Systematic Gray Literature Review, 2024 version, https://arxiv.org/abs/2304.01062"
 evidence:
@@ -26,6 +26,7 @@ realizes:
 aliases:
 - Centralised Data Ownership
 - Centralized Data Team
+no_example_product: It divides work between people. No product does that.
 ---
 
 # Central Data Team

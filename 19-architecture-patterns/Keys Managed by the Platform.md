@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
 updated: 2026-12-24
 sources:
@@ -28,6 +28,7 @@ realizes:
 aliases:
 - Platform-Managed Keys
 - Provider-Managed Keys
+no_example_product: It uses a function of software that you already have.
 ---
 
 # Keys Managed by the Platform

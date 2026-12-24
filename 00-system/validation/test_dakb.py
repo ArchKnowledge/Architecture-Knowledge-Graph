@@ -137,6 +137,8 @@ CASES = {
     "W050-forbidden-term": [obj("A", "DA-CON-9001", body="We call it meta-data here.")],
     "W011-label-collision": [obj("A", "DA-CON-9001", extra="aliases: [B]"), obj("B", "DA-CON-9002", extra='related-to: ["[[A]]"]')],
     "W012-likely-duplicate": [obj("Data Quality Rules", "DA-CON-9001", extra='related-to: ["[[Data Quality Rule]]"]'), obj("Data Quality Rule", "DA-CON-9002")],
+    "E110-no-example-product": [obj("P", "DA-PAT-9001", type="pattern", extra="no_example_product: 'yes'")],
+    "remove no_example_product": [technology("[{version: '1', date: 2020-01-01}]\nimplements: ['[[P]]']"), obj("P", "DA-PAT-9001", type="pattern", extra="no_example_product: It is an agreement.")],
     "E107-support-dates": [technology("[{version: '1', date: soon}]")],
     "W032-support-ending": [technology("[{version: '1', date: 2020-01-01}, {version: '2', date: 2021-01-01}]")],
     "E108-review-record": [obj("A", "DA-CON-9001", evidence='[{type: review, by: ghost, date: 2026-01-10, version: 0.1.0, ref: "issue 1"}]')],

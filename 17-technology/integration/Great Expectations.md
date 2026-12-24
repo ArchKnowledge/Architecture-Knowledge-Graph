@@ -10,7 +10,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
 updated: 2026-12-24
 sources:
@@ -22,6 +22,7 @@ vendor: Great Expectations (open source)
 technology_version: not pinned
 lifecycle_status: current
 implements:
+- '[[Data Quality Monitoring]]'
 - '[[Data Quality Gate]]'
 ---
 
@@ -48,7 +49,7 @@ Checkpoint between two steps of a data flow.
 
 ## Applicable Patterns
 
-[[Data Quality Gate]]
+[[Data Quality Monitoring]], [[Data Quality Gate]]
 
 ## Alternatives
 

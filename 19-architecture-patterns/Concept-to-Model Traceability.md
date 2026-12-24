@@ -15,9 +15,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "W3C, Semantic Annotations for WSDL and XML Schema (SAWSDL), Recommendation of 28 August 2007, https://www.w3.org/TR/sawsdl/"
 evidence:
@@ -30,6 +30,7 @@ mitigates:
 - '[[Overloaded Attribute]]'
 supported-by:
 - '[[Traceability Control]]'
+no_example_product: It is a way to design your data or software, and works with any product.
 ---
 
 # Concept-to-Model Traceability

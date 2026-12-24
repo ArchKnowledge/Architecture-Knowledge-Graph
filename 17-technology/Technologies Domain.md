@@ -28,7 +28,10 @@ Objects are listed if their `domain` is **Technologies** or they live in `17-tec
 - [[DataHub]] `DA-TEC-0018` · proposed — Open-source data catalogue that collects metadata from many systems and makes it searchable.
 - [[Debezium]] `DA-TEC-0003` · proposed — Open-source, log-based change data capture platform, commonly deployed on Kafka Connect, emitting row-level change events from databases.
 - [[Delta Sharing]] `DA-TEC-0025` · proposed — Open protocol for giving other organisations access to live tables.
+- [[Eclipse Dataspace Components]] `DA-TEC-0030` · proposed — Open-source building blocks for sharing data between many organisations.
 - [[Great Expectations]] `DA-TEC-0021` · proposed — Open-source Python library that tests data against rules that you write down.
+- [[Haystack]] `DA-TEC-0031` · proposed — Open-source framework for applications that let a language model answer from your documents.
+- [[KurrentDB]] `DA-TEC-0032` · proposed — Database made for storing every change as an event.
 - [[MongoDB]] `DA-TEC-0005` · proposed — Document database that stores each item as a JSON-like document with a flexible structure.
 - [[Neo4j]] `DA-TEC-0008` · proposed — Graph database that stores things and the connections between them, and searches along those connections.
 - [[Open Policy Agent]] `DA-TEC-0015` · proposed — Open-source engine that decides on access with rules, separate from the application that asks.
@@ -36,11 +39,14 @@ Objects are listed if their `domain` is **Technologies** or they live in `17-tec
 - [[OpenLineage]] `DA-TEC-0016` · proposed — Open standard with which data processing tools report which data they read and wrote.
 - [[OpenSearch]] `DA-TEC-0007` · proposed — Open-source engine for searching and analysing text and other documents.
 - [[PostgreSQL]] `DA-TEC-0004` · proposed — Open-source relational database that follows the SQL standard closely and can be extended.
+- [[PostgreSQL Anonymizer]] `DA-TEC-0027` · proposed — Open-source extension that hides sensitive values from chosen users of PostgreSQL.
 - [[Qdrant]] `DA-TEC-0020` · proposed — Open-source database made for storing and searching vectors.
 - [[RabbitMQ]] `DA-TEC-0011` · proposed — Open-source message broker that keeps messages in queues until a receiver has handled them.
 - [[SQL Server Temporal Tables]] `DA-TEC-0001` · proposed — Microsoft SQL Server / Azure SQL feature that implements system-versioned (transaction-time) tables with automatic history tables and FOR...
 - [[Splink]] `DA-TEC-0022` · proposed — Open-source Python library that calculates how likely it is that two records are about the same thing.
 - [[Trino]] `DA-TEC-0014` · proposed — Open-source engine that queries several sources with SQL, without first copying the data.
 - [[Valkey]] `DA-TEC-0006` · proposed — Open-source store that keeps data in memory and finds each value by its key.
+- [[XTDB]] `DA-TEC-0029` · proposed — Open-source database that keeps two timelines for all data.
 - [[pgvector]] `DA-TEC-0019` · proposed — Open-source extension that stores and searches vectors in PostgreSQL.
+- [[restic]] `DA-TEC-0028` · proposed — Open-source program that makes encrypted backups of files.
 <!-- END GENERATED -->

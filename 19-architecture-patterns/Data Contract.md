@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.3
+version: 0.2.4
 created: 2026-09-29
 updated: 2026-12-24
 sources:
@@ -28,6 +28,7 @@ realizes:
 mitigates:
 - '[[Point-to-Point Integration Sprawl]]'
 - '[[Implicit Semantics]]'
+no_example_product: It is an agreement between systems or teams, and works with any product.
 ---
 
 # Data Contract

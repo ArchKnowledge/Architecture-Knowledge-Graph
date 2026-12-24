@@ -12,9 +12,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "Scalefree, What is Data Vault 2, https://www.scalefree.com/consulting/what-is-data-vault-2/"
   - "Microsoft Tech Community, Data Vault 2.0 using Databricks Lakehouse Architecture on Azure, 2023, https://techcommunity.microsoft.com/blog/analyticsonazure/data-vault-2-0-using-databricks-lakehouse-architecture-on-azure/3797493"
@@ -27,6 +27,7 @@ realizes:
 aliases:
 - Data Vault 2.0
 - Hubs Links and Satellites
+no_example_product: It is a way to design your data or software, and works with any product.
 ---
 
 # Data Vault

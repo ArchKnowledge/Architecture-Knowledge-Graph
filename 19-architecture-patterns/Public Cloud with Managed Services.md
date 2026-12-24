@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
 updated: 2026-12-24
 sources:
@@ -30,6 +30,7 @@ realizes:
 aliases:
 - Public Cloud
 - Cloud Hosting
+no_example_product: It is a choice of place or supplier. Naming one would be advertising.
 ---
 
 # Public Cloud with Managed Services

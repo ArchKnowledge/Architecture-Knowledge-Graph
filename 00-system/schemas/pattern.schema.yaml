@@ -4,7 +4,8 @@ extends: ../metadata/metadata-schema.yaml
 required_fields:
 - summary
 - layer
-optional_fields: []
+optional_fields:
+- no_example_product  # the reason why no technology is named, when a product would not help
 required_sections:
 - Problem
 - Context

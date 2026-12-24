@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "Liu et al., Lost in the Middle: How Language Models Use Long Contexts, 2023 version, https://arxiv.org/abs/2307.03172"
 evidence:
@@ -25,6 +25,7 @@ realizes:
 - '[[Grounding]]'
 aliases:
 - Long-Context Prompting
+no_example_product: It uses a function of software that you already have.
 ---
 
 # All Sources in the Prompt

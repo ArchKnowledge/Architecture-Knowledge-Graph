@@ -12,9 +12,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.1
+version: 0.3.2
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "Kimball Group, Type 2: Add New Row, Dimensional Modeling Techniques, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-2/"
 evidence:
@@ -27,6 +27,7 @@ realizes:
 - '[[Temporal Data Management]]'
 part-of:
 - '[[Layered Data Refinement]]'
+no_example_product: It is a way to design your data or software, and works with any product.
 ---
 
 # Slowly Changing Dimension Type 2

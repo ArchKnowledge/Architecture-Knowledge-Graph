@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 sources:
   - "Microsoft, Semantic models in the Power BI service, https://learn.microsoft.com/en-us/power-bi/connect-data/service-datasets-understand"
 evidence:
@@ -25,6 +25,7 @@ realizes:
 - '[[Metric]]'
 aliases:
 - Metrics in the BI Tool
+no_example_product: It uses a function of software that you already have.
 ---
 
 # Metrics in the Reporting Tool

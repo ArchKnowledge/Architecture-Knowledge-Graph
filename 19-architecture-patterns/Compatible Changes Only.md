@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
 updated: 2026-12-24
 sources:
@@ -35,6 +35,7 @@ aliases:
 - Additive Change
 - Backward-Compatible Change
 - Schema Compatibility Check
+no_example_product: It is an agreement between systems or teams, and works with any product.
 ---
 
 # Compatible Changes Only
