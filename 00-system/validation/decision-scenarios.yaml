@@ -699,3 +699,47 @@ scenarios:
   facts: {}
   expect: {options: [], asks: quality.preventable_at_entry}
   because: "Preventing comes before finding."
+
+# ---------------------------------------------------------------- build or buy (DA-ADR-0027)
+- id: sourcing-appointments
+  decision: DA-ADR-0027
+  situation: "The town hall wants an appointment system. The library of the same town already has one that would do."
+  facts: {sourcing.exists_already: true}
+  expect: {options: [Reuse of Existing Software]}
+  because: "It works already, and one system is easier to look after than two."
+- id: sourcing-salaries
+  decision: DA-ADR-0027
+  situation: "A company with 80 employees needs software to pay salaries. Many products do this."
+  facts: {sourcing.exists_already: false, sourcing.product_fits: true, sourcing.special_to_us: false}
+  expect: {options: [Ready-Made Software], avoid: [Product Rebuilt to Fit]}
+  because: "Everybody needs this, and nobody wins customers with it."
+- id: sourcing-trips
+  decision: DA-ADR-0027
+  situation: "A travel company can buy a booking system, but the way it puts trips together is why customers choose it."
+  facts: {sourcing.exists_already: false, sourcing.product_fits: true, sourcing.special_to_us: true}
+  expect: {options: [Custom Part Beside a Product], avoid: [Product Rebuilt to Fit]}
+  because: "Buy the common part, and keep the special part in your own hands."
+- id: sourcing-old-habits
+  decision: DA-ADR-0027
+  situation: "No product handles leave requests in the way the company has done it for twenty years."
+  facts: {sourcing.exists_already: false, sourcing.product_fits: false, sourcing.special_to_us: false}
+  expect: {options: [Ready-Made Software], outcomes: [adapt]}
+  because: "The habit is special, not the task."
+- id: sourcing-rare-risk
+  decision: DA-ADR-0027
+  situation: "An insurer calculates the price of a rare risk in its own way. No product can do it, and there is a team of developers."
+  facts: {sourcing.exists_already: false, sourcing.product_fits: false, sourcing.special_to_us: true, sourcing.can_maintain: true}
+  expect: {options: [Custom Software], outcomes: [build]}
+  because: "Special, not for sale, and maintenance is arranged."
+- id: sourcing-small-museum
+  decision: DA-ADR-0027
+  situation: "A museum has a unique way of lending instruments that no product supports. It has no developers."
+  facts: {sourcing.exists_already: false, sourcing.product_fits: false, sourcing.special_to_us: true, sourcing.can_maintain: false}
+  expect: {options: [Custom Software], outcomes: [partner]}
+  because: "Someone else has to build and maintain it."
+- id: sourcing-start
+  decision: DA-ADR-0027
+  situation: "A department asks for a budget to build an application."
+  facts: {}
+  expect: {options: [], asks: sourcing.exists_already}
+  because: "Look first at what is already there."

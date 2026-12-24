@@ -100,13 +100,13 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 <!-- BEGIN GENERATED -->
 | Type | Objects |
 |---|---|
-| pattern | 68 |
-| concept | 39 |
-| decision | 26 |
-| decision-tree | 18 |
-| scoring-model | 18 |
+| pattern | 72 |
+| concept | 40 |
+| decision | 27 |
+| decision-tree | 19 |
+| scoring-model | 19 |
+| anti-pattern | 15 |
 | role | 15 |
-| anti-pattern | 14 |
 | assessment-criterion | 10 |
 | principle | 10 |
 | standard | 10 |
@@ -126,7 +126,7 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 | process | 1 |
 | requirement | 1 |
 
-**271 knowledge objects · 714 typed relationships · 59 relationship types · 25 domains · 75 validation rules.** Lifecycle: 271 proposed.
+**280 knowledge objects · 734 typed relationships · 59 relationship types · 25 domains · 75 validation rules.** Lifecycle: 280 proposed.
 <!-- END GENERATED -->
 
 </details>

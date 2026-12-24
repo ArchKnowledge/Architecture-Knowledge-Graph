@@ -21,6 +21,7 @@ Objects are listed if their `domain` is **Architecture Decisions** or they live 
 - [[Map the Metamodel to Published Vocabularies]] `DA-ADR-0021` · proposed — Keep our own relationship and field names, and say in the ontology which published terms they imply.
 - [[Rank Options With a Weighted Sum and Show What It Hides]] `DA-ADR-0020` · proposed — Keep the weighted sum for scoring models, and always show the lowest scores of an option and which criteria would change the first place.
 - [[Search by Keyword Before Adding Embeddings]] `DA-ADR-0011` · proposed — Let assistants search the knowledge graph by keyword, with a decision also findable by its options and example situations and with a list...
+- [[Select Build or Buy]] `DA-ADR-0027` · proposed — Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.
 - [[Select Data Access Model]] `DA-ADR-0013` · proposed — Reusable decision record for choosing between access by role and access by attributes for a data set or platform.
 - [[Select Data Integration Style]] `DA-ADR-0007` · proposed — Reusable decision record for choosing between batch ETL/ELT, change data capture, event-based integration and data virtualization for a d...
 - [[Select Data Migration Approach]] `DA-ADR-0009` · proposed — Reusable decision record for choosing between big-bang and phased migration, including history migration and reconciliation strategy.
