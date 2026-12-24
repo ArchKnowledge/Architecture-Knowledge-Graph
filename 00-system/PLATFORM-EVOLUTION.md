@@ -29,7 +29,7 @@ The language model turns a question into facts and an answer into prose. The dec
 |---|---|---|
 | Knowledge engine | `validation/dakb.py`: load, validate, index, export (JSON, CSV, RDF, per-object JSON) | no search by meaning; the command line parses the files on every call |
 | Decision engine | `advisor.py`: `advise` combines trees, rules and scores into one explained answer; `decision_engine.py`: `decide`, `score`, `recommend` | all facts used so far are yes/no, although numbers and choices are supported; few decisions are covered |
-| Rules engine | `rules_engine.py`: architecture rules as data | evaluates this graph only, not an organisation's own architecture |
+| Rules engine | `rules_engine.py`: architecture rules as data | evaluates this graph; `conformance.py` checks a described architecture against four rules, and has not been tried on a real one yet |
 | Governance engine | `governance_engine.py`: records, decision rights, pull request gateway | not yet exercised by real reviewers |
 | Read-only API | website: `api/graph.json`, `api/objects/<id>.json`, `api/decisions/<id>.json`, `llms.txt` | static; the decision pages run the trees in the browser, without rules and scores |
 | MCP server | `mcp_server.py`: search, objects and advice over stdio, read-only | runs locally from a clone, see the decision "Run the MCP Server Locally" and `MCP-THREAT-MODEL.md`; no numbered releases yet |

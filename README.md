@@ -102,7 +102,7 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 |---|---|
 | pattern | 118 |
 | concept | 45 |
-| decision | 39 |
+| decision | 41 |
 | decision-tree | 30 |
 | scoring-model | 30 |
 | anti-pattern | 26 |
@@ -113,12 +113,12 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 | standard | 10 |
 | control | 8 |
 | governance | 8 |
-| example | 4 |
+| architecture-rule | 6 |
+| example | 5 |
 | template | 4 |
 | assessment | 3 |
 | governance-rule | 3 |
 | reference-architecture | 3 |
-| architecture-rule | 2 |
 | capability | 2 |
 | recommendation-rule | 2 |
 | framework | 1 |
@@ -126,7 +126,7 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 | process | 1 |
 | requirement | 1 |
 
-**394 knowledge objects · 1015 typed relationships · 59 relationship types · 25 domains · 75 validation rules.** Lifecycle: 394 proposed.
+**401 knowledge objects · 1025 typed relationships · 59 relationship types · 25 domains · 75 validation rules.** Lifecycle: 401 proposed.
 <!-- END GENERATED -->
 
 </details>
@@ -157,6 +157,16 @@ The text below the metadata explains the object to people. All fields are define
 - **Several views are needed.** Depending on the object, separate decisions are required on meaning, information model, data architecture and technical form.
 
 Details: [`00-system/governance/`](00-system/governance/) and the [governance page](https://archknowledge.github.io/governance.html).
+
+## Check your own architecture
+
+Early version, tried on a fictitious example only. Describe your systems, sets of data and flows in one small file, and check it against four rules: one owner, one source, every copy comes from the source, and personal data only in approved systems.
+
+```bash
+python 00-system/validation/dakb.py conformance 23-examples/architecture-check/web-shop.yaml
+```
+
+Copy the example to a place outside this repository to describe your own. The command reads the file on your computer, and stores or sends nothing. See the [worked example](https://archknowledge.github.io/knowledge/da-exa-0005.html) for the answer it gives.
 
 ## Where it is heading: a decision machine
 

@@ -437,7 +437,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, suspect_tests, review_sheet_tests, vocabulary_tests, question_tests, meaning_tests,  advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, conformance_tests, suspect_tests, review_sheet_tests, vocabulary_tests, question_tests, meaning_tests,  advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -734,6 +734,57 @@ def catalogue_tests() -> list:
     covered = sum(e["covered"] for e in data["decisions"])
     res.append((r.returncode == 0 and f"{covered} of {len(data['decisions'])} covered" in r.stdout and "PROBLEM" not in r.stdout,
                 "catalogue: readable list", r.stdout + r.stderr))
+    return res
+
+
+def conformance_tests() -> list:
+    """The example gives the answer that its page shows, exceptions end, and a file with mistakes is refused."""
+    import copy
+    import datetime as dt
+    import conformance as c
+    import dakb
+    g, rel = dakb.load_docs(), "23-examples/architecture-check/web-shop.yaml"
+    a = dakb.load_yaml(dakb.ROOT / rel)
+    ids = {d.meta["id"] for d in c.rules(g)}
+    r = run_tool("conformance", str(dakb.ROOT / rel))
+    page = (dakb.ROOT / "23-examples" / "Architecture Check Example.md").read_text(encoding="utf-8")
+    res = [(r.returncode == 1 and r.stdout.strip() in page, "conformance: the example gives the answer on its page", r.stdout + r.stderr)]
+
+    def found(arch, day=dt.date(2027, 1, 1)):
+        return {(f["rule"][-1], f["data"], f["system"], f["state"]) for f in c.check(g, arch, day)["findings"]}
+    planted = {("3", "Stock", None, "violation"), ("4", "Order", None, "violation"), ("5", "Price", "Old price list", "excepted"),
+               ("5", "Price", "Reporting", "violation"), ("6", "Customer", "Newsletter tool", "violation"), ("6", "Order", "Parcel service", "unknown")}
+    res.append((found(a) == planted, "conformance: finds every planted mistake and nothing else", str(found(a) ^ planted)))
+    a2 = copy.deepcopy(a)
+    a2["exceptions"][0]["until"] = dt.date(2026, 12, 31)
+    res.append((("5", "Price", "Old price list", "violation") in found(a2) and ("5", "Price", "Old price list", "excepted") in found(a2, dt.date(2026, 12, 31)),
+                "conformance: an exception holds up to and including its last day", str(found(a2))))
+    good = {"systems": {"A": {"may_hold_personal_data": True}, "B": {"may_hold_personal_data": True}},
+            "data": {"X": {"personal": True, "owner": "O", "source": "A"}}, "flows": [{"from": "A", "to": "B", "data": ["X"]}, {"from": "B", "to": "A", "data": ["X"]}]}
+    empty = {"systems": {"A": None}, "data": {"X": None}}
+    res.append((not c.problems(good, ids) and not found(good) and not c.problems(empty, ids)
+                and found(empty) == {("3", "X", None, "violation"), ("4", "X", None, "violation"), ("5", "X", None, "unknown"), ("6", "X", None, "unknown")},
+                "conformance: a sound architecture with a loop passes, and an empty one is not called sound", f"{found(good)} {found(empty)}"))
+    bad = {"unknown field": lambda x: x["data"]["X"].update(personl=True), "true or false": lambda x: x["data"]["X"].update(personal="maybe"),
+           "not under systems": lambda x: x["flows"][0].update(to="C"), "not under data": lambda x: x["flows"][0].update(data=["Y"]), "unknown part": lambda x: x.update(flow=[]),
+           "needs exactly": lambda x: x["flows"][0].pop("to"), "needs reason": lambda x: x.update(exceptions=[{"rule": "DA-ARL-0003", "data": "X", "decided_by": "O", "until": dt.date(2027, 1, 1)}]),
+           "there is no rule": lambda x: x.update(exceptions=[{"rule": "DA-ARL-9", "data": "X", "reason": "r", "decided_by": "O", "until": dt.date(2027, 1, 1)}]),
+           "must be a date": lambda x: x.update(exceptions=[{"rule": "DA-ARL-0003", "data": "X", "reason": "r", "decided_by": "O", "until": "soon"}])}
+    missed = []
+    for text, change in bad.items():
+        x = copy.deepcopy(good)
+        change(x)
+        if text not in " ".join(c.problems(x, ids)):
+            missed.append(text)
+    missed += [str(x) for x in (None, [], "x", {}, {"systems": [], "data": {}}, {"systems": {"A": 1}, "data": {1: {}}}, {**good, "flows": "x"}) if not c.problems(x, ids)]
+    res.append((not missed, "conformance: refuses a file with mistakes", str(missed)))
+    wrong = [{"for_type": "data", "severity": "error", "assert": x} for x in ({}, {"field": "owner"}, {"field": "nope", "min": 1}, {"held_in": {}}, {"traceable_to": "owner"})] \
+        + [{"for_type": "concept", "severity": "error", "assert": {"field": "owner", "min": 1}}, {"for_type": "data", "severity": "error", "when": {"owner": True}, "assert": {"field": "owner", "min": 1}}]
+    res.append((all(c.rule_problem(x) for x in wrong) and not any(c.rule_problem(d.meta["rule"]) for d in c.rules(g)), "conformance: refuses a rule that cannot be checked", ""))
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "x.yaml").write_text("systems: [", encoding="utf-8")
+        codes = [run_tool("conformance", str(Path(tmp) / n)) for n in ("x.yaml", "none.yaml")]
+    res.append((all(x.returncode == 2 and "cannot read" in x.stderr and "Traceback" not in x.stderr for x in codes), "conformance: a file that cannot be read is told apart", codes[0].stderr))
     return res
 
 

@@ -1,0 +1,26 @@
+# Fictitious architecture with mistakes on purpose. To check it:
+#   python 00-system/validation/dakb.py conformance 23-examples/architecture-check/web-shop.yaml
+# Copy this file outside the repository to describe your own architecture. Never add a real one here.
+name: Fictitious web shop
+systems:
+  Shop: {may_hold_personal_data: true}
+  Warehouse: {may_hold_personal_data: true}
+  Reporting: {may_hold_personal_data: true}
+  Newsletter tool: {may_hold_personal_data: false}
+  Old price list: {may_hold_personal_data: false}
+  Parcel service: {note: Nobody has checked yet whether it may hold personal data}
+data:
+  Customer: {personal: true, owner: Head of Sales, source: Shop}
+  Order: {personal: true, owner: Head of Sales, source: [Shop, Warehouse]}
+  Price: {personal: false, owner: Head of Purchasing, source: Shop}
+  Stock: {personal: false, source: Warehouse}
+flows:
+- {from: Shop, to: Warehouse, data: [Order]}
+- {from: Shop, to: Reporting, data: [Customer, Order]}
+- {from: Reporting, to: Newsletter tool, data: [Customer]}
+- {from: Warehouse, to: Parcel service, data: [Order]}
+- {from: Warehouse, to: Shop, data: [Stock]}
+- {from: Shop, to: Reporting, data: [Stock]}
+- {from: Old price list, to: Reporting, data: [Price]}
+exceptions:
+- {rule: DA-ARL-0005, data: Price, system: Old price list, reason: The old list is switched off after the summer sale, decided_by: Head of Purchasing, until: 2099-12-31}

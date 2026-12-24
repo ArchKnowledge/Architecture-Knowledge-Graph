@@ -17,6 +17,8 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 <!-- BEGIN GENERATED -->
 ### Decisions
 
+- [[Describe an Architecture in a Small YAML File]] `DA-ADR-0041` · proposed — Let people describe the architecture they want to check in a small YAML file with systems, data and flows, which stays on their own compu...
+- [[Keep a Small Format for Architecture Rules]] `DA-ADR-0040` · proposed — Keep architecture rules in a small format of our own with three kinds of checks, and use Rego beside it when an organisation needs a rule...
 - [[Rank Options With a Weighted Sum and Show What It Hides]] `DA-ADR-0020` · proposed — Keep the weighted sum for scoring models, and always show the lowest scores of an option and which criteria would change the first place.
 
 ### Decision Trees
