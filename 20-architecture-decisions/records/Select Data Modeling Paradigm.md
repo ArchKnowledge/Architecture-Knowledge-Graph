@@ -12,9 +12,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 review_cycle: annual
 review_date: 2027-04-26
 sources: []
@@ -86,5 +86,6 @@ Common combinations: normalised systems that feed dimensional marts, and a Data 
 
 ## Related Architecture
 
+- [[Select Data Store]]: the kind of database that keeps the model is a separate choice.
 - [[Governed Analytical Data Platform]]
 - [[Layered Data Refinement]]

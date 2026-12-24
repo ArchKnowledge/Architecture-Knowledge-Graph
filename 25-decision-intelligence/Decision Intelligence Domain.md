@@ -29,6 +29,7 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 - [[Data Ownership Model Decision Tree]] `DA-DTR-0011` · proposed — Guides the choice between a central data team and federated ownership, and warns against decentralising too early.
 - [[Data Platform Architecture Decision Tree]] `DA-DTR-0006` · proposed — Guides the choice between a warehouse, a lakehouse, a lake, a lake with a warehouse, and leaving the data in the sources.
 - [[Data Processing Style Decision Tree]] `DA-DTR-0009` · proposed — Guides the choice between batch, small batches and streaming, and the need for an event log.
+- [[Data Store Decision Tree]] `DA-DTR-0015` · proposed — Guides the choice between a relational database and more specialised stores, and asks for proof before adding one.
 - [[Database History Pattern Decision Tree]] `DA-DTR-0001` · proposed — Guides the choice of a history mechanism from explicit reconstruction requirements.
 - [[Identifier Decision Tree]] `DA-DTR-0014` · proposed — Guides the choice between an existing code, a sequence number, a UUID and a separate public identifier.
 - [[Master Data Architecture Decision Tree]] `DA-DTR-0003` · proposed — Guides the choice between no MDM, reference data hub and the four master data hub styles.
