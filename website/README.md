@@ -29,7 +29,8 @@ repository (Markdown + YAML)          website/src/
                    knowledge/<id>.html   one page per published object (permanent ID URLs)
                    explore/<domain>.html one page per domain
                    decide/<id>.html      one interactive page per decision with a tree
-                   api/                  the same data as JSON (graph, objects, decisions)
+                   api/                  the same data as JSON (graph, objects, decisions), and review.json:
+                                         what needs a review or a check
                    sitemap.xml, robots.txt, .nojekyll
 ```
 

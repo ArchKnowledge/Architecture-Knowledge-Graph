@@ -24,8 +24,9 @@ The knowledge base's own architecture. Governed by the **maintainer** role (CODE
 | Module | Component | Commands |
 |---|---|---|
 | `dakb.py` | Knowledge engine | `check`, `validate`, `index`, `export` |
-| `coverage.py` | Trust overview: sources, checks and reviews per domain and type | `stats` (with `--json`) |
-| `reviews.py` | Reviews by a person: who counts, which version, and when the next one is due | used by `validate`, `stats`, `advise`, the export and the website |
+| `coverage.py` | Trust overview: sources, checks and reviews per domain and type. `work_list`: what a person can review or check, for the website | `stats` (with `--json`) |
+| `reviews.py` | Reviews by a person: who counts, which version, and when the next one is due, also for a decision and its tree together | used by `validate`, `stats`, `advise`, the export and the website |
+| `suspects.py` | What may be outdated or contradictory: provisional sources and texts, alternatives named one way only. A person has to look | `suspects` (with `--json`) |
 | `governance_engine.py` | Governance engine | `governance-check`; record checks in `validate` |
 | `advisor.py` | Advisor: one explained answer per decision, from its trees, rules and scoring models | `advise` (with `--json`) |
 | `decision_engine.py` | Decision engine | `decide`, `score`, `recommend` (each with `--json`) |

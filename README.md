@@ -90,7 +90,7 @@ Then ask, for example, *"Do we need bitemporal history?"* The assistant should a
 .venv/bin/python 00-system/validation/embeddings.py
 ```
 
-**For programs:** the website serves the graph as [`api/graph.json`](https://archknowledge.github.io/api/graph.json), one JSON file per object, and [`llms.txt`](https://archknowledge.github.io/llms.txt). Check `status` and `authority` before relying on an object.
+**For programs:** the website serves the graph as [`api/graph.json`](https://archknowledge.github.io/api/graph.json), one JSON file per object, [`api/review.json`](https://archknowledge.github.io/api/review.json) with what needs a review or a check, and [`llms.txt`](https://archknowledge.github.io/llms.txt). Check `status` and `authority` before relying on an object.
 
 ## What is in it
 

@@ -134,6 +134,7 @@ class Site:
                 raise SystemExit(f"{d.stem} has {len(trees)} decision trees; decide.js runs one per page")
             if trees and self.is_pub(d) and self.is_pub(trees[0]):
                 self.decisions.append((d, trees[0]))
+        self.work = coverage.work_list(self.graph, self.decisions, self.published)  # what needs a review or a check
 
     # -- helpers
     def is_pub(self, d) -> bool:
@@ -462,6 +463,7 @@ def fragments(site: Site, prefix: str) -> dict:
     f["trust_types"] = trust_rows(cov["types"], lambda n: E(TYPE_LABEL.get(n, n)))
     f["review_first"] = "".join(f'<li>{site.ref(o["title"], prefix)}{", no source yet" if o["lacks_source"] else ""}</li>' for o in cov["review_first"])
     f["reviews_todo"], f["reviews_done"], f["reviewers"] = review_lists(site, prefix)
+    f["checks"] = check_list(site, prefix)
     total = cov["total"]
     f["trust_lead"] = (f'{total["have_source"]} of the {total["need_source"]} objects that need a source have one. '
                        f'A person has reviewed {total["reviewed"]} of all {total["objects"]} objects. {total["due"]} are due for a new review.')
@@ -634,21 +636,37 @@ def subject(d) -> str:
 
 def review_lists(site: Site, prefix: str) -> tuple[str, str, str]:
     """The decisions that need a person's review, the most important first; those that had one, the oldest first; and who may review."""
-    order = {d.meta["id"]: i for i, d in enumerate(coverage.by_importance(site.graph))}
-    todo, done, today = [], [], dt.date.today()
-    for d, _ in sorted(site.decisions, key=lambda x: order[x[0].meta["id"]]):
-        state, last, name = reviews.state(d, today), reviews.last_review(d), f'<a href="{prefix}{review_path(d)}">{E(d.stem)}</a>'
+    todo, done = [], []
+    for item in site.work["decisions"]:
+        d, state, when = site.by_title[item["title"]], item["state"], item["next_review"]
+        last, name = reviews.last_review(d), f'<a href="{prefix}{review_path(d)}">{E(d.stem)}</a>'
         if state in ("first", "changed"):
-            note = f"Changed since the review of {last['date']}. " if last else ""
+            note = f"Changed since the review of {last['date']}. " if state == "changed" else ""
             text = subject(d)
             todo.append(f'<li><h3>{name}</h3><p>{E(note + text[0].upper() + text[1:])}</p></li>')
         else:
-            when = reviews.next_review(d)
             done.append((when, f'<li><h3>{name}</h3><p>Reviewed by {E(last["by"])} on {last["date"]}. {"Due again since" if state == "due" else "Due again on"} {when}.</p></li>'))
     n = len(governance_engine.role_members(site.kcfg, "reviewer"))
     return ("".join(todo) or "<li><p>Every decision has been reviewed.</p></li>",
             "".join(x for _, x in sorted(done)) or "<li><p>Nothing yet. The first review of every decision is still to come.</p></li>",
             f'{n} {"person is" if n == 1 else "people are"} listed today.' if n else "Nobody is listed yet.")
+
+
+def check_list(site: Site, prefix: str) -> str:
+    """The topics that say themselves that something is not final or not checked, in a closed list."""
+    items = []
+    for c in site.work["check"]:
+        words = review_sheet.plain(c["quote"])
+        text = {"source": f"<p>One of its sources was not final: {source_html(words)}</p><p>Is there a final version now?</p>",
+                "edition": "<p>The edition or date has not been checked. Which one is current?</p>",
+                "text": f"<p>The text says: “{E(words)}” Can you check this?</p>"}[c["reason"]]
+        fb = site.feedback_link(c["title"], f"Check of {c['id']} - {c['title']}")
+        link = f'<p><a href="{E(fb)}" target="_blank" rel="noopener">Tell us what you found about {E(c["title"])}</a></p>' if fb else ""
+        items.append(f'<li><h3>{site.ref(c["title"], prefix)}</h3>{text}{link}</li>')
+    if not items:
+        return "<p>Nothing to check right now.</p>"
+    return (f'<details><summary>{"Show the topic" if len(items) == 1 else f"Show the {len(items)} topics"}</summary>\n'
+            f'<ul class="review-list">{"".join(items)}</ul></details>')
 
 
 def review_page(site: Site, d, tree) -> str:
@@ -840,7 +858,7 @@ def write_search_index(site: Site) -> None:
 
 # --------------------------------------------------------------------------- static API (phase-1 precursor of the Knowledge Graph API)
 def write_api(site: Site) -> list[str]:
-    """api/graph.json, api/objects/<id>.json and llms.txt - published objects only, same data as the pages."""
+    """api/graph.json, api/objects/<id>.json, api/review.json and llms.txt - published objects only, same data as the pages."""
     import governance_engine
     api = DIST / "api" / "objects"
     api.mkdir(parents=True)
@@ -873,11 +891,17 @@ def write_api(site: Site) -> list[str]:
     for d, tree in site.decisions:
         (DIST / "api" / "decisions" / f"{d.meta['id'].lower()}.json").write_text(
             json.dumps(decision_data(site, d, tree), indent=2, ensure_ascii=False), encoding="utf-8")
+    review = {"note": "Nothing here is approved, and only a decision with state done or due has been reviewed by a person. A research agent may look things up and report what it finds. Only a person can review, "
+                      "and an agent may not change a review date. Do not show findings to reviewers before they have judged for themselves.", **site.work,
+              "decisions": [x | {"page": review_path(site.by_title[x["title"]])} for x in site.work["decisions"]],
+              "check": [x | {"page": site.obj_href(site.by_title[x["title"]], "")} for x in site.work["check"]]}
+    (DIST / "api" / "review.json").write_text(json.dumps(review, indent=2, ensure_ascii=False), encoding="utf-8")
     lines = [f"# {site.cfg['site_name']}", "",
              "> A structured and governed knowledge graph for data, information and enterprise architecture. "
              "All content is draft (status proposed) unless stated otherwise; check `status` and `authority` before relying on it.", "",
              "Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit the Architecture Knowledge Graph and link to the source.", "",
-             "## Machine-readable", "", "- [Graph (published objects and typed relationships)](api/graph.json)", ""]
+             "## Machine-readable", "", "- [Graph (published objects and typed relationships)](api/graph.json)",
+             "- [What needs a review or a check](api/review.json)", ""]
     lines += ["## Decisions", "", "Each file holds the questions, answers and options of one decision tree.", ""]
     lines += [f"- [{d.stem}](api/decisions/{d.meta['id'].lower()}.json): {d.meta['summary']}" for d, _ in site.decisions] + [""]
     lines += ["## Objects", ""] + [f"- [{d.meta['title']}](api/objects/{d.meta['id'].lower()}.json): {d.meta['type']}, {d.meta['status']}" for d in pub]
