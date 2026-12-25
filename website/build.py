@@ -103,6 +103,7 @@ class Site:
     def __init__(self) -> None:
         self.cfg = yaml.safe_load((SITE / "site.config.yaml").read_text(encoding="utf-8"))
         self.phases = yaml.safe_load((REPO / "00-system" / "roadmap.yaml").read_text(encoding="utf-8"))["phases"]
+        self.phase = next(ph for ph in self.phases if ph["status"] == "in-progress")
         self.kcfg = dakb.Config()
         self.graph = dakb.load_docs()
         findings = dakb.Validator(self.kcfg, self.graph, None, dt.date.today()).run()
@@ -205,7 +206,7 @@ def layout(site: Site, *, title: str, description: str, body: str, path: str, pr
     values = {
         "title": E(full_title), "description": E(description), "canonical": E(canonical),
         "og_title": E(title), "preview_image": E(f"{base}/assets/link-preview.png"), "prefix": prefix, "nav": nav, "body": body, "extra_head": extra_head,
-        "repo_url": E(site.cfg["repository_url"]), "gh_note": gh_note, "year": str(dt.date.today().year),
+        "repo_url": E(site.cfg["repository_url"]), "gh_note": gh_note, "phase_n": str(site.phase["n"]), "year": str(dt.date.today().year),
         "footer_repo": site.repo_link(label="Source repository"),
         "n_objects": str(len(site.objects)), "n_edges": str(len(site.edges)),
         "build_date": dt.date.today().isoformat(),
@@ -446,11 +447,12 @@ def fragments(site: Site, prefix: str) -> dict:
         for d, t in site.decisions)
 
     # roadmap
-    st_label = {"in-progress": "In progress", "planned": "Planned", "future": "Future"}
+    st_label = {"done": "Done", "in-progress": "In progress", "planned": "Planned", "future": "Future"}
     f["phases"] = "\n".join(
         f'<li class="phase phase-{E(ph["status"])}"><span class="phase-n">Phase {ph["n"]}</span>'
         f'<h3>{E(ph["name"])}</h3><span class="badge badge-{E(ph["status"])}">{E(st_label[ph["status"]])}</span>'
         f'<p>{E(ph["outcome"])}</p></li>' for ph in site.phases)
+    f["phase_now"] = E(f'phase {site.phase["n"]}, {site.phase["name"].lower()}')
 
     # governance
     cov = coverage.coverage(site.kcfg, site.graph)

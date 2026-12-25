@@ -320,6 +320,11 @@ def website_tests() -> list:
         png = (dist / "assets" / image[1].rsplit("/", 1)[-1]).read_bytes() if image else b""
         results.append((png[1:4] == b"PNG" and [int.from_bytes(png[i:i + 4], "big") for i in (16, 20)] == [int(size["width"]), int(size["height"])],
                         "website: a shared link has a preview image", str((image and image[1], size))))
+        phases = yaml.safe_load((REPO / "00-system" / "roadmap.yaml").read_text(encoding="utf-8"))["phases"]
+        now = [str(p["n"]) for p in phases if p["status"] == "in-progress"]
+        named = [re.findall(r"[Pp]hase (\d) of the roadmap|project is in phase (\d)", (dist / x).read_text(encoding="utf-8")) for x in ("index.html", "roadmap.html")]
+        results.append((len(now) == 1 and [len(x) for x in named] == [1, 2] and {n for x in named for pair in x for n in pair if n} == set(now),
+                        "website: one phase is in progress, and every page names that one", f"{now} {named}"))
         import coverage
         import dakb
         total, page = coverage.coverage(*dakb.build_graph())["total"], (dist / "governance.html").read_text(encoding="utf-8")

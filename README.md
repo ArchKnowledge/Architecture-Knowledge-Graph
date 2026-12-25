@@ -176,7 +176,7 @@ objects, relations   sources, review       facts → options      questions     
 and validation       and approval          with reasons         answered        architectures
 ```
 
-The project is in the first phase, with early versions of the decision machine and the MCP server to build on. The goal is a system that answers architecture questions with reasons and sources, for people on the website and for AI assistants. See the [design](00-system/PLATFORM-EVOLUTION.md), the [roadmap](https://archknowledge.github.io/roadmap.html) and the [issues](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues).
+The knowledge graph, the first phase, is finished. The project is now in the second phase, trusted knowledge: checking sources and getting the first reviews by people. There are already early versions of the decision machine and the MCP server. The goal is a system that answers architecture questions with reasons and sources, for people on the website and for AI assistants. See the [design](00-system/PLATFORM-EVOLUTION.md), the [roadmap](https://archknowledge.github.io/roadmap.html) and the [issues](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues).
 
 ## Contribute
 

@@ -1,15 +1,15 @@
 # Roadmap phases, in order of dependency (no dates: none have been decided).
-# status: in-progress | planned | future. Rendered on the website by website/build.py.
+# status: done | in-progress | planned | future. Rendered on the website by website/build.py.
 # Concrete work per phase: GitHub issues, labels `phase-1` ... `phase-5`.
-version: 2.0.0
+version: 2.1.0
 phases:
 - n: 1
   name: Knowledge graph
-  status: in-progress
+  status: done  # owner decision, 2026-12-25 (issue 42)
   outcome: Governed, connected knowledge objects with typed relationships, validation, exports and a website generated from the graph.
 - n: 2
   name: Trusted knowledge
-  status: planned
+  status: in-progress
   outcome: Verified sources and evidence on every core object, and the first objects reviewed and approved by people.
 - n: 3
   name: Decision machine
