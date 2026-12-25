@@ -891,7 +891,7 @@ def write_api(site: Site) -> list[str]:
     for d, tree in site.decisions:
         (DIST / "api" / "decisions" / f"{d.meta['id'].lower()}.json").write_text(
             json.dumps(decision_data(site, d, tree), indent=2, ensure_ascii=False), encoding="utf-8")
-    review = {"note": "Everything here is an unreviewed draft. A research agent may look things up and report what it finds. Only a person can review, "
+    review = {"note": "Nothing here is approved, and only a decision with state done or due has been reviewed by a person. A research agent may look things up and report what it finds. Only a person can review, "
                       "and an agent may not change a review date. Do not show findings to reviewers before they have judged for themselves.", **site.work,
               "decisions": [x | {"page": review_path(site.by_title[x["title"]])} for x in site.work["decisions"]],
               "check": [x | {"page": site.obj_href(site.by_title[x["title"]], "")} for x in site.work["check"]]}

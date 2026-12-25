@@ -19,8 +19,8 @@ import re
 
 import dakb
 
-# "to be verified per version" is lasting advice, not a gap
-PROVISIONAL = re.compile(r"to (?:be verified|verify)(?! per\b)|consultation version|version for public consultation|candidate recommendation|working draft|preview version", re.I)
+# Not "to be verified per version" (lasting advice), nor "used to verify access" (a purpose)
+PROVISIONAL = re.compile(r"to be verified(?! per\b)|to verify(?=\s*(?:[.,;:)\]]|$))|consultation version|version for public consultation|candidate recommendation|working draft|preview version", re.I)
 EDITION = ("standard_version", "standard_date", "technology_version")
 
 

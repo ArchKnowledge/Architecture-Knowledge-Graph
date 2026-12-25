@@ -328,6 +328,7 @@ def website_tests() -> list:
         results += site_search_tests(dist)
         results += decide_page_tests(dist)
         results += review_page_tests(dist)
+        results += review_words_tests(dist)
     except ImportError:
         print("SKIP website test (pip install markdown)")
     return results
@@ -382,7 +383,7 @@ def review_page_tests(dist: Path) -> list:
     bare = {k: [{a: b for a, b in x.items() if a != "page"} for x in v] if isinstance(v, list) else v for k, v in published.items() if k != "note"}
     made = dt.date.fromisoformat(published.get("date", "2000-01-01"))
     work = coverage.work_list(g, *website_decisions(g), made)
-    same = bare == work and 0 <= (dt.date.today() - made).days <= 1 and list(published)[:1] == ["note"] and "unreviewed draft" in published["note"]
+    same = bare == work and 0 <= (dt.date.today() - made).days <= 1 and list(published)[:1] == ["note"] and "Nothing here is approved" in published["note"]
     no_page = [x["id"] for x in items if not x.get("page") or not (dist / x["page"]).is_file()]
     section = (re.findall(r'<section id="check".*?</section>', overview, re.S) or [""])[0]
     closed = re.findall(r"<details[^>]*>", section)
@@ -408,6 +409,44 @@ console.log(JSON.stringify({text, all: r.compose('D v1, T v2, S v3', [], {verdic
             (section and len(closed) == bool(work["check"]) and not any(re.search(r"\bopen\b", x) for x in closed) and not titles and not others,
              "website: the review page has what to check in a closed list, and nothing else", f"section={bool(section)} details={closed} missing={titles} other topics={others}"),
             (not marked, "website: the page of a review does not show what to check", str(marked))]
+
+
+def review_words_tests(dist: Path) -> list:
+    """The words on the review page fit the state of each review and what there is to check. In memory: today every review is still to come."""
+    import datetime as dt
+    from types import SimpleNamespace
+    from urllib.parse import quote
+    sys.path.insert(0, str(REPO / "website"))
+    import build
+    review = {"type": "review", "by": "ann", "ref": "issue 1", "date": "2027-01-20", "version": "0.1.0"}
+
+    def lists(state, *evidence, when=dt.date(2029, 1, 20)):
+        d = SimpleNamespace(stem="D", meta={"id": "DA-X-1", "version": "0.1.0", "summary": "how to choose.", "evidence": list(evidence)})
+        site = SimpleNamespace(by_title={"D": d}, kcfg=build.dakb.Config(), work={"decisions": [{"title": "D", "state": state, "next_review": when and when.isoformat()}]})
+        todo, done, _ = build.review_lists(site, "")
+        return ["DA-X-1" in x.upper() for x in (todo, done)], todo + done
+    # the state counts, not the review of the decision alone: its tree may have none, or may have changed
+    first, changed = lists("first", review, when=None), lists("changed", review, when=None)
+    due, done = lists("due", review), lists("done", review)
+    states = first[0] == changed[0] == [True, False] and due[0] == done[0] == [False, True] and "Changed" not in first[1] \
+        and "Changed since the review of 2027-01-20" in changed[1] and "Due again since 2029-01-20" in due[1] and "Due again on 2029-01-20" in done[1]
+
+    def check(*found, url="https://form.example/?page={page}"):
+        site = SimpleNamespace(cfg={"feedback_url": url}, by_title={}, ref=lambda title, prefix: build.E(title),
+                               work={"check": [{"id": f"DA-X-{i}", "title": f"T{i}", "reason": r, "quote": q} for i, (r, q) in enumerate(found)]})
+        site.feedback_link = lambda *a: build.Site.feedback_link(site, *a)
+        return build.check_list(site, "")
+    odd = '<script>"x"</script> [[Real Name|shown]] [[Other]]'
+    all_three, one = check(("source", odd + " https://a.example/b"), ("edition", odd), ("text", odd)), check(("text", "To verify."))
+    words = all_three.count("&lt;script&gt;") == 2 and "<script" not in all_three and "[[" not in all_three and "Real Name" not in all_three and "shown Other" in all_three \
+        and 'href="https://a.example/b"' in all_three and "Show the 3 topics" in all_three and "Show the topic<" in one and "Nothing to check" in check()
+    links = all(f"page={quote(f'Check of DA-X-{i} - T{i}')}" in all_three for i in range(3)) and all_three.count("Tell us what you found") == 3 \
+        and "Tell us" not in check(("text", "To verify."), url="")
+    page = (dist / "review.html").read_text(encoding="utf-8")
+    order = [page.find(x) for x in ("Needs a first review</h2>", "Reviewed</h2>", '<section id="check"', "<details", "Whose review counts</h2>")]
+    return [(states, "website: the review page says what each state of a review means", str([first, changed, due, done])),
+            (words and links, "website: what to check is safe text with the right words and a link to report it", all_three + one),
+            (-1 not in order and order == sorted(order), "website: what to check comes after the decisions to review", str(order))]
 
 
 def decide_page_tests(dist: Path) -> list:
@@ -864,7 +903,7 @@ def suspect_tests() -> list:
         docs = [Doc("1", "A", "[[B]], [[C|see]]"), Doc("2", "B", "None."), Doc("3", "C", "None.", "Compare [[A]]."),
                 Doc("4", "D", "None.", sources=["Guideline, version for public consultation"]), Doc("5", "E", "None.", standard_version="2 (to verify)"),
                 Doc("6", "F", "None.", "Fine. The [[A]] list is to be verified. Fine too.\n- First point\n- Second, to verify!\n"),
-                Doc("7", "G", "None.", "Connectors to be verified per version. To verify per installed version.",
+                Doc("7", "G", "None.", "Connectors to be verified per version. To verify per installed version. Used to verify access.",
                     evidence=[{"type": "source-check", "note": "A consultation version, to verify."}]),
                 Doc("8", "H", "None.", "To verify.", sources=["Final", "A working draft"], standard_date="to verify"),
                 Doc("9", "I", "None.", "To verify.", standard_version=2, standard_date="to verify"),
