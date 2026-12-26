@@ -504,7 +504,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, conformance_tests, suspect_tests, review_sheet_tests, vocabulary_tests, question_tests, meaning_tests,  advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, conformance_tests, suspect_tests, link_tests, review_sheet_tests, vocabulary_tests, question_tests, meaning_tests,  advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -891,6 +891,32 @@ def conformance_tests() -> list:
         codes = [run_tool("conformance", str(Path(tmp) / n)) for n in ("x.yaml", "none.yaml")]
     res.append((all(x.returncode == 2 and "cannot read" in x.stderr and "Traceback" not in x.stderr for x in codes), "conformance: a file that cannot be read is told apart", codes[0].stderr))
     return res
+
+
+def link_tests() -> list:
+    """Which web addresses count as broken. No internet needed: the visits are made up."""
+    from types import SimpleNamespace
+    import links
+    doc = SimpleNamespace(is_object=True, stem="A", meta={"id": "DA-X-1", "sources": ["Book, https://a.example/x/y.", "No address"]}, body="See (https://b.example/z).")
+    other = SimpleNamespace(is_object=True, stem="B", meta={"id": "DA-X-2", "sources": ["https://a.example/x/y, page 3"]}, body="")
+    where = links.addresses(SimpleNamespace(docs=[other, doc]))
+    found = list(where) == ["https://a.example/x/y", "https://b.example/z"] and [o["id"] for o in where["https://a.example/x/y"]] == ["DA-X-1", "DA-X-2"]
+    page = "https://a.example/x/y"
+    verdicts = [links.judge(page, *x)[0] for x in ((200, page), (200, "https://b.example/new"), (200, "https://a.example/"), (404,), (410,), (403,), (429,), (503,), (200, "https://a.example/?id=7"))] \
+        + [links.judge("https://a.example/", 200, "https://a.example/")[0], links.judge(page, error="no such site")[0], links.judge(page, error="TimeoutError")[0]]
+    visits = []
+
+    def visit(url):
+        visits.append(url)
+        return ("ok", "") if url.endswith("ok") or visits.count(url) > 1 and url.endswith("later") else ("broken", "gone")
+    got = links.check(["https://a.example/ok", "https://a.example/later", "https://b.example/gone"], visit, 0)
+    text = links.markdown([{"url": page, "reason": "the page does not exist", "objects": where[page]}], 3, 9)
+    return [(found, "links: every address once, with the objects that use it", str(where)),
+            (verdicts == ["ok", "ok", "broken", "broken", "broken", "unsure", "unsure", "unsure", "ok", "ok", "broken", "unsure"],
+             "links: only a page that is certainly gone counts as broken", str(verdicts)),
+            ([v[0] for v in got.values()].count("broken") == 1 and got["https://a.example/later"][0] == "ok" and visits.count("https://a.example/ok") == 1,
+             "links: a page that fails gets a second try", f"{got} {visits}"),
+            ("DA-X-1 A, DA-X-2 B" in text and "9 web addresses" in text and "1 no longer work" in text, "links: the report names the objects", text)]
 
 
 def suspect_tests() -> list:

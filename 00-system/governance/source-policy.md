@@ -48,7 +48,7 @@ evidence:
 ```
 
 - **Paid standards.** Give number, year and clause, and link the publisher's catalogue page. Describe in your own words; never copy text, tables or figures. Someone who read only the catalogue page can verify title, edition and scope, not the requirements.
-- **Links that disappear.** Prefer a DOI or a permanent address. For any other web page, save a copy in a public web archive and put that address in the note. If a link breaks, use the archived copy. If there is none, the source is no longer verified: find another or remove it.
+- **Links that disappear.** Prefer a DOI or a permanent address. For any other web page, save a copy in a public web archive and put that address in the note. A weekly check reports addresses that no longer work (`dakb.py links`). If a link breaks, use the archived copy. If there is none, the source is no longer verified: find another or remove it.
 - **Disagreement.** If two reviewers differ, the lower grade counts until they agree. If two sources differ, name both under *Open Questions*.
 
 ## Why it works this way
