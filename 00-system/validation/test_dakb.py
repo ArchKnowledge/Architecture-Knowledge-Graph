@@ -1180,9 +1180,14 @@ def mcp_tests() -> list:
             res.append(("DA-PAT-0001" in [x["id"] for x in found["results"][:3]] and all(graph_keys <= set(x) for x in found["results"]),
                         "mcp: search finds the subject of a question", str(found)))
             _, listed, _ = await ask("list_decisions")
-            history = next(d for d in listed["decisions"] if "history.required" in [f["fact"] for f in d["facts"]])
-            res.append((len(listed["decisions"]) == len(advisor.advisable(dakb.load_docs())) and all(f["question"] for d in listed["decisions"] for f in d["facts"]) and graph_keys <= set(history),
-                        "mcp: lists the decisions with their questions", str(listed)))
+            history = next(d for d in listed["decisions"] if d["title"] == "Select Historical Data Strategy")
+            res.append((len(listed["decisions"]) == len(advisor.advisable(dakb.load_docs())) and graph_keys <= set(history) and not any("facts" in d for d in listed["decisions"]),
+                        "mcp: lists the decisions, without their questions to keep the list short", str(listed)))
+            _, one, _ = await ask("list_decisions", decision=history["id"].lower())
+            res.append(([d["id"] for d in one["decisions"]] == [history["id"]] and all(f["question"] for f in one["decisions"][0]["facts"])
+                        and "history.required" in [f["fact"] for f in one["decisions"][0]["facts"]], "mcp: gives the questions of one decision", str(one)))
+            wrong = [await ask("list_decisions", decision=x) for x in ("DA-PAT-0001", "no such thing")]
+            res.append((all(e for e, _, _ in wrong) and "cannot advise" in wrong[0][2], "mcp: says so when it cannot advise on something", str(wrong)))
             told, asked = {}, []
             _, a, _ = await ask("decide", decision=history["id"])
             while not a["complete"]:
