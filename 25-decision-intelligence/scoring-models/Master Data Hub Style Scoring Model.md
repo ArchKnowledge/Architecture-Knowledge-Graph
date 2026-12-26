@@ -14,7 +14,8 @@ version: 0.1.0
 created: 2026-12-23
 updated: 2026-12-23
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-26, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/137"}
 summary: Comparison of the four master data hub styles on consistency, data quality, changes to source systems, central control and effort.
 scoring_model:
   scale:
