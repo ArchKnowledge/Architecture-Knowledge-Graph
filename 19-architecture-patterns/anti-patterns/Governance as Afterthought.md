@@ -12,11 +12,13 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
-sources: []
-evidence: []
+updated: 2026-12-26
+sources:
+  - "DORA, Capabilities: Streamlining change approval, https://dora.dev/capabilities/streamlining-change-approval/"
+evidence:
+  - {type: source-check, ref: "DORA, Streamlining change approval", date: 2026-12-26, note: "Grade C. Supports in part, for software changes: approval by people outside the team slows delivery, no evidence was found that it makes fewer changes fail, and review during development works better. Not covered: data governance and architecture boards. A second independent source is still missing. Checked by an AI assistant."}
 summary: Governance is applied as a documentation and approval step at the end of delivery, instead of being embedded in the architecture and workflow.
 violates:
 - '[[Governance Is Embedded in Delivery]]'
