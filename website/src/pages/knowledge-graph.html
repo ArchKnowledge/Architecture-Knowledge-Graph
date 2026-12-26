@@ -70,15 +70,15 @@ description: How the Architecture Knowledge Graph works — knowledge objects, t
       <p>This website contains no copied knowledge: every page about an object is generated from its file at build time.</p>
     </div>
     <div>
-<pre aria-label="Architecture: one knowledge graph, several consumers">                Knowledge Graph (Git)
-                         │
-              ┌──────────┼──────────┐
-            GitHub    Website    API (planned)
-              │          │          │
-           Obsidian   Search    SaaS (later)
-              │     (planned)       │
-              └──────────┼──────────┘
-               AI / decision engines (later)</pre>
+<pre aria-label="Architecture: one knowledge graph, several consumers">        Knowledge graph (Git)
+                  │
+     ┌────────────┼────────────┐
+  GitHub       Website     MCP server
+  Obsidian        │            │
+              Search       AI assistants
+              Advice
+              Files for programs</pre>
+      <p>For programs: <a href="api/graph.json">the graph</a>, <a href="api/ontology.ttl">the ontology</a>, <a href="api/context.jsonld">the JSON-LD context</a> and <a href="llms.txt">an overview of all files</a>.</p>
     </div>
   </div>
 </section>

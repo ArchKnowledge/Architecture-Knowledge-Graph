@@ -17,7 +17,7 @@ import yaml
 
 import dakb
 
-NS = "https://w3id.org/akg/ontology#"   # placeholder namespace; registering a persistent IRI is an owner decision
+NS = "https://w3id.org/akg/ontology#"   # not registered yet, see DA-ADR-0043; the redirects to register are in ontology/w3id.htaccess
 KB = "https://w3id.org/akg/object/"
 TEMPLATE_NAMES = {"decision": "ADR Template", "governance-decision": "Governance Decision Template",
                   "reference-architecture": "Reference Architecture Template", "anti-pattern": "Anti-Pattern Template",
