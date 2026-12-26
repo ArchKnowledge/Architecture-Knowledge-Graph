@@ -14,11 +14,15 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
-sources: []
-evidence: []
+updated: 2026-12-26
+sources:
+  - "W3C, SKOS Simple Knowledge Organization System Primer, 2009, https://www.w3.org/TR/skos-primer/"
+  - "W3C, SKOS Reference, Recommendation of 18 August 2009, https://www.w3.org/TR/skos-reference/"
+evidence:
+  - {type: source-check, ref: "SKOS Primer, section 2.1", date: 2026-12-26, note: "Grade A for SKOS. Supports: a concept is a unit of thought that exists apart from the terms used to label it. Checked by an AI assistant."}
+  - {type: source-check, ref: "SKOS Reference, sections on concepts and labels", date: 2026-12-26, note: "Grade A for SKOS. Supports: a concept can have one preferred term per language and other terms besides. Neither source is about business concepts in particular, or asks for a governed definition with an owner. Checked by an AI assistant."}
 definition: A unit of business meaning — a thing, event, role or idea the organisation talks and decides about — identified by a preferred term and a governed definition.
 aliases:
 - Governed Concept

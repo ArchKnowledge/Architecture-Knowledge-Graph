@@ -8,16 +8,20 @@ layer:
 - technical
 status: proposed
 quality: draft
-confidence: medium
+confidence: high
 epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-12-24
-sources: []
-evidence: []
+updated: 2026-12-26
+sources:
+  - "Russom, Data Integration Architecture: What It Does, Where It's Going, and Why You Should Care, TDWI, 2008-05-27, https://tdwi.org/articles/2008/05/27/data-integration-architecture-what-it-does-where-its-going-and-why-you-should-care.aspx"
+  - "Hohpe & Woolf, Canonical Data Model, Enterprise Integration Patterns, https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html"
+evidence:
+  - {type: source-check, ref: "Russom 2008, benefits of hub-and-spoke architecture", date: 2026-12-26, note: "Grade C. Supports: interfaces between two systems are mostly unique to that pair and hard to reuse, and connecting 12 systems directly takes 66 of them. Its general formula does not give that number; n × (n−1) / 2 does. Also says that a few direct interfaces can be useful. Checked by an AI assistant."}
+  - {type: source-check, ref: "Enterprise Integration Patterns, Canonical Data Model", date: 2026-12-26, note: "Grade C, independent of the first. Supports: six systems that all send to each other need 30 translations, against 12 with a common model. Checked by an AI assistant."}
 summary: Systems are integrated through many individually built point-to-point interfaces, each with its own mapping, semantics and quality handling.
 violates:
 - '[[Each Data Element Has an Authoritative Source]]'
@@ -29,7 +33,7 @@ mitigated-by:
 
 ## Problem
 
-Every new need creates another direct interface; the number of interfaces grows towards n × (n−1).
+Every new need creates another direct interface; the number of connections grows towards n × (n−1) / 2, and the number of translations towards n × (n−1) when data flows both ways. Twelve systems can need 66 connections.
 
 ## Symptoms
 

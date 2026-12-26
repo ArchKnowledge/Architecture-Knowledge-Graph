@@ -13,11 +13,15 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
-sources: []
-evidence: []
+updated: 2026-12-26
+sources:
+  - "Microsoft, Data governance with Semarchy, https://learn.microsoft.com/en-us/purview/data-governance-master-data-management-semarchy"
+  - "Microsoft, Data governance with Profisee, https://learn.microsoft.com/en-us/purview/data-governance-master-data-management-profisee"
+evidence:
+  - {type: source-check, ref: "Semarchy with Microsoft Purview, data flow", date: 2026-12-26, note: "Grade C, about one product. Supports: load from sources, check, match and merge with survivorship rules into golden records, let people correct them, and pass them on to other systems, also as events. Checked by an AI assistant."}
+  - {type: source-check, ref: "Profisee with Microsoft Purview, dataflow", date: 2026-12-26, note: "Grade C, about another product. Supports the same flow, and sends records that fail a check to data stewards. Neither covers a reference data hub, the four styles or approval of survivorship rules by owners. Checked by an AI assistant."}
 summary: Reference architecture for managing shared master data with a hub, stewardship workflow, reference data management and distribution.
 realizes:
 - '[[Master Data]]'

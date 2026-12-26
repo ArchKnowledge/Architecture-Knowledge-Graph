@@ -15,11 +15,13 @@ maturity: 2
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
-sources: []
-evidence: []
+updated: 2026-12-26
+sources:
+  - "Fong & Goldfine (eds.), Information Management Directions: The Integration Challenge, NIST Special Publication 500-167, 1989, https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-167.pdf"
+evidence:
+  - {type: source-check, ref: "NIST SP 500-167, section 7.2, Information architecture", date: 2026-12-26, note: "Grade B. Supports in part: a level that serves the information needs of the business, says what information is needed and in which form, and links it to who makes and uses it. Not covered: classification, and helping people to find information. Checked by an AI assistant."}
 definition: The structuring of information — its meaning, organisation, classification and relationships — so that people and processes can find, understand and use it consistently.
 related-to:
 - '[[Data Architecture]]'
@@ -53,3 +55,4 @@ Information architecture concentrates on the upper and middle [[Architecture Lay
 ## Open Questions
 
 - Different frameworks draw the boundary with data architecture differently; flagged, not resolved.
+- The source also counts the presentation form and format of information as information architecture. This object leaves representation choices to the [[Logical Data Model]].

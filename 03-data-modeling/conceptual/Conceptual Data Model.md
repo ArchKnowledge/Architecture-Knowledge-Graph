@@ -13,11 +13,13 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-12-23
-sources: []
-evidence: []
+updated: 2026-12-26
+sources:
+  - "NIST, FIPS 184, Integration Definition for Information Modeling (IDEF1X), 1993, https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub184.pdf"
+evidence:
+  - {type: source-check, ref: "FIPS 184, definition 2.59, section 3.10.1 and annex A2.2", date: 2026-12-26, note: "Grade B. Supports: a conceptual description of data does not depend on how data is stored or shown, and its first level has entities and relationships but no keys. Not covered: that it stays at a high level; there, the conceptual description can go down to all attributes and keys. The standard was withdrawn in 2008 (73 FR 51276). Checked by an AI assistant."}
 definition: A data model that identifies the business things of interest and their high-level relationships, without attributes' technical detail and independent of any implementation.
 specializes:
 - '[[Data Model]]'
@@ -43,3 +45,7 @@ It fixes **scope** and **vocabulary**: which [[Business Concept|business concept
 ## Examples
 
 - "A Customer holds one or more Agreements; an Agreement covers one or more Products."
+
+## Open Questions
+
+- FIPS 184 also calls a model with all attributes and keys conceptual, as long as it does not depend on storage. This object stops earlier and leaves keys to the [[Logical Data Model]].

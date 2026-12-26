@@ -13,11 +13,13 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
-sources: []
-evidence: []
+updated: 2026-12-26
+sources:
+  - "Fong & Goldfine (eds.), Information Management Directions: The Integration Challenge, NIST Special Publication 500-167, 1989, https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-167.pdf"
+evidence:
+  - {type: source-check, ref: "NIST SP 500-167, section 7.2", date: 2026-12-26, note: "Grade B. Supports: architecture has separate, related levels, and each level sets requirements for the one below. It has five levels: business unit, information, information system, data and delivery system. Not covered: our seven levels, a separate semantic level, decision rights per level. Checked by an AI assistant."}
 definition: A level of abstraction in the architecture stack (business, conceptual, semantic, information, logical, physical, technical) with its own questions, artifacts and decision rights.
 aliases:
 - Architecture Layers
@@ -76,3 +78,4 @@ Each step `realizes` the step above and is governed by the corresponding level o
 ## Open Questions
 
 - Many frameworks merge conceptual and semantic, or information and logical. The seven-layer separation needs review by the domain owner for Foundations.
+- The source for levels of architecture has five, one of which is for information systems. It has no separate conceptual or semantic level.

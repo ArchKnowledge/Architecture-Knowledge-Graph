@@ -14,11 +14,13 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.1
+version: 0.2.2
 created: 2026-09-29
-updated: 2026-12-23
-sources: []
-evidence: []
+updated: 2026-12-26
+sources:
+  - "Microsoft, What is the medallion lakehouse architecture?, https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion"
+evidence:
+  - {type: source-check, ref: "Microsoft, medallion architecture", date: 2026-12-26, note: "Grade C, a vendor on a subject wider than its product. Supports in part: raw data without checks, then a layer with validation and cleaning, then a layer for business users. Not covered: a gate between layers, the catalogue, contracts and ownership. A second independent source is still missing. Checked by an AI assistant."}
 summary: Reference architecture for an analytical data platform with layered refinement, embedded quality gates, metadata and lineage, and governance built in.
 realizes:
 - '[[Data Platform]]'

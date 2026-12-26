@@ -16,11 +16,13 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-12-23
-sources: []
-evidence: []
+updated: 2026-12-26
+sources:
+  - "NIST, FIPS 184, Integration Definition for Information Modeling (IDEF1X), 1993, https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub184.pdf"
+evidence:
+  - {type: source-check, ref: "FIPS 184, definitions 2.17 and 2.59", date: 2026-12-26, note: "Grade B. Supports: a representation of the data an organisation needs, with entities, attributes and relationships; and separate conceptual, external and internal descriptions of data. Its definition does not name constraints, and covers the conceptual view only. The standard was withdrawn in 2008 (73 FR 51276). Checked by an AI assistant."}
 definition: A structured representation of data — its entities, attributes, relationships and constraints — at a stated level of abstraction and for a stated purpose.
 part-of:
 - '[[Data Architecture]]'
@@ -56,3 +58,7 @@ Meaning itself is defined in the [[Semantic Model]], not in the data model ([[Me
 
 - An ER diagram of Party, Agreement and Product (conceptual).
 - A star schema with a Sales fact and Customer dimension (logical, dimensional paradigm).
+
+## Open Questions
+
+- FIPS 184 uses "data model" for the conceptual view only. Here it is the name for all four levels.
