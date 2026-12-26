@@ -13,14 +13,15 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-26
 sources:
   - "UK Government, API technical and data standards, https://www.gov.uk/guidance/gds-api-technical-and-data-standards"
 evidence:
   - {type: source-check, ref: "GOV.UK, API technical and data standards", date: 2026-12-24, note: "Grade B. Supports: users prove who they are, get only the data they are allowed to see, and the use is limited and described; changes need care, because others build on it. Checked by an AI assistant."}
 summary: Let the partner ask a question and get just the answer it is allowed to see.
+no_example_product: It is an agreement between systems or teams, and works with any product.
 realizes:
 - '[[Data Integration]]'
 governed-by:

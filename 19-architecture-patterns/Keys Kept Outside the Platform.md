@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-26
 sources:
   - "Google Cloud, Cloud External Key Manager, https://cloud.google.com/kms/docs/ekm"
   - "Microsoft, Data encryption models in Microsoft Azure, https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models"
@@ -23,6 +23,7 @@ evidence:
   - {type: source-check, ref: "Google Cloud, External Key Manager, considerations", date: 2026-12-24, note: "Grade A for this platform. Supports: keys stay with an outside partner; the platform cannot guarantee that they are available, and cannot get data back when they are lost; the connection can make things slower or fail. Checked by an AI assistant."}
   - {type: source-check, ref: "Microsoft, Data encryption models", date: 2026-12-24, note: "Grade A for this platform. Supports: keys on hardware of the customer are complex to set up and work with a limited number of services. Checked by an AI assistant."}
 summary: Keep the keys in a system that the platform does not manage, and let the platform ask for each use.
+no_example_product: It is a choice of place or supplier. Naming one would be advertising.
 realizes:
 - '[[Data Protection by Design]]'
 aliases:

@@ -17,11 +17,16 @@ Objects are listed if their `domain` is **Technologies** or they live in `17-tec
 <!-- BEGIN GENERATED -->
 ### Technologies
 
+- [[ARX]] `DA-TEC-0033` · proposed — Open-source tool that makes a table with personal data anonymous and measures the risk that is left.
+- [[AWS Clean Rooms]] `DA-TEC-0035` · proposed — Cloud service in which organisations analyse their data together without showing it to each other.
 - [[Apache Airflow]] `DA-TEC-0017` · proposed — Open-source tool that starts the steps of data workflows in other tools, in the right order.
 - [[Apache Flink]] `DA-TEC-0012` · proposed — Open-source engine that processes events one by one as they arrive, and remembers intermediate results.
 - [[Apache Iceberg]] `DA-TEC-0002` · proposed — Open table format for large analytic datasets providing snapshots, time travel, schema evolution and hidden partitioning on file/object s...
 - [[Apache Kafka]] `DA-TEC-0010` · proposed — Open-source platform on which systems publish events, and others read them at their own pace.
+- [[Apache Ozone]] `DA-TEC-0036` · proposed — Open-source storage for very many files, made for data lakes and analysis.
 - [[Apache Spark Structured Streaming]] `DA-TEC-0013` · proposed — Part of Apache Spark that processes a stream as a series of small batches.
+- [[Archivematica]] `DA-TEC-0040` · proposed — Open-source system that prepares files for an archive, so that they can still be read and trusted after many years.
+- [[CKAN]] `DA-TEC-0034` · proposed — Open-source software for data portals, which can take over descriptions from other catalogues.
 - [[Ceph]] `DA-TEC-0024` · proposed — Open-source storage system that offers object storage on your own servers.
 - [[ClickHouse]] `DA-TEC-0009` · proposed — Database that stores tables by column, for adding up very many rows quickly.
 - [[Cube]] `DA-TEC-0026` · proposed — Semantic layer in which you define metrics once for several tools.
@@ -43,9 +48,12 @@ Objects are listed if their `domain` is **Technologies** or they live in `17-tec
 - [[Qdrant]] `DA-TEC-0020` · proposed — Open-source database made for storing and searching vectors.
 - [[RabbitMQ]] `DA-TEC-0011` · proposed — Open-source message broker that keeps messages in queues until a receiver has handled them.
 - [[SQL Server Temporal Tables]] `DA-TEC-0001` · proposed — Microsoft SQL Server / Azure SQL feature that implements system-versioned (transaction-time) tables with automatic history tables and FOR...
+- [[Semarchy xDM]] `DA-TEC-0037` · proposed — Commercial product for managing master data in a hub.
 - [[Splink]] `DA-TEC-0022` · proposed — Open-source Python library that calculates how likely it is that two records are about the same thing.
 - [[Trino]] `DA-TEC-0014` · proposed — Open-source engine that queries several sources with SQL, without first copying the data.
 - [[Valkey]] `DA-TEC-0006` · proposed — Open-source store that keeps data in memory and finds each value by its key.
+- [[VocBench]] `DA-TEC-0039` · proposed — Open-source web application in which a group maintains code lists and vocabularies together.
+- [[WrenAI]] `DA-TEC-0038` · proposed — Open-source software that lets a language model turn a question into SQL, with defined metrics as a guide.
 - [[XTDB]] `DA-TEC-0029` · proposed — Open-source database that keeps two timelines for all data.
 - [[pgvector]] `DA-TEC-0019` · proposed — Open-source extension that stores and searches vectors in PostgreSQL.
 - [[restic]] `DA-TEC-0028` · proposed — Open-source program that makes encrypted backups of files.
