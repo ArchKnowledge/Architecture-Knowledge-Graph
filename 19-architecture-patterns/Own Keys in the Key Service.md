@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-26
 sources:
   - "Microsoft, Data encryption models in Microsoft Azure, https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models"
   - "Amazon Web Services, AWS KMS concepts, https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
@@ -25,6 +25,7 @@ evidence:
   - {type: source-check, ref: "AWS KMS, customer managed and AWS managed keys", date: 2026-12-24, note: "Grade A for this platform. Supports: own keys give full control over the life and use of a key, for a cost per month and per use. Checked by an AI assistant."}
   - {type: source-check, ref: "NCSC, Choosing and configuring a KMS", date: 2026-12-24, note: "Grade B, a government agency. Supports: rights per key, role and action; a log of each use; a waiting time before a key is really deleted. Checked by an AI assistant."}
 summary: Make your own keys in the key service of the platform, and decide yourself who may use them and when they stop.
+no_example_product: It uses a function of software that you already have.
 realizes:
 - '[[Data Protection by Design]]'
 aliases:
