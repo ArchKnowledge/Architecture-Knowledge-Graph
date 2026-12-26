@@ -42,11 +42,18 @@ A thin server over the existing engines, in this repository. Read-only: it propo
 |---|---|---|
 | `search_knowledge` | "What do you know about …?" | words in title, aliases, summary and text; later embeddings |
 | `get_object` | "What is …, and how is it related?" | the same record as the per-object JSON of `export` |
-| `list_decisions` | "Which decisions can you help with?" | decision trees and their facts |
+| `list_decisions` | "Which decisions can you help with?" For one decision also the facts it uses | decision trees and their facts |
 | `decide` | "Which option fits our situation?" Returns the next question when a fact is missing | `advise` |
 | `compare_options` | "How do these options compare for us?" | the scoring model of the decision, with the user's weights |
 
 Every answer carries object IDs, `status`, `authority` and `confidence`, so a client can say that an answer rests on unreviewed knowledge. It also carries the `graph_version`: the date of the newest object and a fingerprint of all objects. `api/graph.json` on the website has the same field, so you can see whether your copy is equal to the published one.
+
+Why these five, after a look at nine comparable servers in December 2026 ([#53](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/53)):
+
+- **Few tools.** Servers that offer documentation mostly have two to six: search, read, and sometimes a direct answer. `decide` and `compare_options` are what this graph adds.
+- **Short answers.** A list says what there is; the details come with a second call. `list_decisions` therefore gives the questions of one decision at a time.
+- **Tools only.** In the protocol the assistant itself chooses a tool, while resources are chosen by the application and prompts by the user. Add those when a user asks for them.
+- **No tool that writes an answer in prose.** The assistant does that, from objects with an ID and a status that the user can check.
 
 ## Invariants
 

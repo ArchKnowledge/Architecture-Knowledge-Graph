@@ -28,7 +28,7 @@ INSTRUCTIONS = """\
 A knowledge graph for data, information and enterprise architecture, with decision logic that people can review.
 
 - To choose between options ("do we need ...?", "which ... fits us?"): list_decisions, then decide. Pass only facts the \
-user has stated. While `complete` is false, ask the user the questions in `missing_facts` and call decide again; never \
+user has stated; list_decisions with that one decision names the facts it uses. While `complete` is false, ask the user the questions in `missing_facts` and call decide again; never \
 guess a fact. If the user does not know an answer, pass "unknown": the advice then says under which answers each option \
 holds (`only_if`), and `unknown_facts` shows what is worth finding out first.
 - To explain a subject: search_knowledge, then get_object.
@@ -109,14 +109,24 @@ def get_object(id_or_title: Annotated[str, Field(min_length=1, max_length=200, d
 
 
 @mcp.tool(title="List the decisions it can advise on", annotations=READ_ONLY)
-def list_decisions() -> dict[str, Any]:
-    """The architecture decisions that `decide` can advise on, with the facts about the user's situation each one uses."""
+def list_decisions(
+    decision: Annotated[str | None, Field(min_length=1, max_length=200, description="ID or title of one decision, to get its facts as well")] = None,
+) -> dict[str, Any]:
+    """The architecture decisions that `decide` can advise on. With `decision`: only that one, with the facts about the user's situation it uses.
+
+    The facts are useful when the user has already told something. Otherwise call `decide` without facts: it asks the first question.
+    """
     _, g, _ = graph()
+    chosen = advisable(g)
+    if decision is not None:
+        chosen = [d for d in chosen if d is engine(find_object, g, decision.strip())]
+        if not chosen:
+            raise ToolError(f"`decide` cannot advise on '{decision}'. Call list_decisions without a decision to see which ones it can.")
     out = []
-    for d in advisable(g):
+    for d in chosen:
         logic = linked_logic(g, d)
-        out.append({**object_ref(d), "summary": d.meta.get("summary"), "can_compare_options": bool(logic["scoring-model"]),
-                    "facts": [ask(f) for f in logic_facts(logic)]})
+        facts = {} if decision is None else {"facts": [ask(f) for f in logic_facts(logic)]}
+        out.append({**object_ref(d), "summary": d.meta.get("summary"), "can_compare_options": bool(logic["scoring-model"]), **facts})
     return versioned({"decisions": out})
 
 
@@ -126,7 +136,7 @@ def decide(
     facts: Annotated[dict[ShortText, bool | int | float | ShortText | None] | None, Field(
         max_length=100,
         description='What the user has stated about their situation, e.g. {"history.required": true}. Leave out what they have not '
-                    'said; use "unknown" for what they do not know. list_decisions gives the type and allowed values of each fact.')] = None,
+                    'said; use "unknown" for what they do not know. list_decisions with this decision gives the type and allowed values of each fact.')] = None,
 ) -> dict[str, Any]:
     """Advice for one architecture decision: ranked options with reasons, downsides, trust and the IDs they rest on.
 
