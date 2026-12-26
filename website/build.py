@@ -860,7 +860,8 @@ def write_search_index(site: Site) -> None:
 
 # --------------------------------------------------------------------------- static API (phase-1 precursor of the Knowledge Graph API)
 def write_api(site: Site) -> list[str]:
-    """api/graph.json, api/objects/<id>.json, api/review.json and llms.txt - published objects only, same data as the pages."""
+    """api/graph.json, api/objects/<id>.json, api/review.json and llms.txt - published objects only, same data as the pages.
+    Also the ontology, the JSON-LD context and the JSON schemas, where the permanent addresses lead (ontology/w3id.htaccess)."""
     import governance_engine
     api = DIST / "api" / "objects"
     api.mkdir(parents=True)
@@ -883,6 +884,10 @@ def write_api(site: Site) -> list[str]:
             if m.get(k) is not None:
                 rec[k] = m[k]
         (api / f"{m['id'].lower()}.json").write_text(json.dumps(rec, indent=2, default=str), encoding="utf-8")
+    system = REPO / "00-system"
+    shutil.copy(system / "ontology" / "akg-ontology.ttl", DIST / "api" / "ontology.ttl")
+    shutil.copy(system / "ontology" / "context.jsonld", DIST / "api" / "context.jsonld")
+    shutil.copytree(system / "schemas" / "json", DIST / "api" / "schema")
     graph = {"version": dakb.graph_version(site.graph), "nodes": [dakb.node_record(d) for d in pub],
              "edges": [{"source": s_.meta["id"], "type": r, "target": t.meta["id"]} for s_, r, t in site.edges
                        if s_.meta["id"] in pub_ids and t.meta["id"] in pub_ids],
@@ -903,7 +908,8 @@ def write_api(site: Site) -> list[str]:
              "All content is draft (status proposed) unless stated otherwise; check `status` and `authority` before relying on it.", "",
              "Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit the Architecture Knowledge Graph and link to the source.", "",
              "## Machine-readable", "", "- [Graph (published objects and typed relationships)](api/graph.json)",
-             "- [What needs a review or a check](api/review.json)", ""]
+             "- [What needs a review or a check](api/review.json)",
+             "- [Ontology: object types, relationships and fields, in Turtle](api/ontology.ttl)", "- [JSON-LD context](api/context.jsonld)", ""]
     lines += ["## Decisions", "", "Each file holds the questions, answers and options of one decision tree.", ""]
     lines += [f"- [{d.stem}](api/decisions/{d.meta['id'].lower()}.json): {d.meta['summary']}" for d, _ in site.decisions] + [""]
     lines += ["## Objects", ""] + [f"- [{d.meta['title']}](api/objects/{d.meta['id'].lower()}.json): {d.meta['type']}, {d.meta['status']}" for d in pub]

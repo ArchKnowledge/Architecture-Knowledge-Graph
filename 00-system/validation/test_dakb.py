@@ -296,6 +296,18 @@ def engine_tests() -> list:
     return results
 
 
+def permanent_address_test(dist: Path) -> tuple:
+    """The addresses that the ontology uses lead to files that the website really has."""
+    rules = (REPO / "00-system" / "ontology" / "w3id.htaccess").read_text(encoding="utf-8")
+    places = re.findall(r"^RewriteRule \S+ https://archknowledge\.github\.io/(\S*) \[R=30[23],L\]$", rules, re.M)
+    names = {"%1": "da-pat-0001", "$1": "pattern.schema.json"}
+    files = [re.sub(r"[%$]1", lambda m: names[m[0]], p) or "index.html" for p in places]
+    missing = [f for f in files if not (dist / f).exists()]
+    schema = json.loads((dist / "api" / "schema" / "pattern.schema.json").read_text(encoding="utf-8"))["$id"]
+    ok = len(files) == rules.count("\nRewriteRule ") == 7 and not missing and schema.endswith("/akg/schema/pattern.schema.json")
+    return ok, "website: the permanent addresses lead to files that exist", f"{files} missing={missing}"
+
+
 def website_tests() -> list:
     """Search index covers only published pages that exist; feedback links present; decision pages agree with the engine."""
     results = []
@@ -330,6 +342,7 @@ def website_tests() -> list:
         total, page = coverage.coverage(*dakb.build_graph())["total"], (dist / "governance.html").read_text(encoding="utf-8")
         results.append((f'{total["have_source"]} of the {total["need_source"]} objects that need a source have one' in page and "Review these first" in page,
                         "website: the governance page shows where trust is missing", str(total)))
+        results.append(permanent_address_test(dist))
         results += site_search_tests(dist)
         results += decide_page_tests(dist)
         results += review_page_tests(dist)
