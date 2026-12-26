@@ -81,9 +81,17 @@ def work_list(g, decisions: list[tuple], published: set[str], today: dt.date | N
     order = {d.meta["id"]: i for i, d in enumerate(by_importance(g))}
 
     def entry(d, tree) -> dict:
-        state = reviews.state_together([d, tree], today)
-        again = min(map(reviews.next_review, (d, tree))).isoformat() if state in ("due", "done") else None
-        return {"id": d.meta["id"], "title": d.stem, "version": str(d.meta["version"]), "state": state, "next_review": again}
+        # a reviewer may skip the scores, so a scoring model counts only once somebody has reviewed it
+        models = [m for m in linked_logic(g, d)["scoring-model"] if m.stem in published and reviews.last_review(m)]
+        parts = [d, tree, *models]
+        state = reviews.state_together(parts, today)
+        # the oldest review decides when the next one is due
+        last = min(map(reviews.last_review, parts), key=lambda e: dakb.as_date(e["date"])) if state != "first" else None
+        return {"id": d.meta["id"], "title": d.stem, "version": str(d.meta["version"]), "state": state,
+                "next_review": min(map(reviews.next_review, parts)).isoformat() if state in ("due", "done") else None,
+                "last_review": last and {"by": str(last["by"]), "date": str(last["date"])},
+                "changed": [{"id": x.meta["id"], "title": x.stem, "type": x.otype, "reviewed_version": str(reviews.last_review(x)["version"]),
+                             "version": str(x.meta["version"])} for x in parts if reviews.state(x, today) == "changed"]}
     return {"date": today.isoformat(), "decisions": [entry(*pair) for pair in sorted(decisions, key=lambda x: order[x[0].meta["id"]])],
             "check": [x for x in suspects.provisional(g) if x["title"] in published]}
 

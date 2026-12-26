@@ -136,6 +136,8 @@ class Site:
             if trees and self.is_pub(d) and self.is_pub(trees[0]):
                 self.decisions.append((d, trees[0]))
         self.work = coverage.work_list(self.graph, self.decisions, self.published)  # what needs a review or a check
+        self.n_reviewed = sum(map(reviews.is_reviewed, self.objects))
+        self.n_approved = sum(d.meta["status"] in advisor.APPROVED for d in self.objects)
 
     # -- helpers
     def is_pub(self, d) -> bool:
@@ -209,6 +211,7 @@ def layout(site: Site, *, title: str, description: str, body: str, path: str, pr
         "repo_url": E(site.cfg["repository_url"]), "gh_note": gh_note, "phase_n": str(site.phase["n"]), "year": str(dt.date.today().year),
         "footer_repo": site.repo_link(label="Source repository"),
         "n_objects": str(len(site.objects)), "n_edges": str(len(site.edges)),
+        "n_reviewed": str(site.n_reviewed), "n_approved": str(site.n_approved),
         "build_date": dt.date.today().isoformat(),
         "feedback": (f'<a href="{E(site.feedback_link())}">Send feedback</a> · ' if site.feedback_link() else ""),
     }
@@ -374,7 +377,7 @@ def fragments(site: Site, prefix: str) -> dict:
     f["n_rel_types"] = str(len(site.kcfg.relationships))
     f["n_domains"] = str(len(site.domains))
     f["n_rules"] = str(len(yaml.safe_load((REPO / "00-system/validation/rules.yaml").read_text())["rules"]))
-    f["n_approved"] = str(sum(statuses[s] for s in ("approved", "published", "implemented")))
+    f["n_reviewed"], f["n_approved"] = str(site.n_reviewed), str(site.n_approved)
     f["home_graph"] = home_graph(site, prefix)
     f["legend"] = legend_html()
     f["repo_link"] = site.repo_link(label="the source repository")
@@ -526,7 +529,9 @@ def object_page(site: Site, d) -> str:
     draft = ""
     if m.get("status") not in ("approved", "published", "implemented"):
         last = reviews.last_review(d)
-        seen = f'{E(last["by"])} reviewed it on {last["date"]}. Nobody has approved it yet.' if reviews.is_reviewed(d) else "Not yet reviewed or approved by a human architect."
+        moved = [TYPE_LABEL[c["type"]].lower() for w in site.work["decisions"] if w["id"] == m["id"] for c in w["changed"] if c["id"] != m["id"]]
+        since = f' Its {" and ".join(moved)} changed after that.' if moved else ""
+        seen = f'{E(last["by"])} reviewed it on {last["date"]}.{since} Nobody has approved it yet.' if reviews.is_reviewed(d) else "Not yet reviewed or approved by a human architect."
         draft = (f'<p class="notice" role="note"><strong>Draft knowledge.</strong> Status <code>{E(m["status"])}</code>, '
                  f'quality <code>{E(m["quality"])}</code>. {seen}</p>')
     decide = "".join(f'<p><a class="btn btn-primary" href="{prefix}{decide_path(x)}">Answer the questions</a></p>' for x, t in site.decisions if d in (x, t))
@@ -636,14 +641,26 @@ def subject(d) -> str:
     return review_sheet.plain(d.meta["summary"]).removeprefix("Reusable decision record for ")
 
 
+def changes(site: Site, item: dict) -> str:
+    """What has other content since its last review, with the versions and where to see the difference."""
+    base, public = site.cfg["repository_url"], site.cfg.get("repository_public")
+    rows = []
+    for c in item["changed"]:
+        text = f'{TYPE_LABEL[c["type"]]}: version {c["reviewed_version"]} was reviewed, and it is now {c["version"]}'
+        link = f' (<a href="{E(base)}/commits/HEAD/{quote(site.by_title[c["title"]].rel)}">all changes</a>)' if public else ""
+        rows.append(f"<li>{E(text)}{link}.</li>")
+    return f'<p>Changed since the last review:</p><ul>{"".join(rows)}</ul>' if rows else ""
+
+
 def review_lists(site: Site, prefix: str) -> tuple[str, str, str]:
     """The decisions that need a person's review, the most important first; those that had one, the oldest first; and who may review."""
     todo, done = [], []
     for item in site.work["decisions"]:
         d, state, when = site.by_title[item["title"]], item["state"], item["next_review"]
-        last, name = reviews.last_review(d), f'<a href="{prefix}{review_path(d)}">{E(d.stem)}</a>'
+        last, name = item["last_review"], f'<a href="{prefix}{review_path(d)}">{E(d.stem)}</a>'
         if state in ("first", "changed"):
-            note = f"Changed since the review of {last['date']}. " if state == "changed" else ""
+            what = " and ".join(TYPE_LABEL[c["type"]].lower() for c in item["changed"])
+            note = f"Changed since the review of {last['date']}: the {what}. " if state == "changed" else ""
             text = subject(d)
             todo.append(f'<li><h3>{name}</h3><p>{E(note + text[0].upper() + text[1:])}</p></li>')
         else:
@@ -658,7 +675,7 @@ def check_list(site: Site, prefix: str) -> str:
     """The topics that say themselves that something is not final or not checked, in a closed list."""
     items = []
     for c in site.work["check"]:
-        words = review_sheet.plain(c["quote"])
+        words = re.sub(r"\*\*|`", "", review_sheet.plain(c["quote"]))
         text = {"source": f"<p>One of its sources was not final: {source_html(words)}</p><p>Is there a final version now?</p>",
                 "edition": "<p>The edition or date has not been checked. Which one is current?</p>",
                 "text": f"<p>The text says: “{E(words)}” Can you check this?</p>"}[c["reason"]]
@@ -701,6 +718,7 @@ def review_page(site: Site, d, tree) -> str:
             + (f'<p>Where to find them:</p><ul>{"".join(links)}</ul>' if links else "") + "</details>"
     last = reviews.last_review(d)
     seen = (f'{E(last["by"])} reviewed version {E(str(last["version"]))} on {last["date"]}.' if last else "Nobody has reviewed it yet.")
+    changed = changes(site, next(x for x in site.work["decisions"] if x["id"] == d.meta["id"]))
     covers = ", ".join(f"{x.meta['id']} version {x.meta['version']}" for x in parts)
     fb = site.feedback_link(d.stem, f"Review of {d.meta['id']} - {d.stem}")
     body = f"""
@@ -709,6 +727,7 @@ def review_page(site: Site, d, tree) -> str:
   <h1>{E(d.stem)}</h1>
   <p class="lead">Is this good advice for {E(subject(d).rstrip("."))}?</p>
   <p class="notice" role="note">Written with AI assistance. {seen} Your answers stay in your browser until you send them yourself.</p>
+  {changed}
   <noscript><p>This page needs JavaScript to put your answers together. You can also read it and write your review in <a href="{E(site.cfg["review_url"])}">the form on GitHub</a>.</p></noscript>
   <form id="review" data-covers="{E(covers)}" data-object="{E(d.meta["id"])} {E(d.stem)}" data-url="{E(site.cfg["review_url"])}">
     <section><h2>1. Would you give this advice?</h2>

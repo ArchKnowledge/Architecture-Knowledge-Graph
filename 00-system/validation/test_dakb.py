@@ -343,6 +343,8 @@ def website_tests() -> list:
         results.append((f'{total["have_source"]} of the {total["need_source"]} objects that need a source have one' in page and "Review these first" in page,
                         "website: the governance page shows where trust is missing", str(total)))
         results.append(permanent_address_test(dist))
+        bar = f'a person has reviewed {total["reviewed"]} of the {total["objects"]} topics, and approved '
+        results.append((bar in page and bar in page_html and "awaiting human review" not in page + page_html, "website: every page says how much a person has reviewed", bar))
         results += site_search_tests(dist)
         results += decide_page_tests(dist)
         results += review_page_tests(dist)
@@ -440,20 +442,26 @@ def review_words_tests(dist: Path) -> list:
 
     def lists(state, *evidence, when=dt.date(2029, 1, 20)):
         d = SimpleNamespace(stem="D", meta={"id": "DA-X-1", "version": "0.1.0", "summary": "how to choose.", "evidence": list(evidence)})
-        site = SimpleNamespace(by_title={"D": d}, kcfg=build.dakb.Config(), work={"decisions": [{"title": "D", "state": state, "next_review": when and when.isoformat()}]})
+        site = SimpleNamespace(by_title={"D": d}, kcfg=build.dakb.Config(), work={"decisions": [{
+            "title": "D", "state": state, "next_review": when and when.isoformat(), "last_review": state != "first" and {"by": "ann", "date": "2027-01-20"},
+            "changed": [{"id": "DA-Y-1", "title": "T", "type": "decision-tree", "reviewed_version": "0.1.0", "version": "0.2.0"}] if state == "changed" else []}]})
         todo, done, _ = build.review_lists(site, "")
         return ["DA-X-1" in x.upper() for x in (todo, done)], todo + done
     # the state counts, not the review of the decision alone: its tree may have none, or may have changed
     first, changed = lists("first", review, when=None), lists("changed", review, when=None)
     due, done = lists("due", review), lists("done", review)
     states = first[0] == changed[0] == [True, False] and due[0] == done[0] == [False, True] and "Changed" not in first[1] \
-        and "Changed since the review of 2027-01-20" in changed[1] and "Due again since 2029-01-20" in due[1] and "Due again on 2029-01-20" in done[1]
+        and "Changed since the review of 2027-01-20: the decision tree." in changed[1] and "Due again since 2029-01-20" in due[1] and "Due again on 2029-01-20" in done[1]
 
     def check(*found, url="https://form.example/?page={page}"):
         site = SimpleNamespace(cfg={"feedback_url": url}, by_title={}, ref=lambda title, prefix: build.E(title),
                                work={"check": [{"id": f"DA-X-{i}", "title": f"T{i}", "reason": r, "quote": q} for i, (r, q) in enumerate(found)]})
         site.feedback_link = lambda *a: build.Site.feedback_link(site, *a)
         return build.check_list(site, "")
+    bold = check(("text", "**To verify:** the `edition`."))
+    item = {"changed": [{"id": "DA-Y-1", "title": "T", "type": "decision-tree", "reviewed_version": "0.1.0", "version": "0.2.0"}]}
+    place = SimpleNamespace(cfg={"repository_url": "https://code.example", "repository_public": True}, by_title={"T": SimpleNamespace(rel="a b/T.md")})
+    history, none = build.changes(place, item), build.changes(place, {"changed": []})
     odd = '<script>"x"</script> [[Real Name|shown]] [[Other]]'
     all_three, one = check(("source", odd + " https://a.example/b"), ("edition", odd), ("text", odd)), check(("text", "To verify."))
     words = all_three.count("&lt;script&gt;") == 2 and "<script" not in all_three and "[[" not in all_three and "Real Name" not in all_three and "shown Other" in all_three \
@@ -464,6 +472,8 @@ def review_words_tests(dist: Path) -> list:
     order = [page.find(x) for x in ("Needs a first review</h2>", "Reviewed</h2>", '<section id="check"', "<details", "Whose review counts</h2>")]
     return [(states, "website: the review page says what each state of a review means", str([first, changed, due, done])),
             (words and links, "website: what to check is safe text with the right words and a link to report it", all_three + one),
+            ("“To verify: the edition.”" in bold and "version 0.1.0 was reviewed, and it is now 0.2.0" in history
+             and 'href="https://code.example/commits/HEAD/a%20b/T.md"' in history and none == "", "website: a review shows what changed since the last one", bold + history + none),
             (-1 not in order and order == sorted(order), "website: what to check comes after the decisions to review", str(order))]
 
 
@@ -669,6 +679,7 @@ def coverage_tests() -> list:
     import coverage
     import dakb
     import reviews
+    from advisor import linked_logic
     cfg, g = dakb.build_graph()
     c = coverage.coverage(cfg, g)
     keys = [k for k, _ in coverage.COLUMNS]
@@ -697,11 +708,26 @@ def coverage_tests() -> list:
         return next((x["state"], x["next_review"]) for x in w["decisions"] if x["id"] == pairs[0][0].meta["id"])
     kept = [d.meta.get("evidence") for d in pairs[0]]
     states = [after("2028-05-01", "2028-03-01"), after(dt.date(2028, 5, 1), dt.date(2027, 1, 20)), after("2028-05-01", None)]
+    # a scoring model that somebody reviewed counts too: older, or changed since then
+    model = linked_logic(g, pairs[0][0])["scoring-model"][0]
+    parts, was = [*pairs[0], model], (model.meta.get("evidence"), model.meta["version"])
+
+    def with_model(version) -> dict:
+        for d, date, by in zip(parts, ("2028-05-01", "2028-03-01", "2028-02-01"), "abc"):
+            d.meta["evidence"] = [{"type": "review", "by": by, "ref": "issue 1", "date": date, "version": version if d is model else d.meta["version"]}]
+        x = next(x for x in coverage.work_list(g, pairs, published, day)["decisions"] if x["id"] == parts[0].meta["id"])
+        return {k: x[k] for k in ("state", "next_review", "last_review", "changed")}
+    model.meta["version"] = "0.3.1"
+    same, other = with_model("0.3.0"), with_model("0.2.4")
+    scored = same == {"state": "done", "next_review": "2030-02-01", "last_review": {"by": "c", "date": "2028-02-01"}, "changed": []} \
+        and other["state"] == "changed" and other["changed"] == [{"id": model.meta["id"], "title": model.stem, "type": "scoring-model", "reviewed_version": "0.2.4", "version": "0.3.1"}]
+    model.meta["evidence"], model.meta["version"] = was
     for d, evidence in zip(pairs[0], kept):
         d.meta["evidence"] = evidence
     return [(listed, "work list: every decision once, the most important first", str(ids)),
             (json.loads(json.dumps(work)) == work and (not hidden or [x["title"] for x in fewer] == [x["title"] for x in work["check"][1:]]),
              "work list: plain JSON, without topics that are not published", str(work["check"]) + str(fewer)),
+            (scored, "work list: a scoring model that was reviewed counts, and what changed is named", f"{same} {other}"),
             (states == [("done", "2030-03-01"), ("due", "2029-01-20"), ("first", None)], "work list: the next review is the earliest of a decision and its tree", str(states)),
             (sums and c["total"]["objects"] == len([d for d in g.docs if d.is_object]) and late["due"] <= late["objects"] - unreviewed,
              "stats: every object counts once per domain and per type, and nothing is due before a first review", str(c["total"]) + str(late)),
