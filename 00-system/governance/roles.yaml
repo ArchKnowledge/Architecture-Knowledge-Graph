@@ -4,7 +4,7 @@
 # `members` are GitHub handles. Assigning people to roles is a decision of the
 # repository owner; roles without members cannot approve anything (the validator
 # rejects governance records whose decider holds no matching role).
-version: 1.0.0
+version: 1.1.0
 
 repository_roles:
   repository-owner:
@@ -22,7 +22,7 @@ repository_roles:
   reviewer:
     accountable_for: "Content review"
     may: [set-status-validated, set-quality-reviewed, set-quality-validated, reject]
-    members: []
+    members: [DaLuSt]
   publisher:
     accountable_for: "Releases"
     may: [set-status-published, tag-release]
