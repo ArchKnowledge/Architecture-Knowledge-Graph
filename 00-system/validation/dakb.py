@@ -881,6 +881,10 @@ def main(argv=None) -> int:
     qs = sub.add_parser("questions", help="measure how well the graph finds the knowledge a question needs")
     qs.add_argument("--answers", metavar="FILE", help="score the written answers in this JSON file instead of search")
     qs.add_argument("--by-meaning", action="store_true", help="also use the optional model of embeddings.py")
+    ast = sub.add_parser("assistant-test", help="test whether an AI assistant turns a situation into the right facts, without guessing")
+    ast.add_argument("--answers", metavar="FILE", help="score the answers in this JSON file")
+    ast.add_argument("--all", action="store_true", help="every situation, instead of two per decision")
+    ast.add_argument("--out", metavar="FILE", help="write the sheet to this new file")
     sus = sub.add_parser("suspects", help="what may be outdated or contradictory, for a person to look at")
     ln = sub.add_parser("links", help="visit every source on the web and report the addresses that no longer work")
     ln.add_argument("--markdown", metavar="FILE", help="also write the broken ones to this file; empty when all is well")
@@ -897,7 +901,7 @@ def main(argv=None) -> int:
     sc.add_argument("--weight", action="append", help="CRITERION=WEIGHT")
     rc = sub.add_parser("recommend", help="evaluate recommendation rules against facts")
     rc.add_argument("--fact", action="append", required=True)
-    for p in (st, av, scn, qs, sus, ln, cat, dcd, sc, rc):
+    for p in (st, av, scn, qs, ast, sus, ln, cat, dcd, sc, rc):
         p.add_argument("--json", action="store_true", help="structured result (for the site, an API or an MCP server)")
     ck = sub.add_parser("check", help="everything a pull request needs: regenerate, validate, rules, tests, website")
     ck.add_argument("--base", default="origin/main", help="git ref to compare lifecycle transitions against")
@@ -908,10 +912,10 @@ def main(argv=None) -> int:
     gn = sub.add_parser("generate", help="ontology, JSON-LD context, JSON Schemas, templates")
     gn.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    import advisor, catalogue, conformance, coverage, decision_engine, generators, governance_engine, links, questions, report, review_sheet, rules_engine, scenarios, suspects
+    import advisor, assistant_test, catalogue, conformance, coverage, decision_engine, generators, governance_engine, links, questions, report, review_sheet, rules_engine, scenarios, suspects
     cmds = {"validate": cmd_validate, "export": cmd_export, "index": cmd_index, "stats": coverage.cmd_stats,
             "report": report.cmd_report, "governance-check": governance_engine.cmd_governance_check,
-            "advise": advisor.cmd_advise, "scenarios": scenarios.cmd_scenarios, "questions": questions.cmd_questions, "suspects": suspects.cmd_suspects, "links": links.cmd_links,
+            "advise": advisor.cmd_advise, "scenarios": scenarios.cmd_scenarios, "questions": questions.cmd_questions, "assistant-test": assistant_test.cmd_assistant_test, "suspects": suspects.cmd_suspects, "links": links.cmd_links,
             "review-sheet": review_sheet.cmd_review_sheet, "catalogue": catalogue.cmd_catalogue, "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
             "recommend": decision_engine.cmd_recommend, "rules": rules_engine.cmd_rules, "conformance": conformance.cmd_conformance, "check": cmd_check,
             "generate": generators.cmd_generate}

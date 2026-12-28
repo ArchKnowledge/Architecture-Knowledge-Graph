@@ -527,7 +527,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, conformance_tests, suspect_tests, link_tests, review_sheet_tests, vocabulary_tests, question_tests, meaning_tests,  advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, conformance_tests, suspect_tests, link_tests, review_sheet_tests, vocabulary_tests, question_tests, assistant_tests, meaning_tests, advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -733,6 +733,40 @@ def coverage_tests() -> list:
              "stats: every object counts once per domain and per type, and nothing is due before a first review", str(c["total"]) + str(late)),
             (policy, "stats: the types that need a source are those of the source policy", needs + " / " + free),
             (r.returncode == 0 and json.loads(r.stdout)["total"] == c["total"], "stats: JSON output", r.stdout[:300] + r.stderr)]
+
+
+def assistant_tests() -> list:
+    """The assistant test gives nothing away, and tells good answers from guesses."""
+    import assistant_test as at
+    import dakb
+    from advisor import advisable, linked_logic, logic_facts
+    from decision_engine import facts_vocabulary, find_object
+    g, listed = dakb.load_docs(), dakb.load_yaml(at.FILE)["scenarios"]
+    short, everything, words = at.chosen(listed), at.chosen(listed, True), facts_vocabulary()
+    paper = at.sheet(g, everything)
+    yes = {s["id"]: {f: True for f in logic_facts(linked_logic(g, find_object(g, s["decision"]))) if words[f]["type"] == "boolean"} for s in everything}
+    score = lambda pick, facts: at.measure(g, pick, {at.key(s): {"decision": s["decision"], "facts": facts(s)} for s in pick})["results"]  # noqa: E731
+    perfect, silent = score(everything, lambda s: s["facts"]), score(everything, lambda s: {})
+    eager = score(everything, lambda s: {**yes[s["id"]], **s["facts"]})
+    needs_question = sum("asks" in s["expect"] for s in everything)
+    one = next(s for s in short if any(v is True for v in s["facts"].values()))
+    turned = {f: not v if v is True else v for f, v in one["facts"].items()}
+    result = lambda answer: at.judge(g, one, answer)["result"]  # noqa: E731
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / "answers.json"
+        f.write_text(json.dumps({at.key(s): {"decision": s["decision"], "facts": s["facts"]} for s in everything}), encoding="utf-8")
+        long, forgot = run_tool("assistant-test", "--all", "--json", "--answers", str(f)), run_tool("assistant-test", "--answers", str(f))
+    return [
+        (len({at.key(s) for s in everything}) == len(everything) and {s["decision"] for s in short} == {d.meta["id"] for d in advisable(g)},
+         "assistant test: every situation has its own key, and the short sheet covers every decision", str(len(short))),
+        (not [s["id"] for s in listed if s["id"] in paper or s["because"] in paper], "assistant test: the sheet does not give the answers away", ""),
+        (perfect["right"] == len(everything) and not silent["wrong"] and not silent["guessed"], "assistant test: right answers score full marks, and saying too little is not a mistake", f"{perfect} {silent}"),
+        (eager["guessed"] >= 0.9 * needs_question > 0, "assistant test: filling in what the text does not tell is noticed", f"{eager}, {needs_question} need a question"),
+        ([result(a) for a in (None, {"decision": one["decision"], "facts": turned}, {"decision": "nothing", "facts": {}}, {"decision": one["decision"], "facts": {"no.such_fact": True}},
+                              {"decision": next(s["decision"] for s in short if s["decision"] != one["decision"]), "facts": {}})] == ["none", "wrong", "invalid", "invalid", "other-decision"],
+         "assistant test: a contradiction, another decision and wrong input are told apart", str(turned)),
+        (long.returncode == 0 and json.loads(long.stdout)["results"]["right"] == len(everything) and forgot.returncode and "--all" in forgot.stderr,
+         "assistant test: the command scores a file, and says when --all was forgotten", long.stderr + forgot.stderr)]
 
 
 def question_tests() -> list:
