@@ -527,7 +527,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, conformance_tests, suspect_tests, link_tests, review_sheet_tests, vocabulary_tests, question_tests, assistant_tests, meaning_tests, advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, conformance_tests, suspect_tests, link_tests, review_sheet_tests, vocabulary_tests, question_tests, honesty_tests, assistant_tests, meaning_tests, advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -733,6 +733,29 @@ def coverage_tests() -> list:
              "stats: every object counts once per domain and per type, and nothing is due before a first review", str(c["total"]) + str(late)),
             (policy, "stats: the types that need a source are those of the source policy", needs + " / " + free),
             (r.returncode == 0 and json.loads(r.stdout)["total"] == c["total"], "stats: JSON output", r.stdout[:300] + r.stderr)]
+
+
+def honesty_tests() -> list:
+    """Every answer says in whole sentences how far it can be trusted, and says something else after a review."""
+    from unittest import mock
+    import advisor
+    import dakb
+    import reviews
+    g = dakb.load_docs()
+    plain = lambda key, facts: " ".join(advisor.advise(g, key, facts)["tell_the_user"])  # noqa: E731
+    situation = {"history.required": True, "history.retroactive_corrections": True}
+    with mock.patch.object(reviews, "is_reviewed", lambda d: False):
+        nobody = plain("DA-ADR-0006", situation)
+    with mock.patch.object(reviews, "is_reviewed", lambda d: d.otype != "pattern"):
+        some = plain("DA-ADR-0006", situation)
+    with mock.patch.object(reviews, "is_reviewed", lambda d: True):
+        everybody = plain("DA-ADR-0006", situation)
+    open_question, doubt = plain("DA-ADR-0006", {}), plain("DA-ADR-0006", {"history.required": True, "history.retroactive_corrections": "unknown", "history.analytical_attributes_only": True})
+    silent = [d.stem for d in advisor.advisable(g) if not advisor.advise(g, d.stem)["tell_the_user"]]
+    return [
+        ("no person has reviewed" in nobody and "but not: Bitemporal Data Model" in some and "Select Historical" not in some and "has not been approved" in everybody and "no person" not in everybody,
+         "honesty: advice says which part of the knowledge a person has reviewed", f"{nobody} | {some} | {everybody}"),
+        ("no advice yet" in open_question and ("not known yet" in doubt or "still open" in doubt) and not silent, "honesty: advice says when it is not final", f"{open_question} | {doubt} | {silent}")]
 
 
 def assistant_tests() -> list:
@@ -1280,6 +1303,9 @@ def mcp_tests() -> list:
                         "mcp: goes on when the user does not know an answer", str(u)))
             _, o, _ = await ask("get_object", id_or_title="da-pat-0001")
             targets = {(r["type"], r["target"]) for r in o["relationships"]}
+            _, reviewed, _ = await ask("get_object", id_or_title="DA-ADR-0006")
+            res.append(("No person has reviewed" in o["tell_the_user"][0] and "reviewed this text on" in reviewed["tell_the_user"][0],
+                        "mcp: an object says whether a person has reviewed it", str((o["tell_the_user"], reviewed["tell_the_user"]))))
             res.append((graph_keys <= set(o) and o["sources"] and "## Disadvantages" in o["body_markdown"] and ("alternative-to", "DA-PAT-0002") in targets,
                         "mcp: reads an object with sources and relationships", str(o)))
             _, x, _ = await ask("compare_options", decision=history["id"], weights={"retroactive": 5})

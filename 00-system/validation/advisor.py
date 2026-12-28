@@ -128,6 +128,31 @@ def trust(docs) -> dict:
             "approved": all(d.meta.get("status") in APPROVED for d in docs)}
 
 
+def tell_the_user(g, d, advice: list, complete: bool, certain: bool, conflicts: list, decided_by: list[str]) -> list[str]:
+    """What a person must hear with the advice, in whole sentences: an assistant easily leaves out separate fields."""
+    out = []
+    if not complete:
+        out.append("This is not the final advice: a question is still open." if advice else "There is no advice yet: a question is still open.")
+    elif not certain:
+        out.append("The advice depends on something that is not known yet.")
+    if advice:
+        names = dict.fromkeys([d.stem, *(a["from"]["title"] for a in advice), *(o["title"] for a in advice for o in a["options"])])
+        parts = [p for p in (lookup(g, n) for n in names) if p is not None]
+        no = [p.stem for p in parts if not reviews.is_reviewed(p)]
+        if len(no) == len(parts):
+            out.append("This advice is a draft: no person has reviewed the knowledge it rests on.")
+        elif no:
+            out.append(f"A person has reviewed part of the knowledge behind this advice, but not: {'; '.join(no)}.")
+        else:
+            out.append("A person has reviewed the knowledge behind this advice" + ("." if all(p.meta["status"] in APPROVED for p in parts) else ", but it has not been approved."))
+        low = [p.stem for p in parts if p.meta["confidence"] == "low"]
+        if low:
+            out.append(f"There is little certainty about: {'; '.join(low)}.")
+    if conflicts:
+        out.append("Parts of the knowledge disagree about this situation: " + " ".join(c["text"] for c in conflicts))
+    return out + [f"This is advice. The decision is taken by {'the ' + ' / '.join(decided_by) if decided_by else 'a person'}, and recorded as an architecture decision."]
+
+
 def option(g, name: str, rank: int, tree, fired: list) -> dict:
     """An option with its reasons: the tree (if it chose it) and every fired rule that recommends it."""
     rules = [r for r in fired if name.lower() in (t.lower() for t in targets(r.meta["rule"]["recommend"]))]
@@ -226,8 +251,9 @@ def advise(g, key: str, facts: dict | None = None, weights: dict | None = None) 
     principles = dict.fromkeys(n for o in [d, *logic["decision-tree"]] for n in targets(o.meta.get("depends-on"))
                                if (p := lookup(g, n)) and p.otype == "principle")
     principles |= dict.fromkeys(n for r in fired for n in targets(r.meta["rule"].get("because")))
-    return {"decision": ref_record(g, d.stem), "decided_by": [ref_record(g, n) for n in targets(d.meta.get("decided-by"))],
-            "complete": complete, "certain": complete and not any(m["changes_advice"] for m in missing_facts + unknown_facts),
+    certain, people = complete and not any(m["changes_advice"] for m in missing_facts + unknown_facts), targets(d.meta.get("decided-by"))
+    return {"decision": ref_record(g, d.stem), "tell_the_user": tell_the_user(g, d, advice, complete, certain, conflicts, people),
+            "decided_by": [ref_record(g, n) for n in people], "complete": complete, "certain": certain,
             "facts": facts, "advice": advice,
             "reasons": {"path": path, "rules": [ref_record(g, r.stem) for r in fired], "undetermined_rules": undetermined,
                         "principles": [ref_record(g, n) for n in principles]},
@@ -310,6 +336,5 @@ def cmd_advise(args) -> int:
         print(f"\nNOT DECIDED  rule {u['title']} [{u['id']}]: needs {', '.join(u['needs'])}")
     if r["unused_facts"]:
         print("\nNOT USED FOR THIS DECISION\n  " + ", ".join(r["unused_facts"]))
-    who = " / ".join(p["title"] for p in r["decided_by"]) or "a person"
-    print(f"\nThis is advice. The decision is taken by the {who} and recorded as an architecture decision.")
+    print("\nGOOD TO KNOW\n" + "\n".join(f"  {t}" for t in r["tell_the_user"]))
     return code
