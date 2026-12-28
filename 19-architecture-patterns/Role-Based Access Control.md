@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-28
 sources:
   - "Sandhu, Coyne, Feinstein & Youman, Role-Based Access Control Models, IEEE Computer 29(2), 1996, https://csrc.nist.gov/csrc/media/projects/role-based-access-control/documents/sandhu96.pdf"
 evidence:
@@ -76,7 +76,7 @@ Person → role → permission → data set
 
 ## When Not to Use
 
-- Access depends on properties of each record or on the situation → [[Attribute-Based Access Control]].
+- Access depends on properties of each record or on the situation, in more combinations than you can oversee as roles → [[Attribute-Based Access Control]]. For a few combinations, roles with some rules on records are enough.
 
 ## Alternatives
 

@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-28
 sources:
   - "Martin Fowler, Microservice Premium, https://martinfowler.com/bliki/MicroservicePremium.html"
   - "Martin Fowler, Monolith First, https://martinfowler.com/bliki/MonolithFirst.html"
@@ -79,7 +79,7 @@ one release: [ orders | customers | invoices ]  each with its own tables
 
 ## When Not to Use
 
-- Several teams keep waiting for each other's release → [[Separate Services per Domain]].
+- Several teams keep waiting for each other's release, and the borders between the parts are clear and stable → [[Separate Services per Domain]].
 
 ## Alternatives
 

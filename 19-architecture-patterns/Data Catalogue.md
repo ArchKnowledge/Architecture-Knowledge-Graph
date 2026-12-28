@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-28
 sources:
   - "Halevy et al., Goods: Organizing Google's Datasets, SIGMOD 2016, https://research.google/pubs/goods-organizing-googles-datasets/"
   - "OpenMetadata documentation, version 2.1, Data Discovery, https://docs.open-metadata.org/latest/how-to-guides/data-discovery"
@@ -81,7 +81,7 @@ owners and experts → meaning, owner, rules            ─┴→ catalogue → 
 
 ## When Not to Use
 
-- A few dozen data sets → [[Shared List of Data Sets]].
+- A few dozen data sets that do not change much → [[Shared List of Data Sets]].
 
 ## Alternatives
 
