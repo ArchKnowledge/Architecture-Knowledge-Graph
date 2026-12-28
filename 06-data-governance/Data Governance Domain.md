@@ -30,6 +30,7 @@ Objects are listed if their `domain` is **Data Governance** or they live in `06-
 ### Patterns
 
 - [[Central Data Team]] `DA-PAT-0034` · proposed — One team collects, prepares and delivers data for the whole organisation, while business owners stay accountable for its meaning.
+- [[Central Team with Embedded Specialists]] `DA-PAT-0124` · proposed — One central team builds and maintains the shared data, while some of its people work in the departments and learn to know the data there.
 - [[Federated Data Ownership]] `DA-PAT-0035` · proposed — Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared...
 
 ### Anti-Patterns
@@ -40,7 +41,7 @@ Objects are listed if their `domain` is **Data Governance** or they live in `06-
 
 ### Decisions
 
-- [[Select Data Ownership Model]] `DA-ADR-0017` · proposed — Reusable decision record for choosing between one central data team and business teams that own their data products.
+- [[Select Data Ownership Model]] `DA-ADR-0017` · proposed — Reusable decision record for choosing between one central data team, a central team with people in the departments, and business teams th...
 
 ### Governance Models & Processes
 

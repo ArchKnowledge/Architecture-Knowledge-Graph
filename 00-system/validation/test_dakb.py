@@ -598,7 +598,7 @@ def decision_record_tests() -> list:
     import dakb
     res = []
     cases = [("DA-ADR-0006", "Keep Claims History", ["history.required=yes", "history.retroactive_corrections=yes"]),
-             ("DA-ADR-0007", "Connect Stock Levels", ["integration.copy_allowed=yes", "integration.business_events_needed=no", "integration.low_latency=unknown", "integration.cross_team=yes"]),
+             ("DA-ADR-0007", "Connect Stock Levels", ["integration.copy_allowed=yes", "integration.business_events_needed=no", "processing.max_delay_minutes=unknown", "integration.cross_team=yes"]),
              ("DA-ADR-0008", "Manage Supplier Data", []),
              ("DA-ADR-0009", "Move the Pension Records", ["migration.data_profiled=no"]),
              ("DA-ADR-0010", "Describe Our Terms", ["semantic.reasoning_required=no", "semantic.hierarchy_or_mappings=no", "semantic.represented_in_data_models=yes"])]

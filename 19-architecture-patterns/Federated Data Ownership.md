@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-23
-updated: 2026-12-24
+updated: 2026-12-28
 sources:
   - "Dehghani, Data Mesh Principles and Logical Architecture, 2020, https://martinfowler.com/articles/data-mesh-principles.html"
   - "Bode et al., Towards Avoiding the Data Mess: Industry Insights from Data Mesh Implementations, 2024 version, https://arxiv.org/abs/2302.01713"
@@ -99,7 +99,7 @@ Shared rules and shared platform below all teams
 
 ## Alternatives
 
-[[Central Data Team]].
+[[Central Data Team]], [[Central Team with Embedded Specialists]].
 
 ## Examples
 

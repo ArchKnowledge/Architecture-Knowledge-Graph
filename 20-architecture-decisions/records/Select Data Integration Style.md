@@ -13,12 +13,13 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.3
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-12-24
+updated: 2026-12-28
 sources: []
-evidence: []
-summary: Reusable decision record for choosing between batch ETL/ELT, change data capture, event-based integration and data virtualization for a data flow.
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-28, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/149", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Not all situations were asked; the scores were not judged."}
+summary: Reusable decision record for choosing between batch ETL/ELT, small batches, change data capture, event-based integration and data virtualization for a data flow.
 decision_status: proposed
 decided-by:
 - '[[Solution Architect]]'
@@ -41,9 +42,10 @@ Which integration style meets latency, coupling, history and governance needs?
 ## Options
 
 1. [[Batch Extract-Transform-Load]]
-2. [[Change Data Capture]]
-3. Event-based integration ([[Event Sourcing]] or [[Event-Driven Integration]])
-4. [[Data Virtualization]]
+2. [[Micro-Batch Processing]]
+3. [[Change Data Capture]]
+4. [[Event-Driven Integration]]. This does not require [[Event Sourcing]]; that is a choice of the publisher about its own records.
+5. [[Data Virtualization]]
 
 Cross-cutting: govern the interface with a [[Data Contract]].
 

@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-24
+updated: 2026-12-28
 sources:
   - "Goedegebuure et al., Data Mesh: A Systematic Gray Literature Review, 2024 version, https://arxiv.org/abs/2304.01062"
 evidence:
@@ -76,10 +76,11 @@ Departments (owners) → central data team (build and maintain) → users
 ## When Not to Use
 
 - Teams wait for months, and they have the people to do it themselves → [[Federated Data Ownership]].
+- The team does not know the data of the departments well enough, and the departments have no people for data → [[Central Team with Embedded Specialists]].
 
 ## Alternatives
 
-[[Federated Data Ownership]].
+[[Central Team with Embedded Specialists]], [[Federated Data Ownership]].
 
 ## Examples
 

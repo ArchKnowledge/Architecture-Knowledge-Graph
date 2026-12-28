@@ -10,9 +10,9 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-28
 sources: []
 evidence: []
 summary: Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application and effort.
@@ -55,6 +55,21 @@ scoring_model:
       meaning: "Delivers the tables of the source; meaning is added in the transformation."
       source_change: "Needs read access only."
       effort: "Simple, easy to restart and to reconcile."
+  - option: '[[Micro-Batch Processing]]'
+    scores:
+      freshness: 3
+      source_load: 2
+      history: 3
+      meaning: 2
+      source_change: 4
+      effort: 3
+    because:
+      freshness: "The data is some minutes old."
+      source_load: "Reads the source every few minutes, also in busy hours."
+      history: "Every load can be kept; changes between two loads are lost."
+      meaning: "Delivers the tables of the source; meaning is added in the transformation."
+      source_change: "Needs read access only."
+      effort: "Works like batch, but each run has to be finished before the next one starts."
   - option: '[[Change Data Capture]]'
     scores:
       freshness: 5
@@ -70,21 +85,21 @@ scoring_model:
       meaning: "Shows which rows changed, not why, in the structure of the source tables."
       source_change: "The application stays as it is, but the database must give access to its log."
       effort: "Needs a connector, monitoring and repair after gaps."
-  - option: '[[Event Sourcing]]'
+  - option: '[[Event-Driven Integration]]'
     scores:
       freshness: 5
       source_load: 4
-      history: 5
+      history: 3
       meaning: 5
-      source_change: 1
-      effort: 1
+      source_change: 2
+      effort: 2
     because:
-      freshness: "Events can be passed on as they happen."
-      source_load: "Consumers read the events, not the operational tables."
-      history: "All events are kept and can be replayed."
+      freshness: "Events are passed on as they happen."
+      source_load: "Consumers read the channel, not the operational tables."
+      history: "A log keeps events for as long as it is set up to; the receiver has to keep them for longer."
       meaning: "An event says what happened in business terms."
-      source_change: "The application has to be designed around events."
-      effort: "Needs event design, versions and projections."
+      source_change: "The application has to publish the events."
+      effort: "Needs a channel, agreements on events, and receivers that can handle a message twice."
   - option: '[[Data Virtualization]]'
     scores:
       freshness: 5
@@ -102,8 +117,9 @@ scoring_model:
       effort: "Quick to set up; there are no copies to manage."
 assesses:
 - '[[Batch Extract-Transform-Load]]'
+- '[[Micro-Batch Processing]]'
 - '[[Change Data Capture]]'
-- '[[Event Sourcing]]'
+- '[[Event-Driven Integration]]'
 - '[[Data Virtualization]]'
 supports:
 - '[[Select Data Integration Style]]'
@@ -123,8 +139,9 @@ Make the trade-offs between integration styles explicit. The [[Data Integration 
 | Option | Fresh data (w1) | Low load on the source (w1) | Keeps history (w1) | Carries business meaning (w1) | No change to the source application (w1) | Low effort to build and run (w1) | Weighted |
 |---|---|---|---|---|---|---|---|
 | [[Batch Extract-Transform-Load]] | 1 | 3 | 3 | 2 | 4 | 4 | 56.7% |
+| [[Micro-Batch Processing]] | 3 | 2 | 3 | 2 | 4 | 3 | 56.7% |
 | [[Change Data Capture]] | 5 | 4 | 4 | 1 | 4 | 2 | 66.7% |
-| [[Event Sourcing]] | 5 | 4 | 5 | 5 | 1 | 1 | 70.0% |
+| [[Event-Driven Integration]] | 5 | 4 | 3 | 5 | 2 | 2 | 70.0% |
 | [[Data Virtualization]] | 5 | 1 | 1 | 3 | 4 | 4 | 60.0% |
 
 Why these scores:
@@ -136,6 +153,13 @@ Why these scores:
     - Carries business meaning, 2: Delivers the tables of the source; meaning is added in the transformation.
     - No change to the source application, 4: Needs read access only.
     - Low effort to build and run, 4: Simple, easy to restart and to reconcile.
+- **[[Micro-Batch Processing]]**
+    - Fresh data, 3: The data is some minutes old.
+    - Low load on the source, 2: Reads the source every few minutes, also in busy hours.
+    - Keeps history, 3: Every load can be kept; changes between two loads are lost.
+    - Carries business meaning, 2: Delivers the tables of the source; meaning is added in the transformation.
+    - No change to the source application, 4: Needs read access only.
+    - Low effort to build and run, 3: Works like batch, but each run has to be finished before the next one starts.
 - **[[Change Data Capture]]**
     - Fresh data, 5: Changes arrive shortly after they happen.
     - Low load on the source, 4: Reads the log instead of the tables.
@@ -143,13 +167,13 @@ Why these scores:
     - Carries business meaning, 1: Shows which rows changed, not why, in the structure of the source tables.
     - No change to the source application, 4: The application stays as it is, but the database must give access to its log.
     - Low effort to build and run, 2: Needs a connector, monitoring and repair after gaps.
-- **[[Event Sourcing]]**
-    - Fresh data, 5: Events can be passed on as they happen.
-    - Low load on the source, 4: Consumers read the events, not the operational tables.
-    - Keeps history, 5: All events are kept and can be replayed.
+- **[[Event-Driven Integration]]**
+    - Fresh data, 5: Events are passed on as they happen.
+    - Low load on the source, 4: Consumers read the channel, not the operational tables.
+    - Keeps history, 3: A log keeps events for as long as it is set up to; the receiver has to keep them for longer.
     - Carries business meaning, 5: An event says what happened in business terms.
-    - No change to the source application, 1: The application has to be designed around events.
-    - Low effort to build and run, 1: Needs event design, versions and projections.
+    - No change to the source application, 2: The application has to publish the events.
+    - Low effort to build and run, 2: Needs a channel, agreements on events, and receivers that can handle a message twice.
 - **[[Data Virtualization]]**
     - Fresh data, 5: Reads the source at the moment of the question.
     - Low load on the source, 1: Every question runs on the source systems.

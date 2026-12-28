@@ -10,12 +10,12 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-28
 sources: []
 evidence: []
-summary: Comparison of a central data team and federated ownership on speed, knowledge, consistency, skills and effort to start.
+summary: Comparison of a central data team, a central team with embedded specialists, and federated ownership on speed, knowledge, consistency, skills and effort to start.
 scoring_model:
   scale:
     min: 1
@@ -50,6 +50,19 @@ scoring_model:
       consistency: "One team, one way of working."
       skills: "Specialists are in one place."
       start: "Needs one team and one budget."
+  - option: '[[Central Team with Embedded Specialists]]'
+    scores:
+      speed: 3
+      knowledge: 4
+      consistency: 4
+      skills: 2
+      start: 3
+    because:
+      speed: "Departments have their own contact, but the team stays one team."
+      knowledge: "The specialists learn the data in the department."
+      consistency: "One team and one way of working, if the specialists keep to it."
+      skills: "Needs enough people to give departments their own specialist."
+      start: "The team exists already; its people get another place to work."
   - option: '[[Federated Data Ownership]]'
     scores:
       speed: 4
@@ -65,6 +78,7 @@ scoring_model:
       start: "Changes tasks and budgets across the organisation."
 assesses:
 - '[[Central Data Team]]'
+- '[[Central Team with Embedded Specialists]]'
 - '[[Federated Data Ownership]]'
 supports:
 - '[[Select Data Ownership Model]]'
@@ -84,6 +98,7 @@ Make the trade-offs between ways to organise data work explicit. The [[Data Owne
 | Option | Quick when demand grows (w1) | Knowledge of the data (w1) | Data fits together (w1) | Needs few specialists (w1) | Easy to start (w1) | Weighted |
 |---|---|---|---|---|---|---|
 | [[Central Data Team]] | 2 | 2 | 4 | 4 | 4 | 64.0% |
+| [[Central Team with Embedded Specialists]] | 3 | 4 | 4 | 2 | 3 | 64.0% |
 | [[Federated Data Ownership]] | 4 | 5 | 3 | 1 | 1 | 56.0% |
 
 Why these scores:
@@ -94,6 +109,12 @@ Why these scores:
     - Data fits together, 4: One team, one way of working.
     - Needs few specialists, 4: Specialists are in one place.
     - Easy to start, 4: Needs one team and one budget.
+- **[[Central Team with Embedded Specialists]]**
+    - Quick when demand grows, 3: Departments have their own contact, but the team stays one team.
+    - Knowledge of the data, 4: The specialists learn the data in the department.
+    - Data fits together, 4: One team and one way of working, if the specialists keep to it.
+    - Needs few specialists, 2: Needs enough people to give departments their own specialist.
+    - Easy to start, 3: The team exists already; its people get another place to work.
 - **[[Federated Data Ownership]]**
     - Quick when demand grows, 4: Teams work side by side.
     - Knowledge of the data, 5: The people who know the data deliver it.

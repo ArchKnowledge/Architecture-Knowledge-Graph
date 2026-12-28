@@ -10,16 +10,16 @@
 #   {type: number, unit: minutes, min: 0, max: 1440, question: "..."}           min and max are optional
 # Every fact can also be answered `unknown`; the engine then explores each answer.
 # Trees and rules test numbers with at_least / at_most (see decision_engine.py).
-version: 1.24.0
+version: 1.25.0
 facts:
   history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
   history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}
   history.operational_queries:      {type: boolean, question: "Is historical data queried operationally (by applications or users of the operational system)?"}
   history.retroactive_corrections:  {type: boolean, question: "Must backdated business corrections be reconstructable 'as known at' a past time?"}
-  history.change_intent_required:   {type: boolean, question: "Is the reason or intent of each change required (audit with business meaning, replay)?"}
+  history.change_intent_required:   {type: boolean, question: "Is the reason or intent of each change required (audit with business meaning)?"}
+  history.event_replay_required:    {type: boolean, question: "Must the events themselves be kept and replayed, for example to rebuild a state or to feed another system?"}
   history.reproducibility_required: {type: boolean, question: "Must past decisions or reports be reproducible exactly (e.g. for regulators)?"}
   integration.copy_allowed:         {type: boolean, question: "May the data be physically copied to the consumer's environment?"}
-  integration.low_latency:          {type: boolean, question: "Is latency below the organisation's near-real-time threshold required?"}
   integration.business_events_needed: {type: boolean, question: "Do consumers need business events (intent) rather than row changes?"}
   integration.cross_team:           {type: boolean, question: "Is the interface cross-team or used by several consumers?"}
   mdm.shared_entity:                {type: boolean, question: "Is the entity shared by more than one system or process with material cost of inconsistency?"}
@@ -46,7 +46,7 @@ facts:
   privacy.identity_needed:          {type: boolean, question: "Must the user know who the person is, for example to contact them?"}
   privacy.all_fields_needed:        {type: boolean, question: "Does every user need all sensitive fields of the record?"}
   privacy.cannot_delete_records:    {type: boolean, question: "Will the data be stored where single records cannot be deleted, such as an event store?"}
-  processing.max_delay_minutes:     {type: number, unit: minutes, min: 0, max: 10080, question: "How old may the result be at most?"}
+  processing.max_delay_minutes:     {type: number, unit: minutes, min: 0, max: 10080, question: "How old may the data or the result be at most?"}
   processing.acts_within_delay:     {type: boolean, question: "Does a person or system really act on the result within that time?"}
   processing.several_consumers:     {type: boolean, question: "Must several systems read the same events, or read them again later?"}
   ai.asks_for_figures:              {type: boolean, question: "Do most questions to the AI assistant ask for figures or single records, such as revenue per region or the status of an order?"}
@@ -127,6 +127,7 @@ facts:
   modeling.many_changing_sources:   {type: boolean, question: "Does it combine many changing sources, and must you show later what each source delivered?"}
   modeling.read_as_whole:           {type: boolean, question: "Is the data always read and saved as one whole, with a structure that differs per item?"}
   ownership.central_bottleneck:     {type: boolean, question: "Do people wait too long because one central team does all data work?"}
+  ownership.central_knows_data:     {type: boolean, question: "Does the central team know the data of the departments well enough to deliver it right?"}
   ownership.capable_teams:          {type: boolean, question: "Are there several independent teams with people and time to build and maintain their own data?"}
   ownership.shared_rules:           {type: boolean, question: "Are there shared rules for identifiers, descriptions, quality and access, and a platform that all teams can use?"}
   semantic.reasoning_required:      {type: boolean, question: "Must machines infer new facts or check logical consistency from the model?"}

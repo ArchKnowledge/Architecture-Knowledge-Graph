@@ -12,9 +12,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.2
+version: 0.4.0
 created: 2026-09-29
-updated: 2026-12-24
+updated: 2026-12-28
 sources:
   - "Kimball Group, Type 2: Add New Row, Dimensional Modeling Techniques, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-2/"
 evidence:
@@ -78,7 +78,7 @@ fact_sales(customer_sk → dim_customer.sk, date_sk, amount)
 
 ## When Not to Use
 
-- Operational reconstruction or legal reproducibility → [[Bitemporal Data Model]].
+- Operational reconstruction, or reports that must be reproducible exactly → [[System-Versioned History Table]], or [[Bitemporal Data Model]] when corrections are backdated.
 
 ## Alternatives
 
