@@ -12,11 +12,11 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-28
 sources:
-  - "W3C Permanent Identifier Community Group, w3id.org documentation, https://w3id.org/docs/"
+  - "W3C Permanent Identifier Community Group, w3id.org documentation, https://docs.w3id.org/"
   - "W3C, Cool URIs for the Semantic Web, Interest Group Note, 2008, https://www.w3.org/TR/cooluris/"
 evidence:
   - {type: source-check, ref: "w3id.org documentation, creating an identifier, content negotiation and FAQ", date: 2026-12-26, note: "Grade A for the service. Supports: a name is requested with a pull request that names a GitHub account; the service only redirects and hosts no files; the target must exist first; names are meant to last for decades and are not deleted once in use. Checked by an AI assistant."}
