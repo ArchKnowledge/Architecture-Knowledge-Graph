@@ -84,6 +84,13 @@ On Windows, use `.venv\Scripts` instead of `.venv/bin`. Most other assistants ta
 
 Then ask, for example, *"Do we need bitemporal history?"* The assistant should ask you for the missing facts, and name the objects behind its answer. Restart it after updating the repository: the server reads the graph once, when it starts. Each answer names the `graph_version` it rests on. What can go wrong, and what is done about it, is in the [threat model](00-system/MCP-THREAT-MODEL.md).
 
+**Does your assistant guess?** Give it the sheet of this test in a new conversation, without access to this repository, and score its answers. "Guessed" and "wrong" are the results to worry about.
+
+```bash
+python 00-system/validation/dakb.py assistant-test --out sheet.md
+python 00-system/validation/dakb.py assistant-test --answers answers.json
+```
+
 **Optional: search by meaning.** Search looks at words, so it can miss a question that uses other words than the graph. A small language model helps: it raised the questions to explain something from 48 to 55 right, out of 63. Install it once (23 MB, plus about 130 MB of libraries) and restart the assistant. The model runs on your computer and sends nothing anywhere.
 
 ```bash
