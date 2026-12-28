@@ -18,7 +18,7 @@ created: 2026-09-29
 updated: 2026-09-29
 sources: []
 evidence:
-  - {type: review, by: DaLuSt, date: 2026-12-26, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/137"}
+  - {type: review, by: DaLuSt, date: 2026-12-28, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/137"}
 summary: Guides the choice between no MDM, reference data hub and the four master data hub styles.
 recommends:
 - '[[Master Data Hub]]'
