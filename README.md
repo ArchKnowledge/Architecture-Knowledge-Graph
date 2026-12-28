@@ -36,11 +36,11 @@ ADVICE
   Bitemporal history (transaction time may be realized by system versioning)
     1. Bitemporal Data Model [DA-PAT-0001, pattern, proposed]
        because:  Database History Pattern Decision Tree [DA-DTR-0001]; Retroactive Corrections Call for Bitemporal History [DA-RRL-0001]; Historical Requirements Are Explicit [DA-PRI-0010]
-       trust:    medium confidence, not reviewed yet, 1 source
+       trust:    medium confidence, not reviewed yet, 2 sources
        downside: Complex writes (period splitting) and queries.
 ```
 
-Leave a fact out and it asks the next question. Answer `unknown` and it goes on: it shows under which answers each option holds, and which open question is most worth finding out. Under `WOULD CHANGE WITH ANOTHER ANSWER` you see which of your answers decide the outcome, and what the advice would be otherwise. If the parts of the knowledge base disagree, the answer says so under `DISAGREEMENT`.
+Leave a fact out and it asks the next question. Answer `unknown` and it goes on: it shows under which answers each option holds, and which open question is most worth finding out. Under `WOULD CHANGE WITH ANOTHER ANSWER` you see which of your answers decide the outcome, and what the advice would be otherwise. If the parts of the knowledge base disagree, the answer says so under `DISAGREEMENT`. Under `GOOD TO KNOW` it says whether a person has reviewed the knowledge behind it.
 
 More commands:
 
