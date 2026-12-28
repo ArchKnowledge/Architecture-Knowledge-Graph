@@ -17,7 +17,8 @@ version: 0.1.2
 created: 2026-09-29
 updated: 2026-12-24
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-26, version: 0.1.2, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/137"}
 summary: Reusable decision record for choosing a master data implementation style — registry, consolidation, coexistence or centralized.
 decision_status: proposed
 decided-by:
