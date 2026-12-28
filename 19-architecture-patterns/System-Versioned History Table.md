@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.0
+version: 0.4.0
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-28
 sources:
   - "Kulkarni & Michels, Temporal features in SQL:2011, SIGMOD Record 41(3), 2012, pp. 34-43, https://doi.org/10.1145/2380776.2380786"
   - "Microsoft, Temporal tables, SQL Server documentation, page dated 2026-08-18, https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables"
@@ -72,6 +72,7 @@ Current table (period open) ──on update/delete──▶ History table (close
 
 - Captures transaction time only; backdated business corrections are not represented as such.
 - History growth needs retention management.
+- Shows what changed and when. Who did it, and why, is visible only when the application stores that in the row. A deletion writes no new row, so its reason has to be stored first.
 
 ## Risks
 
@@ -82,6 +83,8 @@ Current table (period open) ──on update/delete──▶ History table (close
 ## When to Use
 
 - "What did the database say at time T?" is the key question.
+- The reason for each change is needed, but nobody has to replay the events: add a field for the reason.
+- A report must be reproducible, and corrections are not backdated: also keep the report with the figures it used.
 
 ## When Not to Use
 

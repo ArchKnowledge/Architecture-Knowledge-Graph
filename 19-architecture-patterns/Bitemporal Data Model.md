@@ -13,13 +13,15 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.0
+version: 0.4.0
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-28
 sources:
   - "Kulkarni & Michels, Temporal features in SQL:2011, SIGMOD Record 41(3), 2012, pp. 34-43, https://doi.org/10.1145/2380776.2380786"
+  - "Fowler, Bitemporal History, 2021, https://martinfowler.com/articles/bitemporal-history.html"
 evidence:
   - {type: source-check, ref: "Kulkarni & Michels 2012, sections 2.1 and 2.4", date: 2026-12-23, note: "Grade B. Supports the central claim: both periods on one row, the user supplies valid time, the system sets transaction time and keeps the earlier row, periods are closed-open. Advantages, disadvantages and when to use are not covered. Checked by an AI assistant."}
+  - {type: source-check, ref: "Fowler 2021, Using Bitemporality", date: 2026-12-28, note: "Grade C. Supports: useful when changes are backdated; better avoided otherwise, because it complicates a system; keeping the input data with the action can be enough for an audit. No archived copy saved yet. Checked by an AI assistant."}
 summary: Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.
 aliases:
 - Bitemporal Model
@@ -84,6 +86,7 @@ Queries filter on both periods ("as of valid date V, as known at T"). The inform
 
 ## When Not to Use
 
+- Corrections are not backdated → [[System-Versioned History Table]]. For a report, keep the figures it used.
 - Only an audit of changes is required → [[System-Versioned History Table]] or audit log.
 - Only analytical history of attribute changes → [[Slowly Changing Dimension Type 2]].
 

@@ -15,9 +15,9 @@ maturity: 2
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.3
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-12-24
+updated: 2026-12-28
 sources:
 - IBM, What is data integration?, https://www.ibm.com/think/topics/data-integration
 - AWS, What is data integration?, https://aws.amazon.com/what-is/data-integration/
@@ -46,8 +46,9 @@ Integration styles differ in latency, coupling, and where transformation happens
 | Style | Latency | Coupling | Pattern |
 |---|---|---|---|
 | Batch | hours–days | low runtime coupling | [[Batch Extract-Transform-Load]] |
+| Small batches | minutes | low runtime coupling | [[Micro-Batch Processing]] |
 | Change-based | seconds–minutes | medium | [[Change Data Capture]] |
-| Event-based | seconds | domain events as contract | [[Event Sourcing]] / event streaming |
+| Event-based | seconds | domain events as contract | [[Event-Driven Integration]] |
 | Virtual | query-time | high runtime coupling | [[Data Virtualization]] |
 
 The semantic side of integration (do these fields mean the same?) is often the harder part; see [[Meaning Before Representation]]. Interfaces should be governed by explicit [[Data Contract|data contracts]]. Anti-pattern: [[Point-to-Point Integration Sprawl]].

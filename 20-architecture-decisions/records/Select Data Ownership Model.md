@@ -13,12 +13,13 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-28
 sources: []
-evidence: []
-summary: Reusable decision record for choosing between one central data team and business teams that own their data products.
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-28, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/149", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Not all situations were asked; the scores were not judged."}
+summary: Reusable decision record for choosing between one central data team, a central team with people in the departments, and business teams that own their data products.
 aliases:
 - Data Operating Model
 - Introduce Data Mesh
@@ -41,20 +42,21 @@ An organisation wants to use more data, or its data team cannot keep up. Decisio
 
 ## Problem
 
-Who builds and maintains data for others: one central team, or the teams that know the data?
+Who builds and maintains data for others: one central team, the teams that know the data, or something in between?
 
 ## Options
 
 1. [[Central Data Team]]
-2. [[Federated Data Ownership]], known as data mesh
+2. [[Central Team with Embedded Specialists]], known as hub and spoke
+3. [[Federated Data Ownership]], known as data mesh
 
 ## Evaluation Criteria
 
-Where requests get stuck; number of independent teams; skills in those teams; shared rules and platform that exist already.
+Where requests get stuck; how well the central team knows the data; number of independent teams; skills in those teams; shared rules and platform that exist already.
 
 ## Trade-offs
 
-A central team uses scarce skills well and becomes a bottleneck when demand grows. Teams that own their data know it better, but each needs people, and the whole needs rules to keep fitting together.
+A central team uses scarce skills well and becomes a bottleneck when demand grows. Placing some of its people in the departments brings knowledge of the data, but those people serve two groups. Teams that own their data know it better, but each needs people, and the whole needs rules to keep fitting together.
 
 ## Decision
 
@@ -62,7 +64,7 @@ Pending — per context. The board of the organisation has to support it, becaus
 
 ## Consequences
 
-In both models, each data set has one accountable owner in the business. What changes is who does the work.
+In all models, each data set has one accountable owner in the business. What changes is who does the work.
 
 ## Assumptions
 

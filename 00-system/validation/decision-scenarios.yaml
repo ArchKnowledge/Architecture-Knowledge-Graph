@@ -40,7 +40,7 @@ scenarios:
 - id: history-loan-reasons
   decision: DA-ADR-0006
   situation: For every change to a loan application it must be clear which business event caused it and why. The history is replayed for audits, not used in daily work.
-  facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: false, history.operational_queries: false, history.change_intent_required: true, history.reproducibility_required: false}
+  facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: false, history.operational_queries: false, history.change_intent_required: true, history.event_replay_required: true, history.reproducibility_required: false}
   expect: {options: [Event Sourcing]}
   because: Audit with intent requires the events themselves.
 - id: history-audit-trail
@@ -63,60 +63,66 @@ scenarios:
   because: The requirement comes before the mechanism.
 - id: history-reasons-in-daily-work
   decision: DA-ADR-0006
-  situation: Case workers see the history of a permit in the application every day, including the reason for each change.
-  facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: false, history.operational_queries: true, history.change_intent_required: true, history.reproducibility_required: false}
-  expect: {options: [Event Sourcing]}
-  because: A system-versioned table records that something changed, not why.
+  situation: Case workers see the history of a permit in the application every day, including the reason for each change. Nobody replays the events.
+  facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: false, history.operational_queries: true, history.change_intent_required: true, history.event_replay_required: false, history.reproducibility_required: false}
+  expect: {options: [System-Versioned History Table]}
+  because: A field for the reason is enough when nobody replays the events.
 - id: history-legal-report
   decision: DA-ADR-0006
   situation: A yearly statutory report uses only descriptive attributes from the warehouse. It must be reproducible exactly. Corrections are not backdated.
   facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: true, history.operational_queries: false, history.change_intent_required: false, history.reproducibility_required: true}
-  expect: {options: [Bitemporal Data Model]}
-  because: Slowly Changing Dimension Type 2 says not to use it for legal reproducibility and refers to the bitemporal model.
+  expect: {options: [System-Versioned History Table], outcomes: [kept-report]}
+  because: Without backdated corrections one time dimension is enough. The report is kept with the figures it used.
 
 # ---------------------------------------------------------------- Select Data Integration Style
 - id: integration-patient-data
   decision: DA-ADR-0007
   situation: A hospital team wants a combined view of patient data from two systems. The data may not be copied.
-  facts: {integration.copy_allowed: false, integration.low_latency: false, integration.business_events_needed: false, integration.cross_team: false}
+  facts: {integration.copy_allowed: false, integration.business_events_needed: false, integration.cross_team: false}
   expect: {options: [Data Virtualization]}
   because: The data must stay where it is.
 - id: integration-nightly-ledger
   decision: DA-ADR-0007
   situation: One finance team loads its own ledger into its own reporting database every night.
-  facts: {integration.copy_allowed: true, integration.low_latency: false, integration.business_events_needed: false, integration.cross_team: false}
+  facts: {integration.copy_allowed: true, processing.max_delay_minutes: 1440, integration.business_events_needed: false, integration.cross_team: false}
   expect: {options: [Batch Extract-Transform-Load]}
   because: A delay of hours is fine, and one team needs no contract with itself.
 - id: integration-nightly-shared
   decision: DA-ADR-0007
   situation: The same nightly load, but five departments build reports on the result.
-  facts: {integration.copy_allowed: true, integration.low_latency: false, integration.business_events_needed: false, integration.cross_team: true}
+  facts: {integration.copy_allowed: true, processing.max_delay_minutes: 1440, integration.business_events_needed: false, integration.cross_team: true}
   expect: {options: [Batch Extract-Transform-Load, Data Contract]}
   because: Several consumers depend on structure and meaning, whatever the transport.
 - id: integration-stock-levels
   decision: DA-ADR-0007
   situation: The web shop team shows stock levels from the warehouse system of another team, at most a few seconds old. Only the current numbers matter.
-  facts: {integration.copy_allowed: true, integration.low_latency: true, integration.business_events_needed: false, integration.cross_team: true}
+  facts: {integration.copy_allowed: true, processing.max_delay_minutes: 0, integration.business_events_needed: false, integration.cross_team: true}
   expect: {options: [Change Data Capture, Data Contract]}
   because: Low-latency replication of row changes, across teams.
 - id: integration-order-events
   decision: DA-ADR-0007
   situation: Shipping, billing and marketing must react at once when an order is placed or cancelled, and must know which of the two happened.
-  facts: {integration.copy_allowed: true, integration.low_latency: true, integration.business_events_needed: true, integration.cross_team: true}
-  expect: {options: [Event Sourcing, Data Contract]}
-  because: Consumers need business events, not row changes. Publishing events without event sourcing would also fit, but the graph has no object for that yet.
+  facts: {integration.copy_allowed: true, processing.max_delay_minutes: 0, integration.business_events_needed: true, integration.cross_team: true}
+  expect: {options: [Event-Driven Integration, Data Contract]}
+  because: Consumers need business events, not row changes. Publishing events does not require event sourcing.
 - id: integration-daily-events
   decision: DA-ADR-0007
   situation: Once a day another team processes contract changes. It must know why each contract changed (moved, cancelled, corrected).
-  facts: {integration.copy_allowed: true, integration.low_latency: false, integration.business_events_needed: true, integration.cross_team: true}
-  expect: {options: [Event Sourcing, Data Contract]}
+  facts: {integration.copy_allowed: true, processing.max_delay_minutes: 1440, integration.business_events_needed: true, integration.cross_team: true}
+  expect: {options: [Event-Driven Integration, Data Contract]}
   because: A nightly copy of rows does not contain the reason, however long the delay may be.
 - id: integration-latency-open
   decision: DA-ADR-0007
   situation: The data may be copied and row changes are enough. How fresh it must be has not been discussed.
   facts: {integration.copy_allowed: true, integration.business_events_needed: false}
-  expect: {options: [], asks: integration.low_latency}
-  because: Freshness separates batch from streaming.
+  expect: {options: [], asks: processing.max_delay_minutes}
+  because: Freshness separates batch, small batches and a change stream.
+- id: integration-quarter-hour
+  decision: DA-ADR-0007
+  situation: A team copies the orders of its own application to its own dashboard. Fifteen minutes old is early enough.
+  facts: {integration.copy_allowed: true, processing.max_delay_minutes: 15, integration.business_events_needed: false, integration.cross_team: false}
+  expect: {options: [Micro-Batch Processing]}
+  because: Small batches are fast enough, and need no change stream.
 
 # ---------------------------------------------------------------- Select Master Data Hub Style
 - id: master-data-local
@@ -419,8 +425,8 @@ scenarios:
 # ---------------------------------------------------------------- data ownership (DA-ADR-0017)
 - id: ownership-small
   decision: DA-ADR-0017
-  situation: "A company of 80 people has one data analyst. Reports are ready within a day."
-  facts: {ownership.central_bottleneck: false}
+  situation: "A company of 80 people has one data analyst, who knows all the data. Reports are ready within a day."
+  facts: {ownership.central_bottleneck: false, ownership.central_knows_data: true}
   expect: {options: [Central Data Team]}
   because: "There is no bottleneck to solve."
 - id: ownership-no-people
@@ -441,6 +447,12 @@ scenarios:
   facts: {ownership.central_bottleneck: true, ownership.capable_teams: true, ownership.shared_rules: true}
   expect: {options: [Federated Data Ownership]}
   because: "All conditions are met."
+- id: ownership-wrong-reports
+  decision: DA-ADR-0017
+  situation: "Reports are ready in time, but often wrong, because the data team does not know how the clinics work. The clinics have nobody who can build with data."
+  facts: {ownership.central_bottleneck: false, ownership.central_knows_data: false, ownership.capable_teams: false}
+  expect: {options: [Central Team with Embedded Specialists], avoid: [Ownership in Name Only]}
+  because: "The knowledge is missing, not the speed. People from the team can learn it in the clinics."
 - id: ownership-fashion
   decision: DA-ADR-0017
   situation: "A director wants data mesh because competitors do it."

@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-28
 sources:
   - "Akidau et al., The Dataflow Model, PVLDB 8(12), 2015, https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf"
 evidence:
@@ -90,3 +90,4 @@ Source → new records since the last run → small job every few minutes → ta
 ## Related Decisions
 
 - [[Select Data Processing Style]]
+- [[Select Data Integration Style]]

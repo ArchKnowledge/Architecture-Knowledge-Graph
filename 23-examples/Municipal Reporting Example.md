@@ -10,9 +10,9 @@ epistemic_status: hypothesis
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-28
 sources: []
 evidence: []
 summary: Fictitious worked example of a municipality with a small data team that sets up reliable reports, in seven decisions.
@@ -31,7 +31,7 @@ steps:
   advice: [Shared List of Data Sets]
 - decision: '[[Select Data Ownership Model]]'
   situation: "The data team keeps up with the questions."
-  facts: {ownership.central_bottleneck: false}
+  facts: {ownership.central_bottleneck: false, ownership.central_knows_data: true}
   advice: [Central Data Team]
 - decision: '[[Select Data Platform Architecture]]'
   situation: "Reports compare ten years, while the systems keep two. The data consists of tables, may be copied, and is read by one product."
@@ -74,6 +74,7 @@ Each step takes one decision. The answers come from the situation, and the advic
     - Advice: [[Shared List of Data Sets]]
 2. **[[Select Data Ownership Model]]**. The data team keeps up with the questions.
     - Do people wait too long because one central team does all data work? **No**
+    - Does the central team know the data of the departments well enough to deliver it right? **Yes**
     - Advice: [[Central Data Team]]
 3. **[[Select Data Platform Architecture]]**. Reports compare ten years, while the systems keep two. The data consists of tables, may be copied, and is read by one product.
     - May the data be physically copied to the consumer's environment? **Yes**
@@ -82,7 +83,7 @@ Each step takes one decision. The answers come from the situation, and the advic
     - Must several engines or products read the same stored data directly, in an open format? **No**
     - Advice: [[Data Warehouse]]
 4. **[[Select Data Processing Style]]**. Figures of yesterday are early enough.
-    - How old may the result be at most? **1440**
+    - How old may the data or the result be at most? **1440**
     - Advice: [[Batch Extract-Transform-Load]]
 5. **[[Select Pipeline Orchestration]]**. The steps need each other's results, and all run on the new platform. Each step can safely run again. The data is ready at fixed times.
     - Can each step run again after a failure, without leaving double or half data? **Yes**

@@ -28,10 +28,10 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 - [[Backup and Recovery Decision Tree]] `DA-DTR-0031` · proposed — Guides the choice between a backup, recovery to any moment, a standby copy and building the data again.
 - [[Build or Buy Decision Tree]] `DA-DTR-0019` · proposed — Guides the choice between reusing software, a ready-made product, your own software, and a custom part beside a product.
 - [[Data Access Model Decision Tree]] `DA-DTR-0007` · proposed — Guides the choice between access by role and access by attributes.
-- [[Data Integration Pattern Decision Tree]] `DA-DTR-0002` · proposed — Guides the choice of an integration style based on copy permission, latency and the need for business intent.
+- [[Data Integration Pattern Decision Tree]] `DA-DTR-0002` · proposed — Guides the choice of an integration style based on copy permission, the need for business events and how old the data may be.
 - [[Data Migration Approach Decision Tree]] `DA-DTR-0004` · proposed — Guides the choice between big-bang and phased migration and the history scope to migrate.
 - [[Data Modeling Paradigm Decision Tree]] `DA-DTR-0010` · proposed — Guides the choice between normalised, dimensional, Data Vault, document and graph models.
-- [[Data Ownership Model Decision Tree]] `DA-DTR-0011` · proposed — Guides the choice between a central data team and federated ownership, and warns against decentralising too early.
+- [[Data Ownership Model Decision Tree]] `DA-DTR-0011` · proposed — Guides the choice between a central data team, a central team with people in the departments, and federated ownership, and warns against...
 - [[Data Platform Architecture Decision Tree]] `DA-DTR-0006` · proposed — Guides the choice between a warehouse, a lakehouse, a lake, a lake with a warehouse, and leaving the data in the sources.
 - [[Data Processing Style Decision Tree]] `DA-DTR-0009` · proposed — Guides the choice between batch, small batches and streaming, and the need for an event log.
 - [[Data Quality Check Decision Tree]] `DA-DTR-0018` · proposed — Guides the choice between checking at the entry, setting records aside, holding back a load, and watching.

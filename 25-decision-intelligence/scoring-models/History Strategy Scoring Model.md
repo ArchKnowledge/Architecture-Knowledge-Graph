@@ -10,9 +10,9 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-28
 sources: []
 evidence: []
 summary: Weighted comparison of history patterns against criteria such as retroactive corrections, query simplicity, change intent, effort and tool support.
@@ -60,7 +60,7 @@ scoring_model:
     because:
       retroactive: "Keeps the old and the new record, but not from when a correction applies."
       query: "The current state is a normal query; earlier states use 'as of'."
-      intent: "Records states, not reasons."
+      intent: "Records states. A reason is there only if the application fills in a field for it."
       effort: "The database keeps the versions by itself."
       tooling: "Several databases have it, each in its own way."
   - option: '[[Slowly Changing Dimension Type 2]]'
@@ -127,7 +127,7 @@ Why these scores:
 - **[[System-Versioned History Table]]**
     - Retroactive corrections, 2: Keeps the old and the new record, but not from when a correction applies.
     - Query simplicity, 4: The current state is a normal query; earlier states use 'as of'.
-    - Change intent captured, 1: Records states, not reasons.
+    - Change intent captured, 1: Records states. A reason is there only if the application fills in a field for it.
     - Low implementation effort, 5: The database keeps the versions by itself.
     - Tool and platform support, 4: Several databases have it, each in its own way.
 - **[[Slowly Changing Dimension Type 2]]**
