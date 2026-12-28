@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-28
 sources:
   - "UK Government, Government Cloud First policy, https://www.gov.uk/guidance/government-cloud-first-policy"
   - "UK National Cyber Security Centre, Cloud security shared responsibility model, https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/cloud-security-shared-responsibility-model"
@@ -76,7 +76,7 @@ partner: servers only for you, network, backups, building
 
 ## When Not to Use
 
-- The load goes up and down a lot → [[Public Cloud with Managed Services]].
+- The load goes up and down a lot, and nothing forbids the public cloud → [[Public Cloud with Managed Services]].
 
 ## Alternatives
 

@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-28
 sources:
   - "Harrer & Wider, Data Contracts, martinfowler.com, 2026-11-18, https://martinfowler.com/articles/data-contracts.html"
   - "Tilkov, Why You Should Avoid a Canonical Data Model, INNOQ, 2015, https://www.innoq.com/en/blog/2015/03/thoughts-on-a-canonical-data-model/"
@@ -81,7 +81,7 @@ Source (own tables) → published format + contract ─→ receiver 1 translates
 
 ## When Not to Use
 
-- Many systems that all create and change the same kind of data → [[Shared Exchange Model]].
+- Many systems that all create and change the same kind of data, and agree on what it means → [[Shared Exchange Model]].
 
 ## Alternatives
 

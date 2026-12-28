@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-28
 sources:
   - "Microsoft, Hybrid search, https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview"
   - "Microsoft, Choose an Azure service for vector search, https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search"
@@ -78,7 +78,8 @@ question ─┬→ by words   ─┐
 
 ## When Not to Use
 
-- One small collection in one database → [[Vectors in the Existing Database]].
+- One small collection → [[Compare All Vectors]].
+- One collection in a database that is fast enough, and no search engine yet → [[Vectors in the Existing Database]].
 
 ## Alternatives
 

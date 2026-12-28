@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-28
 sources:
   - "AWS, Managing the lifecycle of objects, Amazon S3 User Guide, https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
   - "PostgreSQL documentation, Table Partitioning, https://www.postgresql.org/docs/current/ddl-partitioning.html"
@@ -82,11 +82,13 @@ Daily job: end date passed? → on hold? → no → delete here and in the copie
 
 ## When to Use
 
-- There is no duty and no purpose left, and the data has no value as totals either.
+- At the end of the period for which data is kept, wherever it is stored.
+- There is no duty and no purpose left.
 
 ## When Not to Use
 
-- Totals are still useful → [[Anonymisation]].
+- A dispute, investigation or audit needs the data → [[Legal Hold]].
+- Totals are still useful. Then make them first, with [[Anonymisation]], and delete the original data after that.
 
 ## Alternatives
 
