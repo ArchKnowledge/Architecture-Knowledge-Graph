@@ -21,6 +21,7 @@ from urllib.parse import urlsplit
 
 import dakb
 
+CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)  # an address in code is an example, not a place to visit
 ADDRESS = re.compile(r"https?://[^\s\"'<>\])}]+")
 GONE = {404: "the page does not exist", 410: "the page was removed"}
 
@@ -30,7 +31,7 @@ def addresses(g) -> dict[str, list[dict]]:
     found: dict[str, dict] = {}
     for d in g.docs:
         if d.is_object:
-            for place in [*map(str, d.meta.get("sources") or []), d.body]:
+            for place in [*map(str, d.meta.get("sources") or []), CODE.sub(" ", d.body)]:
                 for url in ADDRESS.findall(place):
                     found.setdefault(url.rstrip(".,;:"), {})[d.meta["id"]] = d.stem
     return {u: [{"id": i, "title": t} for i, t in sorted(objects.items())] for u, objects in sorted(found.items())}

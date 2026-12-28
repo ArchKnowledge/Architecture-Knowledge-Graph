@@ -936,7 +936,7 @@ def link_tests() -> list:
     """Which web addresses count as broken. No internet needed: the visits are made up."""
     from types import SimpleNamespace
     import links
-    doc = SimpleNamespace(is_object=True, stem="A", meta={"id": "DA-X-1", "sources": ["Book, https://a.example/x/y.", "No address"]}, body="See (https://b.example/z).")
+    doc = SimpleNamespace(is_object=True, stem="A", meta={"id": "DA-X-1", "sources": ["Book, https://a.example/x/y.", "No address"]}, body="See (https://b.example/z). It starts with `https://c.example/`.\n```text\nhttps://d.example/\n```")
     other = SimpleNamespace(is_object=True, stem="B", meta={"id": "DA-X-2", "sources": ["https://a.example/x/y, page 3"]}, body="")
     where = links.addresses(SimpleNamespace(docs=[other, doc]))
     found = list(where) == ["https://a.example/x/y", "https://b.example/z"] and [o["id"] for o in where["https://a.example/x/y"]] == ["DA-X-1", "DA-X-2"]
