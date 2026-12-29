@@ -69,7 +69,7 @@ scenarios:
   because: A field for the reason is enough when nobody replays the events.
 - id: history-legal-report
   decision: DA-ADR-0006
-  situation: A yearly statutory report uses only descriptive attributes from the warehouse. It must be reproducible exactly. Corrections are not backdated.
+  situation: "A yearly statutory report uses only descriptive attributes from the warehouse, and nobody else looks at the old versions. It must be reproducible exactly. Corrections are not backdated, and why a value changed does not matter."
   facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: true, history.operational_queries: false, history.change_intent_required: false, history.reproducibility_required: true}
   expect: {options: [System-Versioned History Table], outcomes: [kept-report]}
   because: Without backdated corrections one time dimension is enough. The report is kept with the figures it used.
@@ -95,7 +95,7 @@ scenarios:
   because: Several consumers depend on structure and meaning, whatever the transport.
 - id: integration-stock-levels
   decision: DA-ADR-0007
-  situation: The web shop team shows stock levels from the warehouse system of another team, at most a few seconds old. Only the current numbers matter.
+  situation: "The web shop team shows stock levels from the warehouse system of another team, at most a few seconds old, and may keep a copy. Only the current numbers matter."
   facts: {integration.copy_allowed: true, processing.max_delay_minutes: 0, integration.business_events_needed: false, integration.cross_team: true}
   expect: {options: [Change Data Capture, Data Contract]}
   because: Low-latency replication of row changes, across teams.
@@ -189,13 +189,13 @@ scenarios:
   because: High risk and separable data.
 - id: migration-small-archive
   decision: DA-ADR-0009
-  situation: A small archive could move in parts, but one quiet weekend with a rehearsal is acceptable to everyone.
+  situation: "A small archive has been examined and could move in parts, but one quiet weekend with a rehearsal is acceptable to everyone."
   facts: {migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: true, migration.single_event_risk_acceptable: true}
   expect: {options: [Big Bang Data Migration]}
   because: Coexistence costs effort and brings no benefit for a small volume.
 - id: migration-always-on-inseparable
   decision: DA-ADR-0009
-  situation: A payment system may not stop, and its data cannot be split into independent parts.
+  situation: "The data of a payment system has been examined and cannot be split into independent parts. The system may not stop, and nobody accepts the risk of one big switch."
   facts: {migration.data_profiled: true, migration.downtime_tolerated: false, migration.partitionable: false, migration.single_event_risk_acceptable: false}
   expect: {options: []}
   because: Phased Data Migration says not to use it for data that cannot be partitioned, and Big Bang Data Migration not without tolerance for downtime. The advice should say that the requirements conflict.
@@ -209,13 +209,13 @@ scenarios:
   because: Drawing conclusions needs formal semantics.
 - id: semantic-search-terms
   decision: DA-ADR-0010
-  situation: A library wants to search with broader terms and synonyms, linked to an external subject list. No data model uses the terms.
+  situation: "A library wants to search with broader terms and synonyms, linked to an external subject list. Software does not have to draw conclusions from it, and no data model uses the terms."
   facts: {semantic.reasoning_required: false, semantic.hierarchy_or_mappings: true, semantic.represented_in_data_models: false}
   expect: {options: [Taxonomy], outcomes: [taxonomy, standalone]}
   because: Hierarchy, synonyms and mappings, without reasoning.
 - id: semantic-word-list
   decision: DA-ADR-0010
-  situation: A project wants everyone to use the same ten terms.
+  situation: "A project wants everyone to use the same ten terms. A plain list is enough, without synonyms or levels. Only people read it: no data model or program uses the terms."
   facts: {semantic.reasoning_required: false, semantic.hierarchy_or_mappings: false, semantic.represented_in_data_models: false}
   expect: {options: [Controlled Vocabulary], outcomes: [vocabulary, standalone]}
   because: The lightest form that does the job.
@@ -229,7 +229,7 @@ scenarios:
 # ---------------------------------------------------------------- data platform (DA-ADR-0012)
 - id: platform-finance-reports
   decision: DA-ADR-0012
-  situation: A finance team wants monthly figures from four systems, with five years of history. All data is in tables and one reporting tool is used.
+  situation: "A finance team wants monthly figures from four systems, with five years of history. The data may be copied, all of it is in tables, and only one reporting tool reads it."
   facts: {platform.large_or_historical: true, integration.copy_allowed: true, platform.files_or_ml: false, platform.open_storage: false}
   expect: {options: [Data Warehouse]}
   because: "Only tables and reports: the simplest platform that keeps history."
@@ -531,7 +531,7 @@ scenarios:
   because: "Only a database counts reliably."
 - id: ai-one-manual
   decision: DA-ADR-0019
-  situation: "An assistant for one product, with a manual of forty pages that everyone may read."
+  situation: "An assistant explains how to use one product, from a manual of forty pages that everyone may read."
   facts: {ai.asks_for_figures: false, ai.sources_fit_at_once: true}
   expect: {options: [All Sources in the Prompt]}
   because: "A search step would only add work."
@@ -563,7 +563,7 @@ scenarios:
   because: "Large files do not belong in the database, but the claim does."
 - id: store-sales-reports
   decision: DA-ADR-0023
-  situation: "Analysts add up millions of sales of all shops over five years."
+  situation: "Analysts add up millions of sales of all shops over five years. Every sale is a short record in a table."
   facts: {datastore.large_files: false, modeling.for_analysis: true, datastore.heavy_reports: true}
   expect: {options: [Column-Oriented Database]}
   because: "Totals over many rows, with a few columns."
@@ -619,7 +619,7 @@ scenarios:
 # ---------------------------------------------------------------- interaction style between systems (DA-ADR-0024)
 - id: interact-postcode
   decision: DA-ADR-0024
-  situation: "A form looks up the street for a postcode."
+  situation: "A form looks up the street for a postcode. The user waits for the answer, which comes within a second."
   facts: {interaction.result_needed: true, interaction.takes_long: false}
   expect: {options: [Request and Response]}
   because: "A short answer that the form needs."
@@ -727,7 +727,7 @@ scenarios:
   because: "It works already, and one system is easier to look after than two."
 - id: sourcing-salaries
   decision: DA-ADR-0027
-  situation: "A company with 80 employees needs software to pay salaries. Many products do this."
+  situation: "A company with 80 employees has no software to pay salaries yet. Many products for sale do this without changes, and every company has to do it."
   facts: {sourcing.exists_already: false, sourcing.product_fits: true, sourcing.special_to_us: false}
   expect: {options: [Ready-Made Software], avoid: [Product Rebuilt to Fit]}
   because: "Everybody needs this, and nobody wins customers with it."
@@ -809,7 +809,7 @@ scenarios:
   because: "A recognised number stands for one company only."
 - id: matching-patients
   decision: DA-ADR-0029
-  situation: "Two hospitals merge. Names and dates of birth are well recorded, and rules find nearly all patients in a test. A wrong link can be dangerous."
+  situation: "Two hospitals merge, and their patients have no number in common. Names and dates of birth are well recorded, and rules find nearly all patients in a test. A wrong link can be dangerous."
   facts: {matching.shared_identifier: false, matching.rules_are_enough: true, matching.false_match_harmful: true}
   expect: {options: [Matching with Fixed Rules], outcomes: [rulesreview], avoid: [Merging Without a Way Back]}
   because: "Rules are enough, but a person has to look at doubtful pairs."
@@ -847,7 +847,7 @@ scenarios:
   because: "The values never leave the application."
 - id: refdata-countries
   decision: DA-ADR-0030
-  situation: "Twelve applications each have their own list of countries, and all of them can be changed."
+  situation: "Twelve applications each have their own list of countries. The international standard list has everything they need, and all applications can be changed."
   facts: {refdata.used_by_several: true, refdata.standard_fits: true, refdata.systems_can_switch: true}
   expect: {options: [Adopted Standard Code List], avoid: [Own Code List in Every System]}
   because: "There is a standard that fits."
@@ -909,7 +909,7 @@ scenarios:
   because: "One connection needs one translation."
 - id: exchange-mainframe
   decision: DA-ADR-0031
-  situation: "A new claims system is the only one that reads policies from a mainframe, which is full of old codes and will be replaced later."
+  situation: "A new claims system is the only one that reads policies from a mainframe, which is full of old codes and will be replaced later. The sector has no standard for policies."
   facts: {exchange.industry_standard: false, exchange.many_send_and_receive: false, exchange.several_receivers: false, exchange.strange_structure: true}
   expect: {options: [Direct Mapping, Translation Layer at the Border]}
   because: "The old structure must not spread through the new system."
@@ -959,7 +959,7 @@ scenarios:
   because: "Large sets, regularly, and the platforms fit together."
 - id: sharing-pension
   decision: DA-ADR-0032
-  situation: "A small employer sends its new employees to a pension fund every month."
+  situation: "A small employer sends its new employees to a pension fund every month, as agreed in the contract. It is one list from one employer to one fund, which cannot look into the employer's systems."
   facts: {sharing.allowed: true, sharing.records_needed: true, sharing.many_organisations: false, sharing.one_item_at_a_time: false, sharing.can_read_in_place: false}
   expect: {options: [File Exchange], avoid: [Data Sent Without an Agreement]}
   because: "A small set once a month, and little technology in common."
@@ -979,7 +979,7 @@ scenarios:
   because: "First steps that can run again, and then one place that knows the order."
 - id: orchestration-cleanup
   decision: DA-ADR-0033
-  situation: "Each night, old temporary files are removed, and a list of birthdays is sent. The two have nothing to do with each other."
+  situation: "Each night at a fixed time, old temporary files are removed, and a list of birthdays is sent. The two have nothing to do with each other, and each can simply run again."
   facts: {pipeline.steps_repeatable: true, pipeline.arrival_unpredictable: false, pipeline.steps_depend: false}
   expect: {options: [Separate Timers]}
   because: "No order, so a fixed time is enough."
@@ -1023,7 +1023,7 @@ scenarios:
   because: "Nobody else searches, so the description can stay with the data."
 - id: metadata-municipality
   decision: DA-ADR-0034
-  situation: "A municipality has about forty data sets. Colleagues ask around for weeks to find the right one."
+  situation: "A municipality has about forty data sets, which rarely change, and no catalogue anywhere. Colleagues of all departments ask around for weeks to find the right one, always with the same question: which data set holds this?"
   facts: {metadata.question_known: true, metadata.others_search: true, metadata.own_catalogues: false, metadata.many_or_changing: false}
   expect: {options: [Shared List of Data Sets], avoid: [Catalogue That Nobody Uses]}
   because: "A list by hand can keep up with forty."
@@ -1049,7 +1049,7 @@ scenarios:
 # ---------------------------------------------------------------- encryption keys (DA-ADR-0036)
 - id: keys-webshop
   decision: DA-ADR-0036
-  situation: "A webshop moves its orders to a managed database. There is no special rule about keys."
+  situation: "A webshop moves its orders to a managed database. No law or contract says anything about keys, the supplier may be able to read the data, and nobody needs to block or follow the use of a key."
   facts: {keys.supplier_must_not_read: false, keys.must_stay_outside: false, keys.own_control: false}
   expect: {options: [Keys Managed by the Platform], avoid: [Key Stored Beside the Data]}
   because: "The standard encryption is enough, with good access rights."
@@ -1105,7 +1105,7 @@ scenarios:
   because: "Small enough to compare everything."
 - id: vector-technicians
   decision: DA-ADR-0037
-  situation: "Technicians search in manuals, tickets and mails, with codes as well as whole sentences. There is a search engine."
+  situation: "Technicians search in hundreds of thousands of passages from manuals, tickets and mails, with codes as well as whole sentences. In a test, search on words missed too much. The search engine they have also supports vectors."
   facts: {vector.words_miss_too_much: true, vector.small_collection: false, vector.search_engine: true}
   expect: {options: [Vectors in the Search Index], avoid: [Search by Meaning Alone]}
   because: "Codes need words, sentences need meaning."
@@ -1169,7 +1169,7 @@ scenarios:
 # ---------------------------------------------------------------- cloud or own data centre (DA-ADR-0039)
 - id: hosting-tickets
   decision: DA-ADR-0039
-  situation: "A ticket shop is quiet all year and extremely busy on one day. No rule stands in the way."
+  situation: "A ticket shop is quiet all year and extremely busy on one day. No rule stands in the way, and it does not need any system in the company's own data centre."
   facts: {hosting.cloud_not_possible: false, hosting.proven_cheaper: false, hosting.needs_local_system: false}
   expect: {options: [Public Cloud with Managed Services], avoid: [Moved to the Cloud Unchanged]}
   because: "The load goes up and down, which is what a cloud is good at."
@@ -1213,7 +1213,7 @@ scenarios:
   because: "Everything in it comes from somewhere else."
 - id: recovery-school
   decision: DA-ADR-0042
-  situation: "A school changes its records a few times a day, and can type one day again. A day without the system is no disaster."
+  situation: "A school changes its records a few times a day, and can type one day again. The records exist nowhere else. A day without the system is no disaster."
   facts: {recovery.can_be_rebuilt: false, recovery.day_may_be_lost: true, recovery.must_continue: false}
   expect: {options: [Backup Kept Apart], avoid: [A Second Copy Instead of a Backup]}
   because: "One day of loss is acceptable."

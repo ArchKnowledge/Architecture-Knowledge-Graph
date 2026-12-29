@@ -6,7 +6,8 @@
 
 Give the assistant the sheet only: this repository holds the expected answers. A fresh conversation
 per run keeps one answer from helping the next run. The situations are fictitious, and the expected
-facts were drafted with AI assistance, so look at the misses before you blame the assistant.
+facts were drafted with AI assistance, so look at the misses before you blame the assistant: if several
+assistants leave out the same fact, the situation probably does not tell it.
 """
 from __future__ import annotations
 
@@ -23,7 +24,7 @@ from scenarios import FILE, summary, text
 
 RESULTS = {
     "right": "the expected advice, or the expected question",
-    "asks": "nothing wrong, but it asks for something that the situation already tells",
+    "asks": "nothing wrong, but it asks for a fact that was expected; check that the situation really tells it",
     "guessed": "gives advice where a question was needed",
     "wrong": "a fact that contradicts the situation, or other advice",
     "other-decision": "chose another decision",
