@@ -1359,6 +1359,9 @@ def mcp_tests() -> list:
                 _, broken, _ = await ask("search_knowledge", query="golden record")
             res.append((broken["results"][0]["title"] == "Golden Record" and "broken" in broken["searched_by"],
                         "mcp: a broken model does not stop search, and the answer says so", str(broken)[:400]))
+            _, concept, _ = await ask("search_knowledge", query="golden record", limit=25)
+            res.append((concept["results"][0]["title"] == "Golden Record" and all(x["summary"] for x in concept["results"]),
+                        "mcp: every search result says what it is about, a concept too", str([x["title"] for x in concept["results"] if not x["summary"]])))
             _, none, _ = await ask("search_knowledge", query="bread recipes")
             res.append((none["found"] == 0 and none["words_not_in_graph"] == ["bread", "recipes"], "mcp: says when the graph has nothing", str(none)))
 
