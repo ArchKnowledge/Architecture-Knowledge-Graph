@@ -8,6 +8,7 @@ Run: python 00-system/validation/test_dakb.py
 3. Engine tests against the real repository (decision engine, rules engine, generators, website).
 4. Meta-test: every rule code the code can emit is documented in rules.yaml.
 """
+import html
 import json
 import os
 import re
@@ -308,6 +309,36 @@ def permanent_address_test(dist: Path) -> tuple:
     return ok, "website: the permanent addresses lead to files that exist", f"{files} missing={missing}"
 
 
+def accessibility_tests(dist: Path) -> list:
+    """What issue 156 found, on every page. Widths and colours need a browser and are not tested here."""
+    unreachable, unnamed, skipped, outside = [], [], [], []
+    for f in sorted(dist.rglob("*.html")):
+        text, name = f.read_text(encoding="utf-8"), str(f.relative_to(dist))
+        areas = re.findall(r"<pre\b[^>]*>|<div[^>]*class=\"(?:table-scroll|tree)\"[^>]*>", text)
+        unreachable += [name for a in areas if 'tabindex="0"' not in a]
+        unnamed += [name for a in areas if "role=" not in a or not re.search(r'aria-label="[^"]+"', a)]
+        if len(re.findall(r"<table\b", text)) != text.count('class="table-scroll"') + len(re.findall(r"<table class='rels'", text)):
+            unreachable.append(name)
+        levels = [int(n) for n in re.findall(r"<h([1-6])\b", text)]
+        if not levels or levels[0] != 1 or any(b > a + 1 for a, b in zip(levels, levels[1:])):
+            skipped.append(name)
+        if not text.find('id="main"') < text.find('class="preview-bar') < text.find("</main>"):
+            outside.append(name)
+    home = (dist / "index.html").read_text(encoding="utf-8")
+    svg = home[home.index('<svg class="kg"'):]
+    dots = [tuple(map(float, d)) for d in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"', svg)]
+    covered, labels = [], re.findall(r'<text x="([\d.]+)" y="([\d.]+)" text-anchor="(\w+)">([^<]+)</text>', svg)
+    for x, y, anchor, label in labels:
+        width = len(html.unescape(label)) * 7
+        left = float(x) - {"start": 0, "middle": width / 2, "end": width}[anchor]
+        covered += [label for cx, cy, r in dots if left < cx + r and cx - r < left + width and float(y) - 10 < cy + r and cy - r < float(y) + 3]
+    return [(not unreachable, "accessibility: the keyboard reaches every area that can scroll", str(unreachable[:5])),
+            (not unnamed, "accessibility: every area that can scroll has a role and a name", str(unnamed[:5])),
+            (not skipped, "accessibility: no heading level is skipped", str(skipped[:5])),
+            (not outside, "accessibility: the preview line is inside the main part", str(outside[:5])),
+            (len(labels) >= 8 and not covered, "accessibility: no dot covers a label in the homepage graph", str(covered))]
+
+
 def website_tests() -> list:
     """Search index covers only published pages that exist; feedback links present; decision pages agree with the engine."""
     results = []
@@ -343,6 +374,7 @@ def website_tests() -> list:
         results.append((f'{total["have_source"]} of the {total["need_source"]} objects that need a source have one' in page and "Review these first" in page,
                         "website: the governance page shows where trust is missing", str(total)))
         results.append(permanent_address_test(dist))
+        results += accessibility_tests(dist)
         bar = f'a person has reviewed {total["reviewed"]} of the {total["objects"]} topics, and approved '
         results.append((bar in page and bar in page_html and "awaiting human review" not in page + page_html, "website: every page says how much a person has reviewed", bar))
         results += site_search_tests(dist)

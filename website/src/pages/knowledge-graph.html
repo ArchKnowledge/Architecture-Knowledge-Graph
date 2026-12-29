@@ -19,7 +19,7 @@ description: How the Architecture Knowledge Graph works — knowledge objects, t
       {{ ego_graph }}
       {{ legend }}
     </figure>
-    <div class="tree" role="group" aria-label="Relationships of the example as a tree">{{ example_tree }}</div>
+    <div class="tree" tabindex="0" role="group" aria-label="Relationships of the example as a tree">{{ example_tree }}</div>
   </div>
 </section>
 
@@ -37,7 +37,7 @@ description: How the Architecture Knowledge Graph works — knowledge objects, t
     </div>
     <div>
       <h2>Relationship vocabulary</h2>
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Relationship vocabulary">
       <table>
         <thead><tr><th>Category</th><th>Types (canonical direction)</th><th class="num">In use</th></tr></thead>
         <tbody>{{ relationship_table }}</tbody>
@@ -53,7 +53,7 @@ description: How the Architecture Knowledge Graph works — knowledge objects, t
       <h2>Object types</h2>
       <p>Each type has a canonical schema: required metadata, allowed values and required sections. Counts are from the repository.</p>
     </div>
-    <div class="table-scroll">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Object types">
     <table>
       <thead><tr><th>Type</th><th>Purpose</th><th class="num">Objects</th></tr></thead>
       <tbody>{{ type_table }}</tbody>
@@ -70,7 +70,7 @@ description: How the Architecture Knowledge Graph works — knowledge objects, t
       <p>This website contains no copied knowledge: every page about an object is generated from its file at build time.</p>
     </div>
     <div>
-<pre aria-label="Architecture: one knowledge graph, several consumers">        Knowledge graph (Git)
+<pre tabindex="0" role="img" aria-label="Diagram: people read the knowledge graph in Git through GitHub and Obsidian. The website gives search, advice and files for programs. The MCP server serves AI assistants.">        Knowledge graph (Git)
                   │
      ┌────────────┼────────────┐
   GitHub       Website     MCP server

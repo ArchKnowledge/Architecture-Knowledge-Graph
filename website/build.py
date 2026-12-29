@@ -271,20 +271,19 @@ def home_graph(site: Site, prefix: str) -> str:
                     if s.meta["id"] in idset and t.meta["id"] in idset})
     W, H = 600, 470
     pos = force_layout(ids, edges, W, H)
-    placed, labelled = [], {}
+    radius = {i: 4 + min(deg[i], 14) * 0.55 for i in ids}
+    placed, labelled = [(x - radius[i], y - radius[i], x + radius[i], y + radius[i]) for i, (x, y) in pos.items()], {}  # a label covers no dot or label
     for i in sorted(ids, key=lambda i: (-deg[i], i)):  # most connected first
         x, y = pos[i]
-        r = 4 + min(deg[i], 14) * 0.55
-        w = len(byid[i].meta["title"]) * 7.4
-        anchor = "end" if x > W * 0.62 else "start"
-        x0 = x - r - 5 - w if anchor == "end" else x + r + 5
-        box = (x0, y - 9, x0 + w, y + 6)
-        if x0 < 2 or box[2] > W - 2:
-            continue
-        if any(not (box[2] < b[0] or box[0] > b[2] or box[3] < b[1] or box[1] > b[3]) for b in placed):
-            continue
-        placed.append(box)
-        labelled[i] = anchor
+        r, w = radius[i], len(byid[i].meta["title"]) * 7.4
+        for anchor, tx, ty, x0 in (("start", x + r + 5, y + 4, x + r + 5), ("end", x - r - 5, y + 4, x - r - 5 - w),
+                                   ("middle", x, y - r - 7, x - w / 2), ("middle", x, y + r + 15, x - w / 2)):
+            box = (x0, ty - 13, x0 + w, ty + 4)
+            if x0 >= 2 and box[2] <= W - 2 and box[1] >= 2 and box[3] <= H - 2 \
+                    and all(box[2] < b[0] or box[0] > b[2] or box[3] < b[1] or box[1] > b[3] for b in placed):
+                placed.append(box)
+                labelled[i] = (anchor, tx, ty)
+                break
         if len(labelled) >= 12:
             break
     out = [f'<svg class="kg" viewBox="0 0 {W} {H}" role="group" aria-labelledby="kg-title kg-desc">',
@@ -298,13 +297,12 @@ def home_graph(site: Site, prefix: str) -> str:
     out.append("</g><g class=\"kg-nodes\">")
     for i in ids:
         d, (x, y) = byid[i], pos[i]
-        r = 4 + min(deg[i], 14) * 0.55
+        r = radius[i]
         g = TYPE_GROUP[d.otype]
         label = ""
         if i in labelled:
-            anchor = labelled[i]
-            dx = -(r + 5) if anchor == "end" else r + 5
-            label = f'<text x="{x + dx:.1f}" y="{y + 4:.1f}" text-anchor="{anchor}">{E(d.meta["title"])}</text>'
+            anchor, tx, ty = labelled[i]
+            label = f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anchor}">{E(d.meta["title"])}</text>'
         out.append(f'<a href="{site.obj_href(d, prefix)}" class="t-{g}"><title>{E(d.meta["title"])} '
                    f'({E(TYPE_LABEL[d.otype])})</title><circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}"/>{label}</a>')
     out.append("</g></svg>")
@@ -358,12 +356,27 @@ def legend_html() -> str:
     return f'<ul class="legend" aria-label="Legend: node colour by object type">{items}</ul>'
 
 
+def reachable(content: str) -> str:
+    """Tables and preformatted text scroll sideways on a small screen: let the keyboard reach them, with a name from the heading above."""
+    heading = ["this page"]
+
+    def rep(m):
+        if m[1]:
+            heading[0] = html.unescape(re.sub(r"<[^>]+>", "", m[2])).strip()
+            return m[0]
+        if m[0] == "</table>":
+            return "</table></div>"
+        name = f'tabindex="0" role="group" aria-label="{E(("Table: " if m[0] == "<table>" else "Text block: ") + heading[0])}"'
+        return f'<div class="table-scroll" {name}><table>' if m[0] == "<table>" else f"<pre {name}>"
+    return re.sub(r"<(h[1-6])\b[^>]*>(.*?)</\1>|<table>|</table>|<pre>", rep, content, flags=re.S)
+
+
 # --------------------------------------------------------------------------- fragments
 def privacy_html(site: Site) -> str:
     """PRIVACY.md is the source of the website's privacy page; its links to repository files become repository links."""
     text = (REPO / "PRIVACY.md").read_text(encoding="utf-8").split("\n", 1)[1]   # the page has its own h1
     text = re.sub(r"\]\((?!https?://|#)([^)]+)\)", lambda m: f"]({site.cfg['repository_url']}/blob/HEAD/{m[1]})", text)
-    return markdown.markdown(text, extensions=["tables", "sane_lists"])
+    return reachable(markdown.markdown(text, extensions=["tables", "sane_lists"]))
 
 
 def fragments(site: Site, prefix: str) -> dict:
@@ -512,7 +525,7 @@ def render_body(site: Site, body: str, prefix: str) -> str:
             continue
         parts[i] = re.sub(r"\[\[([^\]\|#]+)(?:#[^\]\|]*)?(?:\|([^\]]*))?\]\]",
                           lambda m: site.ref(m.group(1).strip(), prefix, m.group(2)), part)
-    return markdown.markdown("".join(parts), extensions=["tables", "fenced_code", "sane_lists"])
+    return reachable(markdown.markdown("".join(parts), extensions=["tables", "fenced_code", "sane_lists"]))
 
 
 def object_page(site: Site, d) -> str:
@@ -522,8 +535,8 @@ def object_page(site: Site, d) -> str:
     in_rel = sorted([(site.kcfg.relationships[r]["inverse"], s) for s, r, t in site.edges if t is d],
                     key=lambda x: (x[0], x[1].meta["title"]))
     rel_rows = "".join(
-        f"<tr><td><code>{E(r)}</code></td><td>{site.ref(o.meta['title'], prefix)}</td>"
-        f"<td class=\"muted\">{E(TYPE_LABEL[o.otype])}</td></tr>" for r, o in out_rel + in_rel)
+        f"<tr><td><code>{E(r)}</code></td><td>{site.ref(o.meta['title'], prefix)}"
+        f"<span class=\"muted\">{E(TYPE_LABEL[o.otype])}</span></td></tr>" for r, o in out_rel + in_rel)
     layers = ", ".join(m.get("layer") or []) if isinstance(m.get("layer"), list) else (m.get("layer") or "—")
     lead = m.get("definition") or m.get("summary") or ""
     draft = ""
