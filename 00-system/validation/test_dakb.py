@@ -788,12 +788,14 @@ def honesty_tests() -> list:
     result = advisor.advise(g, "DA-ADR-0006", situation)
     unwritten = (tables[0] ^ set(result)) | (tables[1] ^ set(result["advice"][0])) | {f for f in ("trust", "rests_on", "because", "rank", *result["reasons"]) if f"`{f}`" not in page}
     silent = [d.stem for d in advisor.advisable(g) if not advisor.advise(g, d.stem)["tell_the_user"]]
+    vague = [d.stem for d in advisor.advisable(g) if (a := advisor.advise(g, d.stem))["missing_facts"][0]["question"] not in a["tell_the_user"][0] or a["comparison"]]
     return [
         ("no person has reviewed" in nobody and "but not: Bitemporal Data Model" in some and "Select Historical" not in some and "has not been approved" in everybody and "no person" not in everybody,
          "honesty: advice says which part of the knowledge a person has reviewed", f"{nobody} | {some} | {everybody}"),
-        ("no advice yet" in open_question and "This is advice" not in open_question and "This is advice" in nobody and ("not known yet" in doubt or "still open" in doubt) and not silent, "honesty: advice says when it is not final", f"{open_question} | {doubt} | {silent}"),
+        ("no advice yet" in open_question and "decision is taken" not in open_question and "This is advice" in nobody and ("not known yet" in doubt or "still open" in doubt) and not silent, "honesty: advice says when it is not final", f"{open_question} | {doubt} | {silent}"),
         ("no advice yet" in nobody_open and "This question comes from a draft: no person has reviewed" in nobody_open and "comes from a draft" not in open_question,
          "honesty: a question that is still open says whether a person has reviewed it", f"{nobody_open} | {open_question}"),
+        (not vague, "honesty: an open question is asked in full, and without scores that look like advice", str(vague)),
         (not unwritten, "honesty: ADVICE-RESULT.md describes every field of the advice, and no other", str(unwritten))]
 
 
@@ -1362,6 +1364,10 @@ def mcp_tests() -> list:
             _, concept, _ = await ask("search_knowledge", query="golden record", limit=25)
             res.append((concept["results"][0]["title"] == "Golden Record" and all(x["summary"] for x in concept["results"]),
                         "mcp: every search result says what it is about, a concept too", str([x["title"] for x in concept["results"] if not x["summary"]])))
+            _, history_texts, _ = await ask("search_knowledge", query="Select Historical Data Strategy", limit=5)
+            res.append((concept["tell_the_user"] and "golden record" in concept["results"][0]["title"].lower() and all("Select Historical Data Strategy" not in s for s in history_texts["tell_the_user"])
+                        and "Select Historical Data Strategy" in [x["title"] for x in history_texts["results"]],
+                        "mcp: search says which results no person has reviewed", f"{concept['tell_the_user']} | {history_texts['tell_the_user']}"))
             _, none, _ = await ask("search_knowledge", query="bread recipes")
             res.append((none["found"] == 0 and none["words_not_in_graph"] == ["bread", "recipes"], "mcp: says when the graph has nothing", str(none)))
 
