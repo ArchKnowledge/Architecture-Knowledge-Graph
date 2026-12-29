@@ -304,7 +304,7 @@ def permanent_address_test(dist: Path) -> tuple:
     files = [re.sub(r"[%$]1", lambda m: names[m[0]], p) or "index.html" for p in places]
     missing = [f for f in files if not (dist / f).exists()]
     schema = json.loads((dist / "api" / "schema" / "pattern.schema.json").read_text(encoding="utf-8"))["$id"]
-    ok = len(files) == rules.count("\nRewriteRule ") == 7 and not missing and schema.endswith("/akg/schema/pattern.schema.json")
+    ok = len(files) == rules.count("\nRewriteRule ") == 7 and not missing and schema.endswith("/archknowledge/schema/pattern.schema.json")
     return ok, "website: the permanent addresses lead to files that exist", f"{files} missing={missing}"
 
 
