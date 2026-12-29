@@ -89,7 +89,7 @@ def search_knowledge(
         except Exception as e:  # the model is an extra: a broken installation must not stop search
             searched_by = f"words; the model for meaning failed ({e.__class__.__name__}: {e})"
     return versioned({"found": len(hits), "searched_by": searched_by, "words_not_in_graph": unknown,
-                      "results": [{**object_ref(d), "domain": d.meta["domain"], "summary": d.meta.get("summary")} for d in hits[:limit]]})
+                      "results": [{**object_ref(d), "domain": d.meta["domain"], "summary": d.meta.get("summary") or d.meta.get("definition")} for d in hits[:limit]]})
 
 
 def about(d) -> list[str]:
