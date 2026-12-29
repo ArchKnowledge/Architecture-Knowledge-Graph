@@ -150,7 +150,7 @@ def tell_the_user(g, d, advice: list, complete: bool, certain: bool, conflicts: 
             out.append(f"There is little certainty about: {'; '.join(low)}.")
     if conflicts:
         out.append("Parts of the knowledge disagree about this situation: " + " ".join(c["text"] for c in conflicts))
-    return out + [f"This is advice. The decision is taken by {'the ' + ' / '.join(decided_by) if decided_by else 'a person'}, and recorded as an architecture decision."]
+    return out + [f"{'This is advice. ' if advice else ''}The decision is taken by {'the ' + ' / '.join(decided_by) if decided_by else 'a person'}, and recorded as an architecture decision."]
 
 
 def option(g, name: str, rank: int, tree, fired: list) -> dict:
