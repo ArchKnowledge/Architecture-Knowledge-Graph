@@ -12,16 +12,16 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-26
-updated: 2026-12-28
+updated: 2026-12-29
 sources:
   - "W3C Permanent Identifier Community Group, w3id.org documentation, https://docs.w3id.org/"
   - "W3C, Cool URIs for the Semantic Web, Interest Group Note, 2008, https://www.w3.org/TR/cooluris/"
 evidence:
   - {type: source-check, ref: "w3id.org documentation, creating an identifier, content negotiation and FAQ", date: 2026-12-26, note: "Grade A for the service. Supports: a name is requested with a pull request that names a GitHub account; the service only redirects and hosts no files; the target must exist first; names are meant to last for decades and are not deleted once in use. Checked by an AI assistant."}
   - {type: source-check, ref: "Cool URIs for the Semantic Web, section 4", date: 2026-12-26, note: "Grade B. Supports: a thing that is not a document can get an address with a hash, or an address that sends the reader on with status 303 to a document about it. Checked by an AI assistant."}
-summary: Register the name akg at w3id.org, so that the addresses of the ontology and of every object keep working when the website moves.
+summary: Register the name archknowledge at w3id.org, so that the addresses of the ontology and of every object keep working when the website moves.
 decision_status: proposed
 governed-by:
 - '[[Knowledge Repository Governance]]'
@@ -33,7 +33,9 @@ depends-on:
 
 ## Context
 
-The ontology, the JSON-LD context, the JSON schemas and the RDF export use addresses that start with `https://w3id.org/akg/`. Nobody has registered that name. On 26 December 2026 the address gave "not found", and the list of names had no `akg`.
+The ontology, the JSON-LD context, the JSON schemas and the RDF export use addresses that start with `https://w3id.org/archknowledge/`. Nobody has registered that name: on 29 December 2026 the list of names had no `archknowledge`.
+
+Until that day the addresses used the name `akg`. That name was never registered. The owner chose the longer name, because w3id.org asks people to avoid a name that can be confused with a well-known organisation, and AKG is also a brand of headphones and microphones.
 
 ## Problem
 
@@ -41,7 +43,7 @@ A program that follows such an address finds nothing. Somebody else could still 
 
 ## Options
 
-1. Register `akg` at w3id.org.
+1. Register `archknowledge` at w3id.org.
 2. Use the address of the website, `https://archknowledge.github.io/`.
 3. Buy a domain name.
 
@@ -64,9 +66,9 @@ Proposed: option 1. The redirects are ready in `00-system/ontology/w3id.htaccess
 
 | Address | A browser gets | A program gets |
 |---|---|---|
-| `/akg/ontology` | the page about object types and relationships | the ontology, when it asks for Turtle |
-| `/akg/object/DA-PAT-0001` | the page of the object | the object as JSON, when it asks for JSON |
-| `/akg/context.jsonld`, `/akg/schema/…` | the file | the file |
+| `/archknowledge/ontology` | the page about object types and relationships | the ontology, when it asks for Turtle |
+| `/archknowledge/object/DA-PAT-0001` | the page of the object | the object as JSON, when it asks for JSON |
+| `/archknowledge/context.jsonld`, `/archknowledge/schema/…` | the file | the file |
 
 The owner has to request the name, because the request makes a person responsible for it for a long time.
 
@@ -78,7 +80,7 @@ The owner has to request the name, because the request makes a person responsibl
 
 ## Assumptions
 
-- The community group accepts the short name `akg`. It asks people to avoid generic names, and can refuse one. In that case the addresses have to change before others start to use them.
+- The community group accepts the name `archknowledge`. It can refuse a name. In that case the addresses have to change before others start to use them.
 
 ## Constraints
 
@@ -91,4 +93,4 @@ The owner has to request the name, because the request makes a person responsibl
 
 ## Open Questions
 
-- Is `akg` clear enough, or is a longer name such as `archknowledge` safer? Changing it is easy now and hard later.
+- Who will be the second contact person at w3id.org, so that the addresses do not depend on one person?

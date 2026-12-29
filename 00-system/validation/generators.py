@@ -17,8 +17,8 @@ import yaml
 
 import dakb
 
-NS = "https://w3id.org/akg/ontology#"   # not registered yet, see DA-ADR-0043; the redirects to register are in ontology/w3id.htaccess
-KB = "https://w3id.org/akg/object/"
+NS = "https://w3id.org/archknowledge/ontology#"   # not registered yet, see DA-ADR-0043; the redirects to register are in ontology/w3id.htaccess
+KB = "https://w3id.org/archknowledge/object/"
 TEMPLATE_NAMES = {"decision": "ADR Template", "governance-decision": "Governance Decision Template",
                   "reference-architecture": "Reference Architecture Template", "anti-pattern": "Anti-Pattern Template",
                   "decision-tree": "Decision Tree Template", "assessment-criterion": "Assessment Criterion Template",
@@ -173,7 +173,7 @@ def json_schema(cfg: dakb.Config, t: str) -> str:
                        "description": cfg.relationships[name]["description"]}
     required = cfg.required_fields(t)
     doc = {"$schema": "https://json-schema.org/draft/2020-12/schema",
-           "$id": f"https://w3id.org/akg/schema/{t}.schema.json",
+           "$id": f"https://w3id.org/archknowledge/schema/{t}.schema.json",
            "title": f"Knowledge object: {t}", "description": cfg.types[t]["description"] + " GENERATED - do not edit.",
            "type": "object", "required": required, "properties": props, "additionalProperties": False}
     if t == "index":

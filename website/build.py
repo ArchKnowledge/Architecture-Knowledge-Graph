@@ -910,7 +910,7 @@ def write_api(site: Site) -> list[str]:
     graph = {"version": dakb.graph_version(site.graph), "nodes": [dakb.node_record(d) for d in pub],
              "edges": [{"source": s_.meta["id"], "type": r, "target": t.meta["id"]} for s_, r, t in site.edges
                        if s_.meta["id"] in pub_ids and t.meta["id"] in pub_ids],
-             "context": "https://w3id.org/akg/ontology#",
+             "context": "https://w3id.org/archknowledge/ontology#",
              "license": "https://creativecommons.org/licenses/by/4.0/"}
     (DIST / "api" / "graph.json").write_text(json.dumps(graph, indent=2, default=str), encoding="utf-8")
     (DIST / "api" / "decisions").mkdir()
