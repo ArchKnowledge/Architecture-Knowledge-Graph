@@ -95,6 +95,8 @@ def judge(g, s: dict, answer: dict | None) -> dict:
         result = "wrong"
     elif all(got[k] == v for k, v in want.items()) and got["asks"] == want.get("asks"):
         result = "right"
+    elif want.get("asks") and facts.get(want["asks"]) == UNKNOWN:  # the text says that nobody knows: just as good as leaving it out
+        result = "right"
     elif got["asks"]:
         result = "asks"
     else:

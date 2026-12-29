@@ -395,7 +395,7 @@ scenarios:
   because: "Several processes change the same data."
 - id: modeling-sales-mart
   decision: DA-ADR-0016
-  situation: "A retailer wants sales per product, shop and month from one source system."
+  situation: "A retailer wants reports that add up sales per product, shop and month, and nothing else. All sales come from one source system."
   facts: {modeling.follows_paths: false, modeling.for_analysis: true, modeling.many_changing_sources: false}
   expect: {options: [Dimensional Model]}
   because: "Reports on one stable source."
