@@ -814,6 +814,7 @@ def assistant_tests() -> list:
     return [
         (len({at.key(s) for s in everything}) == len(everything) and {s["decision"] for s in short} == {d.meta["id"] for d in advisable(g)},
          "assistant test: every situation has its own key, and the short sheet covers every decision", str(len(short))),
+        (not (loose := [s["id"] for s in listed if re.match(r"(The same|This|These|It|They|But|And)\b", s["situation"])]), "assistant test: no situation refers to another one", str(loose)),
         (not [s["id"] for s in listed if s["id"] in paper or s["because"] in paper], "assistant test: the sheet does not give the answers away", ""),
         (perfect["right"] == len(everything) and not silent["wrong"] and not silent["guessed"], "assistant test: right answers score full marks, and saying too little is not a mistake", f"{perfect} {silent}"),
         (eager["guessed"] >= 0.9 * needs_question > 0, "assistant test: filling in what the text does not tell is noticed", f"{eager}, {needs_question} need a question"),

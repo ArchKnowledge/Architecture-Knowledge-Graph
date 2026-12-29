@@ -5,6 +5,8 @@
 # the patterns ("When to Use" / "When Not to Use"), not copied from the output of the engine. No
 # architect has reviewed them yet; corrections are welcome.
 #
+# situation        tells every fact that the advice rests on, and stands on its own: the assistant test
+#                  mixes the order, so never write "the same as before"
 # expect.options   the main option of each part of the advice, in order ([] = no option)
 # expect.outcomes  outcomes of the tree, where the options alone do not tell them apart
 # expect.avoid     anti-patterns the advice must warn against
@@ -27,25 +29,25 @@ scenarios:
   because: The need follows from the corrections, not from who reads the history.
 - id: history-customer-segment
   decision: DA-ADR-0006
-  situation: Sales must be analysed by the segment a customer had when the sale took place.
+  situation: "Sales must be analysed by the segment a customer had when the sale took place. Only these reports use the old segments. Corrections are not backdated, and nobody has to reproduce an old report exactly."
   facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: true, history.operational_queries: false, history.change_intent_required: false, history.reproducibility_required: false}
   expect: {options: [Slowly Changing Dimension Type 2]}
   because: This is analytical history of a descriptive attribute.
 - id: history-support-desk
   decision: DA-ADR-0006
-  situation: Support staff want to see in the application what a customer record said last month. Corrections are never backdated.
+  situation: "Support staff want to see in the application what a customer record said last month. Corrections are never backdated, and why something changed does not matter."
   facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: false, history.operational_queries: true, history.change_intent_required: false, history.reproducibility_required: false}
   expect: {options: [System-Versioned History Table]}
   because: The key question is what the database said at a certain time.
 - id: history-loan-reasons
   decision: DA-ADR-0006
-  situation: For every change to a loan application it must be clear which business event caused it and why. The history is replayed for audits, not used in daily work.
+  situation: "For every change to a loan application it must be clear which business event caused it and why. The history is replayed for audits, not used in daily work. Corrections are never backdated."
   facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: false, history.operational_queries: false, history.change_intent_required: true, history.event_replay_required: true, history.reproducibility_required: false}
   expect: {options: [Event Sourcing]}
   because: Audit with intent requires the events themselves.
 - id: history-audit-trail
   decision: DA-ADR-0006
-  situation: Auditors ask a few times a year what changed in the supplier data and when. The reason is not needed.
+  situation: "Auditors ask a few times a year what changed in the supplier data and when. The reason is not needed, nobody uses the history in daily work, and corrections are not backdated."
   facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: false, history.operational_queries: false, history.change_intent_required: false, history.reproducibility_required: false}
   expect: {options: [System-Versioned History Table]}
   because: A record of past states is enough; two time dimensions would be over-engineered.
@@ -63,7 +65,7 @@ scenarios:
   because: The requirement comes before the mechanism.
 - id: history-reasons-in-daily-work
   decision: DA-ADR-0006
-  situation: Case workers see the history of a permit in the application every day, including the reason for each change. Nobody replays the events.
+  situation: "Case workers see the history of a permit in the application every day, including the reason for each change. Nobody replays the events, and corrections are not backdated."
   facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: false, history.operational_queries: true, history.change_intent_required: true, history.event_replay_required: false, history.reproducibility_required: false}
   expect: {options: [System-Versioned History Table]}
   because: A field for the reason is enough when nobody replays the events.
@@ -77,19 +79,19 @@ scenarios:
 # ---------------------------------------------------------------- Select Data Integration Style
 - id: integration-patient-data
   decision: DA-ADR-0007
-  situation: A hospital team wants a combined view of patient data from two systems. The data may not be copied.
+  situation: "A hospital team wants a combined view of patient data from its own two systems. Nobody else uses the view. The data may not be copied."
   facts: {integration.copy_allowed: false, integration.business_events_needed: false, integration.cross_team: false}
   expect: {options: [Data Virtualization]}
   because: The data must stay where it is.
 - id: integration-nightly-ledger
   decision: DA-ADR-0007
-  situation: One finance team loads its own ledger into its own reporting database every night.
+  situation: "One finance team loads its own ledger into its own reporting database every night. It needs the figures, not the reason for each change."
   facts: {integration.copy_allowed: true, processing.max_delay_minutes: 1440, integration.business_events_needed: false, integration.cross_team: false}
   expect: {options: [Batch Extract-Transform-Load]}
   because: A delay of hours is fine, and one team needs no contract with itself.
 - id: integration-nightly-shared
   decision: DA-ADR-0007
-  situation: The same nightly load, but five departments build reports on the result.
+  situation: "Every night, a finance team loads its ledger into a reporting database, and five departments build reports on it. They need the figures, not the reason for each change."
   facts: {integration.copy_allowed: true, processing.max_delay_minutes: 1440, integration.business_events_needed: false, integration.cross_team: true}
   expect: {options: [Batch Extract-Transform-Load, Data Contract]}
   because: Several consumers depend on structure and meaning, whatever the transport.
@@ -101,13 +103,13 @@ scenarios:
   because: Low-latency replication of row changes, across teams.
 - id: integration-order-events
   decision: DA-ADR-0007
-  situation: Shipping, billing and marketing must react at once when an order is placed or cancelled, and must know which of the two happened.
+  situation: "Shipping, billing and marketing must react at once when an order is placed or cancelled, and must know which of the two happened. Each may keep a copy of the order."
   facts: {integration.copy_allowed: true, processing.max_delay_minutes: 0, integration.business_events_needed: true, integration.cross_team: true}
   expect: {options: [Event-Driven Integration, Data Contract]}
   because: Consumers need business events, not row changes. Publishing events does not require event sourcing.
 - id: integration-daily-events
   decision: DA-ADR-0007
-  situation: Once a day another team processes contract changes. It must know why each contract changed (moved, cancelled, corrected).
+  situation: "Once a day another team processes contract changes, in its own copy. It must know why each contract changed (moved, cancelled, corrected)."
   facts: {integration.copy_allowed: true, processing.max_delay_minutes: 1440, integration.business_events_needed: true, integration.cross_team: true}
   expect: {options: [Event-Driven Integration, Data Contract]}
   because: A nightly copy of rows does not contain the reason, however long the delay may be.
@@ -119,7 +121,7 @@ scenarios:
   because: Freshness separates batch, small batches and a change stream.
 - id: integration-quarter-hour
   decision: DA-ADR-0007
-  situation: A team copies the orders of its own application to its own dashboard. Fifteen minutes old is early enough.
+  situation: "A team copies the orders of its own application to its own dashboard. Fifteen minutes old is early enough, and only the current numbers matter."
   facts: {integration.copy_allowed: true, processing.max_delay_minutes: 15, integration.business_events_needed: false, integration.cross_team: false}
   expect: {options: [Micro-Batch Processing]}
   because: Small batches are fast enough, and need no change stream.
@@ -133,7 +135,7 @@ scenarios:
   because: A hub is not for entities that one system uses.
 - id: master-data-country-codes
   decision: DA-ADR-0008
-  situation: Twelve applications each keep their own list of country codes, and the lists differ.
+  situation: "Twelve applications each keep their own list of country codes. The lists differ, and that leads to expensive mistakes."
   facts: {mdm.shared_entity: true, mdm.is_code_list: true}
   expect: {options: [Reference Data Hub]}
   because: This is a shared code list, not a business entity.
@@ -145,19 +147,19 @@ scenarios:
   because: Consolidation gives the view without touching the sources.
 - id: master-data-one-place
   decision: DA-ADR-0008
-  situation: All departments agree to create and change suppliers in one application, and every system must use the same data.
+  situation: "All departments agree to create and change suppliers in one application. Every system must use the same data in daily work, because differences cost money."
   facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.operational_consistency: true, mdm.single_authoring_point: true}
   expect: {options: [Master Data Hub], outcomes: [centralized]}
   because: Authoring can move to one place, which gives the most control.
 - id: master-data-two-way
   decision: DA-ADR-0008
-  situation: Branches keep entering customers in their own systems. Those systems can accept corrections from a hub.
+  situation: "Branches keep entering customers in their own systems, and will not move that to one place. In daily work they must all see the same data, because differences cost money. Their systems can accept corrections from a hub."
   facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.operational_consistency: true, mdm.single_authoring_point: false, mdm.sources_accept_updates: true}
   expect: {options: [Master Data Hub], outcomes: [coexistence]}
   because: Authoring stays spread out and the hub writes back.
 - id: master-data-closed-packages
   decision: DA-ADR-0008
-  situation: The same, but the systems are packages that cannot take updates from outside.
+  situation: "Branches keep entering customers in their own systems, and will not move that to one place. In daily work they must all see the same data, because differences cost money. Their systems are packages that cannot take updates from outside."
   facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.operational_consistency: true, mdm.single_authoring_point: false, mdm.sources_accept_updates: false}
   expect: {options: [Master Data Hub], outcomes: [registry]}
   because: A registry links the records without changing the sources.
@@ -171,19 +173,19 @@ scenarios:
   because: The approach depends on what is in the data.
 - id: migration-always-on-shop
   decision: DA-ADR-0009
-  situation: A web shop that is open day and night moves to a new platform. Its data can be moved per country.
+  situation: "A web shop that may not close, day or night, moves to a new platform. Its old data has been examined, and can be moved per country."
   facts: {migration.data_profiled: true, migration.downtime_tolerated: false, migration.partitionable: true, migration.single_event_risk_acceptable: false}
   expect: {options: [Phased Data Migration]}
   because: Limited downtime and separable data.
 - id: migration-payroll
   decision: DA-ADR-0009
-  situation: A payroll system is replaced between two pay runs. All data belongs together, and there are three rehearsals.
+  situation: "A payroll system is replaced between two pay runs, when it may stand still. The old data has been examined and all belongs together. There are three rehearsals."
   facts: {migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: false, migration.single_event_risk_acceptable: true}
   expect: {options: [Big Bang Data Migration]}
   because: The data cannot be split, downtime is available and rehearsals are possible.
 - id: migration-risk-averse
   decision: DA-ADR-0009
-  situation: A pension administrator could stop for a weekend and could move per fund, but does not accept that everything goes over at one moment.
+  situation: "A pension administrator could stop for a weekend and could move per fund, but does not accept that everything goes over at one moment. The old data has been examined."
   facts: {migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: true, migration.single_event_risk_acceptable: false}
   expect: {options: [Phased Data Migration]}
   because: High risk and separable data.
@@ -221,7 +223,7 @@ scenarios:
   because: The lightest form that does the job.
 - id: semantic-glossary-in-models
   decision: DA-ADR-0010
-  situation: A business glossary without hierarchy. The data models must show which term each attribute stands for.
+  situation: "A business glossary has only terms and definitions, without levels, synonyms or links to other lists. Software does not have to draw conclusions from it. The data models must show which term each attribute stands for."
   facts: {semantic.reasoning_required: false, semantic.hierarchy_or_mappings: false, semantic.represented_in_data_models: true}
   expect: {options: [Controlled Vocabulary, Concept-to-Model Traceability]}
   because: A word list is enough, and the link to the models makes it useful.
@@ -235,19 +237,19 @@ scenarios:
   because: "Only tables and reports: the simplest platform that keeps history."
 - id: platform-forecast-and-reports
   decision: DA-ADR-0012
-  situation: A retailer wants daily sales reports and trains a demand forecast on the same data. There is no warehouse yet.
+  situation: "A retailer wants daily sales reports that everyone can trust, and trains a demand forecast on five years of the same data. The data may be copied. There is no warehouse yet."
   facts: {platform.large_or_historical: true, integration.copy_allowed: true, platform.files_or_ml: true, platform.trusted_reports: true, platform.keep_warehouse: false}
   expect: {options: [Data Lakehouse]}
   because: "One copy serves both uses."
 - id: platform-existing-warehouse
   decision: DA-ADR-0012
-  situation: A bank has a warehouse that works well for its regulatory reports. A new team wants to analyse scanned documents and also report on them.
+  situation: "A bank has a warehouse that works well for its regulatory reports and will stay. A new team wants to analyse millions of scanned documents, which may be copied, and also make reports about them that people can trust."
   facts: {platform.large_or_historical: true, integration.copy_allowed: true, platform.files_or_ml: true, platform.trusted_reports: true, platform.keep_warehouse: true}
   expect: {options: [Data Lake]}
   because: "The warehouse stays for the reports, and the lake in front of it takes the documents."
 - id: platform-sensor-experiments
   decision: DA-ADR-0012
-  situation: Engineers collect raw sensor files to try out failure predictions. Nobody reports on them.
+  situation: "Engineers collect large amounts of raw sensor files to try out failure predictions. Nobody reports on them."
   facts: {platform.large_or_historical: true, integration.copy_allowed: true, platform.files_or_ml: true, platform.trusted_reports: false}
   expect: {options: [Data Lake]}
   because: "Raw files are enough, if people can find them and know their origin."
@@ -265,7 +267,7 @@ scenarios:
   because: "Large analyses over history need a copy. The advice should say that the requirements conflict."
 - id: platform-several-engines
   decision: DA-ADR-0012
-  situation: A group of companies has only tables, but each company uses its own query engine on the same stored data.
+  situation: "A group of companies collects years of sales in one place, and has only tables. Each company uses its own query engine on the same stored data."
   facts: {platform.large_or_historical: true, integration.copy_allowed: true, platform.files_or_ml: false, platform.open_storage: true}
   expect: {options: [Data Lakehouse]}
   because: "An open table format lets several engines read one copy."
@@ -285,13 +287,13 @@ scenarios:
   because: "The job alone decides."
 - id: access-hospitals
   decision: DA-ADR-0013
-  situation: "Twenty hospitals share one data set. Staff see only patients of their own hospital, depending on department and classification. All of this is recorded well."
+  situation: "Twenty hospitals share one data set. Staff see only patients of their own hospital, depending on department and classification. All of this is recorded well. A role for every combination would lead to hundreds of roles."
   facts: {access.depends_on_record: true, access.properties_reliable: true, access.many_combinations: true}
   expect: {options: [Attribute-Based Access Control]}
   because: "A role per hospital, department and classification cannot be managed."
 - id: access-two-regions
   decision: DA-ADR-0013
-  situation: "Sales staff see customers of their own region. There are two regions, and both are recorded for staff and customers."
+  situation: "Sales staff see customers of their own region. There are only two regions, and both are recorded reliably for staff and customers."
   facts: {access.depends_on_record: true, access.properties_reliable: true, access.many_combinations: false}
   expect: {options: [Role-Based Access Control]}
   because: "A few rules are easier to review than a new access model."
@@ -323,7 +325,7 @@ scenarios:
   because: "Records of one patient must stay together, without the identity."
 - id: privacy-service-desk
   decision: DA-ADR-0014
-  situation: "A service desk helps customers by name, but does not need the full account number."
+  situation: "A service desk helps customers by name, but does not need the full account number. The records are in a database where a single one can be deleted."
   facts: {privacy.records_per_person: true, privacy.identity_needed: true, privacy.all_fields_needed: false, privacy.cannot_delete_records: false}
   expect: {options: [Data Masking]}
   because: "The person must be known; one field can be hidden."
@@ -361,7 +363,7 @@ scenarios:
   because: "The payment waits for the answer, and several systems need the events."
 - id: processing-one-machine
   decision: DA-ADR-0015
-  situation: "One control room gets an alert within seconds when a machine overheats. Nothing else uses the readings."
+  situation: "One control room gets an alert within seconds when a machine overheats, and stops the machine at once. Nothing else uses the readings."
   facts: {processing.max_delay_minutes: 0.2, processing.acts_within_delay: true, processing.several_consumers: false}
   expect: {options: [Stream Processing]}
   because: "One consumer needs no shared log."
@@ -387,7 +389,7 @@ scenarios:
 # ---------------------------------------------------------------- modeling paradigm (DA-ADR-0016)
 - id: modeling-orders
   decision: DA-ADR-0016
-  situation: "An order system is used by sales, the warehouse and finance. All three change parts of an order."
+  situation: "An order system is used by sales, the warehouse and finance in their daily work. All three change parts of an order. The questions are simple, such as what a customer ordered."
   facts: {modeling.follows_paths: false, modeling.for_analysis: false, modeling.read_as_whole: false}
   expect: {options: [Normalised Model]}
   because: "Several processes change the same data."
@@ -399,13 +401,13 @@ scenarios:
   because: "Reports on one stable source."
 - id: modeling-audited-platform
   decision: DA-ADR-0016
-  situation: "An insurer combines eight policy systems, which are replaced one by one. The auditor asks what each system said."
+  situation: "An insurer combines eight policy systems for its reports with totals per product. The systems are replaced one by one, and the auditor asks later what each system said."
   facts: {modeling.follows_paths: false, modeling.for_analysis: true, modeling.many_changing_sources: true}
   expect: {options: [Data Vault]}
   because: "Sources change, and deliveries must be shown later. Users get a dimensional model on top."
 - id: modeling-catalogue
   decision: DA-ADR-0016
-  situation: "A web shop shows product pages. Shoes and laptops have different properties."
+  situation: "A web shop shows product pages. The data of a page is always read and saved as one whole. Shoes and laptops have different properties."
   facts: {modeling.follows_paths: false, modeling.for_analysis: false, modeling.read_as_whole: true}
   expect: {options: [Document Model]}
   because: "Read as one whole, with a structure per item."
@@ -431,19 +433,19 @@ scenarios:
   because: "There is no bottleneck to solve."
 - id: ownership-no-people
   decision: DA-ADR-0017
-  situation: "Requests take months. The departments have nobody who can build reports or data flows."
+  situation: "Requests take months, because one central team does all data work. The departments have nobody who can build reports or data flows."
   facts: {ownership.central_bottleneck: true, ownership.capable_teams: false}
   expect: {options: [Central Data Team], avoid: [Ownership in Name Only]}
   because: "Responsibility without people changes nothing."
 - id: ownership-own-numbers
   decision: DA-ADR-0017
-  situation: "Requests take months. Five departments have engineers, and each uses its own customer numbers and tools."
+  situation: "Requests take months, because one central team does all data work. Five departments have engineers with time to build, but each uses its own customer numbers and tools, and there are no shared rules."
   facts: {ownership.central_bottleneck: true, ownership.capable_teams: true, ownership.shared_rules: false}
   expect: {options: [Central Data Team], avoid: [Data Silos by Design]}
   because: "Without shared rules the data will not fit together."
 - id: ownership-bank
   decision: DA-ADR-0017
-  situation: "A bank has engineers in every business area, a shared platform and agreed customer numbers. The central team has a waiting list."
+  situation: "One central team at a bank does all data work, and has a waiting list of months. Every business area has engineers with time to build. There is a platform for all, with shared rules for customer numbers, descriptions, quality and access."
   facts: {ownership.central_bottleneck: true, ownership.capable_teams: true, ownership.shared_rules: true}
   expect: {options: [Federated Data Ownership]}
   because: "All conditions are met."
@@ -462,13 +464,13 @@ scenarios:
 # ---------------------------------------------------------------- where metrics are defined (DA-ADR-0018)
 - id: metrics-one-tool
   decision: DA-ADR-0018
-  situation: "A municipality has one reporting tool, and no plans for another."
+  situation: "A municipality uses its figures in one reporting tool only, and has no plans for another."
   facts: {metrics.several_tools: false}
   expect: {options: [Metrics in the Reporting Tool]}
   because: "A separate layer would only add work."
 - id: metrics-annual-figures
   decision: DA-ADR-0018
-  situation: "Fixed monthly figures go to a website, a spreadsheet and a printed report."
+  situation: "A website, a spreadsheet and a printed report show the same fixed monthly figures. Nobody needs them grouped in another way."
   facts: {metrics.several_tools: true, metrics.free_grouping: false}
   expect: {options: [Metrics as Prepared Tables]}
   because: "The groupings are known, and every tool reads tables."
@@ -500,13 +502,13 @@ scenarios:
   because: "The code is recognised, complete and stable."
 - id: ids-offline-inspections
   decision: DA-ADR-0022
-  situation: "Inspectors make reports on tablets without a connection. The reports are sent in later."
+  situation: "Inspectors make reports on tablets without a connection. The reports are sent in later, and get no number from any other body."
   facts: {identifier.recognised_code: false, identifier.several_places: true}
   expect: {options: [Time-Ordered UUID]}
   because: "No tablet can wait for a number from the database."
 - id: ids-invoice-link
   decision: DA-ADR-0022
-  situation: "Customers open their invoice with a link in an e-mail. One database stores the invoices."
+  situation: "Customers open their invoice with a link in an e-mail. One database stores the invoices and gives them their numbers."
   facts: {identifier.recognised_code: false, identifier.several_places: false, identifier.seen_outside: true}
   expect: {options: [Sequence Number]}
   because: "A number inside, and a random identifier in the link."
@@ -537,13 +539,13 @@ scenarios:
   because: "A search step would only add work."
 - id: ai-policies
   decision: DA-ADR-0019
-  situation: "Employees ask about thousands of policies, letters and contracts. Not everyone may see all of them."
+  situation: "Employees ask what is allowed according to thousands of policies, letters and contracts. One or two passages hold the answer. Not everyone may see all documents."
   facts: {ai.asks_for_figures: false, ai.sources_fit_at_once: false, ai.connected_questions: false}
   expect: {options: [Retrieval from Documents]}
   because: "The answer is in one or a few passages."
 - id: ai-impact
   decision: DA-ADR-0019
-  situation: "Architects ask which systems are affected when a supplier stops."
+  situation: "Architects ask which systems are affected when a supplier stops. The answer follows links between thousands of contracts, systems and suppliers."
   facts: {ai.asks_for_figures: false, ai.sources_fit_at_once: false, ai.connected_questions: true}
   expect: {options: [Retrieval over a Knowledge Graph]}
   because: "The answer follows from connections."
@@ -575,37 +577,37 @@ scenarios:
   because: "Reports are no reason for another product when there are few rows."
 - id: store-new-app
   decision: DA-ADR-0023
-  situation: "A small team starts a new application for appointments and thinks about a document database."
+  situation: "A small team starts a new application for appointments and thinks about a document database. Nobody has tested whether a relational database falls short."
   facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: false}
   expect: {options: [Relational Database]}
   because: "There is no proof that a relational database is not enough."
 - id: store-fraud
   decision: DA-ADR-0023
-  situation: "A bank follows payments through any number of accounts. A test showed that this takes minutes in the current database."
+  situation: "While it handles payments, a bank follows them through any number of accounts. A test showed that this takes minutes in the current relational database."
   facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: true}
   expect: {options: [Graph Database]}
   because: "Paths of unknown length, with proof."
 - id: store-carts
   decision: DA-ADR-0023
-  situation: "A large web shop reads millions of shopping carts by session number. The database cannot keep up."
+  situation: "A large web shop reads and saves millions of shopping carts, always by session number and nothing else. A test shows that the relational database cannot keep up."
   facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: false, datastore.only_by_key: true}
   expect: {options: [Key-Value Store]}
   because: "The key is always known."
 - id: store-product-search
   decision: DA-ADR-0023
-  situation: "Customers search products with typing errors. The search of the current database gives poor results."
+  situation: "Customers search products by words, with typing errors, and want the best result first. In a test, the relational database gave poor results."
   facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: false, datastore.only_by_key: false, datastore.text_search: true}
   expect: {options: [Search Index]}
   because: "The index is a copy, the database stays."
 - id: store-marketplace
   decision: DA-ADR-0023
-  situation: "Millions of products, each kind with its own properties. A JSON column was tested and was too slow."
+  situation: "A marketplace shows millions of products, each kind with its own properties. A product is always read and saved as one whole. Buyers choose on properties, not by searching in text. A JSON column in the relational database was tested and was too slow."
   facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: false, datastore.only_by_key: false, datastore.text_search: false, modeling.read_as_whole: true}
   expect: {options: [Document Database]}
   because: "Items are read as a whole and differ in structure."
 - id: store-slow-orders
   decision: DA-ADR-0023
-  situation: "The order system is slow in a test. The questions are ordinary."
+  situation: "The order system is slow in a realistic test on a relational database. The questions are ordinary, such as the open orders of a customer or a day, without searching in text. Several departments change parts of an order in their daily work."
   facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: false, datastore.only_by_key: false, datastore.text_search: false, modeling.read_as_whole: false}
   expect: {options: [Relational Database]}
   because: "Another kind of store does not solve this. Look for the cause first."
@@ -625,25 +627,25 @@ scenarios:
   because: "A short answer that the form needs."
 - id: interact-medical-report
   decision: DA-ADR-0024
-  situation: "An insurer asks a partner for a medical report, which takes two days."
+  situation: "An insurer asks a partner for a medical report, which takes two days. It cannot decide on the claim without the report."
   facts: {interaction.result_needed: true, interaction.takes_long: true}
   expect: {options: [Asynchronous Request and Reply]}
   because: "The result is needed, but nobody can keep a connection open for two days."
 - id: interact-payment-news
   decision: DA-ADR-0024
-  situation: "A payment provider tells web shops that a payment has arrived."
+  situation: "A payment provider tells web shops that a payment has arrived. It does not need an answer to go on."
   facts: {interaction.result_needed: false, interaction.outside_receiver: true}
   expect: {options: [Webhook]}
   because: "The receivers are other organisations."
 - id: interact-order-cancelled
   decision: DA-ADR-0024
-  situation: "The warehouse, finance and customer service must react when an order is cancelled."
+  situation: "The warehouse, finance and customer service of a company must react when an order is cancelled. The order system does not wait for them."
   facts: {interaction.result_needed: false, interaction.outside_receiver: false, interaction.several_receivers: true}
   expect: {options: [Event-Driven Integration]}
   because: "Several systems react to the same event."
 - id: interact-confirmation-mail
   decision: DA-ADR-0024
-  situation: "A web shop sends confirmation e-mails, and the mail system is sometimes down."
+  situation: "A web shop passes confirmation e-mails to its own mail system, which is sometimes down. No other system uses these messages, and the order goes on without them."
   facts: {interaction.result_needed: false, interaction.outside_receiver: false, interaction.several_receivers: false}
   expect: {options: [Message Queue]}
   because: "One receiver, and the shop does not have to wait."
@@ -657,7 +659,7 @@ scenarios:
 # ---------------------------------------------------------------- schema change (DA-ADR-0025)
 - id: schema-new-field
   decision: DA-ADR-0025
-  situation: "A team wants to add an optional delivery window to its order messages."
+  situation: "A team wants to add an optional delivery window to its order messages. Everyone who reads the messages can go on without a change."
   facts: {schema.users_unaffected: true}
   expect: {options: [Compatible Changes Only]}
   because: "Nobody has to do anything."
@@ -669,7 +671,7 @@ scenarios:
   because: "One team owns the data and all programs."
 - id: schema-split-name
   decision: DA-ADR-0025
-  situation: "The customer name is split into two fields. Six teams inside the company use it."
+  situation: "The customer name is split into two fields. Six teams inside the company use it. They cannot change on the same day, but all agree to move within three months."
   facts: {schema.users_unaffected: false, schema.all_users_at_once: false, schema.users_will_move: true}
   expect: {options: [Parallel Change]}
   because: "Known users who need some time."
@@ -695,13 +697,13 @@ scenarios:
   because: "The person who knows the answer is still there."
 - id: quality-supplier-accounts
   decision: DA-ADR-0026
-  situation: "A supplier delivers payments, and some account numbers are not valid. The supplier cannot change its system."
+  situation: "A supplier delivers payments, and some account numbers are not valid. The supplier cannot change its system. Each number can be checked by itself, and a payment to the wrong account is worse than a late one."
   facts: {quality.preventable_at_entry: false, quality.harmful_if_used: true, quality.records_judged_alone: true}
   expect: {options: [Data Quality Gate]}
   because: "Each payment can be judged by itself, and paying a wrong account does harm."
 - id: quality-missing-country
   decision: DA-ADR-0026
-  situation: "A night load sometimes misses a whole country, and the board reads the report in the morning."
+  situation: "A night load sometimes misses a whole country, while every record that arrives looks right. The board reads the report in the morning, and would rather see the figures of yesterday than wrong ones."
   facts: {quality.preventable_at_entry: false, quality.harmful_if_used: true, quality.records_judged_alone: false}
   expect: {options: [Check Before Publishing]}
   because: "Only the whole shows that something is missing."
@@ -733,25 +735,25 @@ scenarios:
   because: "Everybody needs this, and nobody wins customers with it."
 - id: sourcing-trips
   decision: DA-ADR-0027
-  situation: "A travel company can buy a booking system, but the way it puts trips together is why customers choose it."
+  situation: "A travel company has no booking system yet. It can buy one that does most of the work with settings alone, but the way it puts trips together is why customers choose it."
   facts: {sourcing.exists_already: false, sourcing.product_fits: true, sourcing.special_to_us: true}
   expect: {options: [Custom Part Beside a Product], avoid: [Product Rebuilt to Fit]}
   because: "Buy the common part, and keep the special part in your own hands."
 - id: sourcing-old-habits
   decision: DA-ADR-0027
-  situation: "No product handles leave requests in the way the company has done it for twenty years."
+  situation: "A company has no software for leave requests yet. No product handles them in the way it has worked for twenty years. That way gives it no advantage, and no rule asks for it."
   facts: {sourcing.exists_already: false, sourcing.product_fits: false, sourcing.special_to_us: false}
   expect: {options: [Ready-Made Software], outcomes: [adapt]}
   because: "The habit is special, not the task."
 - id: sourcing-rare-risk
   decision: DA-ADR-0027
-  situation: "An insurer calculates the price of a rare risk in its own way. No product can do it, and there is a team of developers."
+  situation: "An insurer calculates the price of a rare risk in its own way, and that is why customers choose it. It has no software for this yet, and no product can do it. A team of developers can look after it for years."
   facts: {sourcing.exists_already: false, sourcing.product_fits: false, sourcing.special_to_us: true, sourcing.can_maintain: true}
   expect: {options: [Custom Software], outcomes: [build]}
   because: "Special, not for sale, and maintenance is arranged."
 - id: sourcing-small-museum
   decision: DA-ADR-0027
-  situation: "A museum has a unique way of lending instruments that no product supports. It has no developers."
+  situation: "A museum has a unique way of lending instruments that no product supports, and no software for it yet. It has no developers."
   facts: {sourcing.exists_already: false, sourcing.product_fits: false, sourcing.special_to_us: true, sourcing.can_maintain: false}
   expect: {options: [Custom Software], outcomes: [partner]}
   because: "Someone else has to build and maintain it."
@@ -771,25 +773,25 @@ scenarios:
   because: "The case goes before the normal period."
 - id: retention-bank-payments
   decision: DA-ADR-0028
-  situation: "A bank has to keep payments for years, and customers look them up in the app every day."
+  situation: "A bank has to keep payments for years by law, and customers look them up in the app every day. There is no dispute or investigation about them."
   facts: {retention.on_hold: false, retention.reason_to_keep: true, retention.needed_often: true}
   expect: {options: [Old Data Kept in Place], avoid: [Keep Everything Forever]}
   because: "A duty to keep, and people who need it at once."
 - id: retention-closed-files
   decision: DA-ADR-0028
-  situation: "A tax law requires old invoices to be kept. Somebody asks for one about twice a year, and may wait a day."
+  situation: "A tax law requires old invoices to be kept. Somebody asks for one about twice a year, and may wait a day. There is no dispute or investigation about them."
   facts: {retention.on_hold: false, retention.reason_to_keep: true, retention.needed_often: false}
   expect: {options: [Separate Archive], avoid: [Keep Everything Forever]}
   because: "A duty to keep, but hardly any use."
 - id: retention-travel
   decision: DA-ADR-0028
-  situation: "A bus company no longer needs the journeys of single passengers, but wants to know how busy each line was."
+  situation: "A bus company no longer needs the journeys of single passengers, and no law or dispute asks for them. It still wants to know how busy each line was."
   facts: {retention.on_hold: false, retention.reason_to_keep: false, retention.totals_are_useful: true}
   expect: {options: [Anonymisation], avoid: [Keep Everything Forever]}
   because: "The totals are useful, the passengers are not."
 - id: retention-applicants
   decision: DA-ADR-0028
-  situation: "A company still has letters from people who were not hired years ago. Nobody uses them."
+  situation: "A company still has letters from people who were not hired years ago. Nobody uses them, no law or dispute asks for them, and figures about them are of no use either."
   facts: {retention.on_hold: false, retention.reason_to_keep: false, retention.totals_are_useful: false}
   expect: {options: [Deletion on Schedule], avoid: [Keep Everything Forever]}
   because: "No duty, no purpose and no useful total."
@@ -803,7 +805,7 @@ scenarios:
 # ---------------------------------------------------------------- record matching (DA-ADR-0029)
 - id: matching-suppliers
   decision: DA-ADR-0029
-  situation: "Two departments compare their lists of suppliers. Nearly every supplier has a number from the trade register."
+  situation: "Two departments compare their lists of suppliers. Nearly every supplier has a number from the trade register, and it is nearly always right."
   facts: {matching.shared_identifier: true}
   expect: {options: [Matching on a Shared Identifier], avoid: [Merging Without a Way Back]}
   because: "A recognised number stands for one company only."
@@ -815,19 +817,19 @@ scenarios:
   because: "Rules are enough, but a person has to look at doubtful pairs."
 - id: matching-newsletter
   decision: DA-ADR-0029
-  situation: "A shop wants to send its catalogue only once to each address. Rules on name and address find enough."
+  situation: "A shop wants to send its catalogue only once to each address. The lists have no number in common. In a test, rules on name and address find enough, and a mistake costs one catalogue."
   facts: {matching.shared_identifier: false, matching.rules_are_enough: true, matching.false_match_harmful: false}
   expect: {options: [Matching with Fixed Rules], avoid: [Merging Without a Way Back]}
   because: "A mistake costs one catalogue."
 - id: matching-claims
   decision: DA-ADR-0029
-  situation: "An insurer looks for the same person in old claims, with many typing mistakes. Data must never be shown to the wrong customer."
+  situation: "An insurer looks for the same person in old claims, which have no customer number and many typing mistakes. In a test, written rules missed too many. Data must never be shown to the wrong customer."
   facts: {matching.shared_identifier: false, matching.rules_are_enough: false, matching.false_match_harmful: true}
   expect: {options: [Matching by Score], outcomes: [scorereview], avoid: [Merging Without a Way Back]}
   because: "Rules miss too much, and a false match does harm."
 - id: matching-visitors
   decision: DA-ADR-0029
-  situation: "A museum wants to estimate how many different people bought a ticket, from lists with many mistakes."
+  situation: "A museum wants to estimate how many different people bought a ticket, from lists with many mistakes and no number in common. In a test, written rules missed too many. A wrong match does no harm in an estimate."
   facts: {matching.shared_identifier: false, matching.rules_are_enough: false, matching.false_match_harmful: false}
   expect: {options: [Matching by Score], avoid: [Merging Without a Way Back]}
   because: "An estimate survives a few mistakes."
@@ -853,19 +855,19 @@ scenarios:
   because: "There is a standard that fits."
 - id: refdata-departments
   decision: DA-ADR-0030
-  situation: "Six systems need the list of departments, which changes twice a year. All of them can read a new list."
+  situation: "Six systems need the company's own list of departments, which changes twice a year and is easy to keep up by hand. All of them can read a new list."
   facts: {refdata.used_by_several: true, refdata.standard_fits: false, refdata.too_much_by_hand: false, refdata.systems_can_switch: true}
   expect: {options: [Published Code List], avoid: [Own Code List in Every System]}
   because: "An own list with few changes needs an owner and one place, not a new system."
 - id: refdata-insurer
   decision: DA-ADR-0030
-  situation: "An insurer has two hundred lists with changes every week, and steward and suppliers lose track. An old policy system has fixed codes."
+  situation: "An insurer has two hundred lists of its own, used in many systems, with changes every week. The people who look after them lose track. An old policy system has fixed codes."
   facts: {refdata.used_by_several: true, refdata.standard_fits: false, refdata.too_much_by_hand: true, refdata.systems_can_switch: false}
   expect: {options: [Reference Data Hub, Code List Mapping], avoid: [Own Code List in Every System]}
   because: "Too much to do by hand, and one system needs a translation."
 - id: refdata-old-package
   decision: DA-ADR-0030
-  situation: "A shop wants to use the standard codes for currencies, but its bookkeeping package has its own numbers."
+  situation: "A shop wants to use the standard codes for currencies in all its systems. The standard has every currency it needs, but the bookkeeping package has its own fixed numbers."
   facts: {refdata.used_by_several: true, refdata.standard_fits: true, refdata.systems_can_switch: false}
   expect: {options: [Adopted Standard Code List, Code List Mapping], avoid: [Own Code List in Every System]}
   because: "The standard fits, and the package needs a translation."
@@ -879,31 +881,31 @@ scenarios:
 # ---------------------------------------------------------------- exchange format (DA-ADR-0031)
 - id: exchange-hospital
   decision: DA-ADR-0031
-  situation: "A hospital sends test results to dozens of general practitioners. Nearly all their systems can read FHIR."
+  situation: "A hospital sends test results to dozens of general practitioners. Nearly all their systems can read FHIR, and the results fit well in the hospital's own system."
   facts: {exchange.industry_standard: true, exchange.strange_structure: false}
   expect: {options: [Adopted Industry Exchange Model]}
   because: "The parties already share a standard."
 - id: exchange-retailer-orders
   decision: DA-ADR-0031
-  situation: "Seven systems of a retailer send each other orders. The teams agree on what an order is, and one of them wants to look after the format."
+  situation: "Seven systems of a retailer send each other orders. There is no standard in the sector. The teams agree on what an order is, and one of them wants to look after the format. No system has an old or strange format."
   facts: {exchange.industry_standard: false, exchange.many_send_and_receive: true, exchange.agree_on_meaning: true, exchange.strange_structure: false}
   expect: {options: [Shared Exchange Model], avoid: [One Model for the Whole Enterprise]}
   because: "With seven systems, a translation for each pair is too much work, and there is agreement."
 - id: exchange-customer-dispute
   decision: DA-ADR-0031
-  situation: "Eight systems exchange customer data, but sales and finance mean something different by a customer."
+  situation: "Eight systems exchange customer data, but sales and finance mean something different by a customer. There is no standard in the sector, and no system has an old or strange format."
   facts: {exchange.industry_standard: false, exchange.many_send_and_receive: true, exchange.agree_on_meaning: false, exchange.strange_structure: false}
   expect: {options: [Published Source Format], avoid: [One Model for the Whole Enterprise]}
   because: "Without agreement on the meaning, a shared model does not hold."
 - id: exchange-staff-list
   decision: DA-ADR-0031
-  situation: "Five systems need the list of employees from the staff system. None of them sends anything back."
+  situation: "Five systems need the list of employees from the staff system. None of them sends anything back. There is no standard for it in the sector, and the list has a simple, clear form."
   facts: {exchange.industry_standard: false, exchange.many_send_and_receive: false, exchange.several_receivers: true, exchange.strange_structure: false}
   expect: {options: [Published Source Format], avoid: [One Model for the Whole Enterprise]}
   because: "One source with several receivers."
 - id: exchange-one-tool
   decision: DA-ADR-0031
-  situation: "Only the planning tool needs data from the staff system."
+  situation: "Only the planning tool needs data from the staff system. There is no standard for it in the sector, and the data has a simple, clear form."
   facts: {exchange.industry_standard: false, exchange.many_send_and_receive: false, exchange.several_receivers: false, exchange.strange_structure: false}
   expect: {options: [Direct Mapping]}
   because: "One connection needs one translation."
@@ -929,31 +931,31 @@ scenarios:
   because: "First the purpose and the conditions, then the data."
 - id: sharing-advertisement
   decision: DA-ADR-0032
-  situation: "A supermarket and a manufacturer want to know how many buyers saw an advertisement. Neither may see the customers of the other."
+  situation: "A supermarket and a manufacturer want to know how many buyers saw an advertisement. A signed agreement allows this. The answer needs the data of both, but neither may see the customers of the other."
   facts: {sharing.allowed: true, sharing.records_needed: false, sharing.needs_both_sides: true}
   expect: {options: [Data Clean Room]}
   because: "The answer needs records of both, but nobody has to see them."
 - id: sharing-region-totals
   decision: DA-ADR-0032
-  situation: "A municipality asks an energy company for the use of electricity per district."
+  situation: "A municipality asks an energy company for the use of electricity per district. A signed agreement allows this, and the energy company has all the data for it."
   facts: {sharing.allowed: true, sharing.records_needed: false, sharing.needs_both_sides: false}
   expect: {options: [File Exchange]}
   because: "Totals are enough, so no records leave."
 - id: sharing-car-parts
   decision: DA-ADR-0032
-  situation: "Hundreds of car makers and suppliers want to share the origin of parts for years to come."
+  situation: "Hundreds of car makers and suppliers want to share the origin of each single part for years to come. Common rules, signed by all, say what the data may be used for."
   facts: {sharing.allowed: true, sharing.records_needed: true, sharing.many_organisations: true}
   expect: {options: [Data Space]}
   because: "An agreement for each pair does not work with so many."
 - id: sharing-parcel
   decision: DA-ADR-0032
-  situation: "A web shop wants to show its customers where their parcel is. The carrier knows."
+  situation: "A web shop wants to show each customer where their parcel is. The one carrier it works with knows, and their contract allows it."
   facts: {sharing.allowed: true, sharing.records_needed: true, sharing.many_organisations: false, sharing.one_item_at_a_time: true}
   expect: {options: [Partner Interface], avoid: [Data Sent Without an Agreement]}
   because: "One item at a time, with a fresh answer."
 - id: sharing-supplier-sales
   decision: DA-ADR-0032
-  situation: "A supplier analyses the daily sales of its own products at a supermarket. Both use a data platform that can share tables."
+  situation: "A supplier analyses every single sale of its own products at a supermarket, as agreed in their contract. Both use a data platform that can share tables with the other."
   facts: {sharing.allowed: true, sharing.records_needed: true, sharing.many_organisations: false, sharing.one_item_at_a_time: false, sharing.can_read_in_place: true}
   expect: {options: [Live Data Share], avoid: [Data Sent Without an Agreement]}
   because: "Large sets, regularly, and the platforms fit together."
@@ -973,7 +975,7 @@ scenarios:
 # ---------------------------------------------------------------- pipeline orchestration (DA-ADR-0033)
 - id: orchestration-half-load
   decision: DA-ADR-0033
-  situation: "Every load adds new records. After a failure, somebody removes the double ones by hand. Files are fetched, loaded and reported in three tools."
+  situation: "Every load adds new records. After a failure, somebody removes the double ones by hand. Files arrive at a fixed time, and are fetched, loaded and reported in three tools, one after the other."
   facts: {pipeline.steps_repeatable: false, pipeline.arrival_unpredictable: false, pipeline.steps_depend: true, pipeline.several_tools: true}
   expect: {options: [Repeatable Load Step, Separate Orchestrator], avoid: [Guessing When the Previous Step Is Done]}
   because: "First steps that can run again, and then one place that knows the order."
@@ -985,19 +987,19 @@ scenarios:
   because: "No order, so a fixed time is enough."
 - id: orchestration-one-warehouse
   decision: DA-ADR-0033
-  situation: "A warehouse loads the sales, checks them and makes the reports. All of that happens in the warehouse itself."
+  situation: "Every night at a fixed time, a warehouse loads the sales, then checks them, and then makes the reports. All of that happens in the warehouse itself, and each step can simply run again."
   facts: {pipeline.steps_repeatable: true, pipeline.arrival_unpredictable: false, pipeline.steps_depend: true, pipeline.several_tools: false}
   expect: {options: [Workflow Inside the Platform], avoid: [Guessing When the Previous Step Is Done]}
   because: "One platform can keep the order itself."
 - id: orchestration-many-tools
   decision: DA-ADR-0033
-  situation: "Files from partners go to storage, a cloud service trains a model, and a report tool refreshes."
+  situation: "Every night at a fixed time, files from partners go to storage, then a cloud service trains a model on them, and then a report tool shows the result. Each step can simply run again."
   facts: {pipeline.steps_repeatable: true, pipeline.arrival_unpredictable: false, pipeline.steps_depend: true, pipeline.several_tools: true}
   expect: {options: [Separate Orchestrator], avoid: [Guessing When the Previous Step Is Done]}
   because: "No single tool sees all the steps."
 - id: orchestration-hospital
   decision: DA-ADR-0033
-  situation: "Hospitals send their figures between the first and the fifth of the month. One job then makes the overview."
+  situation: "Hospitals send their figures between the first and the fifth of the month. One job then makes the overview, and can simply run again."
   facts: {pipeline.steps_repeatable: true, pipeline.arrival_unpredictable: true, pipeline.steps_depend: false}
   expect: {options: [Start When Data Arrives], avoid: [Guessing When the Previous Step Is Done]}
   because: "The arrival starts the overview. A fixed time would be too early or too late."
@@ -1017,7 +1019,7 @@ scenarios:
   because: "First the question, then the tool."
 - id: metadata-one-team
   decision: DA-ADR-0034
-  situation: "A team of six makes and uses its own tables. New colleagues do not understand the columns."
+  situation: "A team of six makes tables that nobody else uses. New colleagues do not understand the columns."
   facts: {metadata.question_known: true, metadata.others_search: false}
   expect: {options: [Descriptions Beside the Data]}
   because: "Nobody else searches, so the description can stay with the data."
@@ -1029,13 +1031,13 @@ scenarios:
   because: "A list by hand can keep up with forty."
 - id: metadata-large-bank
   decision: DA-ADR-0034
-  situation: "A bank has thousands of tables in thirty systems. Analysts do not know which table is right."
+  situation: "A bank has thousands of tables in thirty systems, and no catalogue anywhere. Analysts of all departments do not know which table is right."
   facts: {metadata.question_known: true, metadata.others_search: true, metadata.own_catalogues: false, metadata.many_or_changing: true}
   expect: {options: [Data Catalogue], avoid: [Catalogue That Nobody Uses]}
   because: "By hand this cannot be kept current."
 - id: metadata-group
   decision: DA-ADR-0034
-  situation: "A group has five companies, each with its own catalogue. The head office wants to search in all of them."
+  situation: "A group has five companies, each with its own catalogue that will stay. The head office wants to find out which company has which data."
   facts: {metadata.question_known: true, metadata.others_search: true, metadata.own_catalogues: true}
   expect: {options: [Connected Catalogues], avoid: [Catalogue That Nobody Uses]}
   because: "The catalogues remain, so connect them."
@@ -1055,25 +1057,25 @@ scenarios:
   because: "The standard encryption is enough, with good access rights."
 - id: keys-insurer-audit
   decision: DA-ADR-0036
-  situation: "An insurer must show auditors who used the keys for health data, and be able to block them. It has a security team."
+  situation: "An insurer must show auditors who used the keys for health data, and be able to block them. The supplier may be able to read the data, and no rule says that the keys must stay outside its platform. A security team can look after the keys for years."
   facts: {keys.supplier_must_not_read: false, keys.must_stay_outside: false, keys.own_control: true, keys.can_manage: true}
   expect: {options: [Own Keys in the Key Service], avoid: [Key Stored Beside the Data]}
   because: "Control and a log, without a second system."
 - id: keys-small-team
   decision: DA-ADR-0036
-  situation: "A small company would like its own keys, but nobody can look after them."
+  situation: "A small company wants to be able to block its own keys, but nobody can look after them. The supplier may be able to read the data, and no rule says that the keys must stay outside its platform."
   facts: {keys.supplier_must_not_read: false, keys.must_stay_outside: false, keys.own_control: true, keys.can_manage: false}
   expect: {options: [Keys Managed by the Platform], avoid: [Key Stored Beside the Data]}
   because: "A lost key is worse than less control."
 - id: keys-government
   decision: DA-ADR-0036
-  situation: "A contract says that the keys may not be with the cloud supplier. A partner can run a key system."
+  situation: "A contract says that the keys may not be with the cloud supplier. The supplier may read the data while it works with it. A partner can look after a key system for years."
   facts: {keys.supplier_must_not_read: false, keys.must_stay_outside: true, keys.can_manage: true}
   expect: {options: [Keys Kept Outside the Platform], avoid: [Key Stored Beside the Data]}
   because: "The contract asks for it."
 - id: keys-care-notes
   decision: DA-ADR-0036
-  situation: "A care app may not let the hosting company read the notes of doctors. The team has a key specialist."
+  situation: "A care app may not let the hosting company read the notes of doctors. The team has a specialist who can look after the keys for years."
   facts: {keys.supplier_must_not_read: true, keys.can_manage: true}
   expect: {options: [Encryption Before Storing], avoid: [Key Stored Beside the Data]}
   because: "Only then the store never sees the notes."
@@ -1099,7 +1101,7 @@ scenarios:
   because: "No proof yet that words are not enough."
 - id: vector-handbook
   decision: DA-ADR-0037
-  situation: "A handbook has two thousand passages. A test shows that search on words misses a third of the questions."
+  situation: "A handbook has two thousand passages, and a few people search at the same time. A test shows that search on words misses a third of the questions."
   facts: {vector.words_miss_too_much: true, vector.small_collection: true}
   expect: {options: [Compare All Vectors], avoid: [Search by Meaning Alone]}
   because: "Small enough to compare everything."
@@ -1111,13 +1113,13 @@ scenarios:
   because: "Codes need words, sentences need meaning."
 - id: vector-help-desk
   decision: DA-ADR-0037
-  situation: "A help desk has 300,000 solved questions in PostgreSQL. A test with vectors is fast enough."
+  situation: "A help desk has 300,000 solved questions in PostgreSQL, and no search engine. In a test, search on words missed too much, and vectors in PostgreSQL were fast enough."
   facts: {vector.words_miss_too_much: true, vector.small_collection: false, vector.search_engine: false, vector.database_fast_enough: true}
   expect: {options: [Vectors in the Existing Database], avoid: [Search by Meaning Alone]}
   because: "No extra system needed."
 - id: vector-photos
   decision: DA-ADR-0037
-  situation: "A photo service wants to find similar pictures among 200 million. The database is too slow in a test."
+  situation: "A photo service wants to find similar pictures among 200 million. The database is too slow in a test, and there is no search engine."
   facts: {vector.words_miss_too_much: true, vector.small_collection: false, vector.search_engine: false, vector.database_fast_enough: false}
   expect: {options: [Separate Vector Database], avoid: [Search by Meaning Alone]}
   because: "The test shows that a special system is needed."
@@ -1131,7 +1133,7 @@ scenarios:
 # ---------------------------------------------------------------- application division (DA-ADR-0038)
 - id: division-start-up
   decision: DA-ADR-0038
-  situation: "A start-up with one team wants to build its new product with microservices, because large companies do that."
+  situation: "A start-up with one team wants to build its new product with microservices, because large companies do that. No part needs anything different from the rest."
   facts: {division.teams_wait: false, division.part_differs: false}
   expect: {options: [One Application with Modules], avoid: [Services That Must Be Released Together]}
   because: "Nobody waits for anybody."
@@ -1143,7 +1145,7 @@ scenarios:
   because: "Only one part is different."
 - id: division-large-bank
   decision: DA-ADR-0038
-  situation: "Six teams at a bank wait for one common release each month. The parts are clear, and releases are automatic."
+  situation: "Six teams at a bank wait for one common release each month. The parts are clear and have not moved for a year. Each team can test, release and watch its own part within a day, automatically."
   facts: {division.teams_wait: true, division.borders_stable: true, division.releases_automatic: true}
   expect: {options: [Separate Services per Domain], avoid: [Services That Must Be Released Together]}
   because: "The problem is real, and the conditions are met."
@@ -1175,7 +1177,7 @@ scenarios:
   because: "The load goes up and down, which is what a cloud is good at."
 - id: hosting-factory
   decision: DA-ADR-0039
-  situation: "A factory controls machines that need an answer within milliseconds. It has its own technicians, day and night."
+  situation: "A factory controls machines that need an answer within milliseconds. Its own technicians run servers day and night, and will for years."
   facts: {hosting.cloud_not_possible: true, hosting.can_run_servers: true}
   expect: {options: [Own Data Centre]}
   because: "Distance is a physical reason."
@@ -1187,13 +1189,13 @@ scenarios:
   because: "Somebody else runs the servers."
 - id: hosting-steady
   decision: DA-ADR-0039
-  situation: "A software company has a steady, heavy load. A calculation over five years shows that servers of its own cost half. It has an operations team."
+  situation: "A software company has a steady, heavy load, and no rule against the cloud. A full calculation over five years, with people and leaving, shows that servers of its own cost half. Its operations team runs servers day and night."
   facts: {hosting.cloud_not_possible: false, hosting.proven_cheaper: true, hosting.can_run_servers: true}
   expect: {options: [Own Data Centre]}
   because: "The calculation is complete and the people are there."
 - id: hosting-portal
   decision: DA-ADR-0039
-  situation: "An insurer builds a customer portal. It needs the old policy system all the time, which stays in the building."
+  situation: "An insurer builds a customer portal, and no rule stands in the way of the cloud. Nobody has shown that servers of its own are cheaper. The portal needs the old policy system all the time, which stays in the building."
   facts: {hosting.cloud_not_possible: false, hosting.proven_cheaper: false, hosting.needs_local_system: true}
   expect: {options: [Cloud and Own Data Centre Together], avoid: [Moved to the Cloud Unchanged]}
   because: "The connection has to be planned."
@@ -1207,7 +1209,7 @@ scenarios:
 # ---------------------------------------------------------------- backup and recovery (DA-ADR-0042)
 - id: recovery-index
   decision: DA-ADR-0042
-  situation: "A search index is filled from the shop database. Filling it again takes twenty minutes, and was done last month."
+  situation: "A search index is filled from the shop database. Filling it again completely takes twenty minutes, which is fast enough, and was done last month."
   facts: {recovery.can_be_rebuilt: true}
   expect: {options: [Rebuild From the Source]}
   because: "Everything in it comes from somewhere else."
@@ -1219,19 +1221,19 @@ scenarios:
   because: "One day of loss is acceptable."
 - id: recovery-shop
   decision: DA-ADR-0042
-  situation: "A web shop may not lose a day of orders. It can be closed for a few hours."
+  situation: "A web shop may not lose a day of orders, which are stored nowhere else. It can be closed for a few hours."
   facts: {recovery.can_be_rebuilt: false, recovery.day_may_be_lost: false, recovery.must_continue: false}
   expect: {options: [Recovery to Any Moment], avoid: [A Second Copy Instead of a Backup]}
   because: "Loss matters more than time."
 - id: recovery-hospital
   decision: DA-ADR-0042
-  situation: "An emergency room may not lose any treatment data, and has to continue within minutes."
+  situation: "An emergency room may not lose any treatment data, which is stored nowhere else, and has to continue within minutes."
   facts: {recovery.can_be_rebuilt: false, recovery.day_may_be_lost: false, recovery.must_continue: true}
   expect: {options: [Recovery to Any Moment, Standby Copy That Takes Over], avoid: [A Second Copy Instead of a Backup]}
   because: "Two limits, so two measures beside each other."
 - id: recovery-website
   decision: DA-ADR-0042
-  situation: "A public website with opening hours changes once a week, and must always be reachable."
+  situation: "A public website with opening hours changes once a week, and that change can be typed again. The pages are stored nowhere else. It must be back within minutes after a failure."
   facts: {recovery.can_be_rebuilt: false, recovery.day_may_be_lost: true, recovery.must_continue: true}
   expect: {options: [Backup Kept Apart, Standby Copy That Takes Over], avoid: [A Second Copy Instead of a Backup]}
   because: "Little to lose, but it has to continue."
