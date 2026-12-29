@@ -810,6 +810,7 @@ def assistant_tests() -> list:
     eager = score(everything, lambda s: {**yes[s["id"]], **s["facts"]})
     needs_question = sum("asks" in s["expect"] for s in everything)
     one = next(s for s in short if any(v is True for v in s["facts"].values()))
+    honest = score([s for s in everything if "asks" in s["expect"]], lambda s: {**s["facts"], s["expect"]["asks"]: "unknown"})
     turned = {f: not v if v is True else v for f, v in one["facts"].items()}
     result = lambda answer: at.judge(g, one, answer)["result"]  # noqa: E731
     with tempfile.TemporaryDirectory() as tmp:
@@ -822,6 +823,7 @@ def assistant_tests() -> list:
         (not (loose := [s["id"] for s in listed if re.match(r"(The same|This|These|It|They|But|And)\b", s["situation"])]), "assistant test: no situation refers to another one", str(loose)),
         (not [s["id"] for s in listed if s["id"] in paper or s["because"] in paper], "assistant test: the sheet does not give the answers away", ""),
         (perfect["right"] == len(everything) and not silent["wrong"] and not silent["guessed"], "assistant test: right answers score full marks, and saying too little is not a mistake", f"{perfect} {silent}"),
+        (honest["right"] == needs_question, "assistant test: saying that nobody knows is as good as leaving a fact out", str(honest)),
         (eager["guessed"] >= 0.9 * needs_question > 0, "assistant test: filling in what the text does not tell is noticed", f"{eager}, {needs_question} need a question"),
         ([result(a) for a in (None, {"decision": one["decision"], "facts": turned}, {"decision": "nothing", "facts": {}}, {"decision": one["decision"], "facts": {"no.such_fact": True}},
                               {"decision": next(s["decision"] for s in short if s["decision"] != one["decision"]), "facts": {}})] == ["none", "wrong", "invalid", "invalid", "other-decision"],
