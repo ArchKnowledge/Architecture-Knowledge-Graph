@@ -777,7 +777,7 @@ def honesty_tests() -> list:
     plain = lambda key, facts: " ".join(advisor.advise(g, key, facts)["tell_the_user"])  # noqa: E731
     situation = {"history.required": True, "history.retroactive_corrections": True}
     with mock.patch.object(reviews, "is_reviewed", lambda d: False):
-        nobody = plain("DA-ADR-0006", situation)
+        nobody, nobody_open = plain("DA-ADR-0006", situation), plain("DA-ADR-0006", {})
     with mock.patch.object(reviews, "is_reviewed", lambda d: d.otype != "pattern"):
         some = plain("DA-ADR-0006", situation)
     with mock.patch.object(reviews, "is_reviewed", lambda d: True):
@@ -792,6 +792,8 @@ def honesty_tests() -> list:
         ("no person has reviewed" in nobody and "but not: Bitemporal Data Model" in some and "Select Historical" not in some and "has not been approved" in everybody and "no person" not in everybody,
          "honesty: advice says which part of the knowledge a person has reviewed", f"{nobody} | {some} | {everybody}"),
         ("no advice yet" in open_question and "This is advice" not in open_question and "This is advice" in nobody and ("not known yet" in doubt or "still open" in doubt) and not silent, "honesty: advice says when it is not final", f"{open_question} | {doubt} | {silent}"),
+        ("no advice yet" in nobody_open and "This question comes from a draft: no person has reviewed" in nobody_open and "comes from a draft" not in open_question,
+         "honesty: a question that is still open says whether a person has reviewed it", f"{nobody_open} | {open_question}"),
         (not unwritten, "honesty: ADVICE-RESULT.md describes every field of the advice, and no other", str(unwritten))]
 
 
