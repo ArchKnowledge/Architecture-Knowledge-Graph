@@ -783,11 +783,16 @@ def honesty_tests() -> list:
     with mock.patch.object(reviews, "is_reviewed", lambda d: True):
         everybody = plain("DA-ADR-0006", situation)
     open_question, doubt = plain("DA-ADR-0006", {}), plain("DA-ADR-0006", {"history.required": True, "history.retroactive_corrections": "unknown", "history.analytical_attributes_only": True})
+    page = (dakb.SYSTEM / "ADVICE-RESULT.md").read_text(encoding="utf-8").split("## Fields of the result")[1]
+    tables = [set(re.findall(r"^\| `(\w+)` \|", part, flags=re.M)) for part in page.split("Each entry of `advice`:")]
+    result = advisor.advise(g, "DA-ADR-0006", situation)
+    unwritten = (tables[0] ^ set(result)) | (tables[1] ^ set(result["advice"][0])) | {f for f in ("trust", "rests_on", "because", "rank", *result["reasons"]) if f"`{f}`" not in page}
     silent = [d.stem for d in advisor.advisable(g) if not advisor.advise(g, d.stem)["tell_the_user"]]
     return [
         ("no person has reviewed" in nobody and "but not: Bitemporal Data Model" in some and "Select Historical" not in some and "has not been approved" in everybody and "no person" not in everybody,
          "honesty: advice says which part of the knowledge a person has reviewed", f"{nobody} | {some} | {everybody}"),
-        ("no advice yet" in open_question and ("not known yet" in doubt or "still open" in doubt) and not silent, "honesty: advice says when it is not final", f"{open_question} | {doubt} | {silent}")]
+        ("no advice yet" in open_question and ("not known yet" in doubt or "still open" in doubt) and not silent, "honesty: advice says when it is not final", f"{open_question} | {doubt} | {silent}"),
+        (not unwritten, "honesty: ADVICE-RESULT.md describes every field of the advice, and no other", str(unwritten))]
 
 
 def assistant_tests() -> list:
