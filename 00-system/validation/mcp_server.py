@@ -28,8 +28,8 @@ from search import graph, search
 INSTRUCTIONS = """\
 A knowledge graph for data, information and enterprise architecture, with decision logic that people can review.
 
-- To choose between options ("do we need ...?", "which ... fits us?"): list_decisions, then decide. Pass only facts the \
-user has stated; list_decisions with that one decision names the facts it uses. While `complete` is false, ask the user the questions in `missing_facts` and call decide again; never \
+- To choose between options ("do we need ...?", "which ... fits us?"): list_decisions, then decide. Call decide \
+straight away, also without any facts: it then gives the first question to ask. Pass only facts the user has stated; list_decisions with that one decision names the facts it uses. While `complete` is false, ask the user the questions in `missing_facts` and call decide again; never \
 guess a fact. If the user does not know an answer, pass "unknown": the advice then says under which answers each option \
 holds (`only_if`), and `unknown_facts` shows what is worth finding out first.
 - When you read a fact from the user's words instead of asking for it, say so with the advice, in plain words and not as a fact name, so that \
