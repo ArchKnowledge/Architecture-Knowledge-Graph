@@ -17,7 +17,7 @@ description: The knowledge in the Architecture Knowledge Graph is itself governe
     <ol class="lifecycle">{{ lifecycle_flow }}</ol>
     <p class="muted" style="margin-top:1rem">Also: <code>rejected</code> (returned for rework) and <code>implemented</code> (for decisions only).</p>
     <details class="transitions"><summary>All allowed transitions</summary><p>{{ transitions }}</p></details>
-    <div class="table-scroll">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Invalid transitions">
     <table style="margin-top:1rem">
       <thead><tr><th>Invalid transition</th><th>Why</th></tr></thead>
       <tbody>{{ invalid_transitions }}</tbody>
@@ -87,7 +87,7 @@ description: The knowledge in the Architecture Knowledge Graph is itself governe
         <ul><li>review, validate and approve knowledge</li><li>take architecture and governance decisions</li><li>mark knowledge as authoritative</li><li>decide on licence and publication</li></ul>
       </div>
     </div>
-    <div class="table-scroll">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Repository roles">
     <table style="margin-top:1.5rem">
       <thead><tr><th>Repository role</th><th>Accountable for</th><th>May</th><th>May not</th></tr></thead>
       <tbody>{{ repo_roles }}</tbody>
