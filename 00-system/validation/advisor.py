@@ -128,11 +128,11 @@ def trust(docs) -> dict:
             "approved": all(d.meta.get("status") in APPROVED for d in docs)}
 
 
-def tell_the_user(g, d, advice: list, complete: bool, certain: bool, conflicts: list, decided_by: list[str]) -> list[str]:
+def tell_the_user(g, d, advice: list, question: str | None, certain: bool, conflicts: list, decided_by: list[str]) -> list[str]:
     """What a person must hear with the advice, in whole sentences: an assistant easily leaves out separate fields."""
     out = []
-    if not complete:
-        out.append("This is not the final advice: a question is still open." if advice else "There is no advice yet: a question is still open.")
+    if question:  # with the question itself: an assistant that only heard "a question is open" made up its own
+        out.append(f"{'This is not the final advice' if advice else 'There is no advice yet'}: a question is still open. {question}")
     elif not certain:
         out.append("The advice depends on something that is not known yet.")
     about = "this advice" if advice else "this question"
@@ -151,7 +151,9 @@ def tell_the_user(g, d, advice: list, complete: bool, certain: bool, conflicts: 
         out.append(f"There is little certainty about: {'; '.join(low)}.")
     if conflicts:
         out.append("Parts of the knowledge disagree about this situation: " + " ".join(c["text"] for c in conflicts))
-    return out + [f"{'This is advice. ' if advice else ''}The decision is taken by {'the ' + ' / '.join(decided_by) if decided_by else 'a person'}, and recorded as an architecture decision."]
+    if advice:
+        out.append(f"This is advice. The decision is taken by {'the ' + ' / '.join(decided_by) if decided_by else 'a person'}, and recorded as an architecture decision.")
+    return out
 
 
 def option(g, name: str, rank: int, tree, fired: list) -> dict:
@@ -240,7 +242,7 @@ def advise(g, key: str, facts: dict | None = None, weights: dict | None = None) 
     unknown_facts = sorted(({**ask(f), "changes_advice": e} for f, e in effect.items() if f in facts and f in used), key=lambda m: -m["changes_advice"])
 
     comparison = []
-    for m in logic["scoring-model"]:
+    for m in logic["scoring-model"] if advice else []:  # without advice, a ranking would be read as the advice
         model = m.meta["scoring_model"]
         w = {c["id"]: weights.get(c["id"], c["weight"]) for c in model["criteria"]}
         ranking = score(model, w)
@@ -253,13 +255,14 @@ def advise(g, key: str, facts: dict | None = None, weights: dict | None = None) 
                                if (p := lookup(g, n)) and p.otype == "principle")
     principles |= dict.fromkeys(n for r in fired for n in targets(r.meta["rule"].get("because")))
     certain, people = complete and not any(m["changes_advice"] for m in missing_facts + unknown_facts), targets(d.meta.get("decided-by"))
-    return {"decision": ref_record(g, d.stem), "tell_the_user": tell_the_user(g, d, advice, complete, certain, conflicts, people),
-            "decided_by": [ref_record(g, n) for n in people], "complete": complete, "certain": certain,
+    question = next((m["question"] for m in missing_facts if m["required"]), None)
+    return {"decision": ref_record(g, d.stem), "tell_the_user": tell_the_user(g, d, advice, question, certain, conflicts, people),
+            "decided_by": [ref_record(g, n) for n in people], "complete": complete, "certain": certain, "missing_facts": missing_facts,
             "facts": facts, "advice": advice,
             "reasons": {"path": path, "rules": [ref_record(g, r.stem) for r in fired], "undetermined_rules": undetermined,
                         "principles": [ref_record(g, n) for n in principles]},
             "would_change": turning_points(logic["decision-tree"], facts), "comparison": comparison, "conflicts": conflicts,
-            "missing_facts": missing_facts, "unknown_facts": unknown_facts,
+            "unknown_facts": unknown_facts,
             "unused_facts": sorted(set(facts) - used)}
 
 
@@ -318,7 +321,7 @@ def cmd_advise(args) -> int:
         print("\nWOULD CHANGE WITH ANOTHER ANSWER\n" + "\n".join(f"  {turning_text(t)}" for t in r["would_change"]))
     if r["reasons"]["principles"]:
         print("\nPRINCIPLES\n" + "\n".join(f"  {p['title']} [{p['id']}]" for p in r["reasons"]["principles"]))
-    for c in r["comparison"] if r["advice"] else []:
+    for c in r["comparison"]:
         print(f"\nSCORES  {c['model']['title']} [{c['model']['id']}], {c['model']['confidence']} confidence")
         print("\n".join(f"  {o['score']:5.1f}%  {o.get('label') or o['title']} [{o['id']}]"
                         + (f"  lowest score on: {', '.join(o['weak_on'])}" if o["weak_on"] else "") for o in c["ranking"]))

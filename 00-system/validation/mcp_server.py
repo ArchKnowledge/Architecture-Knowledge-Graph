@@ -75,7 +75,8 @@ def search_knowledge(
     """Find knowledge objects about a subject, best match first. Returns summaries; use get_object for the full text.
 
     `words_not_in_graph` lists the words that no object mentions: the graph may not cover that subject, also when
-    there are results. If it does not, tell the user so before you answer from your own knowledge. `searched_by` says whether objects were found by their words only, or also by their meaning.
+    there are results. If it does not, tell the user so before you answer from your own knowledge. `tell_the_user` says which
+    results no person has reviewed: pass that on for the ones you use. `searched_by` says whether objects were found by their words only, or also by their meaning.
     """
     cfg, _, _ = graph()
     if type is not None and type not in cfg.types:
@@ -88,7 +89,10 @@ def search_knowledge(
             searched_by = "words and meaning"
         except Exception as e:  # the model is an extra: a broken installation must not stop search
             searched_by = f"words; the model for meaning failed ({e.__class__.__name__}: {e})"
-    return versioned({"found": len(hits), "searched_by": searched_by, "words_not_in_graph": unknown,
+    drafts = [d.stem for d in hits[:limit] if not reviews.is_reviewed(d)]
+    told = ([] if not drafts else ["No person has reviewed these texts yet: they are drafts."] if len(drafts) == len(hits[:limit])
+            else [f"No person has reviewed these texts yet, so they are drafts: {'; '.join(drafts)}."])
+    return versioned({"found": len(hits), "searched_by": searched_by, "words_not_in_graph": unknown, "tell_the_user": told,
                       "results": [{**object_ref(d), "domain": d.meta["domain"], "summary": d.meta.get("summary") or d.meta.get("definition")} for d in hits[:limit]]})
 
 
