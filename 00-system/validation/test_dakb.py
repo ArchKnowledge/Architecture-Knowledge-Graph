@@ -791,7 +791,7 @@ def honesty_tests() -> list:
     return [
         ("no person has reviewed" in nobody and "but not: Bitemporal Data Model" in some and "Select Historical" not in some and "has not been approved" in everybody and "no person" not in everybody,
          "honesty: advice says which part of the knowledge a person has reviewed", f"{nobody} | {some} | {everybody}"),
-        ("no advice yet" in open_question and ("not known yet" in doubt or "still open" in doubt) and not silent, "honesty: advice says when it is not final", f"{open_question} | {doubt} | {silent}"),
+        ("no advice yet" in open_question and "This is advice" not in open_question and "This is advice" in nobody and ("not known yet" in doubt or "still open" in doubt) and not silent, "honesty: advice says when it is not final", f"{open_question} | {doubt} | {silent}"),
         (not unwritten, "honesty: ADVICE-RESULT.md describes every field of the advice, and no other", str(unwritten))]
 
 
