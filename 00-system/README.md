@@ -17,6 +17,7 @@ The knowledge base's own architecture. Governed by the **maintainer** role (CODE
 | `templates/` | authoring template per type + governance record template | generated |
 | `roadmap.yaml` | phases, rendered on the website | source |
 | `PLATFORM-EVOLUTION.md` | from knowledge graph to decision machine and MCP server | — |
+| `ADVICE-RESULT.md` | what the result of `advise` says, how it shows uncertainty, and the meaning of every field | source |
 | `MCP-THREAT-MODEL.md` | what can go wrong with the MCP server, and what is done about it | — |
 
 ## Engines (`validation/`)
