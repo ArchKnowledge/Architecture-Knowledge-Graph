@@ -135,19 +135,20 @@ def tell_the_user(g, d, advice: list, complete: bool, certain: bool, conflicts: 
         out.append("This is not the final advice: a question is still open." if advice else "There is no advice yet: a question is still open.")
     elif not certain:
         out.append("The advice depends on something that is not known yet.")
-    if advice:
-        names = dict.fromkeys([d.stem, *(a["from"]["title"] for a in advice), *(o["title"] for a in advice for o in a["options"])])
-        parts = [p for p in (lookup(g, n) for n in names) if p is not None]
-        no = [p.stem for p in parts if not reviews.is_reviewed(p)]
-        if len(no) == len(parts):
-            out.append("This advice is a draft: no person has reviewed the knowledge it rests on.")
-        elif no:
-            out.append(f"A person has reviewed part of the knowledge behind this advice, but not: {'; '.join(no)}.")
-        else:
-            out.append("A person has reviewed the knowledge behind this advice" + ("." if all(p.meta["status"] in APPROVED for p in parts) else ", but it has not been approved."))
-        low = [p.stem for p in parts if p.meta["confidence"] == "low"]
-        if low:
-            out.append(f"There is little certainty about: {'; '.join(low)}.")
+    about = "this advice" if advice else "this question"
+    names = dict.fromkeys([d.stem, *(a["from"]["title"] for a in advice), *(o["title"] for a in advice for o in a["options"])]
+                          if advice else [d.stem, *(t.stem for t in linked_logic(g, d)["decision-tree"])])
+    parts = [p for p in (lookup(g, n) for n in names) if p is not None]
+    no = [p.stem for p in parts if not reviews.is_reviewed(p)]
+    if len(no) == len(parts):
+        out.append(f"{about.capitalize()} {'is a draft' if advice else 'comes from a draft'}: no person has reviewed the knowledge it rests on.")
+    elif no:
+        out.append(f"A person has reviewed part of the knowledge behind {about}, but not: {'; '.join(no)}.")
+    else:
+        out.append(f"A person has reviewed the knowledge behind {about}" + ("." if all(p.meta["status"] in APPROVED for p in parts) else ", but it has not been approved."))
+    low = [p.stem for p in parts if p.meta["confidence"] == "low"]
+    if low:
+        out.append(f"There is little certainty about: {'; '.join(low)}.")
     if conflicts:
         out.append("Parts of the knowledge disagree about this situation: " + " ".join(c["text"] for c in conflicts))
     return out + [f"{'This is advice. ' if advice else ''}The decision is taken by {'the ' + ' / '.join(decided_by) if decided_by else 'a person'}, and recorded as an architecture decision."]
