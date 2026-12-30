@@ -1295,6 +1295,10 @@ def mcp_tests() -> list:
     res, touched, watching = [], [], [True]
     situation = {"history.required": True, "history.retroactive_corrections": True, "history.reproducibility_required": True}
     graph_keys = {"id", "status", "authority", "confidence"}
+    shown = subprocess.run([sys.executable, str(HERE.parent / "mcp_server.py"), "--settings"], capture_output=True, text=True, cwd="/")
+    start = json.loads(shown.stdout or "{}").get("mcpServers", {}).get("architecture-knowledge", {})
+    res.append((start.get("command") == sys.executable and [Path(x) for x in start.get("args", [])] == [(HERE.parent / "mcp_server.py").resolve()],
+                "mcp: shows the settings for an assistant, with full paths", shown.stdout + shown.stderr))
 
     def watch(event, args):
         """Python reports every file operation and every new process here."""

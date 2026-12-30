@@ -66,23 +66,34 @@ Add `--adr "../my-project/Keep Claims History.md"` to `advise` to get a draft de
 
 ### Ask it from an AI assistant
 
-A first version of the MCP server lets an assistant that supports the [Model Context Protocol](https://modelcontextprotocol.io) search the graph, read objects and get the same advice. It runs on your own computer and cannot change the graph. In the folder you cloned:
+A first version of the MCP server lets an assistant that supports the [Model Context Protocol](https://modelcontextprotocol.io) search the graph, read objects and get the same advice. It runs on your own computer and cannot change the graph.
 
-```bash
-python -m venv .venv
-.venv/bin/pip install -r 00-system/validation/requirements-mcp.txt
-claude mcp add architecture-knowledge -- "$PWD/.venv/bin/python" "$PWD/00-system/validation/mcp_server.py"   # Claude Code
-```
+1. Install it, in the folder you cloned:
 
-On Windows, use `.venv\Scripts` instead of `.venv/bin`. Most other assistants take the same command in a JSON settings file; use full paths:
+   ```bash
+   python3 -m venv .venv                                                     # Windows: py -m venv .venv
+   .venv/bin/pip install -r 00-system/validation/requirements-mcp.txt        # Windows: .venv\Scripts\pip
+   ```
 
-```json
-{"mcpServers": {"architecture-knowledge": {
-  "command": "/full/path/to/Architecture-Knowledge-Graph/.venv/bin/python",
-  "args": ["/full/path/to/Architecture-Knowledge-Graph/00-system/validation/mcp_server.py"]}}}
-```
+2. Connect your assistant.
 
-Then ask, for example, *"Do we need bitemporal history?"* The assistant should ask you for the missing facts, and name the objects behind its answer. Restart it after updating the repository: the server reads the graph once, when it starts. Each answer names the `graph_version` it rests on. What can go wrong, and what is done about it, is in the [threat model](00-system/MCP-THREAT-MODEL.md).
+   **Claude Code**, for all your projects:
+
+   ```bash
+   claude mcp add --scope user architecture-knowledge -- "$PWD/.venv/bin/python" "$PWD/00-system/validation/mcp_server.py"
+   ```
+
+   In PowerShell on Windows, use `"$PWD\.venv\Scripts\python.exe"`. Then start `claude` and type `/mcp`: the list should show `architecture-knowledge` as connected.
+
+   **Claude Desktop and most other assistants** read a JSON settings file. This shows what to put in it, with the paths on your computer:
+
+   ```bash
+   .venv/bin/python 00-system/validation/mcp_server.py --settings
+   ```
+
+   In Claude Desktop, open that file with *Settings → Developer → Edit Config*. If it already has `mcpServers`, add only the `architecture-knowledge` part. Then quit Claude Desktop completely and start it again.
+
+3. Ask, for example, *"Do we need bitemporal history?"* The assistant should ask you for the missing facts, and name the objects behind its answer. Restart the assistant after updating the repository with `git pull`: the server reads the graph once, when it starts. Each answer names the `graph_version` it rests on. What can go wrong, and what is done about it, is in the [threat model](00-system/MCP-THREAT-MODEL.md).
 
 **Does your assistant guess?** Give it the sheet of this test in a new conversation, without access to this repository, and score its answers. "Guessed" and "wrong" are the results to worry about.
 
