@@ -12,11 +12,16 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
-sources: []
-evidence: []
+updated: 2026-12-30
+sources:
+  - "NIST, FIPS 199 Standards for Security Categorization, 2004, https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf"
+  - "NIST, SP 800-60 Vol. 1 Rev. 1, 2008, section 4.4.2.1, https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-60v1r1.pdf"
+evidence:
+  - {type: source-check, ref: "NIST FIPS 199", date: 2026-12-30, note: "Grade A for the federal government of the United States, grade C elsewhere. Supports: three levels, by the harm when something goes wrong. Checked by an AI assistant."}
+  - {type: source-check, ref: "NIST SP 800-60 Vol. 1 Rev. 1, section 4.4.2.1", date: 2026-12-30, note: "Grade B. Supports: information that is hardly sensitive alone can be very sensitive when it is combined. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/209", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Every governed data set carries a security classification that drives access, storage and sharing controls.
 governs:
 - '[[Metadata]]'
@@ -30,7 +35,7 @@ part-of:
 
 ## Control
 
-Every governed data set carries a security classification that drives access, storage and sharing controls.
+Every governed data set carries a security classification that drives access, storage and sharing controls. Use few levels, for example three, and write down for each one what it requires.
 
 ## Purpose
 
@@ -46,7 +51,7 @@ Governed data sets and data elements.
 
 ## Trigger
 
-Registration of a data set; design review.
+Registration of a data set; design review; combining data sets, because together they can be more sensitive than each one alone.
 
 ## Evidence
 

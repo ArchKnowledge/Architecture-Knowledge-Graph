@@ -13,15 +13,18 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.4
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "EDPB, Guidelines 02/2025 on processing of personal data through blockchain technologies, version 2.0, adopted on 7 July 2026, https://www.edpb.europa.eu/system/files/2026-07/edpb_guidelines_202502_blockchain_v2_en.pdf"
   - "NIST, Computer Security Resource Center Glossary, Cryptographic Erase (from SP 800-88 Rev. 2), https://csrc.nist.gov/glossary/term/cryptographic_erase"
+  - "NIST, SP 800-88 Rev. 2 Guidelines for Media Sanitization, 2025, https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf"
 evidence:
   - {type: source-check, ref: "EDPB Guidelines 02/2025, version 2.0, the paragraphs on encryption and hashing of personal data", date: 2026-12-23, note: "Grade B. Supports: when the key is deleted, encrypted data becomes unintelligible, unless the key leaked or the encryption is broken later; encrypted personal data is still personal data. Written about blockchains. The final text says the same on this as the draft. Checked by an AI assistant."}
   - {type: source-check, ref: "NIST glossary, Cryptographic Erase", date: 2026-12-23, note: "Grade B. Supports: destroying the keys as a technique to make encrypted data unrecoverable. Defined for cleaning storage media, not for single persons in an event store. Checked by an AI assistant."}
+  - {type: source-check, ref: "NIST SP 800-88 Rev. 2, on keys", date: 2026-12-30, note: "Grade B. Supports: it must be possible to remove all copies of the key, as an ISO standard also asks. Written for storage media, not for single persons in an event store. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/209", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.
 aliases:
 - Cryptographic Erasure
@@ -51,7 +54,7 @@ A person asks for deletion, but their data is in a store where single records ca
 
 ## Solution
 
-Encrypt personal fields with a key per person before storing them. Keep the keys in a separate store where they can be deleted. To delete a person's data, destroy the key. Leave personal data out of the store altogether where possible.
+Encrypt personal fields with a key per person before storing them. Keep the keys in a separate store where they can be deleted. To delete a person's data, destroy the key, also in every backup of the key store. Until the last copy is gone, the data can still be read. Leave personal data out of the store altogether where possible.
 
 ## Architecture
 
