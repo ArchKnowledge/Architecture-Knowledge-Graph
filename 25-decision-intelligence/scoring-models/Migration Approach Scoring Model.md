@@ -10,11 +10,12 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
 summary: Comparison of a big bang and a phased data migration on interruption, impact of errors, learning, temporary interfaces, duration and data that cannot be split.
 scoring_model:
   scale:
@@ -115,7 +116,7 @@ Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 
 ## Options
 
-Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.
+Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. A review by a person, if there is one, is listed under `evidence`.
 
 ## How to Use
 

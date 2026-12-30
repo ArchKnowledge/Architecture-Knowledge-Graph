@@ -13,11 +13,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
-sources: []
-evidence: []
+updated: 2026-12-30
+sources:
+  - "GDPR, article 28 Processor, https://gdpr-info.eu/art-28-gdpr/"
+evidence:
+  - {type: source-check, ref: "GDPR, article 28(3)", date: 2026-12-30, note: "Grade A for the text of the law, read on a site that copies it. Supports: a contract that binds the processor, with the subject, duration, nature and purpose, and deletion or return of the data at the end. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing how another organisation gets data — as a file, through an interface, by reading along, in a clean room or in a data space.
 aliases:
 - External Data Sharing
@@ -77,6 +80,7 @@ Pending — per partner and purpose. The [[Data Owner]] decides, with the [[Secu
 
 - A law or an authority that prescribes the way of delivery.
 - Data that may not leave the country.
+- A supplier that processes personal data on your behalf: the [[GDPR]] requires a contract for this. It says among other things what the supplier may do, for how long, and that the data is deleted or returned at the end. The technical options stay the same. This is no legal advice.
 
 ## Related Architecture
 
@@ -87,4 +91,3 @@ Pending — per partner and purpose. The [[Data Owner]] decides, with the [[Secu
 ## Open Questions
 
 - Not covered: selling data, and making it public for everyone.
-- Should data that is processed by a supplier on your behalf be a separate decision? The agreement is then different, but the technology is often the same.

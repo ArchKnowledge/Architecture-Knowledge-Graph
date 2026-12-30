@@ -54,7 +54,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 08 | Data Platforms ★ | 41 | [[Data Platforms Domain]] |
 | 09 | Data Integration | 50 | [[Data Integration Domain]] |
 | 10 | Data Lifecycle ★ | 17 | [[Data Lifecycle Domain]] |
-| 11 | Data Migration ★ | 7 | [[Data Migration Domain]] |
+| 11 | Data Migration ★ | 8 | [[Data Migration Domain]] |
 | 12 | Master Data | 12 | [[Master Data Domain]] |
 | 13 | Reference Data | 9 | [[Reference Data Domain]] |
 | 14 | Analytics & BI | 8 | [[Analytics & BI Domain]] |
@@ -62,7 +62,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 16 | Architecture Governance ★ | 28 | [[Architecture Governance Domain]] |
 | 17 | Technologies | 41 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 4 | [[Reference Architectures Domain]] |
-| 19 | Architecture Patterns | 160 | [[Architecture Patterns Domain]] |
+| 19 | Architecture Patterns | 161 | [[Architecture Patterns Domain]] |
 | 20 | Architecture Decisions | 44 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
@@ -74,7 +74,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 |---|---|
 | Concepts | 46 |
 | Principles | 10 |
-| Patterns | 133 |
+| Patterns | 134 |
 | Anti-Patterns | 27 |
 | Decisions | 44 |
 | Decision Trees | 31 |
@@ -90,5 +90,5 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Templates | 4 |
 | Requirements | 1 |
 | Examples | 6 |
-| **Total knowledge objects** | **449** |
+| **Total knowledge objects** | **450** |
 <!-- END GENERATED -->

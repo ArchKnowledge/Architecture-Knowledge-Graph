@@ -91,6 +91,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Metrics in a Shared Semantic Layer]] `DA-PAT-0038` · proposed — Define metrics once in a layer that all tools query, so that each tool gets the same number for any grouping.
 - [[Metrics in the Reporting Tool]] `DA-PAT-0037` · proposed — Define metrics in the data model of the one reporting tool that everybody uses.
 - [[Micro-Batch Processing]] `DA-PAT-0026` · proposed — Process new data in small groups every few minutes, with the tools and habits of batch processing.
+- [[Migration with a Running Copy]] `DA-PAT-0134` · proposed — Copy all data while the old system runs, keep the copy up to date, and then switch everybody in a few minutes.
 - [[Natural Identifier]] `DA-PAT-0045` · proposed — Use a number or code that already exists outside your systems, such as a country code.
 - [[Normalised Model]] `DA-PAT-0029` · proposed — Store every fact once, in the table where it belongs, so that a change is made in one place.
 - [[Object Storage]] `DA-PAT-0055` · proposed — Keep files as whole objects in cheap, almost unlimited storage, and keep what you know about them in a database.

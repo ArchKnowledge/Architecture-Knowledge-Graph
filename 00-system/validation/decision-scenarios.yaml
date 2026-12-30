@@ -137,8 +137,8 @@ scenarios:
   decision: DA-ADR-0008
   situation: "Twelve applications each keep their own list of country codes. The lists differ, and that leads to expensive mistakes."
   facts: {mdm.shared_entity: true, mdm.is_code_list: true}
-  expect: {options: [Reference Data Hub]}
-  because: This is a shared code list, not a business entity.
+  expect: {options: [], outcomes: [code-list]}
+  because: This is a shared code list, not a business entity. Another decision is about those.
 - id: master-data-reporting-only
   decision: DA-ADR-0008
   situation: Customers exist in four systems. Only the management report needs one consistent view.
@@ -173,33 +173,39 @@ scenarios:
   because: The approach depends on what is in the data.
 - id: migration-always-on-shop
   decision: DA-ADR-0009
-  situation: "A web shop that may not close, day or night, moves to a new platform. Its old data has been examined, and can be moved per country."
-  facts: {migration.data_profiled: true, migration.downtime_tolerated: false, migration.partitionable: true, migration.single_event_risk_acceptable: false}
-  expect: {options: [Phased Data Migration]}
+  situation: "A web shop that may not close, day or night, moves to a new platform. Its old data has been examined, and can be moved per country. Customers look up all their old orders in the shop itself."
+  facts: {migration.data_profiled: true, migration.downtime_tolerated: false, migration.partitionable: true, migration.single_event_risk_acceptable: false, migration.old_history_needed: true, migration.history_in_new_system: true}
+  expect: {options: [Phased Data Migration], outcomes: [phased, full]}
   because: Limited downtime and separable data.
 - id: migration-payroll
   decision: DA-ADR-0009
-  situation: "A payroll system is replaced between two pay runs, when it may stand still. The old data has been examined and all belongs together. There are three rehearsals."
-  facts: {migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: false, migration.single_event_risk_acceptable: true}
-  expect: {options: [Big Bang Data Migration]}
+  situation: "A payroll system is replaced between two pay runs, when it may stand still. The old data has been examined and all belongs together. There are three rehearsals. The law says that old pay slips must be kept. A few times a year somebody asks for one, and that does not have to be in the new system."
+  facts: {migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: false, migration.single_event_risk_acceptable: true, migration.old_history_needed: true, migration.history_in_new_system: false}
+  expect: {options: [Big Bang Data Migration, Separate Archive]}
   because: The data cannot be split, downtime is available and rehearsals are possible.
 - id: migration-risk-averse
   decision: DA-ADR-0009
-  situation: "A pension administrator could stop for a weekend and could move per fund, but does not accept that everything goes over at one moment. The old data has been examined."
-  facts: {migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: true, migration.single_event_risk_acceptable: false}
-  expect: {options: [Phased Data Migration]}
+  situation: "A pension administrator could stop for a weekend and could move per fund, but does not accept that everything goes over at one moment. The old data has been examined. The new system calculates each pension from all past years."
+  facts: {migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: true, migration.single_event_risk_acceptable: false, migration.old_history_needed: true, migration.history_in_new_system: true}
+  expect: {options: [Phased Data Migration], outcomes: [phased, full]}
   because: High risk and separable data.
 - id: migration-small-archive
   decision: DA-ADR-0009
-  situation: "A small archive has been examined and could move in parts, but one quiet weekend with a rehearsal is acceptable to everyone."
-  facts: {migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: true, migration.single_event_risk_acceptable: true}
-  expect: {options: [Big Bang Data Migration]}
+  situation: "A small archive has been examined and could move in parts, but one quiet weekend with a rehearsal is acceptable to everyone. Visitors search in everything, also in the oldest records, and do that in the new system."
+  facts: {migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: true, migration.single_event_risk_acceptable: true, migration.old_history_needed: true, migration.history_in_new_system: true}
+  expect: {options: [Big Bang Data Migration], outcomes: [big-bang, full]}
   because: Coexistence costs effort and brings no benefit for a small volume.
+- id: migration-hospital-planning
+  decision: DA-ADR-0009
+  situation: "The planning system of a hospital is replaced. Its data has been examined and all belongs together. Nobody can do without it for hours. One switch of a few minutes on a Sunday night is fine, when everything has been copied beforehand. Nobody needs the old appointments, and no rule asks for them."
+  facts: {migration.data_profiled: true, migration.downtime_tolerated: false, migration.partitionable: false, migration.brief_switch_acceptable: true, migration.old_history_needed: false}
+  expect: {options: [Migration with a Running Copy], outcomes: [running-copy, current]}
+  because: "Copy while people work on, and switch briefly. Old appointments can stay behind."
 - id: migration-always-on-inseparable
   decision: DA-ADR-0009
-  situation: "The data of a payment system has been examined and cannot be split into independent parts. The system may not stop, and nobody accepts the risk of one big switch."
-  facts: {migration.data_profiled: true, migration.downtime_tolerated: false, migration.partitionable: false, migration.single_event_risk_acceptable: false}
-  expect: {options: []}
+  situation: "The data of a payment system has been examined and cannot be split into independent parts. The system may not stop, not even for a few minutes, and nobody accepts the risk of one big switch."
+  facts: {migration.data_profiled: true, migration.downtime_tolerated: false, migration.partitionable: false, migration.single_event_risk_acceptable: false, migration.brief_switch_acceptable: false}
+  expect: {options: [], outcomes: [conflict]}
   because: Phased Data Migration says not to use it for data that cannot be partitioned, and Big Bang Data Migration not without tolerance for downtime. The advice should say that the requirements conflict.
 
 # ---------------------------------------------------------------- Select Semantic Modeling Formalism
@@ -826,10 +832,16 @@ scenarios:
 # ---------------------------------------------------------------- build or buy (DA-ADR-0027)
 - id: sourcing-appointments
   decision: DA-ADR-0027
-  situation: "The town hall wants an appointment system. The library of the same town already has one that would do."
-  facts: {sourcing.exists_already: true}
+  situation: "The town hall wants an appointment system. The library of the same town already has one that would do. Its supplier maintains it for years to come, and it can take the extra users."
+  facts: {sourcing.exists_already: true, sourcing.existing_has_future: true}
   expect: {options: [Reuse of Existing Software]}
   because: "It works already, and one system is easier to look after than two."
+- id: sourcing-old-booking-tool
+  decision: DA-ADR-0027
+  situation: "A sports centre wants to book its halls online. The swimming pool next door has a program for that, but its supplier stops next year. Several products for sale do this with settings alone, and every sports centre has to do it."
+  facts: {sourcing.exists_already: true, sourcing.existing_has_future: false, sourcing.product_fits: true, sourcing.special_to_us: false}
+  expect: {options: [Ready-Made Software], avoid: [Product Rebuilt to Fit]}
+  because: "Software without a future is no reason to skip the other options."
 - id: sourcing-salaries
   decision: DA-ADR-0027
   situation: "A company with 80 employees has no software to pay salaries yet. Many products for sale do this without changes, and every company has to do it."
@@ -964,8 +976,8 @@ scenarios:
   because: "The values never leave the application."
 - id: refdata-countries
   decision: DA-ADR-0030
-  situation: "Twelve applications each have their own list of countries. The international standard list has everything they need, and all applications can be changed."
-  facts: {refdata.used_by_several: true, refdata.standard_fits: true, refdata.systems_can_switch: true}
+  situation: "Twelve applications each have their own list of countries. The international standard list has everything they need, and all applications can be changed. It is one list with a few changes a year, which one person can keep up."
+  facts: {refdata.used_by_several: true, refdata.standard_fits: true, refdata.too_much_by_hand: false, refdata.systems_can_switch: true}
   expect: {options: [Adopted Standard Code List], avoid: [Own Code List in Every System]}
   because: "There is a standard that fits."
 - id: refdata-departments
@@ -980,10 +992,16 @@ scenarios:
   facts: {refdata.used_by_several: true, refdata.standard_fits: false, refdata.too_much_by_hand: true, refdata.systems_can_switch: false}
   expect: {options: [Reference Data Hub, Code List Mapping], avoid: [Own Code List in Every System]}
   because: "Too much to do by hand, and one system needs a translation."
+- id: refdata-hospital-codes
+  decision: DA-ADR-0030
+  situation: "A group of hospitals uses ninety standard lists for illnesses, medicines and treatments in all its systems. The lists fit, and every system can take them over. New versions appear each month, and the people who load them by hand cannot keep up."
+  facts: {refdata.used_by_several: true, refdata.standard_fits: true, refdata.too_much_by_hand: true, refdata.systems_can_switch: true}
+  expect: {options: [Adopted Standard Code List, Reference Data Hub], avoid: [Own Code List in Every System]}
+  because: "The lists come from outside, but spreading ninety of them is too much to do by hand."
 - id: refdata-old-package
   decision: DA-ADR-0030
-  situation: "A shop wants to use the standard codes for currencies in all its systems. The standard has every currency it needs, but the bookkeeping package has its own fixed numbers."
-  facts: {refdata.used_by_several: true, refdata.standard_fits: true, refdata.systems_can_switch: false}
+  situation: "A shop wants to use the standard codes for currencies in all its systems. The standard has every currency it needs, but the bookkeeping package has its own fixed numbers. Keeping up this one list by hand is easy."
+  facts: {refdata.used_by_several: true, refdata.standard_fits: true, refdata.too_much_by_hand: false, refdata.systems_can_switch: false}
   expect: {options: [Adopted Standard Code List, Code List Mapping], avoid: [Own Code List in Every System]}
   because: "The standard fits, and the package needs a translation."
 - id: refdata-start

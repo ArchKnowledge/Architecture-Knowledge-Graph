@@ -13,11 +13,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
-sources: []
-evidence: []
+updated: 2026-12-30
+sources:
+  - "Regulation (EU) 2023/2854 (Data Act), article 25 Contractual terms concerning switching, https://www.eu-data-act.com/Data_Act_Article_25.html"
+evidence:
+  - {type: source-check, ref: "Data Act, article 25(1) and (2)", date: 2026-12-30, note: "Grade A for the text of the law, read on a site that copies it. Supports: a written contract with the rights to switch, help from the supplier, in principle at most 30 days after a notice period of at most two months, and a list of the data that can be moved. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.
 aliases:
 - Make or Buy Decision
@@ -63,6 +66,7 @@ Pending — per context. Decide for each part, and write down why the special pa
 
 ## Consequences
 
+- With software that is already there, its owner agrees to the extra users and keeps maintaining it.
 - With a product, somebody follows its versions, its price and its supplier.
 - With your own software, there is a team and a budget for every year that it is used.
 - In both cases, it is arranged how you get your data out.
@@ -76,6 +80,7 @@ Pending — per context. Decide for each part, and write down why the special pa
 
 - Rules for purchasing, for example in government.
 - Contracts that already run.
+- For cloud services in the EU, the Data Act says that the contract must state how you can switch to another supplier: what help you get, how long it takes, and which data you can take along. Check this before you sign. This is no legal advice.
 
 ## Related Architecture
 

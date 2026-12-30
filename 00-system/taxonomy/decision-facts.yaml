@@ -35,6 +35,9 @@ facts:
   migration.downtime_tolerated:     {type: boolean, question: "Can the business tolerate the downtime of a single cut-over, including rollback margin?"}
   migration.partitionable:          {type: boolean, question: "Can the data be partitioned into independent waves?"}
   migration.single_event_risk_acceptable: {type: boolean, question: "Is the risk of one cut-over event acceptable after rehearsals?"}
+  migration.brief_switch_acceptable: {type: boolean, question: "Is one switch with a few minutes without the system acceptable, when everything has been copied beforehand?"}
+  migration.old_history_needed:     {type: boolean, question: "Does somebody or a rule still need the history that people no longer use every day?"}
+  migration.history_in_new_system:  {type: boolean, question: "Must that history be in the new system itself, for example for calculations or overviews?"}
   platform.large_or_historical:     {type: boolean, question: "Do the analyses read large amounts of data, or need history that the sources do not keep?"}
   platform.not_in_tables:           {type: boolean, question: "Must the platform hold data that is not in tables, such as documents, images or sensor files?"}
   platform.open_storage:            {type: boolean, question: "Must several engines or products read the same stored data directly, in an open format?"}
@@ -127,6 +130,7 @@ facts:
   pipeline.steps_depend:            {type: boolean, question: "Do steps need the result of other steps?"}
   pipeline.several_tools:           {type: boolean, question: "Do the steps run in several tools or systems?"}
   sourcing.exists_already:          {type: boolean, question: "Do you already have software that does most of what is needed, or can you share that of another organisation?"}
+  sourcing.existing_has_future:     {type: boolean, question: "Will that software be maintained for years, and can it take the extra users?"}
   sourcing.product_fits:            {type: boolean, question: "Is there a product that does most of what is needed with settings alone, without changes to its program?"}
   sourcing.special_to_us:           {type: boolean, question: "Is this task what makes you better than others, or something that only you have to do?"}
   sourcing.can_maintain:            {type: boolean, question: "Do you have the people and the money to maintain your own software for years?"}

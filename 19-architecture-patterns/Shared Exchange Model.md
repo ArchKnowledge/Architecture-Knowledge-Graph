@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Hohpe & Woolf, Canonical Data Model, Enterprise Integration Patterns, https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html"
   - "Fowler, Multiple Canonical Models, 2003, https://martinfowler.com/bliki/MultipleCanonicalModels.html"
@@ -52,7 +52,7 @@ A group of systems within one subject, such as orders, and people who can agree 
 
 ## Solution
 
-Agree on a format that belongs to no single system. Cover one subject, and only what is really exchanged. Start from two or three connections that exist, not from an empty sheet. Give the model an owner, a version and a rule for changes; see [[Select Schema Change Policy]]. Make a second model for another subject, and describe how the two connect.
+Agree on a format that belongs to no single system. Cover one subject, and only what is really exchanged. Start from two or three connections that exist, not from an empty sheet. Give the model an owner, a version and a rule for changes; see [[Select Schema Change Policy]]. Let teams use it because it helps them, and not because they have to. Make a second model for another subject, and describe how the two connect.
 
 ## Architecture
 
@@ -77,6 +77,7 @@ System B ⇄ translation ⇄ │ shared model: order │ ⇄ translation ⇄ sys
 - It keeps growing until it is [[One Model for the Whole Enterprise]].
 - Everybody adds their own optional fields, and nobody knows which ones are filled.
 - The owner leaves, and the model stands still.
+- Too many teams choose not to use it, and the translations that it should save come back.
 
 ## When to Use
 

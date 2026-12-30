@@ -13,11 +13,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing between big-bang and phased migration, including history migration and reconciliation strategy.
 decision_status: proposed
 decided-by:
@@ -40,7 +41,9 @@ Which cut-over approach and which scope of history migration?
 
 1. [[Big Bang Data Migration]]
 2. [[Phased Data Migration]]
-Sub-decision on history: migrate full history / recent history + archive / current state + archive.
+3. [[Migration with a Running Copy]]
+
+Decide on the history as well: move all of it, move what people use every day and put the rest in a [[Separate Archive]], or move only what people use every day.
 
 ## Evaluation Criteria
 
@@ -48,7 +51,7 @@ Downtime tolerance; partitionability of data; volume; coexistence feasibility; r
 
 ## Trade-offs
 
-Big bang: simple, concentrated risk. Phased: lower per-event risk, coexistence cost.
+Big bang: simple, concentrated risk. Phased: lower per-event risk, coexistence cost. Running copy: hardly any interruption, but the hardest to build and still one switch.
 
 ## Decision
 

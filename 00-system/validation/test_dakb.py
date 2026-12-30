@@ -647,7 +647,7 @@ def scenario_tests() -> list:
         tree.write_text(after, encoding="utf-8")
         changed = subprocess.run(tool, env={**os.environ, "DAKB_ROOT": tmp}, capture_output=True, text=True)
     res.append((before != after and same.returncode == 0 and "No advice changed" in same.stdout and changed.returncode == 1
-                and "Phased Data Migration (phased) → Big Bang Data Migration (phased)" in changed.stdout and "- migration-always-on-shop:" in changed.stdout,
+                and "Phased Data Migration (phased, full) → Big Bang Data Migration (phased, full)" in changed.stdout and "- migration-always-on-shop:" in changed.stdout,
                 "scenarios: a changed tree shows which advice and which scenarios changed", same.stdout[-500:] + same.stderr[-500:] + changed.stdout[-900:] + changed.stderr[-500:]))
     return res
 

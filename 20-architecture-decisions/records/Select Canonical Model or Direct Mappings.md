@@ -13,11 +13,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing the format in which systems exchange data — translated directly, published by the source, a shared model or a standard of the industry.
 aliases:
 - Exchange Format Strategy
@@ -56,7 +57,7 @@ Number of translations; how much has to be agreed; how easily one system changes
 
 ## Trade-offs
 
-A shared model saves translations, but costs agreement. It pays off from about four systems that all send and receive. Below that, it adds work. A published format of the source needs the least agreement, but leaves the translation to each receiver.
+A shared model saves translations, but costs agreement. It pays off from about four systems that all send and receive. Below that, it adds work. Experts disagree about shared models. Hohpe and Woolf recommend one when the number of systems grows, and Tilkov (2015) advises against it unless it stays small and teams are free to use it. This record takes a middle course: small models per subject, which nobody is forced to use. A published format of the source needs the least agreement, but leaves the translation to each receiver.
 
 ## Decision
 
@@ -66,6 +67,7 @@ Pending — per subject, not once for the whole organisation. Orders can have a 
 
 - Each format has an owner, a description and a rule for changes; see [[Data Contract]] and [[Select Schema Change Policy]].
 - Translations are kept where people can find them.
+- If most teams choose not to use a shared model, it has lost its value. Stop it, and let the source publish its format.
 
 ## Assumptions
 
@@ -84,4 +86,4 @@ Pending — per subject, not once for the whole organisation. Orders can have a 
 
 ## Open Questions
 
-- Experts disagree about shared models. Hohpe and Woolf recommend one when the number of systems grows. Tilkov (2015) advises against it, unless it stays small and teams are free to use it. This decision takes a middle course: small models per subject. Do reviewers agree?
+- How many teams have to use a shared model before it is worth its work? No source with a number was found.
