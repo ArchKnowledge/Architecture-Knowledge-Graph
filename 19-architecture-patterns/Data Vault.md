@@ -12,15 +12,18 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Scalefree, What is Data Vault 2, https://www.scalefree.com/consulting/what-is-data-vault-2/"
   - "Microsoft Tech Community, Data Vault 2.0 using Databricks Lakehouse Architecture on Azure, 2023, https://techcommunity.microsoft.com/blog/analyticsonazure/data-vault-2-0-using-databricks-lakehouse-architecture-on-azure/3797493"
+  - "Arab, Enterprise Data Modelling Methodologies: A Comparative Analysis of Inmon, Kimball, and Data Vault, 2026, preprint, https://arxiv.org/abs/2606.29355"
 evidence:
   - {type: source-check, ref: "Scalefree, What is Data Vault 2", date: 2026-12-23, note: "Grade C, a consultancy that sells Data Vault services. Supports: hubs, links and satellites, history for every changed attribute, original data kept apart from delivery in marts. Checked by an AI assistant."}
   - {type: source-check, ref: "Data Vault 2.0 on Azure, 2023", date: 2026-12-23, note: "Grade C. Supports: no business rules in the raw vault, rules in a second layer, and star schemas for users on top. Checked by an AI assistant."}
+  - {type: source-check, ref: "Arab 2026, abstract", date: 2026-12-30, note: "Grade C, a preprint by one author; only the abstract was read. Supports: which method fits depends on size, rules, experience and willingness to invest first. It is a comparison on paper and not a measurement. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/199", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Split the data of an integration layer into keys, connections and dated descriptions, so that sources can be added and every delivery can be traced.
 realizes:
 - '[[Logical Data Model]]'
@@ -69,6 +72,7 @@ Sources → raw vault (hubs, links, satellites) → business rules → dimension
 ## Risks
 
 - Hubs that follow system keys instead of business keys do not connect the sources.
+- The date in a satellite says when the data was loaded, and not from when it was true. Corrections with an earlier start date need extra dates; see [[Bitemporal Data Model]].
 - Personal data is kept in many satellites, which makes erasure harder. See [[Select Personal Data Protection Technique]].
 
 ## When to Use
@@ -90,7 +94,7 @@ Sources → raw vault (hubs, links, satellites) → business rules → dimension
 
 ## Open Questions
 
-- The sources found are written by people who sell or promote the method. Independent evidence on cost and benefit is missing.
+- Independent measurements of cost and benefit are missing. Most sources are written by people who sell or promote the method. A comparison from 2026 finds that no method is best everywhere, but it compares on paper and measured nothing.
 
 ## Related Decisions
 

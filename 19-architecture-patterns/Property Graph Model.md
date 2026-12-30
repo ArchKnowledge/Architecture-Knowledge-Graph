@@ -12,15 +12,18 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-30
 sources:
   - "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview"
   - "Neo4j, Comparing relational to graph database, https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/graphdb-vs-rdbms/"
+  - "ISO/IEC JTC 1, GQL Database Language, 18 April 2024, https://jtc1info.org/slug/gql-database-language/"
 evidence:
   - {type: source-check, ref: "Microsoft, Understand data models", date: 2026-12-23, note: "Grade A for Azure services, grade C in general. Supports: strong at following connections of varying length, less suited to shallow connections and to analysis of all data at once. Checked by an AI assistant."}
   - {type: source-check, ref: "Neo4j, relational and graph compared", date: 2026-12-23, note: "Grade C, a supplier of graph databases. Supports: relationships are stored as such, so following them needs no joins. Checked by an AI assistant."}
+  - {type: source-check, ref: "JTC 1, GQL Database Language", date: 2026-12-30, note: "Grade A for the existence of the standard, from the committee that publishes it. The standard itself is paid and was not read. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/199", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Store things and the connections between them as equals, so that questions can follow a path of any length.
 realizes:
 - '[[Logical Data Model]]'
@@ -66,6 +69,7 @@ Store things as nodes and connections as relationships with a type and a directi
 ## Risks
 
 - A graph database is added for data with simple connections, and brings only an extra system to run.
+- Queries are written in the language of one product. Since 2024 there is an international standard language, GQL (ISO/IEC 39075). Check whether your product supports it.
 
 ## When to Use
 
