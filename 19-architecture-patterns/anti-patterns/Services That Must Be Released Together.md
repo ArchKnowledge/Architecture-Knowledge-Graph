@@ -13,15 +13,17 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Amazon Web Services, Shared-database-per-service pattern, https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/shared-database.html"
   - "DORA, Loosely coupled teams, https://dora.dev/capabilities/loosely-coupled-teams/"
 evidence:
   - {type: source-check, ref: "AWS, Shared-database-per-service pattern", date: 2026-12-24, note: "Grade A for this platform. Supports: with one shared database, a change for one service has to be agreed with the others, and services can block each other while they run. Checked by an AI assistant."}
   - {type: source-check, ref: "DORA, Loosely coupled teams", date: 2026-12-24, note: "Grade B, research on software teams. Supports: teams do better when they can test and release their work without waiting for others; in many organisations, services are hard to test and release. Checked by an AI assistant."}
+  - {type: source-check, ref: "DORA, Loosely coupled teams, on versioned interfaces", date: 2026-12-30, note: "Grade B, research on software teams. Supports: make interfaces with versions, and change data and structure so that the old version keeps working. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/235", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: The application has been divided into services, but one change still touches many of them, so they are released on the same evening.
 aliases:
 - Distributed Monolith
@@ -61,6 +63,7 @@ You pay for separate services, and get the waiting of one application.
 ## Remediation
 
 - Join services that always change together. That is progress, not failure.
+- Make changes so that old and new versions work together for a while; see [[Parallel Change]]. Then each service can be released on its own.
 - Give each table one owner, and let others use its interface or events.
 - Move work that can wait to messages; see [[Select Interaction Style Between Systems]].
 

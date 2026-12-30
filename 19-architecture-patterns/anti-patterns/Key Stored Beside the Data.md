@@ -13,13 +13,18 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "OWASP, Cryptographic Storage Cheat Sheet, https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+  - "GitHub Docs, Removing sensitive data from a repository, https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+  - "OWASP, Secrets Management Cheat Sheet, https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
 evidence:
   - {type: source-check, ref: "OWASP, Cryptographic Storage Cheat Sheet", date: 2026-12-24, note: "Grade B. Supports: a key that locks another key has to be stored apart from it. When both are in the same place, an attacker probably gets both. Checked by an AI assistant."}
+  - {type: source-check, ref: "GitHub Docs, Removing sensitive data from a repository", date: 2026-12-30, note: "Grade A for GitHub. Supports: first revoke or replace a leaked secret; cleaning the history is then usually not needed. Checked by an AI assistant."}
+  - {type: source-check, ref: "OWASP, Secrets Management Cheat Sheet, on rotation", date: 2026-12-30, note: "Grade B. Supports for a leaked encryption key: encrypt the data with a new key, verify it, and then destroy the old key. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/235", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: The data is encrypted, but the key is in the same database, the same backup or the code.
 aliases:
 - Key in the Code
@@ -57,7 +62,8 @@ The lock is good, and the key hangs next to the door.
 
 ## Remediation
 
-- Make a new key in a key service, and encrypt the data again.
+- A leaked password or access key: block it first, and clean up the code after that.
+- A leaked encryption key: make a new key in a key service, encrypt the data again, check that it worked, and only then destroy the old key.
 - Treat the old key as leaked, also when you removed it from the code. The history still has it.
 - Let a check stop code that contains a key.
 
