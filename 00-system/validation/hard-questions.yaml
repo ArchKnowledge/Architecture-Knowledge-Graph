@@ -1,4 +1,4 @@
-# Hard questions: does an AI assistant know what general knowledge often gets wrong?
+# Hard questions: recent changes, forgotten facts and common mistakes, to test what an AI assistant knows by itself.
 #
 # For comparing assistants with and without the graph. A person, or an assistant that did not write the replies, grades
 # them; search is not measured on this list (that is question-set.yaml).
@@ -6,6 +6,10 @@
 # The questions come from published sources and not from the graph: otherwise the graph would win by design. They were
 # written with AI assistance and are not taken from real users yet: add real questions as they come in.
 # Do not add a fact to the graph only because a question asks for it.
+#
+# Measured on 30 December 2026, without the graph and without the internet (one run each, graded by the AI assistant
+# that wrote the questions): a large model had 27 of 27 right, a small model of the same maker 25, and 2 partly.
+# So for these two models the questions are not hard, and the list cannot show what the graph adds.
 #
 # type      changed   the answer changed in recent years
 #           depends   the answer depends on one fact that people forget
