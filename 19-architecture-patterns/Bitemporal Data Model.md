@@ -13,15 +13,18 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.4.0
+version: 0.5.0
 created: 2026-09-29
-updated: 2026-12-28
+updated: 2026-12-30
 sources:
   - "Kulkarni & Michels, Temporal features in SQL:2011, SIGMOD Record 41(3), 2012, pp. 34-43, https://doi.org/10.1145/2380776.2380786"
   - "Fowler, Bitemporal History, 2021, https://martinfowler.com/articles/bitemporal-history.html"
+  - "PostgreSQL 18 documentation, CREATE TABLE, https://www.postgresql.org/docs/18/sql-createtable.html"
 evidence:
   - {type: source-check, ref: "Kulkarni & Michels 2012, sections 2.1 and 2.4", date: 2026-12-23, note: "Grade B. Supports the central claim: both periods on one row, the user supplies valid time, the system sets transaction time and keeps the earlier row, periods are closed-open. Advantages, disadvantages and when to use are not covered. Checked by an AI assistant."}
   - {type: source-check, ref: "Fowler 2021, Using Bitemporality", date: 2026-12-28, note: "Grade C. Supports: useful when changes are backdated; better avoided otherwise, because it complicates a system; keeping the input data with the action can be enough for an audit. No archived copy saved yet. Checked by an AI assistant."}
+  - {type: source-check, ref: "PostgreSQL 18, CREATE TABLE, WITHOUT OVERLAPS", date: 2026-12-30, note: "Grade A for PostgreSQL. Supports: a unique or primary key can require that periods with the same key do not overlap. It says nothing about gaps. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.5.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/197", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.
 aliases:
 - Bitemporal Model
@@ -76,7 +79,7 @@ Queries filter on both periods ("as of valid date V, as known at T"). The inform
 
 ## Risks
 
-- Incorrect period maintenance creates gaps or overlaps; needs constraints and tests.
+- Incorrect period maintenance creates gaps or overlaps; needs constraints and tests. Some databases can block overlapping periods themselves, such as [[PostgreSQL]] from version 18. A gap is still found only by a test.
 - Uniform application to all entities over-engineers the model.
 - Old versions keep personal data. A request for erasure (article 17 of the [[GDPR]]) can also concern them, so plan how to delete or change old versions.
 

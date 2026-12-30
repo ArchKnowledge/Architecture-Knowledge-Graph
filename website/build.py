@@ -483,7 +483,7 @@ def fragments(site: Site, prefix: str) -> dict:
     f["trust_types"] = trust_rows(cov["types"], lambda n: E(TYPE_LABEL.get(n, n)))
     f["review_first"] = "".join(f'<li>{site.ref(o["title"], prefix)}{", no source yet" if o["lacks_source"] else ""}</li>' for o in cov["review_first"])
     f["reviews_todo"], f["reviews_done"], f["reviewers"] = review_lists(site, prefix)
-    f["checks"] = check_list(site, prefix)
+    f["options"], f["checks"] = option_list(site, prefix), check_list(site, prefix)
     total = cov["total"]
     f["n_need_source"], f["n_have_source"] = str(total["need_source"]), str(total["have_source"])
     f["trust_lead"] = (f'{total["have_source"]} of the {total["need_source"]} objects that need a source have one. '
@@ -682,9 +682,23 @@ def review_lists(site: Site, prefix: str) -> tuple[str, str, str]:
         else:
             done.append((when, f'<li><h3>{name}</h3><p>Reviewed by {E(last["by"])} on {last["date"]}. {"Due again since" if state == "due" else "Due again on"} {when}.</p></li>'))
     n = len(governance_engine.role_members(site.kcfg, "reviewer"))
-    return ("".join(todo) or "<li><p>Every decision has been reviewed.</p></li>",
+    return ("".join(todo) or "<li><p>Every decision has been reviewed. The options that they recommend come next.</p></li>",
             "".join(x for _, x in sorted(done)) or "<li><p>Nothing yet. The first review of every decision is still to come.</p></li>",
             f'{n} {"person is" if n == 1 else "people are"} listed today.' if n else "Nobody is listed yet.")
+
+
+def option_list(site: Site, prefix: str) -> str:
+    """The options that the decisions recommend: how many had a review, and the others in a closed list per decision."""
+    options, groups = site.work["options"], defaultdict(list)
+    for o in options:
+        if o["state"] != "done":
+            note = {"first": "", "changed": "Changed since its last review. ", "due": "Due for a new review. "}[o["state"]]
+            url = f'{site.cfg["review_url"]}&object={quote(o["id"] + " " + o["title"])}'
+            groups[o["recommended_by"][0]].append(f'<li><h3>{site.ref(o["title"], prefix)}</h3><p>{note}<a href="{E(url)}" target="_blank" rel="noopener">Review {E(o["title"])} on GitHub</a></p></li>')
+    names = {d["id"]: d["title"].removeprefix("Select ") for d in site.work["decisions"]}
+    done = len(options) - sum(map(len, groups.values()))
+    return f"<p>A person has reviewed {done} of these {len(options)} options.</p>" + "".join(
+        f'<details><summary>{E(names[d])} ({len(items)})</summary>\n<ul class="review-list">{"".join(items)}</ul></details>' for d, items in groups.items())
 
 
 def check_list(site: Site, prefix: str) -> str:
@@ -936,6 +950,7 @@ def write_api(site: Site) -> list[str]:
     review = {"note": "Nothing here is approved, and only a decision with state done or due has been reviewed by a person. A research agent may look things up and report what it finds. Only a person can review, "
                       "and an agent may not change a review date. Do not show findings to reviewers before they have judged for themselves.", **site.work,
               "decisions": [x | {"page": review_path(site.by_title[x["title"]])} for x in site.work["decisions"]],
+              "options": [x | {"page": site.obj_href(site.by_title[x["title"]], "")} for x in site.work["options"]],
               "check": [x | {"page": site.obj_href(site.by_title[x["title"]], "")} for x in site.work["check"]]}
     (DIST / "api" / "review.json").write_text(json.dumps(review, indent=2, ensure_ascii=False), encoding="utf-8")
     lines = [f"# {site.cfg['site_name']}", "",

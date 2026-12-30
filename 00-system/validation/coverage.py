@@ -73,7 +73,8 @@ def coverage(cfg, g, today: dt.date | None = None, first: int = 10) -> dict:
 
 
 def work_list(g, decisions: list[tuple], published: set[str], today: dt.date | None = None) -> dict:
-    """What a person can do: the decisions with the state of their review, the most important first, and what to check.
+    """What a person can do: the decisions with the state of their review, the most important first; the options that they
+    recommend, each once, in the same order; and what to check.
 
     `decisions` holds pairs of a decision and its tree, `published` the titles that may be shown. Only plain JSON values.
     """
@@ -92,7 +93,17 @@ def work_list(g, decisions: list[tuple], published: set[str], today: dt.date | N
                 "last_review": last and {"by": str(last["by"]), "date": str(last["date"])},
                 "changed": [{"id": x.meta["id"], "title": x.stem, "type": x.otype, "reviewed_version": str(reviews.last_review(x)["version"]),
                              "version": str(x.meta["version"])} for x in parts if reviews.state(x, today) == "changed"]}
-    return {"date": today.isoformat(), "decisions": [entry(*pair) for pair in sorted(decisions, key=lambda x: order[x[0].meta["id"]])],
+    ordered, used_by = sorted(decisions, key=lambda x: order[x[0].meta["id"]]), {}
+    for d, tree in ordered:
+        for name in dict.fromkeys(n for out in tree.meta["decision_logic"]["outcomes"].values() for n in targets(out.get("recommends"))):
+            used_by.setdefault(g.by_stem[name.lower()][0].stem, []).append(d.meta["id"])
+
+    def option(d) -> dict:
+        last, due = reviews.last_review(d), reviews.next_review(d)
+        return {"id": d.meta["id"], "title": d.stem, "type": d.otype, "version": str(d.meta["version"]), "state": reviews.state(d, today),
+                "next_review": due and due.isoformat(), "last_review": last and {"by": str(last["by"]), "date": str(last["date"])}, "recommended_by": used_by[d.stem]}
+    return {"date": today.isoformat(), "decisions": [entry(*pair) for pair in ordered],
+            "options": [option(g.by_stem[name.lower()][0]) for name in used_by if name in published],
             "check": [x for x in suspects.provisional(g) if x["title"] in published]}
 
 

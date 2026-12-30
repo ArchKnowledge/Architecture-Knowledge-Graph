@@ -1,5 +1,5 @@
-name: Review of a decision
-description: Send your judgement of a decision. The review pages on the website fill this in for you.
+name: Review of a decision or an option
+description: Send your judgement of a decision, or of an option such as a pattern. The review pages on the website fill this in for you.
 title: "[Review] "
 labels: [review]
 body:
@@ -12,7 +12,7 @@ body:
   - type: input
     id: object
     attributes:
-      label: Decision
+      label: Decision or option
       description: Its ID and title, for example DA-ADR-0008 Select Master Data Hub Style.
     validations:
       required: true

@@ -13,15 +13,18 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.4.0
+version: 0.5.0
 created: 2026-09-29
-updated: 2026-12-28
+updated: 2026-12-30
 sources:
   - "Kulkarni & Michels, Temporal features in SQL:2011, SIGMOD Record 41(3), 2012, pp. 34-43, https://doi.org/10.1145/2380776.2380786"
   - "Microsoft, Temporal tables, SQL Server documentation, page dated 2026-08-18, https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables"
+  - "Microsoft, Temporal table security, SQL Server documentation, https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-table-security"
 evidence:
   - {type: source-check, ref: "Kulkarni & Michels 2012, section 2.3", date: 2026-12-23, note: "Grade B. Supports: the system keeps each earlier row version and sets its period; users cannot change historical rows; current and historical rows are in the same table. Checked by an AI assistant."}
   - {type: source-check, ref: "Microsoft, Temporal tables", date: 2026-12-23, note: "Grade A for SQL Server, C for the pattern. Supports: SQL Server stores earlier versions in a separate history table. No archived copy saved yet. Checked by an AI assistant."}
+  - {type: source-check, ref: "Microsoft, Temporal table security", date: 2026-12-30, note: "Grade A for SQL Server. Supports: nobody can change history while versioning is on, and somebody with the CONTROL permission on both tables can switch it off. That history can be changed afterwards follows from this and is not said literally. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.5.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/197", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states can be queried.
 aliases:
 - Transaction-Time Table
@@ -78,6 +81,7 @@ Current table (period open) ──on update/delete──▶ History table (close
 
 - Mistaking system time for business validity leads to wrong reconstructions.
 - Schema changes on temporal tables can be constrained by the DBMS.
+- An administrator with enough rights can switch the versioning off and then change the history, in SQL Server for example. When an audit relies on it, limit those rights and record who uses them.
 - Old versions keep personal data. A request for erasure (article 17 of the [[GDPR]]) can also concern them, so plan how to delete or change old versions.
 
 ## When to Use

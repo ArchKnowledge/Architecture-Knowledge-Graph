@@ -431,7 +431,7 @@ def review_page_tests(dist: Path) -> list:
     import coverage
     file = dist / "api" / "review.json"
     published = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
-    items = published.get("decisions", []) + published.get("check", [])
+    items = published.get("decisions", []) + published.get("options", []) + published.get("check", [])
     bare = {k: [{a: b for a, b in x.items() if a != "page"} for x in v] if isinstance(v, list) else v for k, v in published.items() if k != "note"}
     made = dt.date.fromisoformat(published.get("date", "2000-01-01"))
     work = coverage.work_list(g, *website_decisions(g), made)
@@ -441,7 +441,7 @@ def review_page_tests(dist: Path) -> list:
     closed = re.findall(r"<details[^>]*>", section)
     titles = [x["title"] for x in work["check"] if x["title"] not in html.unescape(section)]
     # only the topics of the list: the one-way alternatives of `dakb.py suspects` are not for visitors
-    others = set(re.findall(r'href="knowledge/([^"]+)\.html"', overview)) ^ {x["id"].lower() for x in work["check"]}
+    others = set(re.findall(r'href="knowledge/([^"]+)\.html"', section)) ^ {x["id"].lower() for x in work["check"]}
     marked = [p.name for p in (dist / "review").glob("*.html") if 'id="check"' in p.read_text(encoding="utf-8")]
     form = yaml.safe_load((REPO / ".github/ISSUE_TEMPLATE/review.yml").read_text(encoding="utf-8"))
     fields = {x.get("id") for x in form["body"]}
@@ -501,11 +501,21 @@ def review_words_tests(dist: Path) -> list:
     links = all(f"page={quote(f'Check of DA-X-{i} - T{i}')}" in all_three for i in range(3)) and all_three.count("Tell us what you found") == 3 \
         and "Tell us" not in check(("text", "To verify."), url="")
     page = (dist / "review.html").read_text(encoding="utf-8")
-    order = [page.find(x) for x in ("Needs a first review</h2>", "Reviewed</h2>", '<section id="check"', "<details", "Whose review counts</h2>")]
+
+    def options(*states):
+        return build.option_list(SimpleNamespace(cfg={"review_url": "https://code.example/new?template=review.yml"}, ref=lambda title, prefix: build.E(title), work={
+            "decisions": [{"id": "D1", "title": "Select <One>"}, {"id": "D2", "title": "Select Two"}],
+            "options": [{"id": f"P{i}", "title": f"A & {i}", "state": s, "recommended_by": ["D2" if i else "D1", "D2"]} for i, s in enumerate(states)]}), "")
+    some, all_done = options("first", "changed", "due", "done"), options("done", "done")
+    chosen = "reviewed 1 of these 4 options" in some and "&lt;One&gt; (1)" in some and "Two (2)" in some and some.count("<li>") == 3 and "A &amp; 3" not in some \
+        and "template=review.yml&amp;object=P0%20A%20%26%200" in some and some.count("Changed since its last review") == 1 and some.count("Due for a new review") == 1 \
+        and " open" not in "".join(re.findall(r"<details[^>]*>", some)) and "reviewed 2 of these 2 options" in all_done and "<details" not in all_done
+    order = [page.find(x) for x in ("Decisions that need a first review</h2>", '<section id="options"', "Reviewed decisions</h2>", '<section id="check"', "Whose review counts</h2>")]
     return [(states, "website: the review page says what each state of a review means", str([first, changed, due, done])),
             (words and links, "website: what to check is safe text with the right words and a link to report it", all_three + one),
             ("“To verify: the edition.”" in bold and "version 0.1.0 was reviewed, and it is now 0.2.0" in history
              and 'href="https://code.example/commits/HEAD/a%20b/T.md"' in history and none == "", "website: a review shows what changed since the last one", bold + history + none),
+            (chosen, "website: the review page lists the options without a present review, once each, with a link to the form", some + all_done),
             (-1 not in order and order == sorted(order), "website: what to check comes after the decisions to review", str(order))]
 
 
@@ -739,6 +749,7 @@ def coverage_tests() -> list:
     import dakb
     import reviews
     from advisor import linked_logic
+    from decision_engine import targets
     cfg, g = dakb.build_graph()
     c = coverage.coverage(cfg, g)
     keys = [k for k, _ in coverage.COLUMNS]
@@ -784,7 +795,11 @@ def coverage_tests() -> list:
     model.meta["evidence"], model.meta["version"] = was
     for d, evidence in zip(pairs[0], kept):
         d.meta["evidence"] = evidence
+    recommended = [n for d, tree in pairs for out in tree.meta["decision_logic"]["outcomes"].values() for n in targets(out.get("recommends"))]
+    titles = [x["title"] for x in work["options"]]
     return [(listed, "work list: every decision once, the most important first", str(ids)),
+            (len(titles) == len(set(titles)) and set(titles) == set(recommended) & published and all(x["recommended_by"] for x in work["options"]),
+             "work list: every option that a decision recommends once", str(set(titles) ^ set(recommended))),
             (json.loads(json.dumps(work)) == work and (not hidden or [x["title"] for x in fewer] == [x["title"] for x in work["check"][1:]]),
              "work list: plain JSON, without topics that are not published", str(work["check"]) + str(fewer)),
             (scored, "work list: a scoring model that was reviewed counts, and what changed is named", f"{same} {other}"),
@@ -1602,9 +1617,10 @@ def mcp_tests() -> list:
                         "mcp: goes on when the user does not know an answer", str(u)))
             _, o, _ = await ask("get_object", id_or_title="da-pat-0001")
             targets = {(r["type"], r["target"]) for r in o["relationships"]}
-            _, reviewed, _ = await ask("get_object", id_or_title="DA-ADR-0006")
-            res.append(("No person has reviewed" in o["tell_the_user"][0] and "reviewed this text on" in reviewed["tell_the_user"][0],
-                        "mcp: an object says whether a person has reviewed it", str((o["tell_the_user"], reviewed["tell_the_user"]))))
+            todo = next(d.meta["id"] for d in dakb.load_docs().docs if d.is_object and not any(e.get("type") == "review" for e in d.meta.get("evidence") or []))
+            (_, unread, _), (_, reviewed, _) = await ask("get_object", id_or_title=todo), await ask("get_object", id_or_title="DA-ADR-0006")
+            res.append(("No person has reviewed" in unread["tell_the_user"][0] and "reviewed this text on" in reviewed["tell_the_user"][0],
+                        "mcp: an object says whether a person has reviewed it", str((unread["tell_the_user"], reviewed["tell_the_user"]))))
             res.append((graph_keys <= set(o) and o["sources"] and "## Disadvantages" in o["body_markdown"] and ("alternative-to", "DA-PAT-0002") in targets,
                         "mcp: reads an object with sources and relationships", str(o)))
             _, x, _ = await ask("compare_options", decision=history["id"], weights={"retroactive": 5})

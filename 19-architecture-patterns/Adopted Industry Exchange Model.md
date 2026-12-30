@@ -13,15 +13,20 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "HL7, FHIR R4, Overview, https://hl7.org/fhir/R4/overview.html"
   - "Hohpe & Woolf, Message Translator, Enterprise Integration Patterns, https://www.enterpriseintegrationpatterns.com/patterns/messaging/MessageTranslator.html"
+  - "HL7, FHIR R4, Profiling, https://hl7.org/fhir/R4/profiling.html"
+  - "HL7, FHIR R4, Validation, https://hl7.org/fhir/R4/validation.html"
 evidence:
   - {type: source-check, ref: "FHIR R4, Overview", date: 2026-12-24, note: "Grade A for FHIR, grade C in general. Supports: a standard covers what most parties share, and has a fixed way to add the rest. Checked by an AI assistant."}
   - {type: source-check, ref: "Enterprise Integration Patterns, Message Translator", date: 2026-12-24, note: "Grade C, a much used book by recognised authors. Supports: groups of companies define standard formats per industry, and a system often has to speak them with outside parties while it uses its own format inside. Checked by an AI assistant."}
+  - {type: source-check, ref: "HL7, FHIR R4, Profiling", date: 2026-12-30, note: "Grade A for FHIR. Supports: the standard usually needs further choices for its use in one situation, and these are published together in an implementation guide. Checked by an AI assistant."}
+  - {type: source-check, ref: "HL7, FHIR R4, Validation", date: 2026-12-30, note: "Grade A for FHIR. Supports: several tools check messages, and a validator covers more kinds of rules than a schema. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/207", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Exchange data in the format that the industry has already agreed on, and add only what is missing.
 realizes:
 - '[[Data Integration]]'
@@ -47,7 +52,7 @@ An industry with a standard for this data, such as care, payments or trade.
 
 ## Solution
 
-Use the standard at the border, not as the design of your own tables. Choose the part that you need, and write down which version, which fields and which codes you use. Add something of your own only in the way that the standard allows, and only when nothing in it fits. Test with a real partner early, because two parties can both follow a standard and still not understand each other.
+Use the standard at the border, not as the design of your own tables. First look for a guide with choices that already exists for your country or sector. Choose the part that you need, and write down which version, which fields and which codes you use. Let a tool check messages against the standard and those choices, if there is one. Add something of your own only in the way that the standard allows, and only when nothing in it fits. Test with a real partner early, because two parties can both follow a standard and still not understand each other.
 
 ## Architecture
 

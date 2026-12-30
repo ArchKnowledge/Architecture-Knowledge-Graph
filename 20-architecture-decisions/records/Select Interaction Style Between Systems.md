@@ -13,7 +13,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
 updated: 2026-12-30
 sources: []
@@ -70,7 +70,7 @@ Pending — per context. Decide per step in the process, and not once for a whol
 - With waiting: a time limit and a plan for failure on every call.
 - When the sender saves its own data and sends a message, one of the two can fail. Then the systems no longer agree.
 - Without waiting: someone who watches the messages that failed, and receivers that can handle repeats.
-- In all cases, agree on the content in a [[Data Contract]].
+- In all cases, describe the content in a [[Data Contract]].
 
 ## Assumptions
 

@@ -13,13 +13,14 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Microsoft, Anti-Corruption Layer pattern, Azure Architecture Center, https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer"
 evidence:
   - {type: source-check, ref: "Microsoft, Anti-Corruption Layer pattern", date: 2026-12-24, note: "Grade C, a supplier, after the book by Evans. Supports: a layer between two systems with different meanings translates both ways, so that one side does not have to change its design; it adds delay and something to maintain, and should hold no business rules. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/205", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Put one separate part between your system and a system with a strange structure, and translate only there.
 realizes:
 - '[[Data Integration]]'
@@ -45,7 +46,7 @@ An old system that will be replaced step by step, or a bought product or partner
 
 ## Solution
 
-Let only one part of your system talk to the other one. That part translates words, codes and structure in both directions, and checks what comes in. The rest of your system knows only your own words. Keep business rules out of it. Decide whether it stays, or disappears together with the old system.
+Let only one part of your system talk to the other one. That part translates words, codes and structure in both directions, and checks what comes in. On an unknown code it stops and reports it, and does not guess. The rest of your system knows only your own words. Keep business rules out of it. Decide whether it stays, or disappears together with the old system.
 
 ## Architecture
 
@@ -65,7 +66,7 @@ Own system (own words) ⇄ [ translation layer ] ⇄ old or outside system (its 
 ## Risks
 
 - Business rules creep into the layer, and nobody knows where they are.
-- Several teams each build their own layer around the same system.
+- Several teams each build their own layer around the same system. Build one layer together then, with one team that looks after it.
 
 ## When to Use
 

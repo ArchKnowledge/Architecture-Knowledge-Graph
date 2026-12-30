@@ -13,15 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Google, AIP-180 Backwards compatibility, https://google.aip.dev/180"
   - "Microsoft, Web API design best practices, Azure Architecture Center, page dated 2025-03-27, https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
 evidence:
   - {type: source-check, ref: "Google, AIP-180", date: 2026-12-24, note: "Grade C, a company about its own rules. Supports: when one team makes both the interface and all programs that use it, lighter rules can be enough. Checked by an AI assistant."}
   - {type: source-check, ref: "Microsoft, Web API design, section on versioning", date: 2026-12-24, note: "Grade C, a supplier. Supports: working without versions is the simplest way and can be enough for some internal interfaces. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/205", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Change the data and everything that uses it together, in one release.
 realizes:
 - '[[Compatible Change]]'
@@ -67,7 +68,7 @@ release 41: [ table + program A + program B ]  →  release 42: [ table + progra
 
 ## Risks
 
-- There is one more user than you thought, such as a report or a spreadsheet.
+- There is one more user than you thought, such as a report or a spreadsheet. Let the database record who reads the data for a while, at least over a month end, before you start.
 - Going back is hard once new data has been saved.
 
 ## When to Use

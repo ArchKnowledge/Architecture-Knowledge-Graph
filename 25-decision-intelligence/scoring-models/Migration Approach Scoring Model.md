@@ -10,12 +10,13 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-23
 updated: 2026-12-30
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/197", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The scores were shown to the reviewer, without the reasons."}
 summary: Comparison of a big bang and a phased data migration on interruption, impact of errors, learning, temporary interfaces, duration and data that cannot be split.
 scoring_model:
   scale:
@@ -71,9 +72,25 @@ scoring_model:
       interfaces: "Old and new must be kept in step until the last wave."
       duration: "Several waves together take longer."
       inseparable: "Needs boundaries that do not cut through shared data."
+  - option: '[[Migration with a Running Copy]]'
+    scores:
+      downtime: 5
+      impact: 2
+      learning: 3
+      interfaces: 2
+      duration: 3
+      inseparable: 5
+    because:
+      downtime: "People wait only a few minutes, during the switch."
+      impact: "Everybody still switches at once, although the comparison beforehand finds many problems."
+      learning: "You can compare with real data for weeks, but nobody works in the new system yet."
+      interfaces: "The stream of changes has to be built, and is thrown away afterwards."
+      duration: "One switch, after the time that is needed to build and compare the copy."
+      inseparable: "Everything is copied and switched together, so nothing has to be split."
 assesses:
 - '[[Big Bang Data Migration]]'
 - '[[Phased Data Migration]]'
+- '[[Migration with a Running Copy]]'
 supports:
 - '[[Select Data Migration Approach]]'
 part-of:
@@ -93,6 +110,7 @@ Make the trade-offs between migration approaches explicit. The [[Data Migration 
 |---|---|---|---|---|---|---|---|
 | [[Big Bang Data Migration]] | 1 | 1 | 2 | 5 | 4 | 5 | 60.0% |
 | [[Phased Data Migration]] | 4 | 4 | 5 | 1 | 2 | 1 | 56.7% |
+| [[Migration with a Running Copy]] | 5 | 2 | 3 | 2 | 3 | 5 | 66.7% |
 
 Why these scores:
 
@@ -110,6 +128,13 @@ Why these scores:
     - Few temporary interfaces, 1: Old and new must be kept in step until the last wave.
     - Short total duration, 2: Several waves together take longer.
     - Works for data that cannot be split, 1: Needs boundaries that do not cut through shared data.
+- **[[Migration with a Running Copy]]**
+    - Short interruption, 5: People wait only a few minutes, during the switch.
+    - Small impact when something goes wrong, 2: Everybody still switches at once, although the comparison beforehand finds many problems.
+    - Learning along the way, 3: You can compare with real data for weeks, but nobody works in the new system yet.
+    - Few temporary interfaces, 2: The stream of changes has to be built, and is thrown away afterwards.
+    - Short total duration, 3: One switch, after the time that is needed to build and compare the copy.
+    - Works for data that cannot be split, 5: Everything is copied and switched together, so nothing has to be split.
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->

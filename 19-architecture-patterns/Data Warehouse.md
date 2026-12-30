@@ -13,15 +13,18 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-30
 sources:
   - "Chaudhuri & Dayal, An Overview of Data Warehousing and OLAP Technology, ACM SIGMOD Record 26(1), 1997, https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/sigrecord.pdf"
   - "Armbrust, Ghodsi, Xin & Zaharia, Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics, CIDR 2021, https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf"
+  - "Snowflake, Apache Iceberg tables, https://docs.snowflake.com/en/user-guide/tables-iceberg"
 evidence:
   - {type: source-check, ref: "Chaudhuri & Dayal 1997, section 1", date: 2026-12-23, note: "Grade B. Supports: the definition, consolidation of many sources, history, schemas made for analysis, long load on operational databases avoided, and that an enterprise-wide warehouse takes long to build. Its figures on size and market are from 1997 and are not used. Checked by an AI assistant."}
   - {type: source-check, ref: "Armbrust et al. 2021, sections 1 to 3", date: 2026-12-23, note: "Grade C for this claim, because the authors sell an alternative. Supports: structure is fixed when data is written, and documents, images and machine learning are poorly served. No archived copy saved yet. Checked by an AI assistant."}
+  - {type: source-check, ref: "Snowflake, Apache Iceberg tables", date: 2026-12-30, note: "Grade A for Snowflake. Supports: this warehouse can use tables in an open format, in storage that the customer manages. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/199", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.
 aliases:
 - Enterprise Data Warehouse
@@ -70,7 +73,7 @@ Sources → extract, clean, integrate → warehouse (integrated, historical tabl
 ## Risks
 
 - An enterprise-wide warehouse takes years when every subject must be agreed first. Separate marts are faster, but are hard to integrate later.
-- Data is stored in the format of one product, which makes a later move expensive.
+- Data is often stored in the format of one product, which makes a later move expensive. Some warehouses can also work with tables in an open format. Ask which features you then lose.
 
 ## When to Use
 

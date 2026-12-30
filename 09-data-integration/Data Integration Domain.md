@@ -31,7 +31,7 @@ Objects are listed if their `domain` is **Data Integration** or they live in `09
 - [[Compatible Changes Only]] `DA-PAT-0061` · proposed — Change shared data only in ways that existing users do not notice, and let a tool refuse the rest.
 - [[Coordinated Change]] `DA-PAT-0064` · proposed — Change the data and everything that uses it together, in one release.
 - [[Data Clean Room]] `DA-PAT-0093` · proposed — Bring data of two organisations together in a closed environment, from which only agreed results come out.
-- [[Data Contract]] `DA-PAT-0008` · proposed — Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality...
+- [[Data Contract]] `DA-PAT-0008` · proposed — What the provider of data promises to everyone who uses it, in one published and versioned document about structure, meaning, quality and...
 - [[Data Space]] `DA-PAT-0094` · proposed — Let a group of organisations share data under common rules, while each keeps its own data and decides who gets it.
 - [[Data Virtualization]] `DA-PAT-0007` · proposed — Provide an integrated, queryable view over multiple sources at query time without physically copying the data.
 - [[Direct Mapping]] `DA-PAT-0085` · proposed — Translate straight from the format of one system to that of the other, with one translation per connection.

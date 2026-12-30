@@ -145,7 +145,7 @@ python 00-system/validation/dakb.py assistant-test --answers answers.json
 | process | 1 |
 | requirement | 1 |
 
-**450 knowledge objects · 1128 typed relationships · 59 relationship types · 25 domains · 76 validation rules.** Lifecycle: 450 proposed.
+**450 knowledge objects · 1129 typed relationships · 59 relationship types · 25 domains · 76 validation rules.** Lifecycle: 450 proposed.
 <!-- END GENERATED -->
 
 </details>

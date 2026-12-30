@@ -13,13 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-30
 updated: 2026-12-30
 sources:
   - "Amazon, Transactional outbox pattern, AWS Prescriptive Guidance, https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html"
+  - "Debezium, Outbox Event Router, https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html"
 evidence:
   - {type: source-check, ref: "Amazon, Transactional outbox pattern, intent and issues", date: 2026-12-30, note: "Grade C. Supports: writing to a database and sending a message are two steps of which one can fail, which leaves systems that disagree; the message may be sent twice. Checked by an AI assistant."}
+  - {type: source-check, ref: "Debezium, Outbox Event Router", date: 2026-12-30, note: "Grade A for Debezium. Supports: it captures the changes in an outbox table and sends them to the channels that consumers read. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/203", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Save the message together with the data, and send it afterwards, so that the two never disagree.
 aliases:
 - Outbox
@@ -62,7 +65,7 @@ Separate process: outbox → queue, events or webhook → mark as sent
 ## Disadvantages
 
 - The message goes out a little later.
-- The outbox has to be emptied and watched.
+- The outbox has to be emptied and watched. Delete sent messages after a while, because they can contain personal data.
 
 ## Risks
 
@@ -80,7 +83,7 @@ Separate process: outbox → queue, events or webhook → mark as sent
 
 ## Alternatives
 
-[[Change Data Capture]], which reads the changes from the log of the database.
+[[Change Data Capture]] on the tables themselves. It can also be combined with this pattern: it then reads the outbox, so that you do not have to build the sending process.
 
 ## Examples
 

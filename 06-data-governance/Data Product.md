@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-30
 sources:
   - "Dehghani, Data Mesh Principles and Logical Architecture, 2020, https://martinfowler.com/articles/data-mesh-principles.html"
   - "Goedegebuure et al., Data Mesh: A Systematic Gray Literature Review, 2024 version, https://arxiv.org/abs/2304.01062"
@@ -45,7 +45,7 @@ The word "product" says that someone looks after it for its users. The owner kno
 ## Distinctions
 
 - A data product ≠ a table that happens to be shared. Without an owner and agreements it is only a copy.
-- A data product ≠ a [[Data Contract]]: the contract is the agreement about it.
+- A data product ≠ a [[Data Contract]]: the contract is what its provider promises about it.
 - Data products do not require data mesh. A central team can offer them too.
 
 ## Examples

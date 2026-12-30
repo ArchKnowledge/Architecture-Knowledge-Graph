@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.2
+version: 0.2.0
 created: 2026-12-24
 updated: 2026-12-30
 sources:
@@ -24,6 +24,9 @@ evidence:
   - {type: source-check, ref: "Google, AIP-180", date: 2026-12-24, note: "Grade C, a company about its own rules. Supports: within a version, fields may be added but not removed, renamed or given another type. Checked by an AI assistant."}
   - {type: source-check, ref: "Confluent, Schema evolution and compatibility", date: 2026-12-24, note: "Grade A for Confluent Schema Registry, grade C in general. Supports: a tool can check each new structure against earlier ones, and refuse it before anyone uses it. Checked by an AI assistant."}
   - {type: source-check, ref: "Google, Protocol Buffers language guide", date: 2026-12-24, note: "Grade A for Protocol Buffers. Supports: never use the number of a removed field again. Checked by an AI assistant."}
+  - {type: source-check, ref: "Google, AIP-180, on new values in a list", date: 2026-12-30, note: "Grade C, a company about its own rules. Supports: user code may not handle new values well, so document that they can be added and be careful. Checked by an AI assistant."}
+  - {type: source-check, ref: "Confluent, Schema evolution, on the order of upgrades", date: 2026-12-30, note: "Grade A for Confluent Schema Registry. Supports: the kind of compatibility decides whether consumers or producers have to be upgraded first. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/205", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Change shared data only in ways that existing users do not notice, and let a tool refuse the rest.
 realizes:
 - '[[Compatible Change]]'
@@ -54,7 +57,7 @@ Tables, files, messages and interfaces that others use.
 
 ## Solution
 
-Agree that a change may only add things that users can ignore. A new field is optional or has a default value. A field is never removed, renamed or given another meaning. Let a tool compare each new structure with the earlier ones, and stop the change if it breaks a rule. A person checks whether the meaning stays the same, because a tool cannot see that.
+Agree that a change may only add things that users can ignore. A new field is optional or has a default value. A field is never removed, renamed or given another meaning. Let a tool compare each new structure with the earlier ones, and stop the change if it breaks a rule. A person checks whether the meaning stays the same, because a tool cannot see that. Also agree who changes first. That depends on what the tool guards: if new readers can read old data, the readers go first; if old readers can read new data, the sender goes first.
 
 ## Architecture
 
@@ -76,6 +79,7 @@ New structure → compare with earlier ones → only additions → publish
 
 - The tool checks only the structure, and a changed meaning slips through. [[Shared Data Change Example]] shows how to put it before a person.
 - Optional fields are never filled in, because nothing asks for them.
+- A new value in a list, such as a new status, also breaks programs that know only the old values. Tell users beforehand that values can be added; see [[Tolerant Reader]].
 
 ## When to Use
 

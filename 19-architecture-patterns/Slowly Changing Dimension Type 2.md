@@ -12,13 +12,14 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.4.0
+version: 0.5.0
 created: 2026-09-29
-updated: 2026-12-28
+updated: 2026-12-30
 sources:
   - "Kimball Group, Type 2: Add New Row, Dimensional Modeling Techniques, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-2/"
 evidence:
   - {type: source-check, ref: "Kimball Group, Type 2", date: 2026-12-23, note: "Grade A: the makers of the method. Supports: a new row per change with a new surrogate key, facts that use the key valid at that time, effective and expiration dates and a current-row indicator. No archived copy saved yet. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.5.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/197", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effective period for each change.
 aliases:
 - SCD2
@@ -70,6 +71,7 @@ fact_sales(customer_sk → dim_customer.sk, date_sk, amount)
 
 - Tracking too many attributes explodes dimension size.
 - Late-arriving facts can bind to the wrong version.
+- A corrected typing error looks like a real change, and becomes history. Overwrite corrections, and add a new row only when something really changed. Let the source say which of the two it is.
 - Old versions keep personal data. A request for erasure (article 17 of the [[GDPR]]) can also concern them, so plan how to delete or change old versions.
 
 ## When to Use

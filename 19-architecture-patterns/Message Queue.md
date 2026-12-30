@@ -13,15 +13,18 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Hohpe & Woolf, Enterprise Integration Patterns, Point-to-Point Channel, https://www.enterpriseintegrationpatterns.com/patterns/messaging/PointToPointChannel.html"
   - "Microsoft, Queue-Based Load Leveling pattern, Azure Architecture Center, page dated 2026-06-09, https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling"
+  - "Amazon, SetQueueAttributes, Amazon SQS API Reference, https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SetQueueAttributes.html"
 evidence:
   - {type: source-check, ref: "Hohpe & Woolf, Point-to-Point Channel, summary page", date: 2026-12-24, note: "Grade B, the authors about their published book. Supports: only one receiver handles each message, also when several receivers read from the same channel. Checked by an AI assistant."}
   - {type: source-check, ref: "Microsoft, Queue-Based Load Leveling pattern", date: 2026-12-24, note: "Grade C, a supplier. Supports: the queue takes up peaks, senders go on when the receiver is down, most queues can deliver a message twice, and order is not certain with several receivers. Checked by an AI assistant."}
+  - {type: source-check, ref: "Amazon SQS, SetQueueAttributes", date: 2026-12-30, note: "Grade A for Amazon SQS. Supports: messages are kept for 4 days by default, and for 14 days at most. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/203", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: The sender puts work in a queue and goes on, and one receiver handles each message at its own pace.
 realizes:
 - '[[Interaction Style]]'
@@ -73,6 +76,7 @@ Sender → [ message | message | message ] → Receiver
 - A message arrives twice. See [[Idempotent Receiver]].
 - With several receivers, the order changes.
 - Nobody looks at the messages that were put aside.
+- Messages can expire, also the ones that were put aside. Amazon SQS removes them after 4 days unless you change that, and after 14 days at most. Set the time so that a long weekend or a holiday does no harm.
 
 ## When to Use
 

@@ -13,15 +13,19 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Microsoft, Asynchronous Request-Reply pattern, Azure Architecture Center, page dated 2026-03-30, https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply"
   - "IETF, RFC 9110, HTTP Semantics, 2022, https://www.rfc-editor.org/rfc/rfc9110.html"
+  - "OWASP, Insecure Direct Object Reference Prevention Cheat Sheet, https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html"
 evidence:
   - {type: source-check, ref: "Microsoft, Asynchronous Request-Reply pattern", date: 2026-12-24, note: "Grade C, a supplier. Supports: confirm quickly, give an address where the sender can see how far the work is, and say when to ask again. Checked by an AI assistant."}
   - {type: source-check, ref: "RFC 9110", date: 2026-12-24, note: "Grade A for HTTP. Supports: status 202 means that a request was accepted but not finished, and should point to a place that shows the progress. Checked by an AI assistant."}
+  - {type: source-check, ref: "OWASP, Insecure Direct Object Reference Prevention", date: 2026-12-30, note: "Grade B, a well-known community for security. Supports: numbers that are hard to guess help, but checking the rights at each request stays essential. Checked by an AI assistant."}
+  - {type: source-check, ref: "Microsoft, Asynchronous Request-Reply pattern, on cancelling", date: 2026-12-30, note: "Grade C, a supplier. Supports: a way to cancel prevents unfinished work from using capacity without end. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/205", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: The receiver confirms at once that it has the request, and the sender gets the result later.
 realizes:
 - '[[Interaction Style]]'
@@ -48,7 +52,7 @@ Large reports, calculations, and checks that a person has to do.
 
 ## Solution
 
-Check the request, and confirm at once with a number. Do the work in the background. The sender asks for the progress with that number, or gets a message when it is ready. Agree how long the result stays available, and what the sender sees after a failure.
+Check the request, and confirm at once with a number. Do the work in the background. The sender asks for the progress with that number, or gets a message when it is ready. Agree how long the result stays available, and what the sender sees after a failure. Offer a way to cancel, so that work that nobody wants any more stops.
 
 ## Architecture
 
@@ -70,6 +74,7 @@ Sender ── 71? ──────→               "ready, here is the result
 ## Risks
 
 - Senders ask far too often. Say when they may ask again.
+- Somebody asks with the number of another person and sees that result. Check the rights at each question; a number that is hard to guess is not enough.
 - The same request comes twice and the work is done twice. See [[Idempotent Receiver]].
 
 ## When to Use

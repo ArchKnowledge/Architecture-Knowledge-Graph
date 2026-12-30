@@ -13,15 +13,18 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Hohpe & Woolf, File Transfer, Enterprise Integration Patterns, https://www.enterpriseintegrationpatterns.com/patterns/messaging/FileTransferIntegration.html"
   - "UK Government, Tabular data standard, https://www.gov.uk/government/publications/recommended-open-standards-for-government/tabular-data-standard"
+  - "Kunze et al., RFC 8493 The BagIt File Packaging Format, 2018, https://www.rfc-editor.org/rfc/rfc8493.html"
 evidence:
   - {type: source-check, ref: "Enterprise Integration Patterns, File Transfer", date: 2026-12-24, note: "Grade C, a much used book by recognised authors. Supports: programs hand over data in files, made at regular moments, in a format that both can read. Checked by an AI assistant."}
   - {type: source-check, ref: "GOV.UK, Tabular data standard", date: 2026-12-24, note: "Grade B. Supports: a simple standard for tables in text files, with rules for characters, line ends and column names. Checked by an AI assistant."}
+  - {type: source-check, ref: "RFC 8493, BagIt", date: 2026-12-30, note: "Grade B, a format for handing over files. Supports: checksums that go with the files give high confidence against damage, but do not protect against an active attack. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/207", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Hand over a file at agreed moments, in an agreed format, through a protected place.
 realizes:
 - '[[Data Integration]]'
@@ -49,7 +52,7 @@ Once a day or less often, and the whole set at a time.
 
 ## Solution
 
-Agree on the format, the moment and the place. Send only the fields that the purpose needs. Use a protected place that both sides sign in to, and never an attachment to a message. Put the date and the number of records with the file, so that the receiver can see whether it is complete. Delete the file from the place after collection.
+Agree on the format, the moment and the place. Send only the fields that the purpose needs. Use a protected place that both sides sign in to, and never an attachment to a message. Put the date and the number of records with the file, so that the receiver can see whether it is complete. Add a checksum, which shows whether the file was damaged on the way. Against deliberate changes you need a signature. Give the file its final name only when it is complete, or the receiver may load half a file. Delete the file from the place after collection.
 
 ## Architecture
 
