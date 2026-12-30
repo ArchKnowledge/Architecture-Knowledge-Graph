@@ -6,13 +6,18 @@ description: Judge the advice of the Architecture Knowledge Graph in your own fi
   <p class="eyebrow">Review</p>
   <h1>Is this good advice?</h1>
   <p class="lead">All knowledge here was written with AI assistance. Before anyone relies on it, a person who knows the subject has to judge it.</p>
-  <p>Pick a decision from your own field. You see a few situations and say whether you would give the same advice. Then you send your review through GitHub, or through a form if you have no account.</p>
-  <h2>Needs a first review</h2>
+  <p>Do you want to judge a decision? Pick one from your own field. You see a few situations and say whether you would give the same advice. Then you send your review through GitHub, or through a form if you have no account.</p>
+  <h2>Decisions that need a first review</h2>
   <p class="muted">Most other knowledge rests on the decisions at the top.</p>
   <ol class="review-list">
 {{ reviews_todo }}
   </ol>
-  <h2>Reviewed</h2>
+  <section id="options">
+    <h2>Options that need a first review</h2>
+    <p>Each decision recommends a few options, such as a pattern. Read the page of an option you know from practice, and say whether it is right: does it solve this problem, are the disadvantages complete, and is it clear when not to use it?</p>
+{{ options }}
+  </section>
+  <h2>Reviewed decisions</h2>
   <p class="muted">A review is repeated two years after it was accepted, or earlier when the content changes.</p>
   <ol class="review-list">
 {{ reviews_done }}
