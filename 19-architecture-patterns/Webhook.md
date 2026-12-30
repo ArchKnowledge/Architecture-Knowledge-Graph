@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.2
+version: 0.2.0
 created: 2026-12-24
 updated: 2026-12-30
 sources:
@@ -22,6 +22,8 @@ sources:
 evidence:
   - {type: source-check, ref: "Standard Webhooks 1.0.0", date: 2026-12-24, note: "Grade C, a specification by a group of suppliers. Supports: sign each message with its number and time, keep the number the same when sending again, and spread new attempts over several days. Checked by an AI assistant."}
   - {type: source-check, ref: "GitHub, Best practices for using webhooks", date: 2026-12-24, note: "Grade A for GitHub, grade C in general. Supports: use a secret and HTTPS, answer within ten seconds, do the work afterwards, and use the number of the delivery to recognise repeats. Checked by an AI assistant."}
+  - {type: source-check, ref: "Standard Webhooks specification, on replay and on server side request forgery", date: 2026-12-30, note: "Grade C, a specification by a group of suppliers. Supports: the time of the attempt protects against sending a message again, and calls to internal networks must be blocked. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/205", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: A system calls an address that the receiver gave it, as soon as something happens.
 realizes:
 - '[[Interaction Style]]'
@@ -48,7 +50,7 @@ Suppliers, customers and partners that are connected over the internet.
 
 ## Solution
 
-The receiver gives an address. The sender calls it for each event, with a number, a time and a signature. The receiver checks the signature, saves the message, confirms at once and does the work afterwards. Without a confirmation, the sender tries again, with more and more time between the attempts.
+The receiver gives an address. The sender calls it for each event, with a number, a time and a signature. The receiver checks the signature and the time, refuses messages that are too old, saves the message, confirms at once and does the work afterwards. Without a confirmation, the sender tries again, with more and more time between the attempts.
 
 ## Architecture
 
@@ -69,7 +71,8 @@ Sender ── event 551, signed ──→ address of the receiver ──→ save
 
 ## Risks
 
-- Somebody sends false messages. Check the signature each time.
+- Somebody sends false messages, or sends a captured message again. Check the signature and the time each time.
+- A customer enters an address that lies inside the network of the sender, and so reaches internal systems. The sender has to block such addresses.
 - Messages arrive twice, late or never. Offer a way to ask for what was missed.
 
 ## When to Use

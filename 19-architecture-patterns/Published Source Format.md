@@ -13,15 +13,17 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.2
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-28
+updated: 2026-12-30
 sources:
   - "Harrer & Wider, Data Contracts, martinfowler.com, 2026-11-18, https://martinfowler.com/articles/data-contracts.html"
   - "Tilkov, Why You Should Avoid a Canonical Data Model, INNOQ, 2015, https://www.innoq.com/en/blog/2015/03/thoughts-on-a-canonical-data-model/"
 evidence:
   - {type: source-check, ref: "Harrer & Wider, Data Contracts", date: 2026-12-24, note: "Grade C; one author helps to steer a standard for this. Supports: the provider publishes and owns one description of the data for all its users. Checked by an AI assistant."}
   - {type: source-check, ref: "Tilkov, Why You Should Avoid a Canonical Data Model", date: 2026-12-24, note: "Grade C, a consultant with a strong opinion. Supports: let the team that is responsible for a part of the data say what it looks like, and make the models easy to find. Checked by an AI assistant."}
+  - {type: source-check, ref: "Harrer & Wider 2026, on testing against the contract", date: 2026-12-30, note: "Grade C; one author helps to steer a standard for this. Supports: test the data against the contract before a change is accepted, and stop the change when it fails. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/205", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: The owner of the data publishes it in one described format, and each receiver translates that to its own.
 realizes:
 - '[[Data Integration]]'
@@ -49,7 +51,7 @@ The data has one clear owner, and the receivers differ in what they do with it.
 
 ## Solution
 
-The owner designs one format for the outside world, in the words of its own part of the business. It is not a copy of the tables inside. Describe it in a [[Data Contract]], and say how it may change. Each receiver translates it to its own format, and takes only the fields it needs.
+The owner designs one format for the outside world, in the words of its own part of the business. It is not a copy of the tables inside. Describe it in a [[Data Contract]], and say how it may change. Test automatically, with each change, that the data still matches the contract. Publish only the personal data that a receiver really needs. Each receiver translates it to its own format, and takes only the fields it needs.
 
 ## Architecture
 
