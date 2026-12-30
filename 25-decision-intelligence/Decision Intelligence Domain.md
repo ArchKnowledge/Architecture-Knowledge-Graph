@@ -47,11 +47,11 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 - [[Master Data Architecture Decision Tree]] `DA-DTR-0003` · proposed — Guides the choice between no MDM, reference data hub and the four master data hub styles.
 - [[Metadata Catalogue Decision Tree]] `DA-DTR-0026` · proposed — Guides the choice between descriptions beside the data, a shared list, a catalogue product and connected catalogues.
 - [[Metric Placement Decision Tree]] `DA-DTR-0012` · proposed — Guides the choice between metrics in the reporting tool, in a shared semantic layer or in prepared tables.
-- [[Personal Data Protection Decision Tree]] `DA-DTR-0008` · proposed — Guides the choice between anonymisation, pseudonymisation, masking and identifiable data, and how data can be deleted.
+- [[Personal Data Protection Decision Tree]] `DA-DTR-0008` · proposed — Guides the choice between anonymisation, pseudonymisation, masking, identifiable data and made-up data, and how data can be deleted.
 - [[Pipeline Orchestration Decision Tree]] `DA-DTR-0025` · proposed — Guides the choice of how pipeline steps are started and ordered, after checking that each step can safely run again.
 - [[Record Matching Decision Tree]] `DA-DTR-0021` · proposed — Guides the choice between matching on a shared number, with fixed rules or by score, and whether people check the doubtful pairs.
 - [[Reference Data Management Decision Tree]] `DA-DTR-0022` · proposed — Guides the choice between a list inside one application, a standard list, a published list and a reference data hub, and shows when a tra...
-- [[Retention and Archiving Decision Tree]] `DA-DTR-0020` · proposed — Guides the choice between a hold, keeping data in place, an archive, anonymous totals and deletion.
+- [[Retention and Archiving Decision Tree]] `DA-DTR-0020` · proposed — Guides the choice between a hold, keeping data in place, an archive with an end date or for good, anonymous totals and deletion.
 - [[Schema Change Decision Tree]] `DA-DTR-0017` · proposed — Guides the choice between compatible changes, one joint release, a period with both forms, and versions side by side.
 - [[Semantic Modeling Approach Decision Tree]] `DA-DTR-0005` · proposed — Guides the choice of semantic model formality — controlled vocabulary, SKOS taxonomy/thesaurus or OWL ontology.
 - [[Vector Search Placement Decision Tree]] `DA-DTR-0028` · proposed — Guides the choice between comparing all vectors, the existing database, the search index and a separate vector database.

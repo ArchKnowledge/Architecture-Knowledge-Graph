@@ -58,11 +58,11 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 12 | Master Data | 12 | [[Master Data Domain]] |
 | 13 | Reference Data | 9 | [[Reference Data Domain]] |
 | 14 | Analytics & BI | 8 | [[Analytics & BI Domain]] |
-| 15 | Data Security & Privacy | 18 | [[Data Security & Privacy Domain]] |
+| 15 | Data Security & Privacy | 19 | [[Data Security & Privacy Domain]] |
 | 16 | Architecture Governance ★ | 28 | [[Architecture Governance Domain]] |
 | 17 | Technologies | 41 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 4 | [[Reference Architectures Domain]] |
-| 19 | Architecture Patterns | 151 | [[Architecture Patterns Domain]] |
+| 19 | Architecture Patterns | 152 | [[Architecture Patterns Domain]] |
 | 20 | Architecture Decisions | 44 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
@@ -74,7 +74,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 |---|---|
 | Concepts | 46 |
 | Principles | 10 |
-| Patterns | 124 |
+| Patterns | 125 |
 | Anti-Patterns | 27 |
 | Decisions | 44 |
 | Decision Trees | 31 |
@@ -90,5 +90,5 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Templates | 4 |
 | Requirements | 1 |
 | Examples | 6 |
-| **Total knowledge objects** | **439** |
+| **Total knowledge objects** | **440** |
 <!-- END GENERATED -->

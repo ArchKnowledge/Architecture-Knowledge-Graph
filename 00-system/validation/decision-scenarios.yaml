@@ -314,31 +314,37 @@ scenarios:
 - id: privacy-open-data
   decision: DA-ADR-0014
   situation: "A city publishes how many people use care, per district."
-  facts: {privacy.records_per_person: false}
+  facts: {privacy.only_for_testing: false, privacy.records_per_person: false}
   expect: {options: [Anonymisation]}
   because: "Totals are enough, and published data cannot be taken back."
+- id: privacy-test-system
+  decision: DA-ADR-0014
+  situation: "Testers want a copy of the customer data, only to test a new version of the software."
+  facts: {privacy.only_for_testing: true}
+  expect: {options: [Synthetic Data]}
+  because: "A test does not need a real person."
 - id: privacy-research
   decision: DA-ADR-0014
   situation: "Researchers follow treatments per patient over ten years in a database. They never need a name."
-  facts: {privacy.records_per_person: true, privacy.identity_needed: false, privacy.cannot_delete_records: false}
+  facts: {privacy.only_for_testing: false, privacy.records_per_person: true, privacy.identity_needed: false, privacy.cannot_delete_records: false}
   expect: {options: [Pseudonymisation]}
   because: "Records of one patient must stay together, without the identity."
 - id: privacy-service-desk
   decision: DA-ADR-0014
   situation: "A service desk helps customers by name, but does not need the full account number. The records are in a database where a single one can be deleted."
-  facts: {privacy.records_per_person: true, privacy.identity_needed: true, privacy.all_fields_needed: false, privacy.cannot_delete_records: false}
+  facts: {privacy.only_for_testing: false, privacy.records_per_person: true, privacy.identity_needed: true, privacy.all_fields_needed: false, privacy.cannot_delete_records: false}
   expect: {options: [Data Masking]}
   because: "The person must be known; one field can be hidden."
 - id: privacy-event-store
   decision: DA-ADR-0014
   situation: "An order system stores every change as an event for good. The events contain names and addresses that all handlers need."
-  facts: {privacy.records_per_person: true, privacy.identity_needed: true, privacy.all_fields_needed: true, privacy.cannot_delete_records: true}
+  facts: {privacy.only_for_testing: false, privacy.records_per_person: true, privacy.identity_needed: true, privacy.all_fields_needed: true, privacy.cannot_delete_records: true}
   expect: {options: [Security Classification Control, Crypto-Shredding]}
   because: "The events cannot be deleted, so the personal fields must be able to become unreadable."
 - id: privacy-identity-open
   decision: DA-ADR-0014
   situation: "Analysts want records per customer. Nobody has asked whether they need to know who the customers are."
-  facts: {privacy.records_per_person: true}
+  facts: {privacy.only_for_testing: false, privacy.records_per_person: true}
   expect: {options: [], asks: privacy.identity_needed}
   because: "The identity is the largest risk, so that question comes first."
 
@@ -527,33 +533,39 @@ scenarios:
 # ---------------------------------------------------------------- how AI answers are grounded (DA-ADR-0019)
 - id: ai-sales-figures
   decision: DA-ADR-0019
-  situation: "Sales managers ask an assistant for revenue and open orders."
-  facts: {ai.asks_for_figures: true}
+  situation: "Sales managers ask an assistant for revenue and open orders, and for nothing else."
+  facts: {ai.figures_and_texts: false, ai.asks_for_figures: true}
   expect: {options: [Questions Turned into Queries]}
   because: "Only a database counts reliably."
 - id: ai-one-manual
   decision: DA-ADR-0019
   situation: "An assistant explains how to use one product, from a manual of forty pages that everyone may read."
-  facts: {ai.asks_for_figures: false, ai.sources_fit_at_once: true}
+  facts: {ai.figures_and_texts: false, ai.asks_for_figures: false, ai.sources_fit_at_once: true}
   expect: {options: [All Sources in the Prompt]}
   because: "A search step would only add work."
 - id: ai-policies
   decision: DA-ADR-0019
   situation: "Employees ask what is allowed according to thousands of policies, letters and contracts. One or two passages hold the answer. Not everyone may see all documents."
-  facts: {ai.asks_for_figures: false, ai.sources_fit_at_once: false, ai.connected_questions: false}
+  facts: {ai.figures_and_texts: false, ai.asks_for_figures: false, ai.sources_fit_at_once: false, ai.connected_questions: false}
   expect: {options: [Retrieval from Documents]}
   because: "The answer is in one or a few passages."
 - id: ai-impact
   decision: DA-ADR-0019
   situation: "Architects ask which systems are affected when a supplier stops. The answer follows links between thousands of contracts, systems and suppliers."
-  facts: {ai.asks_for_figures: false, ai.sources_fit_at_once: false, ai.connected_questions: true}
+  facts: {ai.figures_and_texts: false, ai.asks_for_figures: false, ai.sources_fit_at_once: false, ai.connected_questions: true}
   expect: {options: [Retrieval over a Knowledge Graph]}
   because: "The answer follows from connections."
+- id: ai-figures-and-rules
+  decision: DA-ADR-0019
+  situation: "Account managers ask an assistant for the open orders of a customer, and also what thousands of contracts say about late delivery. One or two passages hold that answer. Not everyone may see all contracts."
+  facts: {ai.figures_and_texts: true, ai.sources_fit_at_once: false, ai.connected_questions: false}
+  expect: {options: [Questions Turned into Queries, Retrieval from Documents]}
+  because: "The orders come from the database, and the rules from the texts."
 - id: ai-start
   decision: DA-ADR-0019
   situation: "The board wants an AI assistant, but nobody knows for which questions."
   facts: {}
-  expect: {options: [], asks: ai.asks_for_figures}
+  expect: {options: [], asks: ai.figures_and_texts}
   because: "First find out what people will ask."
 
 # ---------------------------------------------------------------- data store (DA-ADR-0023)
@@ -774,15 +786,21 @@ scenarios:
 - id: retention-bank-payments
   decision: DA-ADR-0028
   situation: "A bank has to keep payments for years by law, and customers look them up in the app every day. There is no dispute or investigation about them."
-  facts: {retention.on_hold: false, retention.reason_to_keep: true, retention.needed_often: true}
+  facts: {retention.on_hold: false, retention.reason_to_keep: true, retention.keep_for_good: false, retention.needed_often: true}
   expect: {options: [Old Data Kept in Place], avoid: [Keep Everything Forever]}
   because: "A duty to keep, and people who need it at once."
 - id: retention-closed-files
   decision: DA-ADR-0028
-  situation: "A tax law requires old invoices to be kept. Somebody asks for one about twice a year, and may wait a day. There is no dispute or investigation about them."
-  facts: {retention.on_hold: false, retention.reason_to_keep: true, retention.needed_often: false}
+  situation: "A tax law requires old invoices to be kept for ten years. Somebody asks for one about twice a year, and may wait a day. There is no dispute or investigation about them."
+  facts: {retention.on_hold: false, retention.reason_to_keep: true, retention.keep_for_good: false, retention.needed_often: false}
   expect: {options: [Separate Archive], avoid: [Keep Everything Forever]}
   because: "A duty to keep, but hardly any use."
+- id: retention-council
+  decision: DA-ADR-0028
+  situation: "The archive law says that a city must keep the decisions of its council for good. There is no dispute or investigation about them."
+  facts: {retention.on_hold: false, retention.reason_to_keep: true, retention.keep_for_good: true}
+  expect: {options: [Separate Archive], avoid: [Keep Everything Forever]}
+  because: "A rule asks for it, and only for these records."
 - id: retention-travel
   decision: DA-ADR-0028
   situation: "A bus company no longer needs the journeys of single passengers, and no law or dispute asks for them. It still wants to know how busy each line was."

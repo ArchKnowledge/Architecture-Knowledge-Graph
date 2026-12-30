@@ -96,7 +96,7 @@ Each step takes one decision. The answers come from the situation, and the advic
     - Does wrong data do so much harm that older or incomplete data is better? **No**
     - Advice: [[Data Quality Monitoring]]
 7. **[[Select Where Metrics Are Defined]]**. There is one reporting tool.
-    - Are the same metrics needed in more than one tool, such as two reporting tools, an application or an AI assistant? **No**
+    - Are the same metrics needed in more than one tool, now or soon, such as two reporting tools, an application or an AI assistant? **No**
     - Advice: [[Metrics in the Reporting Tool]]
 <!-- END GENERATED -->
 

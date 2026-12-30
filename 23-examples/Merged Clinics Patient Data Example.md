@@ -10,9 +10,9 @@ epistemic_status: hypothesis
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
 evidence: []
 summary: Fictitious worked example of three merged clinics that bring their patient data together with care for safety and privacy, in six decisions.
@@ -38,7 +38,7 @@ steps:
   advice: [Attribute-Based Access Control]
 - decision: '[[Select Personal Data Protection Technique]]'
   situation: "Researchers follow the course of an illness per patient, but do not need to know who it is."
-  facts: {privacy.records_per_person: true, privacy.identity_needed: false, privacy.cannot_delete_records: false}
+  facts: {privacy.only_for_testing: false, privacy.records_per_person: true, privacy.identity_needed: false, privacy.cannot_delete_records: false}
   advice: [Pseudonymisation]
 - decision: '[[Select Encryption Key Management]]'
   situation: "The clinics want to show who used the keys, and to block them after an incident. There is a security team."
@@ -46,7 +46,7 @@ steps:
   advice: [Own Keys in the Key Service]
 - decision: '[[Select Retention and Archiving Approach]]'
   situation: "Files of patients who left must be kept for years, but are seldom opened."
-  facts: {retention.on_hold: false, retention.reason_to_keep: true, retention.needed_often: false}
+  facts: {retention.on_hold: false, retention.reason_to_keep: true, retention.keep_for_good: false, retention.needed_often: false}
   advice: [Separate Archive]
 ---
 
@@ -79,6 +79,7 @@ Each step takes one decision. The answers come from the situation, and the advic
     - Would a role for every combination lead to more roles than you can oversee? **Yes**
     - Advice: [[Attribute-Based Access Control]]
 4. **[[Select Personal Data Protection Technique]]**. Researchers follow the course of an illness per patient, but do not need to know who it is.
+    - Is the data only meant for building or testing software? **No**
     - Does the purpose need separate records per person, rather than totals? **Yes**
     - Must the user know who the person is, for example to contact them? **No**
     - Will the data be stored where single records cannot be deleted, such as an event store? **No**
@@ -92,6 +93,7 @@ Each step takes one decision. The answers come from the situation, and the advic
 6. **[[Select Retention and Archiving Approach]]**. Files of patients who left must be kept for years, but are seldom opened.
     - Is the data needed for a running or expected dispute, investigation or audit? **No**
     - Is there still a legal duty to keep the data, or a purpose that is written down? **Yes**
+    - Must the data be kept for good, for example because a law on public archives says so? **No**
     - Do people need the data regularly, or must they have it within seconds? **No**
     - Advice: [[Separate Archive]]
 <!-- END GENERATED -->

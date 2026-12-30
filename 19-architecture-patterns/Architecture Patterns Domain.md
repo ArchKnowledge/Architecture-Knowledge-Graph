@@ -132,6 +132,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Standby Copy That Takes Over]] `DA-PAT-0122` · proposed — Keep a second, running copy up to date in another place, so that it can take over within minutes.
 - [[Start When Data Arrives]] `DA-PAT-0098` · proposed — Start processing as soon as the data is there, instead of at a fixed time.
 - [[Stream Processing]] `DA-PAT-0027` · proposed — Process each record as it arrives, without waiting for a complete set of data.
+- [[Synthetic Data]] `DA-PAT-0125` · proposed — Made-up records that look like real ones, so that software can be tested without data about real people.
 - [[System-Versioned History Table]] `DA-PAT-0002` · proposed — Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states ca...
 - [[Time-Ordered UUID]] `DA-PAT-0047` · proposed — Let every place create its own identifiers of 128 bits that start with the time, so that they do not clash and stay fast in a database.
 - [[Tolerant Reader]] `DA-PAT-0065` · proposed — The reader uses only the fields that it needs, and ignores everything that it does not know.

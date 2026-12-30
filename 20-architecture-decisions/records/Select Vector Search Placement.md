@@ -13,11 +13,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
-sources: []
-evidence: []
+updated: 2026-12-30
+sources:
+  - "Morris et al., Text Embeddings Reveal (Almost) As Much As Text, EMNLP 2023, arXiv:2310.06816, https://arxiv.org/abs/2310.06816"
+evidence:
+  - {type: source-check, ref: "Morris et al. 2023, abstract", date: 2026-12-30, note: "Grade B. Supports: a method recovered 92% of texts of 32 tokens exactly from their vectors, and full names from a set of clinical notes. For two models, and short texts. Only the abstract was read. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/183", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing where vectors for search by meaning are stored and compared.
 aliases:
 - Vector Store Selection
@@ -67,11 +70,11 @@ Pending — per use. Collect fifty real questions with the right answers first. 
 ## Consequences
 
 - Another model means that all vectors have to be calculated again. Keep the text, and write down which model you used.
-- Vectors of personal data are treated as personal data here: the same rights, and deleted together with the source.
+- Protect vectors as well as the text itself: in one study, short texts could often be recovered exactly from their vectors. Vectors of personal data are treated as personal data here: the same rights, and deleted together with the source.
 
 ## Assumptions
 
-- The border of about ten thousand passages in the tree is this knowledge base's own rough choice. It depends on the length of the vectors and on your computer.
+- The border of about a hundred thousand passages in the tree is this knowledge base's own rough choice. In our own test, comparing one question with 100,000 made-up vectors of 768 numbers took about 7 milliseconds on a server with four processors, and 300 MB of memory. It depends on the length of the vectors, on your computer and on how many people search at the same time.
 
 ## Constraints
 
@@ -82,7 +85,3 @@ Pending — per use. Collect fifty real questions with the right answers first. 
 - [[Select How AI Answers Are Grounded]]: decides first whether you need to look things up in text.
 - [[Select Data Store]]
 - [[Search by Keyword Before Adding Embeddings]]: how this knowledge base made the choice for itself.
-
-## Open Questions
-
-- Can somebody get the text back from its vector? That decides how carefully vectors must be protected. It has not been looked up yet.

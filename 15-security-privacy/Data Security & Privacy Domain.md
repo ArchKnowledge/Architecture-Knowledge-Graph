@@ -32,6 +32,7 @@ Objects are listed if their `domain` is **Data Security & Privacy** or they live
 - [[Own Keys in the Key Service]] `DA-PAT-0105` · proposed — Make your own keys in the key service of the platform, and decide yourself who may use them and when they stop.
 - [[Pseudonymisation]] `DA-PAT-0022` · proposed — Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.
 - [[Role-Based Access Control]] `DA-PAT-0020` · proposed — Give permissions to roles that follow from a job, and give people roles instead of separate permissions.
+- [[Synthetic Data]] `DA-PAT-0125` · proposed — Made-up records that look like real ones, so that software can be tested without data about real people.
 
 ### Anti-Patterns
 
@@ -41,7 +42,7 @@ Objects are listed if their `domain` is **Data Security & Privacy** or they live
 
 - [[Select Data Access Model]] `DA-ADR-0013` · proposed — Reusable decision record for choosing between access by role and access by attributes for a data set or platform.
 - [[Select Encryption Key Management]] `DA-ADR-0036` · proposed — Reusable decision record for choosing who looks after the keys with which stored data is encrypted.
-- [[Select Personal Data Protection Technique]] `DA-ADR-0014` · proposed — Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.
+- [[Select Personal Data Protection Technique]] `DA-ADR-0014` · proposed — Reusable decision record for choosing between anonymisation, pseudonymisation, masking, identifiable data and made-up data, and for plann...
 
 ### Roles
 

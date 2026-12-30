@@ -15,9 +15,10 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/183", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing where metrics such as revenue are calculated, in the reporting tool, in a shared semantic layer or in prepared tables.
 aliases:
 - Metric Placement

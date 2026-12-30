@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Microsoft, Access tiers for blob data, https://learn.microsoft.com/en-us/azure/storage/blobs/access-tiers-overview"
   - "CCSDS, Reference Model for an Open Archival Information System (OAIS), CCSDS 650.0-M-3, https://public.ccsds.org/Pubs/650x0m3.pdf"
@@ -48,7 +48,7 @@ Closed cases, old contracts, and data of systems that are switched off.
 
 ## Solution
 
-Move what is closed to separate storage, where it can be read but not changed. Use an open format that can be read without the old program. Add what is needed to understand it: the meaning of the fields, the codes and the source. Keep a list with key words, so that you can find something without opening everything. Check that the copy is complete before you delete the original. Give the archive an end date too.
+Move what is closed to separate storage, where it can be read but not changed. Use an open format that can be read without the old program. Add what is needed to understand it: the meaning of the fields, the codes and the source. Keep a list with key words, so that you can find something without opening everything. Check that the copy is complete before you delete the original. Give the archive an end date too, unless a rule says that the data must be kept for good.
 
 ## Architecture
 
