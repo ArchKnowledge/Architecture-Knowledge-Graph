@@ -72,6 +72,8 @@ class DataSet(Described):
     personal: bool | None = Field(None, description="Is it about people? Leave out if the user did not say it")
     owner: Names | None = Field(None, description="Who is accountable. Leave out if the user did not say it; an empty list if there is nobody")
     source: Names | None = Field(None, description="The system or systems where it is created and corrected. Leave out if the user did not say it; an empty list if there is none")
+    separate_sources: bool | None = Field(None, description="True only if the user said that each source holds its own part, never the same record")
+    supplied_by: Names | None = Field(None, description="Systems that only supply the source, only if the user said so")
 
 
 class Flow(Described):
@@ -247,6 +249,7 @@ def check_architecture(
     data: Annotated[dict[Name, DataSet], Field(min_length=1, max_length=200, description="Every set of data, by name, such as Customer or Order")],
     flows: Annotated[list[Flow] | None, Field(max_length=500, description="Which system sends which data to which other system")] = None,
     exceptions: Annotated[list[Accepted] | None, Field(max_length=100, description="Only deviations that a person in the organisation has accepted, as told by the user")] = None,
+    owner: Annotated[Name | None, Field(description="Only if the user said that one person or role owns all data that has no owner of its own")] = None,
 ) -> dict[str, Any]:
     """Check which systems, data and flows of the user's own architecture break a rule of the graph, such as data without one owner.
 
@@ -255,11 +258,12 @@ def check_architecture(
     """
     _, g, _ = graph()
     described = {"systems": {k: v.model_dump(exclude_none=True) for k, v in systems.items()}, "data": {k: v.model_dump(exclude_none=True) for k, v in data.items()},
-                 "flows": [f.model_dump(by_alias=True) for f in flows or []], "exceptions": [x.model_dump(exclude_none=True) for x in exceptions or []]}
+                 "flows": [f.model_dump(by_alias=True) for f in flows or []], "exceptions": [x.model_dump(exclude_none=True) for x in exceptions or []], "owner": owner}
     rules = conformance.rules(g)
     if wrong := conformance.problems(described, {d.meta["id"] for d in rules}):
         raise ToolError("the description cannot be checked: " + "; ".join(wrong[:20]))
     res = conformance.check(g, described, dt.date.today(), told=True)
+    conformance.merge(res)
     found = sorted(res["findings"], key=lambda f: ("violation", "unknown", "excepted").index(f["state"]))
     return versioned({"tell_the_user": conformance.tell_the_user(g, res), "found": len(found), "findings": found[:MAX_FINDINGS],
                       "unused_exceptions": res["unused_exceptions"], "rules": [{**object_ref(d), "summary": d.meta["summary"]} for d in rules]})

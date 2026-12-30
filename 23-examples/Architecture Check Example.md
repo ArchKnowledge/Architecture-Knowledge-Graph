@@ -10,7 +10,7 @@ epistemic_status: hypothesis
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.3
+version: 0.1.4
 created: 2026-12-24
 updated: 2026-12-30
 sources: []
@@ -52,7 +52,7 @@ The answer:
 DA-ARL-0003 Data Set Names One Owner
   ERROR: Stock: `owner` is empty; needed: exactly 1 (line 16)
 DA-ARL-0004 Data Set Names One Source
-  ERROR: Order: `source` has 2 values (Shop, Warehouse); needed: exactly 1 (line 14)
+  ERROR: Order: `source` has 2 values (Shop, Warehouse); needed: exactly 1, or `separate_sources: true` if each holds its own part (line 14)
 DA-ARL-0005 Every Copy Comes From the Source
   EXCEPTED: Price: the copy in Old price list does not come from the source, Shop. Exception until 2099-12-31, decided by Head of Purchasing: The old list is switched off after the summer sale (line 24)
   ERROR: Price: the copy in Reporting does not come from the source, Shop (line 24)
