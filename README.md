@@ -121,8 +121,8 @@ python 00-system/validation/dakb.py assistant-test --answers answers.json
 |---|---|
 | pattern | 124 |
 | concept | 46 |
-| decision | 43 |
-| technology | 40 |
+| decision | 44 |
+| technology | 41 |
 | decision-tree | 31 |
 | scoring-model | 31 |
 | anti-pattern | 27 |
@@ -133,7 +133,7 @@ python 00-system/validation/dakb.py assistant-test --answers answers.json
 | control | 8 |
 | governance | 8 |
 | architecture-rule | 6 |
-| example | 5 |
+| example | 6 |
 | reference-architecture | 4 |
 | template | 4 |
 | assessment | 3 |
@@ -145,7 +145,7 @@ python 00-system/validation/dakb.py assistant-test --answers answers.json
 | process | 1 |
 | requirement | 1 |
 
-**436 knowledge objects · 1097 typed relationships · 59 relationship types · 25 domains · 76 validation rules.** Lifecycle: 436 proposed.
+**439 knowledge objects · 1103 typed relationships · 59 relationship types · 25 domains · 76 validation rules.** Lifecycle: 439 proposed.
 <!-- END GENERATED -->
 
 </details>
@@ -186,6 +186,8 @@ python 00-system/validation/dakb.py conformance 23-examples/architecture-check/w
 ```
 
 Copy the example to a place outside this repository to describe your own. The command reads the file on your computer, and stores or sends nothing. You can also describe your architecture to [an AI assistant with the MCP server](#ask-it-from-an-ai-assistant): it runs the same check, and asks for what you did not mention. What you type then goes to the supplier of your assistant. See the [worked example](https://archknowledge.github.io/knowledge/da-exa-0005.html) for the answer it gives.
+
+**Before you change data that others use:** `dakb.py impact` says which changes break something, which ones a person must judge, and which systems get the data. An existing open-source tool compares the two versions. See the [worked example](https://archknowledge.github.io/knowledge/da-exa-0006.html).
 
 ## Where it is heading: a decision machine
 

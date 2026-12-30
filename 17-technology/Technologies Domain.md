@@ -30,6 +30,7 @@ Objects are listed if their `domain` is **Technologies** or they live in `17-tec
 - [[Ceph]] `DA-TEC-0024` · proposed — Open-source storage system that offers object storage on your own servers.
 - [[ClickHouse]] `DA-TEC-0009` · proposed — Database that stores tables by column, for adding up very many rows quickly.
 - [[Cube]] `DA-TEC-0026` · proposed — Semantic layer in which you define metrics once for several tools.
+- [[Data Contract CLI]] `DA-TEC-0041` · proposed — Open-source command-line tool that checks data contracts, and compares two versions to find changes that break the users.
 - [[DataHub]] `DA-TEC-0018` · proposed — Open-source data catalogue that collects metadata from many systems and makes it searchable.
 - [[Debezium]] `DA-TEC-0003` · proposed — Open-source, log-based change data capture platform, commonly deployed on Kafka Connect, emitting row-level change events from databases.
 - [[Delta Sharing]] `DA-TEC-0025` · proposed — Open protocol for giving other organisations access to live tables.

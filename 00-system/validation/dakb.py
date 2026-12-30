@@ -909,15 +909,21 @@ def main(argv=None) -> int:
     cf = sub.add_parser("conformance", help="check a described architecture against the architecture rules")
     cf.add_argument("file", help="YAML file with systems, data and flows; stays on this computer")
     cf.add_argument("--json", action="store_true")
+    im = sub.add_parser("impact", help="what a change to shared data means for the systems that use it")
+    im.add_argument("changes", help="JSON result of `datacontract breaking`, or - to read it from standard input")
+    im.add_argument("--architecture", required=True, help="YAML file with systems, data and flows; stays on this computer")
+    im.add_argument("--data", required=True, help="name of the data in that file")
+    im.add_argument("--system", help="the system that changes the data; needed when the file does not name exactly one source")
+    im.add_argument("--json", action="store_true")
     gn = sub.add_parser("generate", help="ontology, JSON-LD context, JSON Schemas, templates")
     gn.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
-    import advisor, assistant_test, catalogue, conformance, coverage, decision_engine, generators, governance_engine, links, questions, report, review_sheet, rules_engine, scenarios, suspects
+    import advisor, assistant_test, catalogue, change_impact, conformance, coverage, decision_engine, generators, governance_engine, links, questions, report, review_sheet, rules_engine, scenarios, suspects
     cmds = {"validate": cmd_validate, "export": cmd_export, "index": cmd_index, "stats": coverage.cmd_stats,
             "report": report.cmd_report, "governance-check": governance_engine.cmd_governance_check,
             "advise": advisor.cmd_advise, "scenarios": scenarios.cmd_scenarios, "questions": questions.cmd_questions, "assistant-test": assistant_test.cmd_assistant_test, "suspects": suspects.cmd_suspects, "links": links.cmd_links,
             "review-sheet": review_sheet.cmd_review_sheet, "catalogue": catalogue.cmd_catalogue, "decide": decision_engine.cmd_decide, "score": decision_engine.cmd_score,
-            "recommend": decision_engine.cmd_recommend, "rules": rules_engine.cmd_rules, "conformance": conformance.cmd_conformance, "check": cmd_check,
+            "recommend": decision_engine.cmd_recommend, "rules": rules_engine.cmd_rules, "conformance": conformance.cmd_conformance, "impact": change_impact.cmd_impact, "check": cmd_check,
             "generate": generators.cmd_generate}
     return cmds[args.cmd](args)
 
