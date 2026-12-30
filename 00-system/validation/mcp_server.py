@@ -1,16 +1,20 @@
 """Read-only MCP server: lets an AI assistant search the graph and ask for architecture advice.
 
     pip install -r 00-system/validation/requirements-mcp.txt
-    python 00-system/validation/mcp_server.py        # an MCP client starts this and talks to it over stdio
+    python 00-system/validation/mcp_server.py             # an MCP client starts this and talks to it over stdio
+    python 00-system/validation/mcp_server.py --settings  # show the settings for an MCP client, with the paths on this computer
 
 A thin layer over the engines: the answers of `decide` are those of `dakb.py advise`. It reads the
 graph once, when it starts, so restart it after changing or updating the repository. It has no tool
 that writes or approves anything (AR-010). What can go wrong, and what is done about it: 00-system/MCP-THREAT-MODEL.md.
-stdout carries the protocol: never print here.
+stdout carries the protocol: never print while the server runs.
 """
 from __future__ import annotations
 
 import functools
+import json
+import sys
+from pathlib import Path
 from typing import Annotated, Any
 
 from mcp.server import MCPServer
@@ -201,6 +205,14 @@ def compare_options(
     return versioned({"decision": object_ref(d), "note": SCORES_NOTE, "comparisons": comparisons})
 
 
+def settings() -> dict:
+    """What an MCP client needs to start this server: the Python that runs now and the full path of this file."""
+    return {"mcpServers": {"architecture-knowledge": {"command": sys.executable, "args": [str(Path(__file__).resolve())]}}}
+
+
 if __name__ == "__main__":
+    if "--settings" in sys.argv[1:]:
+        print(json.dumps(settings(), indent=2))
+        sys.exit()
     graph()  # read the graph before the first question; a broken graph stops the server here
     mcp.run()
