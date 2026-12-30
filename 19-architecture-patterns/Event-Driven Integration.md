@@ -13,15 +13,18 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Microsoft, Event-driven architecture style, Azure Architecture Center, page dated 2026-03-06, https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven"
   - "Kreps, Narkhede & Rao, Kafka: a Distributed Messaging System for Log Processing, NetDB 2011, https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf"
+  - "CloudEvents, https://cloudevents.io/"
 evidence:
   - {type: source-check, ref: "Microsoft, Event-driven architecture style", date: 2026-12-23, note: "Grade A for Azure services, grade C for the style in general. Supports: producers do not know the consumers, new consumers can be added without changes, a log lets consumers read again, and the costs in consistency, debugging and skills. Checked by an AI assistant."}
   - {type: source-check, ref: "Kreps et al. 2011", date: 2026-12-23, note: "Grade B. Supports: consumers read at their own pace and can read again, order is guaranteed only within a partition, and a message can arrive more than once. Describes the product in 2011; later versions can do more. Checked by an AI assistant."}
+  - {type: source-check, ref: "CloudEvents", date: 2026-12-30, note: "Grade A for the specification. Supports: one common way to describe events, because publishers otherwise each do it differently. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/203", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.
 aliases:
 - Publish-Subscribe
@@ -52,7 +55,7 @@ Business events such as an order, a cancellation or a move, which matter to seve
 
 ## Solution
 
-The system where something happens publishes an event, for example `OrderCancelled`, to a shared channel. Other systems subscribe. If the channel keeps the events in a log, new consumers can start with old events, and a consumer can read again after a mistake. Agree on the content of each event in a [[Data Contract]].
+The system where something happens publishes an event, for example `OrderCancelled`, to a shared channel. Other systems subscribe. If the channel keeps the events in a log, new consumers can start with old events, and a consumer can read again after a mistake. Describe the content of each event in a [[Data Contract]]. Use a standard envelope for what all events share, such as number, type, source and time, for example CloudEvents.
 
 ## Architecture
 
@@ -77,6 +80,7 @@ Publisher → event channel or log → consumer A
 
 - An event can arrive twice, or in another order. Consumers have to cope with both; see [[Idempotent Receiver]].
 - Without agreements on content, every change breaks an unknown consumer.
+- Personal data in a log that keeps everything is hard to delete. Send a key instead where you can. The consumer then has to fetch the details, which makes it depend on the publisher again, so choose this per event.
 
 ## When to Use
 

@@ -13,13 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-28
+updated: 2026-12-30
 sources:
   - "Akidau et al., The Dataflow Model, PVLDB 8(12), 2015, https://www.vldb.org/pvldb/vol8/p1792-Akidau.pdf"
+  - "Kubernetes, CronJob, https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/"
 evidence:
   - {type: source-check, ref: "Akidau et al. 2015, abstract and section 1", date: 2026-12-23, note: "Grade B. Supports: small batches are one of three common ways to process data that keeps arriving, beside batch and streaming, and the choice is a balance of correct results, delay and cost. Checked by an AI assistant."}
+  - {type: source-check, ref: "Kubernetes, CronJob, concurrency policy", date: 2026-12-30, note: "Grade A for Kubernetes. Supports: runs may overlap unless you set that a new one is skipped while the previous one is going. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/203", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Process new data in small groups every few minutes, with the tools and habits of batch processing.
 aliases:
 - Mini-Batch
@@ -46,7 +49,7 @@ Dashboards during the day, stock levels, daily operations that look at figures e
 
 ## Solution
 
-Run a small load every few minutes. Each run takes only what is new since the last one, and can be repeated without creating duplicates.
+Run a small load every few minutes. Each run takes only what is new since the last one, and can be repeated without creating duplicates. Go by the moment when a record arrived, and not by when the event happened, or late records are missed. Do not start a run while the previous one is still going; most schedulers have a setting for that.
 
 ## Architecture
 
@@ -66,8 +69,7 @@ Source → new records since the last run → small job every few minutes → ta
 
 ## Risks
 
-- A run that takes longer than the interval overlaps with the next one.
-- Records that arrive late are missed when a run looks only at the time of the event.
+- Runs take longer than the interval, so that some are skipped and the delay grows. Watch how long a run takes.
 
 ## When to Use
 

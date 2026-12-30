@@ -13,7 +13,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
 updated: 2026-12-30
 sources:
@@ -80,4 +80,4 @@ Pending — per context. Decide per rule, and start with the few rules whose vio
 ## Related Architecture
 
 - [[Quality Is Managed at the Source]]
-- [[Data Contract]]: agreements with the supplier of the data about its quality.
+- [[Data Contract]]: what the supplier of the data promises about its quality.

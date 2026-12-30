@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.5
+version: 1.0.0
 created: 2026-09-29
 updated: 2026-12-30
 sources:
@@ -22,7 +22,9 @@ sources:
 evidence:
   - {type: source-check, ref: "Harrer & Wider 2026, What's in a Data Contract and Automate All The Things", date: 2026-12-23, note: "Grade C; one author helps to steer the standard below. Supports: schema, semantics, quality guarantees and terms of use in a versioned document that tools check automatically and that the provider owns. No archived copy saved yet. Checked by an AI assistant."}
   - {type: source-check, ref: "Open Data Contract Standard v3.2.0, sections Fundamentals, Schema, Data Quality, Team, Service-Level Agreement", date: 2026-12-23, note: "Grade A for the standard, C for the pattern. Supports: a contract has a version, schema, quality rules, team and service levels. No archived copy saved yet. Checked by an AI assistant."}
-summary: Make the interface between a data producer and its consumers an explicit, versioned, owned agreement covering schema, semantics, quality and service levels, and enforce it automatically.
+  - {type: source-check, ref: "Harrer & Wider 2026, Is a contract not a bilateral agreement? and on access agreements", date: 2026-12-30, note: "Grade C; one author helps to steer a standard for this. Supports: the provider publishes the contract one-sidedly for all consumers, and an access agreement covers the relation with one consumer. That consumers should be asked first is our own advice. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 1.0.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/203", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked. The reviewer settled what a data contract means here."}
+summary: What the provider of data promises to everyone who uses it, in one published and versioned document about structure, meaning, quality and service levels, which tools check automatically.
 realizes:
 - '[[Quality Is Managed at the Source]]'
 mitigates:
@@ -47,7 +49,9 @@ Multiple teams producing and consuming data (data mesh, microservices, platforms
 
 ## Solution
 
-Define per data interface a contract: schema, semantics (links to [[Business Concept|concepts]]), quality rules, freshness/SLA, owner, version and change policy. Validate it in the producer's pipeline and at ingestion ([[Data Quality Gate]]).
+The provider writes and publishes one contract per data interface, for all consumers together. What one consumer may do with the data is not in it. That goes in a separate access agreement for that consumer; with another organisation, that is a [[Data Sharing Agreement]].
+
+Put in the contract: schema, semantics (links to [[Business Concept|concepts]]), quality rules, freshness/SLA, owner, version and change policy. Validate it in the producer's pipeline and at ingestion ([[Data Quality Gate]]).
 
 ## Architecture
 
@@ -57,7 +61,7 @@ Producer ─publishes→ dataset + contract(vN) ─validated by→ CI & ingestio
 
 ## Advantages
 
-- Breaking changes become visible and negotiated.
+- Breaking changes become visible before they happen, and consumers can respond.
 - Quality ownership sits with the producer.
 
 ## Disadvantages
@@ -67,6 +71,7 @@ Producer ─publishes→ dataset + contract(vN) ─validated by→ CI & ingestio
 ## Risks
 
 - Contracts that cover schema only, not meaning, give false assurance.
+- The provider promises what is easy, and not what consumers need. Ask them before publishing.
 
 ## When to Use
 
@@ -90,7 +95,3 @@ Schema registry only (weaker). A [[Shared Exchange Model]] answers another quest
 - [[Select Data Integration Style]]
 - [[Select Data Sharing Between Organisations]]: with another organisation, a [[Data Sharing Agreement]] is needed too.
 - [[Select Canonical Model or Direct Mappings]]
-
-## Open Questions
-
-- The definition here calls a contract an agreement between producer and consumers. Harrer & Wider (2026) describe it as published one-sidedly by the provider, and use a separate access agreement for each consumer. Which of the two this knowledge base means is undecided.
