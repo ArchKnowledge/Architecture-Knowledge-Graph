@@ -1617,9 +1617,10 @@ def mcp_tests() -> list:
                         "mcp: goes on when the user does not know an answer", str(u)))
             _, o, _ = await ask("get_object", id_or_title="da-pat-0001")
             targets = {(r["type"], r["target"]) for r in o["relationships"]}
-            _, reviewed, _ = await ask("get_object", id_or_title="DA-ADR-0006")
-            res.append(("No person has reviewed" in o["tell_the_user"][0] and "reviewed this text on" in reviewed["tell_the_user"][0],
-                        "mcp: an object says whether a person has reviewed it", str((o["tell_the_user"], reviewed["tell_the_user"]))))
+            todo = next(d.meta["id"] for d in dakb.load_docs().docs if d.is_object and not any(e.get("type") == "review" for e in d.meta.get("evidence") or []))
+            (_, unread, _), (_, reviewed, _) = await ask("get_object", id_or_title=todo), await ask("get_object", id_or_title="DA-ADR-0006")
+            res.append(("No person has reviewed" in unread["tell_the_user"][0] and "reviewed this text on" in reviewed["tell_the_user"][0],
+                        "mcp: an object says whether a person has reviewed it", str((unread["tell_the_user"], reviewed["tell_the_user"]))))
             res.append((graph_keys <= set(o) and o["sources"] and "## Disadvantages" in o["body_markdown"] and ("alternative-to", "DA-PAT-0002") in targets,
                         "mcp: reads an object with sources and relationships", str(o)))
             _, x, _ = await ask("compare_options", decision=history["id"], weights={"retroactive": 5})
