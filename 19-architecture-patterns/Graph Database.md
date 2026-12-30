@@ -13,15 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models"
   - "Neo4j documentation, Comparing relational to graph database, https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/graphdb-vs-rdbms/"
 evidence:
   - {type: source-check, ref: "Microsoft, Understand data models", date: 2026-12-24, note: "Grade A for Azure services, grade C in general. Supports: strong at following connections of varying length; extra work without benefit when connections are shallow, and not suited to totals over everything. Checked by an AI assistant."}
   - {type: source-check, ref: "Neo4j, relational and graph compared", date: 2026-12-24, note: "Grade A for Neo4j, grade C in general, a supplier of graph databases. Supports: connections are stored as such, so following them needs no search at query time. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/201", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Store connections as data of their own, so that following many of them stays fast.
 realizes:
 - '[[Data Store]]'
@@ -47,7 +48,7 @@ Fraud, networks, and dependencies between systems or suppliers, with more steps 
 
 ## Solution
 
-Store the things and the connections between them in a database made for that. Ask questions as paths. Usually another system stays the source, and the graph gets a copy.
+Store the things and the connections between them in a database made for that. Ask questions as paths. Usually another system stays the source, and the graph gets a copy. Make sure that you can rebuild the graph from that source at any time.
 
 ## Architecture
 
@@ -68,6 +69,7 @@ Source systems → copy → graph database → "who is connected to X, in any nu
 ## Risks
 
 - The connections turn out to be one or two steps, which a relational database does well.
+- Connections can reveal more than separate records do, for example who knows whom. Decide who may see them.
 
 ## When to Use
 

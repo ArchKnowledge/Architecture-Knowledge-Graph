@@ -13,13 +13,18 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models"
+  - "Amazon, Blocking public access to your Amazon S3 storage, https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+  - "Amazon, Deleting object versions, https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.html"
 evidence:
   - {type: source-check, ref: "Microsoft, Understand data models", date: 2026-12-24, note: "Grade A for Azure services, grade C in general. Supports: very large amounts at low cost, for images, backups and raw data; files are written as a whole, and searching on properties is limited. Checked by an AI assistant."}
+  - {type: source-check, ref: "Amazon S3, Blocking public access", date: 2026-12-30, note: "Grade A for Amazon S3. Supports: new storage is closed by default, users can open it, and one setting for the account overrides that. Checked by an AI assistant."}
+  - {type: source-check, ref: "Amazon S3, Deleting object versions", date: 2026-12-30, note: "Grade A for Amazon S3. Supports: with versions switched on, a delete keeps the file as an older version, and a rule can remove older versions for good. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/201", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Keep files as whole objects in cheap, almost unlimited storage, and keep what you know about them in a database.
 realizes:
 - '[[Data Store]]'
@@ -67,7 +72,8 @@ Object storage: scans/551.pdf
 
 ## Risks
 
-- A folder is open to everyone by mistake.
+- A folder is open to everyone by mistake. Block public access for the whole account, and not per folder.
+- When older versions are kept, a deleted file is still there as an older version. Set a rule that removes those too.
 - The file is deleted but the record is not, or the other way round.
 
 ## When to Use

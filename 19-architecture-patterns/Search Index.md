@@ -13,15 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models"
   - "PostgreSQL documentation, Full Text Search, introduction, https://www.postgresql.org/docs/current/textsearch-intro.html"
 evidence:
   - {type: source-check, ref: "Microsoft, Understand data models", date: 2026-12-24, note: "Grade A for Azure services, grade C in general. Supports: search in text with ranking and tolerance for spelling; the index is filled separately and runs behind; using it as the main store is misuse. Checked by an AI assistant."}
   - {type: source-check, ref: "PostgreSQL, Full Text Search", date: 2026-12-24, note: "Grade A for PostgreSQL. Supports: ordinary comparison of text knows no word forms and no ranking, and a relational database can offer real text search itself. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/201", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Keep a searchable copy of text beside the main database, with ranking, word forms and tolerance for typing errors.
 realizes:
 - '[[Data Store]]'
@@ -72,6 +73,7 @@ Main database → changes → search index → best results first
 
 - The index becomes the only place where data is.
 - People find things in it that they may not see. Filter on their rights.
+- Personal data that was deleted in the main database can still be found, until it is deleted here too.
 
 ## When to Use
 

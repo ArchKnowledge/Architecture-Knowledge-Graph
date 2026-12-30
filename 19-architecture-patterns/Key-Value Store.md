@@ -13,17 +13,20 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Microsoft, Understand data models, Azure Architecture Center, page dated 2025-08-21, https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models"
   - "AWS, Choosing an AWS database service, AWS decision guide, https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html"
   - "AWS, Amazon DynamoDB Developer Guide, NoSQL design, https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-general-nosql-design.html"
+  - "Redis, Persistence, https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/"
 evidence:
   - {type: source-check, ref: "Microsoft, Understand data models", date: 2026-12-24, note: "Grade A for Azure services, grade C in general. Supports: simple, fast and easy to spread over servers; finding items by their content needs another design. Checked by an AI assistant."}
   - {type: source-check, ref: "AWS, Choosing an AWS database service", date: 2026-12-24, note: "Grade A for AWS services, grade C in general. Supports: for applications that find items by key and combine nothing, such as sessions and shopping carts. Checked by an AI assistant."}
   - {type: source-check, ref: "AWS, NoSQL design for DynamoDB", date: 2026-12-24, note: "Grade A for DynamoDB. Supports: know the questions before you design the data. Checked by an AI assistant."}
+  - {type: source-check, ref: "Redis, Persistence", date: 2026-12-30, note: "Grade A for Redis. Supports: with periodic saving, the changes since the last save can be lost when it stops, and saving can be switched off completely. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/201", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Keep every value under one key, and get it back very fast with that key.
 realizes:
 - '[[Data Store]]'
@@ -48,7 +51,7 @@ Sessions, shopping carts, settings, and copies of answers that take long to comp
 
 ## Solution
 
-Store each value under a key that the application always knows. The store does not look inside the value. Decide first whether this is a copy that may get lost, or the only place where the data is. That decides how it must be saved and backed up.
+Store each value under a key that the application always knows. The store does not look inside the value. Decide first whether this is a copy that may get lost, or the only place where the data is. That decides how it must be saved and backed up. Give temporary data an end time, so that old sessions and copies disappear by themselves.
 
 ## Architecture
 
@@ -68,6 +71,7 @@ key "cart:8841" → value { ... }     no other way to find it
 ## Risks
 
 - New questions come later, and the design has to start again.
+- Some stores keep data in memory, and save it to disk only now and then. The last changes are then lost in a power failure. Check this setting when it is the only place where the data is.
 - A copy is out of date, and nobody decided how old it may be.
 
 ## When to Use
