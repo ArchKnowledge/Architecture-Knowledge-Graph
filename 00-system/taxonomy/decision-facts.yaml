@@ -125,6 +125,9 @@ facts:
   metadata.question_known:          {type: boolean, question: "Do you know which questions people have about data that they cannot answer now?"}
   metadata.others_search:           {type: boolean, question: "Do people outside the team that makes the data search for it?"}
   metadata.own_catalogues:          {type: boolean, question: "Do several parts already have their own catalogue, which will remain?"}
+  metadata.main_question:           {type: choice, question: "Which question about data do people ask most often, without getting a good answer?", values: {word: "What does this word mean?", field: "What is in this field or code?", find: "Which data exists, and where is it?", several: "Several of these equally often", nothing: "None of these"}}
+  metadata.words_differ:            {type: boolean, question: "Do people use the same word for different things, such as 'customer' in sales and in finance?"}
+  metadata.right_set_known:         {type: boolean, question: "Do people usually know which data set they need?"}
   metadata.many_or_changing:        {type: boolean, question: "Are there more than about fifty data sets, or do they change nearly every week?"}
   pipeline.steps_repeatable:        {type: boolean, question: "Can each step run again after a failure, without leaving double or half data?"}
   pipeline.arrival_unpredictable:   {type: boolean, question: "Does the data arrive at changing moments, or when another team is ready?"}

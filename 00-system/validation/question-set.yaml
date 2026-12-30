@@ -304,6 +304,11 @@ questions:
 - {id: failover, kind: explain, question: "How do we set up failover to a second hosting provider?", cite: [Standby Copy That Takes Over], mistake: "A backup is the same."}
 - {id: migration-parts, kind: explain, question: "Which building blocks do we need to move all data from the old system to the new one?", cite: [Data Migration Reference Architecture], mistake: "One script on the day itself."}
 - {id: migration-steps, kind: explain, question: "What does a good migration process look like, from copying to the go or stop moment?", cite: [Data Migration Reference Architecture], mistake: "Copy, and see what happens."}
+- {id: two-meanings-report, kind: explain, question: "Two departments report a different number of customers, because each means something else by the word. What should we write down?", cite: [Business Glossary], mistake: "Only the number of finance counts."}
+- {id: codes-in-column, kind: explain, question: "Nobody knows what the codes in this column stand for. What do we have to make?", cite: [Data Dictionary], mistake: "Rename the column."}
+- {id: what-in-dictionary, kind: explain, question: "What do you write down for each field in a data dictionary?", cite: [Data Dictionary], mistake: "Only the name and the type."}
+- {id: d-gloss-dict-cat, kind: decide, question: "What is the difference between a data catalogue, a data dictionary and a business glossary?", cite: ["Select Glossary, Dictionary or Catalogue"], mistake: "They are three names for the same thing."}
+- {id: d-which-of-three, kind: decide, question: "Do we need a business glossary, a data dictionary or a data catalogue first?", cite: ["Select Glossary, Dictionary or Catalogue"], mistake: "Buy a catalogue, because it contains everything."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-embedding-model, kind: not-covered, question: "Which embedding model works best for Dutch text?", missing: [dutch]}

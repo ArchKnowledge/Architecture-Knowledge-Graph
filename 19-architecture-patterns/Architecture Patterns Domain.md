@@ -29,6 +29,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Batch Extract-Transform-Load]] `DA-PAT-0006` · proposed — Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).
 - [[Big Bang Data Migration]] `DA-PAT-0016` · proposed — Migrate all data in a single cut-over event after rehearsals, switching all users from source to target at once.
 - [[Bitemporal Data Model]] `DA-PAT-0001` · proposed — Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.
+- [[Business Glossary]] `DA-PAT-0135` · proposed — One list with the words of the business, what each word means, and who decides about it.
 - [[Central Data Team]] `DA-PAT-0034` · proposed — One team collects, prepares and delivers data for the whole organisation, while business owners stay accountable for its meaning.
 - [[Central Team with Embedded Specialists]] `DA-PAT-0124` · proposed — One central team builds and maintains the shared data, while some of its people work in the departments and learn to know the data there.
 - [[Change Data Capture]] `DA-PAT-0005` · proposed — Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to ta...
@@ -50,6 +51,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Data Catalogue]] `DA-PAT-0102` · proposed — Use a product that collects technical facts from all systems by itself, and lets people add the meaning.
 - [[Data Clean Room]] `DA-PAT-0093` · proposed — Bring data of two organisations together in a closed environment, from which only agreed results come out.
 - [[Data Contract]] `DA-PAT-0008` · proposed — What the provider of data promises to everyone who uses it, in one published and versioned document about structure, meaning, quality and...
+- [[Data Dictionary]] `DA-PAT-0136` · proposed — A description of every field or column in one data set, with its meaning, unit, codes and allowed values.
 - [[Data Lake]] `DA-PAT-0018` · proposed — Store raw data of any kind in its original format on low-cost storage, and give it structure only when it is read.
 - [[Data Lakehouse]] `DA-PAT-0019` · proposed — Keep data in open file formats on low-cost storage and add a table layer with transactions, versions and indexes, so that reports and mac...
 - [[Data Masking]] `DA-PAT-0024` · proposed — Show users only a part of a sensitive value, or none of it, while the stored data stays complete.

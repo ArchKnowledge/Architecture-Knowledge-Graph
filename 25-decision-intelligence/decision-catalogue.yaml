@@ -47,6 +47,7 @@ decisions:
 - {decision: Select Record Matching Approach, often: sometimes, hard_to_reverse: medium, general_advice: "yes", after: [Select Master Data Hub Style]}
 - {decision: Select Vector Search Placement, often: sometimes, hard_to_reverse: easy, general_advice: "yes", guides: [azure, aws], after: [Select How AI Answers Are Grounded, Select Data Store]}
 - {decision: Select Pipeline Orchestration, often: sometimes, hard_to_reverse: medium, general_advice: partly, guides: [azure], after: [Select Data Processing Style]}
+- {decision: "Select Glossary, Dictionary or Catalogue", often: often, hard_to_reverse: easy, general_advice: "yes"}
 - {decision: Select Metadata Catalogue Approach, often: sometimes, hard_to_reverse: medium, general_advice: partly, after: [Select Data Ownership Model]}
 - {decision: Select Data Sharing Between Organisations, often: sometimes, hard_to_reverse: hard, general_advice: partly, after: [Select Data Access Model]}
 - {decision: Select Retention and Archiving Approach, often: sometimes, hard_to_reverse: hard, general_advice: partly, after: [Select Historical Data Strategy, Select Personal Data Protection Technique]}
