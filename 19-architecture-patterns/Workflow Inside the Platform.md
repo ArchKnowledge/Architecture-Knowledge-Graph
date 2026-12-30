@@ -13,15 +13,18 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Apache Airflow 3.4.1 documentation, Dags, https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html"
   - "AWS, What is Step Functions?, https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+  - "AWS, Handling errors in Step Functions workflows, https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
 evidence:
   - {type: source-check, ref: "Apache Airflow, Dags", date: 2026-12-24, note: "Grade A for this product. Supports: a workflow states the order of the steps, how often it runs, and how often a step is tried again. Checked by an AI assistant."}
   - {type: source-check, ref: "AWS, What is Step Functions?", date: 2026-12-24, note: "Grade C, a supplier. Supports: a cloud platform offers workflows as a series of steps, which you can look at and repair in one place. Checked by an AI assistant."}
+  - {type: source-check, ref: "AWS, Handling errors in Step Functions workflows", date: 2026-12-30, note: "Grade A for this product. Supports: settings for the number of attempts and for a waiting time that grows after each one. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/223", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Use the workflow function of the data platform or tool that you already have, for steps that all run there.
 realizes:
 - '[[Data Integration]]'
@@ -47,7 +50,7 @@ A data platform or integration tool that can run steps in order by itself.
 
 ## Solution
 
-Describe the steps and their order in the platform itself. A step only starts when the steps before it have succeeded. Set how often a failed step is tried again, and who gets a message. Keep the description of the workflow under version control when the platform allows that.
+Describe the steps and their order in the platform itself. A step only starts when the steps before it have succeeded. Set how often a failed step is tried again, and who gets a message. Wait longer before each new attempt, and stop after a few. Keep the description of the workflow under version control when the platform allows that.
 
 ## Architecture
 

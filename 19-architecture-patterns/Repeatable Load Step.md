@@ -13,15 +13,18 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Apache Airflow 3.4.1 documentation, Best Practices, https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html"
   - "Google, The Site Reliability Workbook, chapter 13: Data Processing Pipelines, https://sre.google/workbook/data-processing/"
+  - "dbt Labs, About microbatch incremental models, https://docs.getdbt.com/docs/build/incremental-microbatch"
 evidence:
   - {type: source-check, ref: "Apache Airflow, Best Practices", date: 2026-12-24, note: "Grade A for this product. Supports: a step gives the same result each time it runs, never leaves half results, replaces instead of adds, and reads a fixed period instead of the latest data. Checked by an AI assistant."}
   - {type: source-check, ref: "Google SRE workbook, chapter 13", date: 2026-12-24, note: "Grade B. Supports: processing that can be repeated with the same result prevents double or wrong data after a failure. Checked by an AI assistant."}
+  - {type: source-check, ref: "dbt Labs, About microbatch incremental models", date: 2026-12-30, note: "Grade A for dbt. Supports: a setting to process a number of earlier periods again, for records that arrive late. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/223", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Build each step so that running it again gives the same result, without double or half data.
 realizes:
 - '[[Data Integration]]'
@@ -47,7 +50,7 @@ Every pipeline. Sooner or later each step fails once.
 
 ## Solution
 
-Let a step work on a fixed period, such as "24 December", and not on "everything that is new". Replace the result of that period as a whole, instead of adding to it. Write to a temporary place first, and make the result visible in one go. Do not use the present time in a calculation.
+Let a step work on a fixed period, such as "24 December", and not on "everything that is new". Replace the result of that period as a whole, instead of adding to it. Write to a temporary place first, and make the result visible in one go. Do not use the present time in a calculation. Process the last few days again each time, because some data arrives late. Write down in which time zone a day begins and ends.
 
 ## Architecture
 
