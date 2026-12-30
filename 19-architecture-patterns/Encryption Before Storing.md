@@ -13,15 +13,21 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
 updated: 2026-12-30
 sources:
   - "Microsoft, Data encryption models in Microsoft Azure, https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models"
   - "OWASP, Cryptographic Storage Cheat Sheet, https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+  - "Microsoft, Always Encrypted, https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine"
+  - "MongoDB, Queryable Encryption, https://www.mongodb.com/docs/manual/core/queryable-encryption/"
 evidence:
   - {type: source-check, ref: "Microsoft, Data encryption models", date: 2026-12-24, note: "Grade A for this platform. Supports: with encryption by the application, the platform receives data that it cannot read, you look after the keys, and fewer functions of the cloud work. Checked by an AI assistant."}
   - {type: source-check, ref: "OWASP, Cryptographic Storage Cheat Sheet", date: 2026-12-24, note: "Grade B. Supports: the layer at which you encrypt decides what you are protected against. Encryption by hardware does not help against an attacker who enters the server from a distance. Checked by an AI assistant."}
+  - {type: source-check, ref: "Microsoft, Always Encrypted", date: 2026-12-30, note: "Grade A for SQL Server. Supports: fixed encrypted values allow searching for one exact value, but others may guess values from patterns. Checked by an AI assistant."}
+  - {type: source-check, ref: "MongoDB, Queryable Encryption", date: 2026-12-30, note: "Grade A for MongoDB. Supports: a database can search encrypted fields for equal values and for ranges. Checked by an AI assistant."}
+  - {type: source-check, ref: "OWASP, Cryptographic Storage Cheat Sheet, on replacing keys", date: 2026-12-30, note: "Grade B. Supports: the code and the steps to replace a key must be there before they are needed. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/211", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Let the application encrypt sensitive fields before it sends them to the store, so that the store never sees them.
 realizes:
 - '[[Data Protection by Design]]'
@@ -49,7 +55,7 @@ A few very sensitive fields, and an application that you can change.
 
 ## Solution
 
-Choose only the fields that really need it. Encrypt them in the application with a tested library, and never with your own method. Use a separate key for the data, and lock that key with a main key that is kept elsewhere. Write down beforehand which searches and reports still have to work.
+Choose only the fields that really need it. Encrypt them in the application with a tested library, and never with your own method. Use a separate key for the data, and lock that key with a main key that is kept elsewhere. Write down beforehand which searches and reports still have to work. Test replacing a key before you go live.
 
 ## Architecture
 
@@ -65,7 +71,7 @@ application (encrypts, has the right to use the key) → unreadable field → st
 
 ## Disadvantages
 
-- The store cannot search, sort or add up the field.
+- The store can do little with the field. Most stores cannot search, sort or add it up. Some databases can search encrypted fields, with limits. If equal values look equal after encryption, somebody can guess them from patterns.
 - Every application that reads the field needs the key.
 
 ## Risks
