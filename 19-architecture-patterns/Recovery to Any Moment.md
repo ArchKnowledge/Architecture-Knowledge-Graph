@@ -13,13 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "PostgreSQL documentation, Continuous archiving and point-in-time recovery, https://www.postgresql.org/docs/current/continuous-archiving.html"
+  - "Amazon Web Services, Backup retention period, Amazon RDS User Guide, https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html"
 evidence:
   - {type: source-check, ref: "PostgreSQL, Continuous archiving and point-in-time recovery", date: 2026-12-24, note: "Grade A for PostgreSQL. Supports: a base copy with the log of all changes makes it possible to restore the database to its state at any time since that copy. Checked by an AI assistant."}
+  - {type: source-check, ref: "Amazon Web Services, Backup retention period", date: 2026-12-30, note: "Grade A for this platform. Supports: automatic backups are kept for 35 days at most. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/213", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Keep a full copy and the log of all changes since, so that you can return to the moment just before a mistake.
 realizes:
 - '[[Recovery Objectives]]'
@@ -44,7 +47,7 @@ Data that changes all day, in a database that writes a log of its changes.
 
 ## Solution
 
-Make a full copy regularly, and store the log of changes continuously in another place. After a mistake, restore the copy beside the live system, and replay the log until just before the mistake. Take the missing data from there, or switch over. Set how far back you can go, for example 14 days. Practise it, because the steps are harder than restoring a copy.
+Make a full copy regularly, and store the log of changes continuously in another place. After a mistake, restore the copy beside the live system, and replay the log until just before the mistake. Take the missing data from there, or switch over. Set how far back you can go, for example 14 days. Keep older backups as well, because some mistakes are found later than that. Practise it, because the steps are harder than restoring a copy.
 
 ## Architecture
 

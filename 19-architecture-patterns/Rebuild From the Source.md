@@ -13,13 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Google, Site Reliability Engineering, chapter 26, Data integrity, https://sre.google/sre-book/data-integrity/"
+  - "Martin Fowler, Event Sourcing, 2005, https://martinfowler.com/eaaDev/EventSourcing.html"
 evidence:
   - {type: source-check, ref: "Google, Site Reliability Engineering, chapter 26", date: 2026-12-24, note: "Grade C, one company about its own practice. Supports in part: recovery is the goal, whichever way it is reached. Rebuilding derived data is our own addition. Checked by an AI assistant."}
+  - {type: source-check, ref: "Martin Fowler, Event Sourcing, on a complete rebuild", date: 2026-12-30, note: "Grade C, a well-known author. Supports: a state that is derived from a complete log can be thrown away and built again from that log. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/213", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Do not make backups of derived data, but keep the source and the steps, and build it again.
 realizes:
 - '[[Recovery Objectives]]'
@@ -44,7 +47,7 @@ Data that is calculated or copied from a source that has a backup itself.
 
 ## Solution
 
-Write down for each set which source and which steps it comes from. Keep the steps in version control. Check that the source goes back far enough. Build the whole set again as a test, and measure how long it takes. If that takes longer than people can wait, make a backup after all.
+Write down for each set which source and which steps it comes from. Keep the steps in version control. Save the result of steps that can turn out differently next time, such as an AI model or an outside service. Check that the source goes back far enough. Build the whole set again as a test, and measure how long it takes. If that takes longer than people can wait, make a backup after all.
 
 ## Architecture
 

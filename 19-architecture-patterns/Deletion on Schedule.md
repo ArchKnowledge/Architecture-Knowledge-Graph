@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.2
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-28
+updated: 2026-12-30
 sources:
   - "AWS, Managing the lifecycle of objects, Amazon S3 User Guide, https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
   - "PostgreSQL documentation, Table Partitioning, https://www.postgresql.org/docs/current/ddl-partitioning.html"
@@ -24,6 +24,7 @@ evidence:
   - {type: source-check, ref: "AWS, Managing the lifecycle of objects", date: 2026-12-24, note: "Grade A for Amazon S3, grade C in general. Supports: a rule can delete data by itself after a set time, also data that was already there. Checked by an AI assistant."}
   - {type: source-check, ref: "PostgreSQL, Table Partitioning", date: 2026-12-24, note: "Grade A for PostgreSQL. Supports: when data is divided by time, removing an old part is much faster than deleting its rows. Checked by an AI assistant."}
   - {type: source-check, ref: "The National Archives, Disposing of records", date: 2026-12-24, note: "Grade B. Supports: dispose of information that is no longer needed, on purpose and with a clear view of duties to keep it. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/213", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Let the system delete data by itself when its retention period ends, everywhere, and record that it happened.
 realizes:
 - '[[Retention Period]]'
@@ -76,7 +77,7 @@ Daily job: end date passed? → on hold? → no → delete here and in the copie
 
 ## Risks
 
-- A mistake in the rule deletes too much. Begin by only listing what would go.
+- A mistake in the rule deletes too much. Begin by only listing what would go. After that, let the job stop and ask a person when it wants to delete far more than usual.
 - Deleted data comes back when a backup is restored. Run the job again after each restore.
 - Records that point to a deleted record stop working.
 
