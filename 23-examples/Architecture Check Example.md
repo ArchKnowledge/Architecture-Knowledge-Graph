@@ -10,7 +10,7 @@ epistemic_status: hypothesis
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-24
 updated: 2026-12-30
 sources: []
@@ -69,4 +69,5 @@ A test compares this answer with the real one after each change.
 - Customer data reached the newsletter tool through a report. Nobody decided that, and each step looked harmless.
 - "Unknown" is useful as well: it shows the next question to ask, here about the parcel service.
 - An exception with an end date keeps the list short without hiding anything.
+- After the repairs in `web-shop-repaired.yaml`, no finding is left. Two repairs changed a system: reporting gets prices from the shop, and the newsletter tool gets prices instead of customers. The others were decisions that nobody had made yet, such as who owns the stock data.
 - The check only knows the flows that somebody wrote down. A file sent by e-mail each month is not in it.

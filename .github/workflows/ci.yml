@@ -42,6 +42,9 @@ jobs:
         run: $DAKB generate --check
       - name: Tests (validator, engines, website)
         run: python 00-system/validation/test_dakb.py
+      - name: The reusable architecture check, as other repositories use it
+        uses: ./.github/actions/check-architecture
+        with: {architecture: 23-examples/architecture-check/web-shop-repaired.yaml, fail-on-violation: "true"}
 
   knowledge:   # all validation stages, architecture rules, generated text, change report
     runs-on: ubuntu-latest

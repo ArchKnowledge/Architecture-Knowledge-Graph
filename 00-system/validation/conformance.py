@@ -1,6 +1,6 @@
 """Check a described architecture against the architecture rules with `scope: architecture`.
 
-    dakb.py conformance my-architecture.yaml [--json]
+    dakb.py conformance my-architecture.yaml [--json | --annotate warning|error]
 
 The file stays where it is: it is read on this computer, and nothing is stored or sent. Never add the
 architecture of a real organisation to this repository. The file describes three things:
@@ -17,12 +17,17 @@ A rule makes one of three assertions about every set of data, or only about thos
     assert: {held_in: {may_hold_personal_data: true}}    # each system with a copy has this value
 
 What the file does not say is reported as unknown, and not as right or wrong.
+`--annotate` is for GitHub Actions (.github/actions/check-architecture): findings as messages on a pull request, and
+the full answer in the summary of the job.
 Exit code: 0 nothing with severity error, 1 violations with severity error, 2 the file cannot be read as an architecture.
+With `--annotate warning` a violation gives 0 too, so that every other code means that nothing was checked.
 """
 from __future__ import annotations
 
 import datetime as dt
+import html
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -210,17 +215,56 @@ def tell_the_user(g, res: dict) -> list[str]:
     return out
 
 
+MAX_MESSAGES, MAX_SUMMARY = 10, 500_000  # GitHub shows 10 messages of each kind per step, and refuses a summary above 1 MiB
+
+
+def message(kind: str, file: str, title: str, text: str) -> str:
+    """One workflow command. The text comes from a file that anybody may have changed, so it must never start a command itself."""
+    def safe(s: str, more: dict) -> str:
+        for a, b in {"%": "%25", "\r": "%0D", "\n": "%0A", **more}.items():
+            s = s.replace(a, b)
+        return s
+    in_property = {":": "%3A", ",": "%2C"}
+    return f"::{kind} file={safe(file, in_property)},title={safe(title, in_property)}::{safe(text, {})}"
+
+
+def annotations(res: dict, file: str, level: str) -> list[str]:
+    """`level` is how a violation of a rule with severity error looks; every other violation is a warning."""
+    out: dict[str, list[str]] = {"error": [], "warning": [], "notice": []}
+    for f in res["findings"]:
+        if f["state"] == "excepted":
+            continue
+        kind = "notice" if f["state"] == "unknown" else level if f["severity"] == "error" else "warning"
+        ended = f". The exception ended on {f['exception']['until']}" if f.get("exception") else ""
+        out[kind].append(message(kind, file, f"{f['rule']} {f['title']}", f"{f['data']}: {f['finding']}{ended}"))
+    return [m for messages in out.values() for m in messages[:MAX_MESSAGES]]
+
+
+def summary(g, res: dict) -> str:
+    text = render(res)
+    text = text if len(text) <= MAX_SUMMARY else text[:MAX_SUMMARY] + "\n... and more; run the check on your own computer for the rest"
+    points = "\n".join(f"- {html.escape(s)}" for s in tell_the_user(g, res))
+    return f"## Architecture check\n\n{points}\n\n<pre>{html.escape(text)}</pre>\n\nThe rules come from the [Architecture Knowledge Graph](https://archknowledge.github.io), version `{res['graph_version']}`.\n"
+
+
 def cmd_conformance(args) -> int:
+    def refuse(text: str) -> int:
+        print(message("error", args.file, "Architecture check", text) if args.annotate else text, file=sys.stdout if args.annotate else sys.stderr)
+        return 2
     g = dakb.load_docs()
     try:
         a = dakb.load_yaml(Path(args.file))
     except (OSError, UnicodeDecodeError, yaml.YAMLError) as e:
-        print(f"cannot read {args.file}: {' '.join(str(e).split())}", file=sys.stderr)
-        return 2
+        return refuse(f"cannot read {args.file}: {' '.join(str(e).split())}")
     wrong = problems(a, {d.meta["id"] for d in rules(g)})
     if wrong:
-        print("\n".join([f"{args.file} is not a usable description:"] + [f"  - {w}" for w in wrong]), file=sys.stderr)
-        return 2
+        return refuse("\n".join([f"{args.file} is not a usable description:"] + [f"  - {w}" for w in wrong]))
     res = check(g, a, dt.date.today())
-    print(json.dumps(res, indent=2, ensure_ascii=False) if args.json else render(res))
-    return 1 if any(f["state"] == "violation" and f["severity"] == "error" for f in res["findings"]) else 0
+    if args.annotate:
+        print("\n".join([*annotations(res, args.file, args.annotate), f"{len(res['findings'])} findings; see the summary of this job for all of them"]))
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+                f.write(summary(g, res))
+    else:
+        print(json.dumps(res, indent=2, ensure_ascii=False) if args.json else render(res))
+    return 1 if args.annotate != "warning" and any(f["state"] == "violation" and f["severity"] == "error" for f in res["findings"]) else 0

@@ -1,0 +1,20 @@
+# The fictitious web shop from web-shop.yaml, after the mistakes were repaired. No finding is left.
+# The checks of this repository run the reusable action (.github/actions/check-architecture) on this file.
+name: Fictitious web shop, repaired
+systems:
+  Shop: {may_hold_personal_data: true}
+  Warehouse: {may_hold_personal_data: true}
+  Reporting: {may_hold_personal_data: true}
+  Newsletter tool: {may_hold_personal_data: false}
+  Parcel service: {may_hold_personal_data: true, note: Checked by the privacy officer}
+data:
+  Customer: {personal: true, owner: Head of Sales, source: Shop}
+  Order: {personal: true, owner: Head of Sales, source: Shop}
+  Price: {personal: false, owner: Head of Purchasing, source: Shop}
+  Stock: {personal: false, owner: Head of Logistics, source: Warehouse}
+flows:
+- {from: Shop, to: Warehouse, data: [Order]}
+- {from: Shop, to: Reporting, data: [Customer, Order, Price, Stock]}
+- {from: Shop, to: Newsletter tool, data: [Price]}
+- {from: Warehouse, to: Parcel service, data: [Order]}
+- {from: Warehouse, to: Shop, data: [Stock]}
