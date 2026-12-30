@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.2
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-28
+updated: 2026-12-30
 sources:
   - "Dehghani, Data Mesh Principles and Logical Architecture, 2020, https://martinfowler.com/articles/data-mesh-principles.html"
   - "Bode et al., Towards Avoiding the Data Mess: Industry Insights from Data Mesh Implementations, 2024 version, https://arxiv.org/abs/2302.01713"
@@ -24,6 +24,8 @@ evidence:
   - {type: source-check, ref: "Dehghani 2020", date: 2026-12-23, note: "Grade C, by the author of the idea. Supports: the four principles, and the split between local decisions and rules for all. Checked by an AI assistant."}
   - {type: source-check, ref: "Bode et al. 2024, section 4", date: 2026-12-23, note: "Grade B, 15 interviews. Supports: shared governance and the shift of responsibility are the hardest parts, and advice to use a steering unit, early results and small teams with time for it. Checked by an AI assistant."}
   - {type: source-check, ref: "Goedegebuure et al. 2024, applicability", date: 2026-12-23, note: "Grade B, a review of articles from practice. Supports: conditions in which it fits, and in which it does not. Checked by an AI assistant."}
+  - {type: source-check, ref: "Bode et al. 2024, strategy on quick wins", date: 2026-12-30, note: "Grade B, 15 interviews. Supports: start with small, cheap data products that serve several uses and show a result quickly. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/219", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared platform.
 realizes:
 - '[[Data Ownership]]'
@@ -64,6 +66,8 @@ Each team owns the data of its business area and offers it as a [[Data Product]]
 
 A small group with people from the teams decides on the rules for all. The platform checks them automatically where possible.
 
+Start with a few small, cheap data products that several teams will use.
+
 ## Architecture
 
 ```text
@@ -87,6 +91,7 @@ Shared rules and shared platform below all teams
 
 - Teams get the responsibility without the people → [[Ownership in Name Only]].
 - Each team makes its own rules → [[Data Silos by Design]].
+- A team is split up or stops, and nobody looks after its data. Agree beforehand who takes over.
 
 ## When to Use
 
