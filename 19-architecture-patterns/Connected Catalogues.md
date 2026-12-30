@@ -13,13 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "W3C, Data Catalog Vocabulary (DCAT) Version 3, https://www.w3.org/TR/vocab-dcat-3/"
+  - "SEMIC, DCAT-AP 3.0.0, https://semiceu.github.io/DCAT-AP/releases/3.0.0/"
 evidence:
   - {type: source-check, ref: "W3C, DCAT 3, abstract and overview", date: 2026-12-24, note: "Grade A. Supports: a common way to describe data sets, so that separate catalogues can be searched and combined together, while each publishes its own. Checked by an AI assistant."}
+  - {type: source-check, ref: "SEMIC, DCAT-AP 3.0.0", date: 2026-12-30, note: "Grade A for data portals in Europe. Supports: whoever provides metadata has to give a set of mandatory facts. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/225", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Let each organisation or part keep its own catalogue, and make them searchable together with one common description.
 realizes:
 - '[[Metadata]]'
@@ -44,7 +47,7 @@ A group of companies, a government, or departments with their own platform.
 
 ## Solution
 
-Agree on a small set of facts that every entry has, and on the words for it. Use a standard, such as DCAT. Each catalogue publishes its entries in that form. One search page collects them, and sends people on to the catalogue where the data belongs. Give each data set one fixed number, so that it does not appear twice.
+Agree on a small set of facts that every entry has, and on the words for it. Use a standard, such as DCAT. Each catalogue publishes its entries in that form. Make a few facts mandatory, and report entries that lack them to the catalogue they came from. One search page collects them, and sends people on to the catalogue where the data belongs. Give each data set one fixed number, so that it does not appear twice.
 
 ## Architecture
 
