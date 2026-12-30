@@ -13,13 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "UK Government, Government Cloud First policy, https://www.gov.uk/guidance/government-cloud-first-policy"
+  - "AWS, About the migration strategies, https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
 evidence:
   - {type: source-check, ref: "GOV.UK, Government Cloud First policy", date: 2026-12-24, note: "Grade B, a government about its own organisations. Supports: do not use the cloud only to host servers, but modernise by using the services that the cloud offers. Checked by an AI assistant."}
+  - {type: source-check, ref: "AWS, About the migration strategies", date: 2026-12-30, note: "Grade C, a supplier that earns money from such moves. Supports: in a large migration, move first and modernise afterwards. The first source advises to modernise. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/235", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: The old servers are copied to a cloud one by one, and everyone waits for the savings.
 aliases:
 - Lift and Shift Without a Plan
@@ -66,4 +69,4 @@ The application runs in the cloud, works the same as before, and costs more.
 
 ## When It May Be Acceptable
 
-When a data centre closes on a fixed date. Plan and pay for the second step before you start.
+When a data centre closes on a fixed date. Also as a first step when many applications have to move, because changing them all during the move is complicated. In both cases, plan and pay for the second step before you start.

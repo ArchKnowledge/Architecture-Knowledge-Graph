@@ -13,13 +13,14 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "UK Government Data Quality Hub, The Government Data Quality Framework: guidance, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance"
 evidence:
   - {type: source-check, ref: "GOV.UK, Data Quality Framework guidance, metadata section", date: 2026-12-24, note: "Grade B. Supports: metadata has to be kept up to date and its quality measured, for which somebody has to be responsible. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/235", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: An organisation buys a catalogue, loads all tables into it, and expects people to come.
 aliases:
 - Empty Catalogue
@@ -59,7 +60,7 @@ The catalogue shows ten thousand tables. Nine thousand have no explanation, and 
 ## Remediation
 
 - Start again with one question that people really have, such as "which turnover table is right?".
-- Describe the most used data sets first, and hide the rest.
+- Describe the most used data sets first, and hide the rest from ordinary users. Keep the rest findable for administrators, because it may contain personal data.
 - Make the description part of the work; see [[Metadata Is Captured by Design]].
 
 ## Alternative Patterns

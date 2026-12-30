@@ -13,15 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Apache Airflow 3.4.1 documentation, Dags, https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html"
   - "Google, The Site Reliability Workbook, chapter 13: Data Processing Pipelines, https://sre.google/workbook/data-processing/"
 evidence:
   - {type: source-check, ref: "Apache Airflow, Dags", date: 2026-12-24, note: "Grade A for this product. Supports: the alternative, in which the order of the steps is stated instead of guessed. Checked by an AI assistant."}
   - {type: source-check, ref: "Google SRE workbook, chapter 13", date: 2026-12-24, note: "Grade B. Supports: a pipeline has to expect that the steps before it are late or fail. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/235", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: A job starts at three o'clock, because the job before it is usually done by half past two.
 aliases:
 - Time-Based Dependency
@@ -63,6 +64,7 @@ One job needs the result of another, but only the clock connects them.
 
 - State the order: [[Workflow Inside the Platform]] or [[Separate Orchestrator]].
 - Between teams: [[Start When Data Arrives]].
+- Show on each report how recent the data is, so that readers notice old figures.
 - As a first step, let a job check whether its input is complete, and stop if it is not.
 
 ## Alternative Patterns
