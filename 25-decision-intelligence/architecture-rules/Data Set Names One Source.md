@@ -10,16 +10,16 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
 evidence: []
-summary: Every set of data in a described architecture names exactly one authoritative source system.
+summary: Every set of data in a described architecture names exactly one authoritative source system, unless each source holds its own part.
 rule:
   scope: architecture
   for_type: data
-  assert: {field: source, min: 1, max: 1}
+  assert: {field: source, min: 1, max: 1, max_unless: separate_sources}
   severity: error
 realizes:
 - '[[Each Data Element Has an Authoritative Source]]'
@@ -30,6 +30,8 @@ realizes:
 ## Rule
 
 Every set of data has exactly one system in `source`: the system whose version counts when copies differ.
+
+Some data comes from several systems that each hold their own part, such as vacancies from two portals. Then write `separate_sources: true`. Do this only if the same record is never in two of them.
 
 ## Rationale
 

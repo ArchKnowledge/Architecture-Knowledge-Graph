@@ -10,13 +10,21 @@ architecture of a real organisation to this repository. The file describes three
     flows:      [{from: Shop, to: Reporting, data: [Customer]}]
     exceptions: [{rule: DA-ARL-0006, data: Customer, system: Reporting, reason: "...", decided_by: "...", until: 2027-06-30}]
 
+Three optional answers keep the list of findings short:
+
+    owner: Project lead                    # top of the file: the owner of all data that names no owner of its own
+    Vacancy: {source: [Portal A, Portal B], separate_sources: true}   # each source holds its own part, never the same record
+    Article: {source: Website, supplied_by: [Editor]}                 # the editor only supplies the source
+
 A rule makes one of three assertions about every set of data, or only about those that meet `when`:
 
     assert: {field: owner, min: 1, max: 1}               # how many values a field has
-    assert: {traceable_to: source}                       # each system with a copy got it, directly or not, from the source
+    assert: {field: source, max: 1, max_unless: separate_sources}     # no maximum when that field of the data is true
+    assert: {traceable_to: source, except: supplied_by}  # each system with a copy got it, directly or not, from the source
     assert: {held_in: {may_hold_personal_data: true}}    # each system with a copy has this value
 
-What the file does not say is reported as unknown, and not as right or wrong.
+What the file does not say is reported as unknown, and not as right or wrong. A system that sends data to the source
+without getting it from there is such a question too: it may only supply the source, or be a second truth.
 `--since` compares with the file in an earlier git revision: which findings are new, already there or no longer found. Both
 versions meet the same rules on the same day. When they cannot be compared, every finding counts as new.
 `--annotate` is for GitHub Actions (.github/actions/check-architecture): findings as messages on a pull request, and
@@ -40,13 +48,13 @@ import yaml
 import dakb
 import reviews
 
-TOP = {"name", "systems", "data", "flows", "exceptions"}
-FIELDS = {"systems": {"may_hold_personal_data": bool, "note": str}, "data": {"personal": bool, "owner": (str, list), "source": (str, list), "note": str}}
+TOP = {"name", "owner", "systems", "data", "flows", "exceptions"}
+FIELDS = {"systems": {"may_hold_personal_data": bool, "note": str}, "data": {"personal": bool, "owner": (str, list), "source": (str, list), "separate_sources": bool, "supplied_by": (str, list), "note": str}}
 FLOW, EXCEPTION = {"from", "to", "data"}, {"rule", "data", "system", "reason", "decided_by", "until"}
 
 
 def values(x) -> list:
-    return [] if x in (None, "") else x if isinstance(x, list) else [x]
+    return [] if x in (None, "") else list(x) if isinstance(x, list) else [x]
 
 
 def rules(g) -> list:
@@ -62,13 +70,13 @@ def rule_problem(rule: dict) -> str | None:
         return "a rule with `scope: architecture` needs `for_type: data` and a severity (warning, error)"
     if not isinstance(when, dict) or any(known.get(k) is not bool or not isinstance(v, bool) for k, v in when.items()):
         return f"`when` compares a yes/no field of data ({', '.join(k for k, t in known.items() if t is bool)}) with true or false"
-    if set(a) <= {"field", "min", "max"} and a.get("field") in known and {"min", "max"} & set(a) and all(type(a[k]) is int for k in ("min", "max") if k in a):
+    if set(a) <= {"field", "min", "max", "max_unless"} and known.get(a.get("max_unless"), bool) is bool and a.get("max_unless", "personal") in known and a.get("field") in known and {"min", "max"} & set(a) and all(type(a[k]) is int for k in ("min", "max") if k in a):
         return None
-    if a == {"traceable_to": "source"}:
+    if a.get("traceable_to") == "source" and set(a) <= {"traceable_to", "except"} and a.get("except", "supplied_by") == "supplied_by":
         return None
     if set(a) == {"held_in"} and isinstance(a["held_in"], dict) and a["held_in"] and all(k in FIELDS["systems"] and isinstance(v, bool) for k, v in a["held_in"].items()):
         return None
-    return "`assert` must be {field, min and/or max}, {traceable_to: source} or {held_in: {field of a system: true/false}}"
+    return "`assert` must be {field, min and/or max, max_unless}, {traceable_to: source, except: supplied_by} or {held_in: {field of a system: true/false}}"
 
 
 def problems(a, rule_ids: set[str]) -> list[str]:
@@ -76,6 +84,8 @@ def problems(a, rule_ids: set[str]) -> list[str]:
     if not isinstance(a, dict):
         return ["the file must be a list of names with values, starting with `systems:` and `data:`"]
     out = [f"unknown part `{k}`; known are {', '.join(sorted(TOP))}" for k in a if k not in TOP]
+    if a.get("owner") is not None and not isinstance(a["owner"], str):
+        out.append("`owner` at the top must be one text: the owner of all data that names no owner of its own")
     for part in ("systems", "data"):
         if not isinstance(a.get(part), dict) or not a[part]:
             out.append(f"`{part}` must list at least one name")
@@ -96,7 +106,7 @@ def problems(a, rule_ids: set[str]) -> list[str]:
         return out
     systems, data = a["systems"], a["data"]
     for name, spec in data.items():
-        out += [f"data: `{name}` has source `{s}`, which is not under systems" for s in values((spec or {}).get("source")) if s not in systems]
+        out += [f"data: `{name}` has {'source' if k == 'source' else '`supplied_by`'} `{s}`, which is not under systems" for k in ("source", "supplied_by") for s in values((spec or {}).get(k)) if s not in systems]
     for i, f in enumerate(a.get("flows") or [], 1):
         if set(f) != FLOW or not all(isinstance(x, str) for x in [f["from"], f["to"], *values(f["data"])]) or not values(f["data"]):
             out.append(f"flow {i} needs exactly from, to and data")
@@ -126,19 +136,27 @@ def holders(a: dict, name: str) -> list[str]:
     return list(dict.fromkeys(found))
 
 
-def reached(a: dict, name: str) -> set[str]:
-    """The systems that this data reaches from its source, also through other systems."""
+def reached(a: dict, name: str, start: str = "from", end: str = "to") -> set[str]:
+    """The systems that this data reaches from its source, also through other systems. With `start` and `end` the other
+    way round: the systems from which it reaches the source."""
     todo, seen = values((a["data"][name] or {}).get("source")), set()
     while todo:
         s = todo.pop()
         if s not in seen:
             seen.add(s)
-            todo += [f["to"] for f in a.get("flows") or [] if f["from"] == s and name in values(f["data"])]
+            todo += [f[end] for f in a.get("flows") or [] if f[start] == s and name in values(f["data"])]
     return seen
 
 
-def judge(a: dict, rule: dict, name: str, told: bool = False) -> list[tuple[str, str | None, str]]:
-    """(violation or unknown, system, text) for one rule and one set of data.
+def default_owner(a: dict) -> tuple[dict, list[str]]:
+    """The description with the owner at its top filled in, and the data that it was filled in for. An empty list means
+    that somebody wrote down that there is no owner, so that stays."""
+    names = [n for n, spec in a["data"].items() if values(a.get("owner")) and (spec or {}).get("owner") is None]
+    return {**a, "data": {n: {**(spec or {}), "owner": a["owner"]} if n in names else spec for n, spec in a["data"].items()}}, names
+
+
+def judge(a: dict, rule: dict, name: str, told: bool = False) -> list[tuple[str, str | None, str, str]]:
+    """(violation or unknown, system, text, place to repair it) for one rule and one set of data.
 
     In a file, an owner that is not written down is missing. In a conversation (`told`) the user may simply not have
     said it, so a field that was left out is unknown there; an empty list means that there is none.
@@ -146,39 +164,50 @@ def judge(a: dict, rule: dict, name: str, told: bool = False) -> list[tuple[str,
     spec, check = a["data"][name] or {}, rule["assert"]
     for k, v in (rule.get("when") or {}).items():
         if spec.get(k) is None:
-            return [("unknown", None, f"the description does not say whether `{k}` is true or false")]
+            return [("unknown", None, f"the description does not say whether `{k}` is true or false", "data")]
         if spec[k] != v:
             return []
     if "field" in check:
         have, least, most = values(spec.get(check["field"])), check.get("min", 0), check.get("max")
+        most = None if check.get("max_unless") and spec.get(check["max_unless"]) else most
         if told and spec.get(check["field"]) is None:
-            return [("unknown", None, f"the description does not say what `{check['field']}` is, or that there is none")]
+            return [("unknown", None, f"the description does not say what `{check['field']}` is, or that there is none", "data")]
         if len(have) >= least and (most is None or len(have) <= most):
             return []
         wanted = f"exactly {least}" if least == most else f"at least {least}" if most is None else f"{least} to {most}"
-        return [("violation", None, (f"`{check['field']}` has {len(have)} value{'s' * (len(have) > 1)} ({', '.join(have)})" if have else f"`{check['field']}` is empty") + f"; needed: {wanted}")]
+        hint = f", or `{check['max_unless']}: true` if each holds its own part" if check.get("max_unless") and len(have) > least else ""
+        return [("violation", None, (f"`{check['field']}` has {len(have)} value{'s' * (len(have) > 1)} ({', '.join(have)})" if have else f"`{check['field']}` is empty") + f"; needed: {wanted}{hint}", "data")]
     if "traceable_to" in check:
         if not values(spec.get("source")):
-            return [("unknown", None, "the description does not name a source, so copies cannot be traced")]
-        ok = reached(a, name)
-        return [("violation", s, f"the copy in {s} does not come from the source, {' or '.join(values(spec['source']))}") for s in holders(a, name) if s not in ok]
+            return [("unknown", None, "the description does not name a source, so copies cannot be traced", "data")]
+        source, out = " or ".join(values(spec["source"])), []
+        ok, supplies = reached(a, name), reached(a, name, "to", "from")
+        for s in holders(a, name):
+            if s in ok or s in supplies and s in values(spec.get(check.get("except"))):
+                continue
+            if s in supplies and check.get("except"):
+                out.append(("unknown", s, f"{s} sends it to the source, {source}: does it only supply the source (then add it to `{check['except']}`), or is it corrected in {s} too?", "flow"))
+            else:
+                out.append(("violation", s, f"the copy in {s} does not come from the source, {source}", "flow"))
+        return out
     out = []
     for s in holders(a, name):
         for k, v in check["held_in"].items():
             has = (a["systems"][s] or {}).get(k)
             if has is None:
-                out.append(("unknown", s, f"the description does not say whether `{k}` is true for {s}"))
+                out.append(("unknown", s, f"the description does not say whether `{k}` is true for {s}", "system"))
             elif has != v:
-                out.append(("violation", s, f"is in {s}, where `{k}` is {str(has).lower()}"))
+                out.append(("violation", s, f"is in {s}, where `{k}` is {str(has).lower()}", "flow"))
     return out
 
 
 def check(g, a: dict, today: dt.date, told: bool = False) -> dict:
     exceptions, used, findings = a.get("exceptions") or [], set(), []
+    a, by_default = default_owner(a)
     for d in rules(g):
         for name in a["data"]:
-            for state, system, text in judge(a, d.meta["rule"], name, told):
-                f = {"rule": d.meta["id"], "title": d.meta["title"], "severity": d.meta["rule"]["severity"], "data": name, "system": system, "state": state, "finding": text}
+            for state, system, text, place in judge(a, d.meta["rule"], name, told):
+                f = {"rule": d.meta["id"], "title": d.meta["title"], "severity": d.meta["rule"]["severity"], "data": name, "system": system, "state": state, "finding": text, "place": place}
                 for i, x in enumerate(exceptions):
                     if state == "violation" and x["rule"] == f["rule"] and x["data"] == name and x.get("system") in (None, system):
                         used.add(i)
@@ -188,7 +217,7 @@ def check(g, a: dict, today: dt.date, told: bool = False) -> dict:
                             break
                 findings.append(f)
     return {"architecture": a.get("name"), "graph_version": dakb.graph_version(g), "rules": [d.meta["id"] for d in rules(g)], "findings": findings,
-            "unused_exceptions": [i + 1 for i in range(len(exceptions)) if i not in used]}
+            **({"owner_of_the_rest": {"owner": a["owner"], "data": by_default}} if by_default else {}), "unused_exceptions": [i + 1 for i in range(len(exceptions)) if i not in used]}
 
 
 def add_lines(text: str, a: dict, findings: list[dict]) -> None:
@@ -205,9 +234,9 @@ def add_lines(text: str, a: dict, findings: list[dict]) -> None:
     for f in findings:
         name, system = f["data"], f["system"]
         f["line"] = named["data"].get(name)
-        if system and f["state"] == "unknown":
+        if f["place"] == "system":
             f["line"] = named["systems"].get(system)
-        elif system:
+        elif f["place"] == "flow":
             carries = [(x, n.start_mark.line + 1) for x, n in zip(a.get("flows") or [], flows) if name in values(x["data"])]
             f["line"] = next((line for end in ("to", "from") for x, line in carries if x[end] == system and system not in values((a["data"][name] or {}).get("source"))), f["line"])
 
@@ -249,6 +278,29 @@ def compare(res: dict, before: list[dict] | None, why_not: str, since: str) -> N
     res["compared"] = {"since": since[:7] if re.fullmatch("[0-9a-f]{40}", since) else since, "why_not": why_not, "gone": [f for f in before or [] if key(f) not in now]}
 
 
+def merge(res: dict) -> None:
+    """Ask a question once, for all the sets of data that it is about. Do this last: what is new is decided for each set."""
+    def once(findings: list[dict]) -> list[dict]:
+        out, asked = [], {}
+        for f in findings:
+            f = {k: v for k, v in f.items() if k != "place"}
+            key = (f["rule"], f["system"], f["finding"], f.get("new"))
+            if f["state"] == "unknown" and f["system"] and key in asked:
+                asked[key]["data"] += f", {f['data']}"
+                continue
+            asked[key] = f
+            out.append(f)
+        return out
+    res["findings"] = once(res["findings"])
+    if "compared" in res:
+        res["compared"]["gone"] = once(res["compared"]["gone"])
+
+
+def owner_of_the_rest(res: dict) -> str | None:
+    x = res.get("owner_of_the_rest")
+    return f"{x['owner']}, the owner at the top of the description, counts as the owner of: {', '.join(x['data'])}." if x else None
+
+
 def compared(res: dict) -> str | None:
     """One sentence on the comparison, or None when nobody asked for one."""
     if "compared" not in res:
@@ -269,7 +321,7 @@ def render(res: dict) -> str:
     else:
         out = listed(res, res["findings"])
     out += [f"Exception {i} matches no finding, and can be removed." for i in res["unused_exceptions"]]
-    out += [s for s in [compared(res)] if s]
+    out += [s for s in [owner_of_the_rest(res), compared(res)] if s]
     return "\n".join(out + [f"{len(res['rules'])} rules checked: {count['violation']} violations, {count['excepted']} accepted exceptions, {count['unknown']} unknown"])
 
 
@@ -295,6 +347,7 @@ def tell_the_user(g, res: dict) -> list[str]:
     out = [s for s in [compared(res)] if s]
     out += [f"Findings that break a rule: {count['violation']}. Accepted exceptions: {count['excepted']}. Not possible to judge, because the description does not say enough: {count['unknown']}.",
            f"Only these points were checked: {'; '.join(d.stem for d in checked)}. This says nothing about the rest of the architecture, or about systems and flows that were not mentioned."]
+    out += [s for s in [owner_of_the_rest(res)] if s]
     drafts = [d.stem for d in checked if not reviews.is_reviewed(d)]
     if drafts:
         out.append("No person has reviewed " + ("these rules" if len(drafts) == len(checked) else f"these rules: {'; '.join(drafts)}") + " yet: they are drafts.")
@@ -356,6 +409,7 @@ def cmd_conformance(args) -> int:
     add_lines(text, a, res["findings"])
     if args.since is not None:
         compare(res, *earlier(g, args.file, args.since, today), args.since)
+    merge(res)
     if args.annotate:
         print("\n".join([*annotations(res, args.file, args.fail_on), *[s for s in [compared(res)] if s], f"{len(res['findings'])} findings; see the summary of this job for all of them"]))
         if os.environ.get("GITHUB_STEP_SUMMARY"):

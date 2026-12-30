@@ -10,16 +10,16 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
 evidence: []
 summary: Every system with a copy of data received it from the authoritative source, directly or through other systems.
 rule:
   scope: architecture
   for_type: data
-  assert: {traceable_to: source}
+  assert: {traceable_to: source, except: supplied_by}
   severity: error
 realizes:
 - '[[Each Data Element Has an Authoritative Source]]'
@@ -30,6 +30,8 @@ realizes:
 ## Rule
 
 Follow the flows from the source. Every system that has the data is reached.
+
+One case is a question, and not a violation: a system that sends the data *to* the source. It may only supply the source, as an editor supplies a website. Then list it in `supplied_by`. If the data is corrected in that system too, there are two sources.
 
 ## Rationale
 

@@ -179,13 +179,15 @@ Details: [`00-system/governance/`](00-system/governance/) and the [governance pa
 
 ## Check your own architecture
 
-Early version, tried on a fictitious example only. Describe your systems, sets of data and flows in one small file, and check it against four rules: one owner, one source, every copy comes from the source, and personal data only in approved systems.
+Early version, tried on a fictitious example and on eight short descriptions of small projects. Describe your systems, sets of data and flows in one small file, and check it against four rules: one owner, one source, every copy comes from the source, and personal data only in approved systems.
 
 ```bash
 python 00-system/validation/dakb.py conformance 23-examples/architecture-check/web-shop.yaml
 ```
 
 Copy the example to a place outside this repository to describe your own. The command reads the file on your computer, and stores or sends nothing. You can also describe your architecture to [an AI assistant with the MCP server](#ask-it-from-an-ai-assistant): it runs the same check, and asks for what you did not mention. What you type then goes to the supplier of your assistant. See the [worked example](https://archknowledge.github.io/knowledge/da-exa-0005.html) for the answer it gives.
+
+Three optional answers keep the list of findings short: `owner` at the top of the file when one person or role owns everything, `separate_sources: true` when each source holds its own part, and `supplied_by` for systems that only supply the source.
 
 **Check it on every pull request.** Keep the description in a repository of your own on GitHub, and add this file there as `.github/workflows/architecture.yml`:
 

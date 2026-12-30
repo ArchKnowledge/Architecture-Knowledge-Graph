@@ -1045,7 +1045,35 @@ flows:
     c.compare(after, before, "", "main")
     res.append(([f["new"] for f in after["findings"]] == [True, False, True] and len(after["compared"]["gone"]) == 1 and "2 new, 1 already there, 1 no longer found" in c.render(after),
                 "conformance: a changed finding and a new exception count as new", c.render(after)))
-    bad = {"unknown field": lambda x: x["data"]["X"].update(personl=True), "true or false": lambda x: x["data"]["X"].update(personal="maybe"),
+    # What the first trial with real projects showed: questions instead of false alarms, and each question once.
+    flow = lambda s, t, *d: {"from": s, "to": t, "data": list(d)}  # noqa: E731
+    made = {"systems": {s: {} for s in "ERWZ"}, "data": {"Text": {"personal": False, "owner": "O", "source": "R"}},
+            "flows": [flow("E", "R", "Text"), flow("R", "W", "Text"), flow("E", "Z", "Text")]}
+    said = copy.deepcopy(made)
+    said["data"]["Text"]["supplied_by"] = "E"
+    stray = copy.deepcopy(made)
+    stray["data"]["Text"]["supplied_by"] = ["Z"]
+    res.append((found(made) == {("5", "Text", "E", "unknown"), ("5", "Text", "Z", "violation")} and found(said) == {("5", "Text", "Z", "violation")} and found(stray) == found(made),
+                "conformance: a system that supplies the source is a question until somebody answers it, and any other copy stays a violation", f"{found(made)} {found(said)} {found(stray)}"))
+    parts = {"systems": {"A": {}, "B": {}}, "data": {"X": {"personal": False, "source": ["A", "B"], "separate_sources": True}, "Y": {"personal": False, "source": ["A", "B"], "separate_sources": False},
+                                                     "Z": {"personal": False, "separate_sources": True, "owner": []}, "V": {"personal": False, "source": "A", "owner": "P"}}, "owner": "O"}
+    r2 = c.check(g, parts, dt.date(2027, 1, 1))
+    res.append((found(parts) == {("4", "Y", None, "violation"), ("4", "Z", None, "violation"), ("3", "Z", None, "violation"), ("5", "Z", None, "unknown")}
+                and r2["owner_of_the_rest"] == {"owner": "O", "data": ["X", "Y"]} and "O, the owner at the top" in c.render(r2) and any("counts as the owner of: X, Y." in x for x in c.tell_the_user(g, r2))
+                and "owner" not in parts["data"]["X"], "conformance: one owner for the rest, and sources with their own part, count only where somebody said so", f"{found(parts)} {r2}"))
+    two = {"systems": {"A": {"may_hold_personal_data": False}, "B": {"may_hold_personal_data": True}}, "data": {"X": {"personal": True, "owner": "O", "source": ["A", "B"], "separate_sources": True}}}
+    copied = copy.deepcopy(two)
+    res.append((found(two) == {("6", "X", "A", "violation")} and two == copied, "conformance: with two sources, every rule sees both", str(found(two))))
+    many = {"systems": {"A": {"may_hold_personal_data": True}, "B": {}}, "data": {n: {"personal": True, "owner": "O", "source": "A"} for n in "XYZ"}, "flows": [flow("A", "B", "X", "Y")]}
+    before = c.check(g, many, dt.date(2027, 1, 1))["findings"]
+    many["flows"].append(flow("A", "B", "Z"))
+    r3 = c.check(g, many, dt.date(2027, 1, 1))
+    c.compare(r3, before, "", "main")
+    c.merge(r3)
+    res.append(([(f["data"], f["new"]) for f in r3["findings"]] == [("X, Y", False), ("Z", True)] and not any("place" in f for f in r3["findings"]),
+                "conformance: asks each question once, but new data in an unclear system is new", str(r3)))
+    bad = {"must be one text": lambda x: x.update(owner=["O"]), "`supplied_by` `C`": lambda x: x["data"]["X"].update(supplied_by="C"),
+           "unknown field": lambda x: x["data"]["X"].update(personl=True), "true or false": lambda x: x["data"]["X"].update(personal="maybe"),
            "not under systems": lambda x: x["flows"][0].update(to="C"), "not under data": lambda x: x["flows"][0].update(data=["Y"]), "unknown part": lambda x: x.update(flow=[]),
            "needs exactly": lambda x: x["flows"][0].pop("to"), "needs reason": lambda x: x.update(exceptions=[{"rule": "DA-ARL-0003", "data": "X", "decided_by": "O", "until": dt.date(2027, 1, 1)}]),
            "there is no rule": lambda x: x.update(exceptions=[{"rule": "DA-ARL-9", "data": "X", "reason": "r", "decided_by": "O", "until": dt.date(2027, 1, 1)}]),
@@ -1059,7 +1087,7 @@ flows:
             missed.append(text)
     missed += [str(x) for x in (None, [], "x", {}, {"systems": [], "data": {}}, {"systems": {"A": 1}, "data": {1: {}}}, {**good, "flows": "x"}) if not c.problems(x, ids)]
     res.append((not missed, "conformance: refuses a file with mistakes", str(missed)))
-    wrong = [{"for_type": "data", "severity": "error", "assert": x} for x in ({}, {"field": "owner"}, {"field": "nope", "min": 1}, {"held_in": {}}, {"traceable_to": "owner"})] \
+    wrong = [{"for_type": "data", "severity": "error", "assert": x} for x in ({}, {"field": "owner"}, {"field": "nope", "min": 1}, {"held_in": {}}, {"traceable_to": "owner"}, {"traceable_to": "source", "except": "owner"}, {"field": "source", "max": 1, "max_unless": "owner"}, {"field": "source", "max": 1, "max_unless": "nope"})] \
         + [{"for_type": "concept", "severity": "error", "assert": {"field": "owner", "min": 1}}, {"for_type": "data", "severity": "error", "when": {"owner": True}, "assert": {"field": "owner", "min": 1}}]
     res.append((all(c.rule_problem(x) for x in wrong) and not any(c.rule_problem(d.meta["rule"]) for d in c.rules(g)), "conformance: refuses a rule that cannot be checked", ""))
     with tempfile.TemporaryDirectory() as tmp:
@@ -1577,6 +1605,10 @@ def mcp_tests() -> list:
             _, silent, text = await ask("check_architecture", systems={"Shop": {}}, data={"Customer": {}})
             res.append(({f["state"] for f in silent["findings"]} == {"unknown"} and silent["found"] == 4,
                         "mcp: what the user did not say about their architecture is a question, not a mistake", text[:900]))
+            _, short, text = await ask("check_architecture", owner="Me", systems={"Editor": {}, "A": {}, "B": {}}, flows=[{"from": "Editor", "to": "A", "data": ["Text"]}],
+                                       data={"Text": {"personal": False, "source": ["A", "B"], "separate_sources": True, "supplied_by": ["Editor"]}, "Note": {"personal": False, "source": ["A"]}})
+            res.append((short["found"] == 0 and any("counts as the owner of: Text, Note." in x for x in short["tell_the_user"]),
+                        "mcp: the answers that close a question work in a conversation too, and an assumed owner is told", text[:900]))
             _, many, _ = await ask("check_architecture", systems={"Shop": {}}, data={f"d{i}": {"owner": []} for i in range(200)})
             res.append((many["found"] == 800 and len(many["findings"]) == 100 and many["findings"][0]["state"] == "violation" and "break a rule: 200" in many["tell_the_user"][0],
                         "mcp: a long list of findings is cut off, with the most serious first and the real number", str(many["tell_the_user"])))

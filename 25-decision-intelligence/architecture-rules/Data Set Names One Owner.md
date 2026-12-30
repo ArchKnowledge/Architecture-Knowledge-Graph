@@ -10,9 +10,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
 evidence: []
 summary: Every set of data in a described architecture names exactly one accountable owner.
@@ -29,7 +29,7 @@ realizes:
 
 ## Rule
 
-Every set of data has exactly one value in `owner`.
+Every set of data has exactly one value in `owner`. When one person or role owns everything, write `owner` once at the top of the file. It counts for all data that names no owner of its own, and the answer says for which.
 
 ## Rationale
 
