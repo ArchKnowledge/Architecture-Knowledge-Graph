@@ -870,7 +870,12 @@ def question_tests() -> list:
         wrong = Path(tmp) / "a.json"
         wrong.write_text('{"no-such-question": {}}', encoding="utf-8")
         bad = run_tool("questions", "--answers", str(wrong))
-    return [(not sound and len({q["id"] for q in qs}) == len(qs) >= 50, "questions: at least 50 sound questions that cite existing objects", str(sound)),
+    hard = dakb.load_yaml(dakb.SYSTEM / "validation" / "hard-questions.yaml")["questions"]
+    unsound = [q["id"] for q in hard if not (set(q) == {"id", "type", "question", "answer", "mistake", "source"} and q["type"] in ("changed", "depends", "belief")
+                                             and set(q["source"]) == {"url", "quote", "read"} and q["source"]["url"].startswith("http") and all(map(str, q["source"].values())))]
+    return [(not unsound and len({q["id"] for q in hard} | {q["id"] for q in qs}) == len(hard) + len(qs) and len(hard) >= 20,
+             "hard questions: at least 20, each with an answer, the expected mistake and a source that settles it", str(unsound)),
+            (not sound and len({q["id"] for q in qs}) == len(qs) >= 50, "questions: at least 50 sound questions that cite existing objects", str(sound)),
             (r.returncode == 0 and not json.loads(r.stdout)["below_minimum"], "questions: search does not score below the minimum", r.stdout[:600] + r.stderr),
             (percent(good) == [100, 100, 100] and percent({}) == [0, 0, 0] and percent(lazy) == [0, 0, 100],
              "questions: right, missing and always-not-covered answers get the score they deserve", str([percent(good), percent({}), percent(lazy)])),
@@ -1040,7 +1045,8 @@ def link_tests() -> list:
     doc = SimpleNamespace(is_object=True, stem="A", meta={"id": "DA-X-1", "sources": ["Book, https://a.example/x/y.", "No address"]}, body="See (https://b.example/z). It starts with `https://c.example/`.\n```text\nhttps://d.example/\n```")
     other = SimpleNamespace(is_object=True, stem="B", meta={"id": "DA-X-2", "sources": ["https://a.example/x/y, page 3"]}, body="")
     where = links.addresses(SimpleNamespace(docs=[other, doc]))
-    found = list(where) == ["https://a.example/x/y", "https://b.example/z"] and [o["id"] for o in where["https://a.example/x/y"]] == ["DA-X-1", "DA-X-2"]
+    asked = links.addresses(SimpleNamespace(docs=[doc]), [{"id": "q", "source": {"url": "https://b.example/z"}}])
+    found = [o["id"] for o in asked["https://b.example/z"]] == ["DA-X-1", "q"] and list(where) == ["https://a.example/x/y", "https://b.example/z"] and [o["id"] for o in where["https://a.example/x/y"]] == ["DA-X-1", "DA-X-2"]
     page = "https://a.example/x/y"
     verdicts = [links.judge(page, *x)[0] for x in ((200, page), (200, "https://b.example/new"), (200, "https://a.example/"), (404,), (410,), (403,), (429,), (503,), (200, "https://a.example/?id=7"))] \
         + [links.judge("https://a.example/", 200, "https://a.example/")[0], links.judge(page, error="no such site")[0], links.judge(page, error="TimeoutError")[0]]
