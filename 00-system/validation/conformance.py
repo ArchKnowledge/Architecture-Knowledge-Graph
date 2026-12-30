@@ -1,6 +1,6 @@
 """Check a described architecture against the architecture rules with `scope: architecture`.
 
-    dakb.py conformance my-architecture.yaml [--json | --annotate warning|error]
+    dakb.py conformance my-architecture.yaml [--since main] [--fail-on any|new|none] [--json | --annotate]
 
 The file stays where it is: it is read on this computer, and nothing is stored or sent. Never add the
 architecture of a real organisation to this repository. The file describes three things:
@@ -17,10 +17,12 @@ A rule makes one of three assertions about every set of data, or only about thos
     assert: {held_in: {may_hold_personal_data: true}}    # each system with a copy has this value
 
 What the file does not say is reported as unknown, and not as right or wrong.
+`--since` compares with the file in an earlier git revision: which findings are new, already there or no longer found. Both
+versions meet the same rules on the same day. When they cannot be compared, every finding counts as new.
 `--annotate` is for GitHub Actions (.github/actions/check-architecture): findings as messages on a pull request, and
 the full answer in the summary of the job.
-Exit code: 0 nothing with severity error, 1 violations with severity error, 2 the file cannot be read as an architecture.
-With `--annotate warning` a violation gives 0 too, so that every other code means that nothing was checked.
+Exit code: 0 checked, 1 violations with severity error (`--fail-on new`: only new ones; `none`: never), 2 the file
+cannot be read as an architecture. So with `--fail-on none` every code but 0 means that nothing was checked.
 """
 from __future__ import annotations
 
@@ -28,6 +30,8 @@ import datetime as dt
 import html
 import json
 import os
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -187,10 +191,92 @@ def check(g, a: dict, today: dt.date, told: bool = False) -> dict:
             "unused_exceptions": [i + 1 for i in range(len(exceptions)) if i not in used]}
 
 
+def add_lines(text: str, a: dict, findings: list[dict]) -> None:
+    """Give each finding the line where somebody can repair it: the flow that brings the data to a system, the system
+    whose field is missing, or else the set of data."""
+    def entries(node) -> dict:
+        return {k.value: v for k, v in keys(node)}
+
+    def keys(node) -> list:
+        return [(k, v) for k, v in node.value if isinstance(k, yaml.ScalarNode)] if isinstance(node, yaml.MappingNode) else []
+    top = entries(yaml.compose(text, Loader=yaml.SafeLoader))
+    named = {part: {k.value: k.start_mark.line + 1 for k, _ in keys(top.get(part))} for part in ("systems", "data")}
+    flows = top["flows"].value if isinstance(top.get("flows"), yaml.SequenceNode) else []
+    for f in findings:
+        name, system = f["data"], f["system"]
+        f["line"] = named["data"].get(name)
+        if system and f["state"] == "unknown":
+            f["line"] = named["systems"].get(system)
+        elif system:
+            carries = [(x, n.start_mark.line + 1) for x, n in zip(a.get("flows") or [], flows) if name in values(x["data"])]
+            f["line"] = next((line for end in ("to", "from") for x, line in carries if x[end] == system and system not in values((a["data"][name] or {}).get("source"))), f["line"])
+
+
+def earlier(g, file: str, since: str, today: dt.date) -> tuple[list[dict] | None, str]:
+    """The findings in an earlier version of the file, or why there are none to compare with."""
+    path = Path(file).absolute()
+
+    def git(*args: str) -> bytes | None:
+        try:
+            r = subprocess.run(["git", "-C", str(path.parent), *args], capture_output=True, timeout=60)
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        return r.stdout if r.returncode == 0 else None
+    if not since:
+        return None, "this run has no earlier version"
+    commit = git("rev-parse", "--verify", "--quiet", "--end-of-options", since + "^{commit}")
+    if commit is None:
+        return None, "the earlier version is not in this copy of the repository"
+    text = git("show", f"{commit.decode().strip()}:./{path.name}")
+    if text is None:
+        return None, "the description did not exist in the earlier version"
+    try:
+        a = yaml.safe_load(text.decode("utf-8"))
+    except (UnicodeDecodeError, yaml.YAMLError):
+        a = None
+    if problems(a, {d.meta["id"] for d in rules(g)}):
+        return None, "the earlier version is not a usable description"
+    return check(g, a, today)["findings"], ""
+
+
+def compare(res: dict, before: list[dict] | None, why_not: str, since: str) -> None:
+    """Mark what is new. A finding that changed counts as new: another text is another problem."""
+    def key(f: dict) -> tuple:
+        return f["rule"], f["data"], f["system"], f["state"], f["finding"]
+    old, now = {key(f) for f in before or []}, {key(f) for f in res["findings"]}
+    for f in res["findings"]:
+        f["new"] = key(f) not in old
+    res["compared"] = {"since": since[:7] if re.fullmatch("[0-9a-f]{40}", since) else since, "why_not": why_not, "gone": [f for f in before or [] if key(f) not in now]}
+
+
+def compared(res: dict) -> str | None:
+    """One sentence on the comparison, or None when nobody asked for one."""
+    if "compared" not in res:
+        return None
+    if res["compared"]["why_not"]:
+        return f"Not compared, because {res['compared']['why_not']}. Every finding counts as new."
+    new = sum(f["new"] for f in res["findings"])
+    return f"Compared with {res['compared']['since']}: {new} new, {len(res['findings']) - new} already there, {len(res['compared']['gone'])} no longer found."
+
+
 def render(res: dict) -> str:
-    out, count = [], {s: sum(f["state"] == s for f in res["findings"]) for s in ("violation", "excepted", "unknown")}
+    count = {s: sum(f["state"] == s for f in res["findings"]) for s in ("violation", "excepted", "unknown")}
+    if "compared" in res and not res["compared"]["why_not"]:
+        out = []
+        for title, part in (("NEW", [f for f in res["findings"] if f["new"]]), ("ALREADY THERE", [f for f in res["findings"] if not f["new"]]),
+                            ("NO LONGER FOUND", res["compared"]["gone"])):
+            out += [f"{title}: {len(part)}", *listed(res, part), ""]
+    else:
+        out = listed(res, res["findings"])
+    out += [f"Exception {i} matches no finding, and can be removed." for i in res["unused_exceptions"]]
+    out += [s for s in [compared(res)] if s]
+    return "\n".join(out + [f"{len(res['rules'])} rules checked: {count['violation']} violations, {count['excepted']} accepted exceptions, {count['unknown']} unknown"])
+
+
+def listed(res: dict, findings: list[dict]) -> list[str]:
+    out = []
     for rid in res["rules"]:
-        mine = [f for f in res["findings"] if f["rule"] == rid]
+        mine = [f for f in findings if f["rule"] == rid]
         if not mine:
             continue
         out.append(f"{rid} {mine[0]['title']}")
@@ -198,16 +284,16 @@ def render(res: dict) -> str:
             label = f["severity"].upper() if f["state"] == "violation" else f["state"].upper()
             x = f.get("exception")
             note = "" if not x else f". Exception until {x['until']}, decided by {x['decided_by']}: {x['reason']}" if f["state"] == "excepted" else f". The exception ended on {x['until']}"
-            out.append(f"  {label}: {f['data']}: {f['finding']}{note}")
-    out += [f"Exception {i} matches no finding, and can be removed." for i in res["unused_exceptions"]]
-    return "\n".join(out + [f"{len(res['rules'])} rules checked: {count['violation']} violations, {count['excepted']} accepted exceptions, {count['unknown']} unknown"])
+            out.append(f"  {label}: {f['data']}: {f['finding']}{note}" + (f" (line {f['line']})" if f.get("line") else ""))
+    return out
 
 
 def tell_the_user(g, res: dict) -> list[str]:
     """What a person must hear with the findings: how many there are, what was not checked, and how far the rules can be trusted."""
     count = {s: sum(f["state"] == s for f in res["findings"]) for s in ("violation", "excepted", "unknown")}
     checked = [d for d in rules(g) if d.meta["id"] in res["rules"]]
-    out = [f"Findings that break a rule: {count['violation']}. Accepted exceptions: {count['excepted']}. Not possible to judge, because the description does not say enough: {count['unknown']}.",
+    out = [s for s in [compared(res)] if s]
+    out += [f"Findings that break a rule: {count['violation']}. Accepted exceptions: {count['excepted']}. Not possible to judge, because the description does not say enough: {count['unknown']}.",
            f"Only these points were checked: {'; '.join(d.stem for d in checked)}. This says nothing about the rest of the architecture, or about systems and flows that were not mentioned."]
     drafts = [d.stem for d in checked if not reviews.is_reviewed(d)]
     if drafts:
@@ -218,25 +304,30 @@ def tell_the_user(g, res: dict) -> list[str]:
 MAX_MESSAGES, MAX_SUMMARY = 10, 500_000  # GitHub shows 10 messages of each kind per step, and refuses a summary above 1 MiB
 
 
-def message(kind: str, file: str, title: str, text: str) -> str:
+def message(kind: str, file: str, title: str, text: str, line: int | None = None) -> str:
     """One workflow command. The text comes from a file that anybody may have changed, so it must never start a command itself."""
     def safe(s: str, more: dict) -> str:
         for a, b in {"%": "%25", "\r": "%0D", "\n": "%0A", **more}.items():
             s = s.replace(a, b)
         return s
     in_property = {":": "%3A", ",": "%2C"}
-    return f"::{kind} file={safe(file, in_property)},title={safe(title, in_property)}::{safe(text, {})}"
+    return f"::{kind} file={safe(file, in_property)}{f',line={line}' if line else ''},title={safe(title, in_property)}::{safe(text, {})}"
 
 
-def annotations(res: dict, file: str, level: str) -> list[str]:
-    """`level` is how a violation of a rule with severity error looks; every other violation is a warning."""
+def stops(f: dict, fail_on: str) -> bool:
+    return f["state"] == "violation" and f["severity"] == "error" and (fail_on == "any" or fail_on == "new" and f.get("new", True))
+
+
+def annotations(res: dict, file: str, fail_on: str) -> list[str]:
+    """New findings, and older ones only when they stop the job: nobody should have to search for the reason."""
     out: dict[str, list[str]] = {"error": [], "warning": [], "notice": []}
-    for f in res["findings"]:
-        if f["state"] == "excepted":
+    for f in sorted(res["findings"], key=lambda f: not f.get("new", True)):
+        if f["state"] == "excepted" or not (f.get("new", True) or stops(f, fail_on)):
             continue
-        kind = "notice" if f["state"] == "unknown" else level if f["severity"] == "error" else "warning"
+        kind = "notice" if f["state"] == "unknown" else "error" if stops(f, fail_on) else "warning"
+        older = "" if f.get("new", True) else "Already there before this change. "
         ended = f". The exception ended on {f['exception']['until']}" if f.get("exception") else ""
-        out[kind].append(message(kind, file, f"{f['rule']} {f['title']}", f"{f['data']}: {f['finding']}{ended}"))
+        out[kind].append(message(kind, file, f"{f['rule']} {f['title']}", f"{older}{f['data']}: {f['finding']}{ended}", f.get("line")))
     return [m for messages in out.values() for m in messages[:MAX_MESSAGES]]
 
 
@@ -253,18 +344,23 @@ def cmd_conformance(args) -> int:
         return 2
     g = dakb.load_docs()
     try:
-        a = dakb.load_yaml(Path(args.file))
+        text = Path(args.file).read_text(encoding="utf-8")
+        a = yaml.safe_load(text)
     except (OSError, UnicodeDecodeError, yaml.YAMLError) as e:
         return refuse(f"cannot read {args.file}: {' '.join(str(e).split())}")
     wrong = problems(a, {d.meta["id"] for d in rules(g)})
     if wrong:
         return refuse("\n".join([f"{args.file} is not a usable description:"] + [f"  - {w}" for w in wrong]))
-    res = check(g, a, dt.date.today())
+    today = dt.date.today()
+    res = check(g, a, today)
+    add_lines(text, a, res["findings"])
+    if args.since is not None:
+        compare(res, *earlier(g, args.file, args.since, today), args.since)
     if args.annotate:
-        print("\n".join([*annotations(res, args.file, args.annotate), f"{len(res['findings'])} findings; see the summary of this job for all of them"]))
+        print("\n".join([*annotations(res, args.file, args.fail_on), *[s for s in [compared(res)] if s], f"{len(res['findings'])} findings; see the summary of this job for all of them"]))
         if os.environ.get("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
                 f.write(summary(g, res))
     else:
         print(json.dumps(res, indent=2, ensure_ascii=False) if args.json else render(res))
-    return 1 if args.annotate != "warning" and any(f["state"] == "violation" and f["severity"] == "error" for f in res["findings"]) else 0
+    return 1 if any(stops(f, args.fail_on) for f in res["findings"]) else 0

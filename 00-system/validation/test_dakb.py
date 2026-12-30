@@ -1015,6 +1015,36 @@ def conformance_tests() -> list:
     res.append((not c.problems(good, ids) and not found(good) and not c.problems(empty, ids)
                 and found(empty) == {("3", "X", None, "violation"), ("4", "X", None, "violation"), ("5", "X", None, "unknown"), ("6", "X", None, "unknown")},
                 "conformance: a sound architecture with a loop passes, and an empty one is not called sound", f"{found(good)} {found(empty)}"))
+    text = """systems:
+  A: {may_hold_personal_data: true}
+  "B":
+    note: nobody knows
+  C: {may_hold_personal_data: false}
+  D: {may_hold_personal_data: false}
+data:
+  X:
+    personal: true
+    source: A
+  Y: {personal: true, owner: O, source: C}
+flows:
+- {from: A, to: B, data: [X]}
+- from: A
+  to: C
+  data: [X, Y]
+- {from: D, to: A, data: Y}
+"""
+    import yaml
+    b = yaml.safe_load(text)
+    placed = c.check(g, b, dt.date(2027, 1, 1))["findings"]
+    c.add_lines(text, b, placed)
+    lines = {(f["rule"][-1], f["data"], f["system"]): f["line"] for f in placed}
+    want = {("3", "X", None): 8, ("6", "X", "B"): 3, ("6", "X", "C"): 14, ("5", "Y", "A"): 17, ("5", "Y", "D"): 17, ("6", "Y", "C"): 11, ("6", "Y", "D"): 17}
+    res.append((all(lines.get(k) == v for k, v in want.items()), "conformance: a finding names the line where it can be repaired", str(lines)))
+    before = [{"rule": "R", "title": "T", "severity": "error", "data": "X", "system": None, "state": s, "finding": t} for s, t in (("violation", "two"), ("violation", "same"))]
+    after = {"rules": ["R"], "unused_exceptions": [], "findings": [{**before[0], "finding": "three"}, {**before[1]}, {**before[0], "state": "excepted", "exception": {"until": "2027-01-01", "decided_by": "O", "reason": "r"}}]}
+    c.compare(after, before, "", "main")
+    res.append(([f["new"] for f in after["findings"]] == [True, False, True] and len(after["compared"]["gone"]) == 1 and "2 new, 1 already there, 1 no longer found" in c.render(after),
+                "conformance: a changed finding and a new exception count as new", c.render(after)))
     bad = {"unknown field": lambda x: x["data"]["X"].update(personl=True), "true or false": lambda x: x["data"]["X"].update(personal="maybe"),
            "not under systems": lambda x: x["flows"][0].update(to="C"), "not under data": lambda x: x["flows"][0].update(data=["Y"]), "unknown part": lambda x: x.update(flow=[]),
            "needs exactly": lambda x: x["flows"][0].pop("to"), "needs reason": lambda x: x.update(exceptions=[{"rule": "DA-ARL-0003", "data": "X", "decided_by": "O", "until": dt.date(2027, 1, 1)}]),
@@ -1052,11 +1082,11 @@ def pipeline_tests() -> list:
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
 
-        def step(file, fail="false", python=sys.executable):
+        def step(file, fail="false", python=sys.executable, cwd=t, **event):
             note = t / "summary.md"
             note.write_text("", encoding="utf-8")
-            r = subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", script], capture_output=True, text=True, cwd=t, env={
-                **os.environ, "ARCHITECTURE": str(file), "FAIL": fail, "GITHUB_ACTION_PATH": str(folder), "CHECK_ARCHITECTURE_PYTHON": python, "GITHUB_STEP_SUMMARY": str(note)})
+            r = subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", script], capture_output=True, text=True, cwd=cwd, env={
+                **os.environ, "GITHUB_EVENT_NAME": "workflow_dispatch", "GITHUB_SHA": "", "BASE": "", "GIT_TERMINAL_PROMPT": "0", **event, "ARCHITECTURE": str(file), "FAIL": fail, "GITHUB_ACTION_PATH": str(folder), "CHECK_ARCHITECTURE_PYTHON": python, "GITHUB_STEP_SUMMARY": str(note)})
             return r, note.read_text(encoding="utf-8")
         wrong, repaired = examples / "web-shop.yaml", examples / "web-shop-repaired.yaml"
         r, note = step(wrong)
@@ -1075,9 +1105,55 @@ def pipeline_tests() -> list:
         (t / name).write_text(yaml.safe_dump({"systems": {"A": {}}, "data": {evil: {"owner": []}}}), encoding="utf-8")
         r, note = step(name)
         commands = [x for x in re.split(r"[\r\n]", r.stdout) if x.startswith("::")]
-        res.append((r.returncode == 0 and len(commands) == 4 and all(re.match(r"::(warning|notice) file=a b;\$\(touch hacked\)%2Cc%3Ad\.yaml,title=", x) for x in commands)
+        res.append((r.returncode == 0 and len(commands) == 4 and all(re.match(r"::(warning|notice) file=a b;\$\(touch hacked\)%2Cc%3Ad\.yaml,line=\d+,title=", x) for x in commands)
                     and "%250A" in r.stdout and note.count("</pre>") == 1 and "<img" not in note and not (t / "hacked").exists(),
                     "pipeline: text from the description or its name cannot start a command", r.stdout + r.stderr + note))
+
+        # A pull request as GitHub offers it: a trial merge, checked out without its history.
+        def git(*args, at=t / "origin"):
+            r = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", "-C", str(at), *args], capture_output=True, text=True)
+            assert r.returncode == 0, r.stderr
+            return r.stdout.strip()
+
+        def commit(changes):
+            for name, text in changes.items():
+                (t / "origin" / name).write_text(text, encoding="utf-8")
+            git("add", "-A")
+            git("commit", "-q", "-m", "x")
+            return git("rev-parse", "HEAD")
+        (t / "origin").mkdir()
+        git("init", "-q", "-b", "main")
+        text = wrong.read_text(encoding="utf-8")
+        old = commit({"a.yaml": text})
+        git("checkout", "-q", "-b", "change")
+        commit({"a.yaml": text.replace("Stock: {personal: false, source", "Stock: {personal: false, owner: Head of Purchasing, source")
+                .replace("- {from: Warehouse, to: Shop, data: [Stock]}", "- {from: Warehouse, to: Shop, data: [Stock]}\n- {from: Shop, to: Old price list, data: [Customer]}"),
+                "new.yaml": text})
+        git("checkout", "-q", "main")
+        commit({"a.yaml": text.replace("Customer: {personal: true, owner: Head of Sales", "Customer: {personal: true")})  # main moved on, with a mistake of its own
+        git("merge", "-q", "--no-edit", "change")
+        merge = git("rev-parse", "HEAD")
+        for name in ("shallow", "head", "alone"):
+            git("clone", "-q", "--depth", "1", (t / "origin").as_uri(), str(t / name), at=t)
+        event = {"GITHUB_EVENT_NAME": "pull_request", "GITHUB_SHA": merge, "BASE": old}
+        r, note = step("a.yaml", cwd=t / "shallow", **event)
+        line = 1 + (t / "origin" / "a.yaml").read_text(encoding="utf-8").splitlines().index("- {from: Shop, to: Old price list, data: [Customer]}")
+        shown = [x for x in r.stdout.splitlines() if x.startswith("::")]
+        res.append((r.returncode == 0 and len(shown) == 1 and shown[0].startswith(f"::warning file=a.yaml,line={line},") and "Customer: is in Old price list" in shown[0]
+                    and "1 new, 6 already there, 1 no longer found" in note and "NEW: 1" in note, "pipeline: shows only what the pull request adds, on the line that adds it", r.stdout + r.stderr + note))
+        codes = [step("a.yaml", "new", cwd=t / "shallow", **event)[0], step("a.yaml", "true", cwd=t / "shallow", **event)[0]]
+        res.append(([c.returncode for c in codes] == [1, 1] and [c.stdout.count("::error ") for c in codes] == [1, 5] and codes[1].stdout.count("::Already there") == 4,
+                    "pipeline: can stop new problems only, and always shows what stops it", codes[0].stdout + codes[1].stdout))
+        (t / "origin" / "note.txt").write_text("x", encoding="utf-8")
+        git("add", "-A")
+        git("commit", "-q", "-m", "x")
+        git("clone", "-q", "--depth", "1", (t / "origin").as_uri(), str(t / "quiet"), at=t)
+        r, note = step("a.yaml", "new", cwd=t / "quiet", **{**event, "GITHUB_SHA": git("rev-parse", "HEAD")})
+        res.append((r.returncode == 0 and "::" not in r.stdout and "0 new" in note, "pipeline: older problems do not stop a pull request that adds none", r.stdout + r.stderr + note))
+        git("remote", "set-url", "origin", (t / "gone").as_uri(), at=t / "alone")
+        cases = {"did not exist": step("new.yaml", "new", cwd=t / "shallow", **event), "not in this copy": step("a.yaml", "new", cwd=t / "alone", **event), "no earlier version": step("a.yaml", "new", cwd=t / "head")}
+        res.append((all(r.returncode == 1 and r.stdout.count("::error ") >= 4 and why in note and "Every finding counts as new" in note for why, (r, note) in cases.items()),
+                    "pipeline: without a comparison every finding counts as new, and the summary says why", str({k: (r.returncode, r.stdout, r.stderr, n) for k, (r, n) in cases.items()})))
     used = [s["uses"] for s in steps if "uses" in s]
     res.append((all(re.search(r"@[0-9a-f]{40}$", u) for u in used) and not any("${{" in s.get("run", "") for s in steps),
                 "pipeline: uses fixed versions, and puts no input in a script", str(used)))

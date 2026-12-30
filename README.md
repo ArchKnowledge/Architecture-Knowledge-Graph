@@ -204,10 +204,14 @@ jobs:
       - uses: ArchKnowledge/Architecture-Knowledge-Graph/.github/actions/check-architecture@COMMIT
         with:
           architecture: architecture.yaml
-          fail-on-violation: "false"   # "true" stops a pull request that breaks a rule
+          fail-on-violation: "false"   # "new" stops a pull request that adds a problem; "true" stops it for older problems too
 ```
 
-Replace `COMMIT` by the full ID of the [latest commit](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/commits/main). The rules are drafts and can change; with a fixed commit they change only when you choose a newer one. The check then runs on the computers of GitHub, where your repository already is, and sends nothing elsewhere. In a public repository, everybody can read the description and the findings. Start with warnings, and make it stop pull requests when the findings have been right for a while.
+Replace `COMMIT` by the full ID of the [latest commit](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/commits/main). The rules are drafts and can change; with a fixed commit they change only when you choose a newer one. The check then runs on the computers of GitHub, where your repository already is, and sends nothing elsewhere. In a public repository, everybody can read the description and the findings.
+
+The pull request shows only the findings that it adds, each on the line where you can repair it. The summary of the job also lists what was already there and what is no longer found. A finding that you rename or change counts as new, and so does everything when there is no earlier version. Start with warnings. When the findings have been right for a while, choose `"new"`: it stops new problems, and nobody has to repair all the old ones first.
+
+On your own computer, `--since main` makes the same comparison, if the description is in a git repository.
 
 **Before you change data that others use:** `dakb.py impact` says which changes break something, which ones a person must judge, and which systems get the data. An existing open-source tool compares the two versions. See the [worked example](https://archknowledge.github.io/knowledge/da-exa-0006.html).
 
