@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-24
 updated: 2026-12-30
 sources:
@@ -24,6 +24,7 @@ evidence:
   - {type: source-check, ref: "Enterprise Integration Patterns, Canonical Data Model", date: 2026-12-24, note: "Grade C, a much used book by recognised authors. Supports: a model that belongs to no single application; each application translates to and from it; it pays off when the number of applications grows. Checked by an AI assistant."}
   - {type: source-check, ref: "Fowler, Multiple Canonical Models", date: 2026-12-24, note: "Grade C, a recognised author. Supports: have several shared models instead of one, cover only what is exchanged, and let them grow from real connections. Checked by an AI assistant."}
   - {type: source-check, ref: "Tilkov, Why You Should Avoid a Canonical Data Model", date: 2026-12-24, note: "Grade C, a consultant with a strong opinion. Supports: let teams choose a shared model because it helps them, and keep the shared parts small. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/207", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.
 realizes:
 - '[[Data Integration]]'
@@ -64,7 +65,7 @@ System B ⇄ translation ⇄ │ shared model: order │ ⇄ translation ⇄ sys
 
 ## Advantages
 
-- A new system needs only its own translation: six systems need twelve instead of thirty.
+- A new system needs only its own translation. When all systems both send and receive, it saves work from four systems on: eight translations instead of twelve. Six systems need twelve instead of thirty.
 - One place says what the exchanged data means.
 
 ## Disadvantages
@@ -75,7 +76,7 @@ System B ⇄ translation ⇄ │ shared model: order │ ⇄ translation ⇄ sys
 ## Risks
 
 - It keeps growing until it is [[One Model for the Whole Enterprise]].
-- Everybody adds their own optional fields, and nobody knows which ones are filled.
+- Everybody adds their own optional fields, and nobody knows which ones are filled. Write down for each optional field when it is filled in.
 - The owner leaves, and the model stands still.
 - Too many teams choose not to use it, and the translations that it should save come back.
 
@@ -85,7 +86,7 @@ System B ⇄ translation ⇄ │ shared model: order │ ⇄ translation ⇄ sys
 
 ## When Not to Use
 
-- Two or three systems. The model then costs more translations than it saves.
+- Two or three systems. With two, the model costs more translations than it saves, and with three it makes no difference.
 - A standard of the industry fits → [[Adopted Industry Exchange Model]].
 
 ## Alternatives
