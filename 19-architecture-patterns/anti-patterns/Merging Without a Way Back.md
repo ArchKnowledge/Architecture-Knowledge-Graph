@@ -15,7 +15,7 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Doidge, Christen & Harron, Quality assessment in data linkage, UK Government Analysis Function and Office for National Statistics, 2021, https://www.gov.uk/government/publications/joined-up-data-in-government-the-future-of-data-linking-methods/quality-assessment-in-data-linkage"
   - "Splink documentation, Linked data as graphs, https://moj-analytical-services.github.io/splink/topic_guides/theory/linked_data_as_graphs.html"
@@ -24,6 +24,7 @@ evidence:
   - {type: source-check, ref: "Doidge, Christen & Harron 2021", date: 2026-12-24, note: "Grade B. Supports: a mistake can turn the records of several people into one, or split the records of one person, and what that means has to be considered for each use. Checked by an AI assistant."}
   - {type: source-check, ref: "Splink, Linked data as graphs", date: 2026-12-24, note: "Grade A for Splink, grade C in general. Supports: linked records form groups, and one link more or less can join or split a whole group. Checked by an AI assistant."}
   - {type: source-check, ref: "GDPR, article 5(1)(d)", date: 2026-12-24, note: "Grade A for personal data in the European Union. Supports: personal data has to be correct, and wrong data has to be corrected or deleted. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/233", note: "Prepared by an AI assistant. Verdict: good, without changes, given on a short description. Whether the reviewer read the whole page was not asked."}
 summary: Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.
 aliases:
 - Irreversible Merge

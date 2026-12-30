@@ -14,7 +14,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
 updated: 2026-12-30
 sources:
@@ -23,6 +23,7 @@ sources:
 evidence:
   - {type: source-check, ref: "Lambert, A Field Guide to Overloaded Data, section Multipurpose Fields", date: 2026-12-30, note: "Grade C, an independent expert. Supports: a field that means something else in another context, the extra code to find out which meaning applies, the cause in weak design, and the advice to separate the meanings when data comes in. Checked by an AI assistant."}
   - {type: source-check, ref: "Celko, The DIS-Information Principle, section Column Overloading", date: 2026-12-30, note: "Grade C, an independent expert. Supports: a column holds one attribute with one scale, without a second column or rule that tells what the value means; an empty value with several meanings is the most common form. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/233", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: One attribute carries different meanings depending on context, record type or time, instead of separate, well-defined attributes.
 aliases:
 - Column Overloading
@@ -58,6 +59,7 @@ A field such as `date_1` holds the start date for policies and the birth date fo
 
 ## Remediation
 
+- Record separately why a value is empty, for example unknown or not applicable.
 - Split into distinct attributes linked to distinct concepts; during migration, map per context.
 
 ## Alternative Patterns
