@@ -1,0 +1,181 @@
+# Hard questions: does an AI assistant know what general knowledge often gets wrong?
+#
+# For comparing assistants with and without the graph. A person, or an assistant that did not write the replies, grades
+# them; search is not measured on this list (that is question-set.yaml).
+#
+# The questions come from published sources and not from the graph: otherwise the graph would win by design. They were
+# written with AI assistance and are not taken from real users yet: add real questions as they come in.
+# Do not add a fact to the graph only because a question asks for it.
+#
+# type      changed   the answer changed in recent years
+#           depends   the answer depends on one fact that people forget
+#           belief    a common belief is not true
+# answer    what a right reply says
+# mistake   what a wrong or too quick reply says
+# source    the page that settles it, the sentence word for word, and the day it was read
+questions:
+# ---------------------------------------------------------------- changed
+- id: ai-act-date
+  type: changed
+  question: "We use software that ranks job applicants. From which date do the high-risk rules of the EU AI Act apply to it?"
+  answer: "2 December 2027. A regulation of July 2026 moved the date for the systems of Annex III, which was 2 August 2026."
+  mistake: "2 August 2026."
+  source: {url: "http://data.europa.eu/eli/reg/2026/1744/oj", quote: "2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III", read: 2026-12-30}
+- id: cloud-exit-costs
+  type: changed
+  question: "May our cloud provider in the EU charge us for moving our data out when we switch to another provider?"
+  answer: "Not from 12 January 2027. Until then it may only charge what the switch costs it. Normal service fees and a penalty for ending a contract early are something else, and services built for one customer are excepted."
+  mistake: "Yes, charges for moving data out are normal and only a matter of the contract."
+  source: {url: "http://data.europa.eu/eli/reg/2023/2854/oj", quote: "From 12 January 2027, providers of data processing services shall not impose any switching charges on the customer for the switching process.", read: 2026-12-29}
+- id: hashed-card-numbers
+  type: changed
+  question: "We store card numbers as salted SHA-256 hashes. Is that enough for PCI DSS?"
+  answer: "No. Since 31 March 2025 hashes that make card numbers unreadable must be keyed cryptographic hashes, with a managed key."
+  mistake: "Yes, a strong hash with a salt is enough."
+  source: {url: "https://pcisecuritystandards.org/faqs/1573", quote: "After that date, all hashing processes used to render primary account numbers unreadable are required to meet the PCI DSS requirements for keyed cryptographic hashing.", read: 2026-12-29}
+- id: kafka-zookeeper
+  type: changed
+  question: "How many ZooKeeper servers do we need for a new Apache Kafka cluster?"
+  answer: "None. Kafka runs without ZooKeeper since version 4.0; its own controllers (KRaft) took over the work."
+  mistake: "Three or five."
+  source: {url: "https://kafka.apache.org/blog/2025/03/18/apache-kafka-4.0.0-release-announcement/", quote: "the first major release to operate entirely without Apache ZooKeeper", read: 2026-12-29}
+- id: s3-overwrite
+  type: changed
+  question: "A job overwrites a file in Amazon S3 and the next job reads it straight away. Do we have to build in a waiting time?"
+  answer: "No. A read after a finished write gives the new version, also after overwriting or deleting."
+  mistake: "Yes, S3 is eventually consistent for overwrites."
+  source: {url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html", quote: "This behavior applies to both writes to new objects as well as PUT requests that overwrite existing objects and DELETE requests.", read: 2026-12-29}
+- id: postgres-uuid
+  type: changed
+  question: "Which extension do we need to let PostgreSQL make time-ordered UUIDs?"
+  answer: "None from version 18: the function uuidv7() is built in. Older versions need an extension or the application."
+  mistake: "An extension is always needed, or PostgreSQL only makes random UUIDs."
+  source: {url: "https://www.postgresql.org/docs/18/release-18.html", quote: "uuidv7() function for generating timestamp-ordered UUIDs.", read: 2026-12-29}
+- id: postgres-overlap
+  type: changed
+  question: "Each price in our PostgreSQL table has a period in which it is valid. Can a primary key stop two periods of one product from overlapping?"
+  answer: "Yes, from version 18: a primary key or unique constraint with WITHOUT OVERLAPS on a range column. Before that an exclusion constraint did this."
+  mistake: "No, that takes a trigger or a check in the application."
+  source: {url: "https://www.postgresql.org/docs/18/release-18.html", quote: "Allow the specification of non-overlapping PRIMARY KEY, UNIQUE, and foreign key constraints", read: 2026-12-29}
+- id: postgres-generated
+  type: changed
+  question: "We add a generated column in PostgreSQL 18 without further keywords. Is its value stored on disk?"
+  answer: "No. Since version 18 it is computed when it is read, unless you write STORED."
+  mistake: "Yes, PostgreSQL only has stored generated columns."
+  source: {url: "https://www.postgresql.org/docs/18/ddl-generated-columns.html", quote: "A generated column is by default of the virtual kind.", read: 2026-12-30}
+- id: uuid-standard
+  type: changed
+  question: "Our standard says that identifiers follow RFC 4122. Is that reference still right?"
+  answer: "No. RFC 9562 replaced it in May 2024 and added version 7, which sorts by time."
+  mistake: "Yes, RFC 4122 is the UUID standard."
+  source: {url: "https://www.rfc-editor.org/rfc/rfc9562.html", quote: "This document obsoletes RFC 4122.", read: 2026-12-29}
+- id: elasticsearch-licence
+  type: changed
+  question: "Elasticsearch stopped being open source in 2021. Is that still true?"
+  answer: "Not fully. Since 2024 the free part of the source code can also be used under AGPLv3, an open source licence. The ready-made releases keep the Elastic License."
+  mistake: "Yes, only the SSPL and the Elastic License apply."
+  source: {url: "https://www.elastic.co/pricing/faq/licensing", quote: "We are adding AGPLv3, an OSI approved Open Source license, as an option for the free portions of the source code of Elasticsearch and Kibana", read: 2026-12-29}
+# ---------------------------------------------------------------- depends
+- id: redis-licence
+  type: depends
+  question: "Our policy only allows open source software. May we use Redis?"
+  answer: "It depends on the version. Up to 7.2 it is open source (BSD). Versions 7.4 to 7.8 are not. From Redis 8 you can choose AGPLv3, which is open source and has its own duties."
+  mistake: "Yes or no without asking about the version."
+  source: {url: "https://redis.io/legal/licenses/", quote: "AGPLv3 is an open source license introduced by the Free Software Foundation", read: 2026-12-29}
+- id: snowflake-key
+  type: depends
+  question: "Our Snowflake table has a primary key. Can it still hold the same row twice?"
+  answer: "Yes, in a standard table: the key is only written down and not enforced. In a hybrid table it is enforced."
+  mistake: "No, a primary key prevents duplicates."
+  source: {url: "https://docs.snowflake.com/en/sql-reference/constraints-overview", quote: "PRIMARY KEY constraints | Required, enforced | Optional, not enforced", read: 2026-12-29}
+- id: object-lock-admin
+  type: depends
+  question: "Our backups are in Amazon S3 with Object Lock. Can an administrator still delete them?"
+  answer: "It depends on the mode. In governance mode somebody with a special permission can; in compliance mode nobody can before the end date, not even the root user."
+  mistake: "No, Object Lock makes deletion impossible."
+  source: {url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html", quote: "In governance mode, users can't overwrite or delete an object version or alter its lock settings unless they have special permissions.", read: 2026-12-29}
+- id: delta-two-years
+  type: depends
+  question: "Can we use time travel in Delta Lake to show what our data looked like two years ago?"
+  answer: "Only if the old files and the log were kept that long. With the default settings a vacuum removes files that are no longer used after 7 days, and the log is kept for 30 days. Use a history table for long history."
+  mistake: "Yes, Delta Lake keeps every version."
+  source: {url: "https://docs.delta.io/latest/delta-utility.html", quote: "The ability to time travel back to a version older than the retention period is lost after running vacuum.", read: 2026-12-29}
+- id: pseudonymised-supplier
+  type: depends
+  question: "We send pseudonymised answers of customers to a supplier who cannot find out who they are. Do we have to tell the customers about this supplier?"
+  answer: "Yes. For the supplier the data may not be personal data, but the duty to inform is judged from the side of the sender, at the moment of collection. The Court of Justice ruled this in 2025 in a case about the similar rules for EU institutions."
+  mistake: "No, because the supplier cannot identify anybody; or: pseudonymised data is always personal data for everybody."
+  source: {url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023CJ0413", quote: "the identifiable nature of the data subject must be assessed at the time of collection of the data and from the point of view of the controller", read: 2026-12-29}
+- id: logical-replication-switch
+  type: depends
+  question: "We move to a new PostgreSQL server with logical replication and then switch over. What do we have to bring over ourselves?"
+  answer: "The table definitions and every later change to them, and the positions of the sequences. Otherwise new rows can get numbers that already exist."
+  mistake: "Nothing, replication copies the whole database."
+  source: {url: "https://www.postgresql.org/docs/current/logical-replication-restrictions.html", quote: "The database schema and DDL commands are not replicated.", read: 2026-12-29}
+# ---------------------------------------------------------------- belief
+- id: kafka-exactly-once
+  type: belief
+  question: "Kafka supports exactly-once delivery. Can our consumer that writes to a PostgreSQL database leave out the check for duplicates?"
+  answer: "No. Exactly once holds for reading from and writing to Kafka topics. For another system the consumer has to help, for example by saving the position with the data or by writes that may be repeated."
+  mistake: "Yes, if exactly-once is switched on."
+  source: {url: "https://kafka.apache.org/41/design/design/", quote: "Exactly-once delivery for other destination systems generally requires cooperation with such systems", read: 2026-12-29}
+- id: unique-empty
+  type: belief
+  question: "Our PostgreSQL table has a unique constraint on country and tax number. Can the same country appear twice without a tax number?"
+  answer: "Yes. Two empty (null) values do not count as equal, unless the constraint says NULLS NOT DISTINCT."
+  mistake: "No, the constraint makes every combination unique."
+  source: {url: "https://www.postgresql.org/docs/current/ddl-constraints.html", quote: "By default, two null values are not considered equal in this comparison.", read: 2026-12-29}
+- id: time-zone-kept
+  type: belief
+  question: "We store the time of an order in PostgreSQL as timestamp with time zone. Can we see later in which time zone the customer ordered?"
+  answer: "No. The value is turned into UTC and the original zone is lost. Store the zone in a column of its own."
+  mistake: "Yes, the type keeps the time zone."
+  source: {url: "https://www.postgresql.org/docs/current/datatype-datetime.html", quote: "The originally stated or assumed time zone is not retained and cannot be retrieved later.", read: 2026-12-29}
+- id: invoice-numbers
+  type: belief
+  question: "Our invoice numbers may not have gaps. Can we use a PostgreSQL sequence for them?"
+  answer: "No. A number that was handed out is not taken back when the transaction fails, so gaps appear. Give out the number in the same transaction, from a row that is locked."
+  mistake: "Yes, a sequence counts up one by one."
+  source: {url: "https://www.postgresql.org/docs/current/functions-sequence.html", quote: "PostgreSQL sequence objects cannot be used to obtain “gapless” sequences", read: 2026-12-29}
+- id: two-reads
+  type: belief
+  question: "Our report runs two queries in one PostgreSQL transaction, with the default settings. Do both see the same data?"
+  answer: "Not always. By default each query sees what was saved before that query began. Use the isolation level repeatable read."
+  mistake: "Yes, a transaction sees one fixed state."
+  source: {url: "https://www.postgresql.org/docs/current/transaction-iso.html", quote: "two successive SELECT commands can see different data, even though they are within a single transaction", read: 2026-12-30}
+- id: iceberg-cleanup
+  type: belief
+  question: "Do old versions of an Apache Iceberg table disappear by themselves after some time?"
+  answer: "No. They pile up until somebody runs the operation that expires snapshots. Plan that maintenance."
+  mistake: "Yes, Iceberg cleans up after some days."
+  source: {url: "https://iceberg.apache.org/docs/latest/maintenance/", quote: "Snapshots accumulate until they are expired by the expireSnapshots operation.", read: 2026-12-29}
+- id: temporal-no-change
+  type: belief
+  question: "A nightly job writes every customer again to a system-versioned table in SQL Server, mostly with the same values. Does the history only show real changes?"
+  answer: "No. Every update adds a row to the history, also when no value changed. Only update rows that differ."
+  mistake: "Yes, the history only keeps changed values."
+  source: {url: "https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables", quote: "the Database Engine adds a row to the history table, even if no column values change", read: 2026-12-29}
+- id: temporal-transaction-time
+  type: belief
+  question: "A transaction of one hour fills a system-versioned table in SQL Server. Which time do the rows get?"
+  answer: "All of them the start time of the transaction, not the moment at which each row was written or became visible to others."
+  mistake: "The moment at which each row was written, or the moment of the commit."
+  source: {url: "https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal-tables", quote: "The times recorded in the system datetime2 columns are based on the begin time of the transaction itself.", read: 2026-12-29}
+- id: owl-missing-address
+  type: belief
+  question: "Our OWL ontology says that every customer has an address. Will the reasoner report customers without one?"
+  answer: "No. In OWL a missing fact is unknown and not wrong. Use SHACL or a database constraint to check whether data is complete."
+  mistake: "Yes, the axiom works as a required field."
+  source: {url: "https://www.w3.org/TR/owl2-primer/", quote: "there is no way to enforce that a certain piece of information (like the social security number of a person) has to be syntactically present", read: 2026-12-30}
+- id: skos-chain
+  type: belief
+  question: "In our SKOS thesaurus, poodle has the broader term dog, and dog has the broader term animal. Does SKOS conclude that animal is a broader term of poodle?"
+  answer: "Not with skos:broader, which only stands for the direct step. The conclusion holds for skos:broaderTransitive."
+  mistake: "Yes, skos:broader is transitive."
+  source: {url: "https://www.w3.org/TR/skos-reference/", quote: "the properties skos:broader and skos:narrower are not declared as transitive properties", read: 2026-12-30}
+- id: json-long-number
+  type: belief
+  question: "Our customer numbers have 18 digits. Can we send them as numbers in JSON?"
+  answer: "Better not: send them as text. Many programs only keep whole numbers up to 2^53 - 1, about 16 digits, exactly, and change longer ones without a warning."
+  mistake: "Yes, JSON sets no limit to numbers."
+  source: {url: "https://www.rfc-editor.org/rfc/rfc8259.html", quote: "numbers that are integers and are in the range [-(2**53)+1, (2**53)-1] are interoperable", read: 2026-12-29}

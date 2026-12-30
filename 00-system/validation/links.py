@@ -26,14 +26,16 @@ ADDRESS = re.compile(r"https?://[^\s\"'<>\])}]+")
 GONE = {404: "the page does not exist", 410: "the page was removed"}
 
 
-def addresses(g) -> dict[str, list[dict]]:
-    """Every web address in the sources and the text of the objects, with the objects that use it."""
+def addresses(g, questions=()) -> dict[str, list[dict]]:
+    """Every web address in the sources and the text of the objects and in the hard questions, with what uses it."""
     found: dict[str, dict] = {}
     for d in g.docs:
         if d.is_object:
             for place in [*map(str, d.meta.get("sources") or []), CODE.sub(" ", d.body)]:
                 for url in ADDRESS.findall(place):
                     found.setdefault(url.rstrip(".,;:"), {})[d.meta["id"]] = d.stem
+    for q in questions:
+        found.setdefault(q["source"]["url"], {})[q["id"]] = "(hard question)"
     return {u: [{"id": i, "title": t} for i, t in sorted(objects.items())] for u, objects in sorted(found.items())}
 
 
@@ -95,7 +97,7 @@ def markdown(broken: list[dict], unsure: int, total: int) -> str:
 
 
 def cmd_links(args) -> int:
-    where = addresses(dakb.load_docs())
+    where = addresses(dakb.load_docs(), dakb.load_yaml(dakb.SYSTEM / "validation" / "hard-questions.yaml")["questions"])
     result = check(where)
     if where and not any(state == "ok" for state, _ in result.values()):
         print("Not one address answered. Is there an internet connection?")
