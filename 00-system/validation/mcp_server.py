@@ -1,4 +1,4 @@
-"""Read-only MCP server: lets an AI assistant search the graph and ask for architecture advice.
+"""Read-only MCP server: lets an AI assistant search the graph, ask for architecture advice and check an architecture.
 
     pip install -r 00-system/validation/requirements-mcp.txt
     python 00-system/validation/mcp_server.py             # an MCP client starts this and talks to it over stdio
@@ -11,6 +11,7 @@ stdout carries the protocol: never print while the server runs.
 """
 from __future__ import annotations
 
+import datetime as dt
 import functools
 import json
 import sys
@@ -20,8 +21,9 @@ from typing import Annotated, Any
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
-from pydantic import Field
+from pydantic import BaseModel, ConfigDict, Field
 
+import conformance
 import dakb
 import embeddings
 import reviews
@@ -39,6 +41,8 @@ holds (`only_if`), and `unknown_facts` shows what is worth finding out first.
 - When you read a fact from the user's words instead of asking for it, say so with the advice, in plain words and not as a fact name, so that \
 the user can correct it. If their words leave a second reading open, ask.
 - To explain a subject: search_knowledge, then get_object.
+- To check an architecture that the user has or plans: check_architecture, with only what the user told you. Leave out what they did not say: \
+it comes back as unknown, so that you can ask it. Never make up an exception.
 - Name the IDs of the objects an answer rests on, and say how far they can be trusted. Pass on every sentence in \
 `tell_the_user`, in the user's own language and next to the advice, not in a footnote.
 - If the graph holds nothing on a subject, say so. Keep your own knowledge apart from what the graph says.
@@ -51,6 +55,38 @@ SCORES_NOTE = ("Scores are expert judgement about the options in general. They d
 mcp = MCPServer("Architecture Knowledge Graph", instructions=INSTRUCTIONS, website_url="https://archknowledge.github.io", log_level="WARNING")
 ShortText = Annotated[str, Field(max_length=200)]
 READ_ONLY = ToolAnnotations(read_only_hint=True, open_world_hint=False)
+MAX_FINDINGS = 100
+Name = Annotated[str, Field(min_length=1, max_length=200)]
+Names = Annotated[list[Name], Field(max_length=50)]
+
+
+class Described(BaseModel):
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)  # a typing mistake must not hide a finding
+
+
+class System(Described):
+    may_hold_personal_data: bool | None = Field(None, description="Leave out if the user did not say it")
+
+
+class DataSet(Described):
+    personal: bool | None = Field(None, description="Is it about people? Leave out if the user did not say it")
+    owner: Names | None = Field(None, description="Who is accountable. Leave out if the user did not say it; an empty list if there is nobody")
+    source: Names | None = Field(None, description="The system or systems where it is created and corrected. Leave out if the user did not say it; an empty list if there is none")
+
+
+class Flow(Described):
+    from_: Name = Field(alias="from", description="Name of the sending system")
+    to: Name = Field(description="Name of the receiving system")
+    data: Annotated[list[Name], Field(min_length=1, max_length=50)]
+
+
+class Accepted(Described):
+    rule: Name = Field(description="ID of the rule, for example DA-ARL-0005")
+    data: Name
+    system: Name | None = None
+    reason: Annotated[str, Field(min_length=1, max_length=500)]
+    decided_by: Name
+    until: dt.date
 
 
 @functools.lru_cache(maxsize=1)
@@ -203,6 +239,30 @@ def compare_options(
                             "first_place": first_place(model, used),
                             "ranking": [{**scored_option(g, o), "score_percent": s, "weak_on": weak_on(model, o, used)} for o, s in score(model, used)]})
     return versioned({"decision": object_ref(d), "note": SCORES_NOTE, "comparisons": comparisons})
+
+
+@mcp.tool(title="Check an architecture that the user describes", annotations=READ_ONLY)
+def check_architecture(
+    systems: Annotated[dict[Name, System], Field(min_length=1, max_length=200, description="Every system, by name")],
+    data: Annotated[dict[Name, DataSet], Field(min_length=1, max_length=200, description="Every set of data, by name, such as Customer or Order")],
+    flows: Annotated[list[Flow] | None, Field(max_length=500, description="Which system sends which data to which other system")] = None,
+    exceptions: Annotated[list[Accepted] | None, Field(max_length=100, description="Only deviations that a person in the organisation has accepted, as told by the user")] = None,
+) -> dict[str, Any]:
+    """Check which systems, data and flows of the user's own architecture break a rule of the graph, such as data without one owner.
+
+    Pass only what the user told you. Findings with state `unknown` show what to ask next; ask it, then call again with
+    the whole description. `rules` says what was checked and why. The description is not stored.
+    """
+    _, g, _ = graph()
+    described = {"systems": {k: v.model_dump(exclude_none=True) for k, v in systems.items()}, "data": {k: v.model_dump(exclude_none=True) for k, v in data.items()},
+                 "flows": [f.model_dump(by_alias=True) for f in flows or []], "exceptions": [x.model_dump(exclude_none=True) for x in exceptions or []]}
+    rules = conformance.rules(g)
+    if wrong := conformance.problems(described, {d.meta["id"] for d in rules}):
+        raise ToolError("the description cannot be checked: " + "; ".join(wrong[:20]))
+    res = conformance.check(g, described, dt.date.today(), told=True)
+    found = sorted(res["findings"], key=lambda f: ("violation", "unknown", "excepted").index(f["state"]))
+    return versioned({"tell_the_user": conformance.tell_the_user(g, res), "found": len(found), "findings": found[:MAX_FINDINGS],
+                      "unused_exceptions": res["unused_exceptions"], "rules": [{**object_ref(d), "summary": d.meta["summary"]} for d in rules]})
 
 
 def settings() -> dict:

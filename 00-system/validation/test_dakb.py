@@ -1019,6 +1019,7 @@ def conformance_tests() -> list:
            "not under systems": lambda x: x["flows"][0].update(to="C"), "not under data": lambda x: x["flows"][0].update(data=["Y"]), "unknown part": lambda x: x.update(flow=[]),
            "needs exactly": lambda x: x["flows"][0].pop("to"), "needs reason": lambda x: x.update(exceptions=[{"rule": "DA-ARL-0003", "data": "X", "decided_by": "O", "until": dt.date(2027, 1, 1)}]),
            "there is no rule": lambda x: x.update(exceptions=[{"rule": "DA-ARL-9", "data": "X", "reason": "r", "decided_by": "O", "until": dt.date(2027, 1, 1)}]),
+           "must each be one text": lambda x: x.update(exceptions=[{"rule": ["DA-ARL-0003"], "data": "X", "reason": "r", "decided_by": "O", "until": dt.date(2027, 1, 1)}]),
            "must be a date": lambda x: x.update(exceptions=[{"rule": "DA-ARL-0003", "data": "X", "reason": "r", "decided_by": "O", "until": "soon"}])}
     missed = []
     for text, change in bad.items():
@@ -1300,6 +1301,9 @@ def mcp_tests() -> list:
     res.append((start.get("command") == sys.executable and [Path(x) for x in start.get("args", [])] == [(HERE.parent / "mcp_server.py").resolve()],
                 "mcp: shows the settings for an assistant, with full paths", shown.stdout + shown.stderr))
 
+    # before the watch, because this starts a program
+    by_command = run_tool("conformance", str(dakb.ROOT / "23-examples/architecture-check/web-shop.yaml"), "--json").stdout
+
     def watch(event, args):
         """Python reports every file operation and every new process here."""
         if not watching[0]:
@@ -1315,8 +1319,8 @@ def mcp_tests() -> list:
     async def in_memory():
         async with Client(mcp_server.mcp) as c:
             tools = (await c.list_tools()).tools
-            res.append(({t.name for t in tools} == {"search_knowledge", "get_object", "list_decisions", "decide", "compare_options"}
-                        and all(t.annotations.read_only_hint for t in tools), "mcp: five tools, all marked read-only", str(tools)))
+            res.append(({t.name for t in tools} == {"search_knowledge", "get_object", "list_decisions", "decide", "compare_options", "check_architecture"}
+                        and all(t.annotations.read_only_hint for t in tools), "mcp: six tools, all marked read-only", str(tools)))
             versions = set()
 
             async def ask(tool, **args):
@@ -1378,6 +1382,22 @@ def mcp_tests() -> list:
             res.append((concept["tell_the_user"] and "golden record" in concept["results"][0]["title"].lower() and all("Select Historical Data Strategy" not in s for s in history_texts["tell_the_user"])
                         and "Select Historical Data Strategy" in [x["title"] for x in history_texts["results"]],
                         "mcp: search says which results no person has reviewed", f"{concept['tell_the_user']} | {history_texts['tell_the_user']}"))
+            shop = dakb.load_yaml(dakb.ROOT / "23-examples/architecture-check/web-shop.yaml")
+            aslist = lambda d: {k: [v] if k in ("owner", "source") and isinstance(v, str) else v for k, v in d.items()}  # noqa: E731
+            shop = json.loads(json.dumps({"systems": {k: {x: y for x, y in v.items() if x != "note"} for k, v in shop["systems"].items()},
+                                          "data": {k: aslist(v) for k, v in shop["data"].items()}, "flows": shop["flows"], "exceptions": shop["exceptions"]}, default=str))
+            seen = lambda answer: {(f["rule"], f["data"], f["system"], f["state"]) for f in answer["findings"]}  # noqa: E731
+            by_file = json.loads(by_command)["findings"]
+            _, checked, text = await ask("check_architecture", **{**shop, "data": {**shop["data"], "Stock": {**shop["data"]["Stock"], "owner": []}}})
+            res.append((seen(checked) == seen({"findings": by_file}) and "break a rule: 4" in checked["tell_the_user"][0] and "says nothing about the rest" in checked["tell_the_user"][1]
+                        and "drafts" in checked["tell_the_user"][2] and all(graph_keys <= set(x) and x["summary"] for x in checked["rules"]),
+                        "mcp: an architecture check gives the findings of the command line, and says what was not checked", text[:900]))
+            _, silent, text = await ask("check_architecture", systems={"Shop": {}}, data={"Customer": {}})
+            res.append(({f["state"] for f in silent["findings"]} == {"unknown"} and silent["found"] == 4,
+                        "mcp: what the user did not say about their architecture is a question, not a mistake", text[:900]))
+            _, many, _ = await ask("check_architecture", systems={"Shop": {}}, data={f"d{i}": {"owner": []} for i in range(200)})
+            res.append((many["found"] == 800 and len(many["findings"]) == 100 and many["findings"][0]["state"] == "violation" and "break a rule: 200" in many["tell_the_user"][0],
+                        "mcp: a long list of findings is cut off, with the most serious first and the real number", str(many["tell_the_user"])))
             _, none, _ = await ask("search_knowledge", query="bread recipes")
             res.append((none["found"] == 0 and none["words_not_in_graph"] == ["bread", "recipes"], "mcp: says when the graph has nothing", str(none)))
 
@@ -1393,6 +1413,10 @@ def mcp_tests() -> list:
                     ("too many facts", "decide", {"decision": history["id"], "facts": {f"x.{i}": True for i in range(101)}}, "at most 100"),
                     ("a very long answer", "decide", {"decision": history["id"], "facts": {"history.required": "y" * 201}}, "at most 200"),
                     ("a very long question", "search_knowledge", {"query": "why " * 200}, "at most 500"),
+                    ("a flow to an unknown system", "check_architecture", {"systems": {"A": {}}, "data": {"X": {}}, "flows": [{"from": "A", "to": "B", "data": ["X"]}]}, "`B` is not under systems"),
+                    ("a misspelled field", "check_architecture", {"systems": {"A": {}}, "data": {"X": {"personl": True}}}, "personl"),
+                    ("an exception without a person", "check_architecture", {"systems": {"A": {}}, "data": {"X": {}}, "exceptions": [{"rule": "DA-ARL-0003", "data": "X", "reason": "r", "until": "2099-01-01"}]}, "decided_by"),
+                    ("an architecture that is too large", "check_architecture", {"systems": {f"s{i}": {} for i in range(201)}, "data": {"X": {}}}, "at most 200"),
                     ("a negative weight", "compare_options", {"decision": history["id"], "weights": {"query": -1}}, "greater than or equal")):
                 error, _, text = await ask(tool, **args)
                 res.append((error and expect in text, f"mcp: explains {name}", text))

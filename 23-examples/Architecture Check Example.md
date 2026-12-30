@@ -10,9 +10,9 @@ epistemic_status: hypothesis
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
 evidence: []
 summary: Fictitious worked example of checking the systems, data and flows of a web shop against four architecture rules.
@@ -58,7 +58,7 @@ DA-ARL-0005 Every Copy Comes From the Source
   ERROR: Price: the copy in Reporting does not come from the source, Shop
 DA-ARL-0006 Personal Data Stays in Approved Systems
   ERROR: Customer: is in Newsletter tool, where `may_hold_personal_data` is false
-  UNKNOWN: Order: the file does not say whether `may_hold_personal_data` is true for Parcel service
+  UNKNOWN: Order: the description does not say whether `may_hold_personal_data` is true for Parcel service
 4 rules checked: 4 violations, 1 accepted exceptions, 1 unknown
 ```
 

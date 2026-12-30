@@ -29,6 +29,7 @@ from pathlib import Path
 import yaml
 
 import dakb
+import reviews
 
 TOP = {"name", "systems", "data", "flows", "exceptions"}
 FIELDS = {"systems": {"may_hold_personal_data": bool, "note": str}, "data": {"personal": bool, "owner": (str, list), "source": (str, list), "note": str}}
@@ -95,6 +96,9 @@ def problems(a, rule_ids: set[str]) -> list[str]:
         out += [f"flow {i}: `{d}` is not under data" for d in values(f["data"]) if d not in data]
     for i, x in enumerate(a.get("exceptions") or [], 1):
         missing = [k for k in ("rule", "data", "reason", "decided_by", "until") if not x.get(k)]
+        if not all(isinstance(x.get(k) or "", str) for k in ("rule", "data", "system", "reason", "decided_by")):
+            out.append(f"exception {i}: rule, data, system, reason and decided_by must each be one text")
+            continue
         if missing or set(x) - EXCEPTION:
             out.append(f"exception {i}: " + (f"needs {', '.join(missing)}" if missing else f"unknown field {', '.join(sorted(set(x) - EXCEPTION))}"))
             continue
@@ -124,23 +128,29 @@ def reached(a: dict, name: str) -> set[str]:
     return seen
 
 
-def judge(a: dict, rule: dict, name: str) -> list[tuple[str, str | None, str]]:
-    """(violation or unknown, system, text) for one rule and one set of data."""
+def judge(a: dict, rule: dict, name: str, told: bool = False) -> list[tuple[str, str | None, str]]:
+    """(violation or unknown, system, text) for one rule and one set of data.
+
+    In a file, an owner that is not written down is missing. In a conversation (`told`) the user may simply not have
+    said it, so a field that was left out is unknown there; an empty list means that there is none.
+    """
     spec, check = a["data"][name] or {}, rule["assert"]
     for k, v in (rule.get("when") or {}).items():
         if spec.get(k) is None:
-            return [("unknown", None, f"the file does not say whether `{k}` is true or false")]
+            return [("unknown", None, f"the description does not say whether `{k}` is true or false")]
         if spec[k] != v:
             return []
     if "field" in check:
         have, least, most = values(spec.get(check["field"])), check.get("min", 0), check.get("max")
+        if told and spec.get(check["field"]) is None:
+            return [("unknown", None, f"the description does not say what `{check['field']}` is, or that there is none")]
         if len(have) >= least and (most is None or len(have) <= most):
             return []
         wanted = f"exactly {least}" if least == most else f"at least {least}" if most is None else f"{least} to {most}"
         return [("violation", None, (f"`{check['field']}` has {len(have)} value{'s' * (len(have) > 1)} ({', '.join(have)})" if have else f"`{check['field']}` is empty") + f"; needed: {wanted}")]
     if "traceable_to" in check:
         if not values(spec.get("source")):
-            return [("unknown", None, "the file does not name a source, so copies cannot be traced")]
+            return [("unknown", None, "the description does not name a source, so copies cannot be traced")]
         ok = reached(a, name)
         return [("violation", s, f"the copy in {s} does not come from the source, {' or '.join(values(spec['source']))}") for s in holders(a, name) if s not in ok]
     out = []
@@ -148,17 +158,17 @@ def judge(a: dict, rule: dict, name: str) -> list[tuple[str, str | None, str]]:
         for k, v in check["held_in"].items():
             has = (a["systems"][s] or {}).get(k)
             if has is None:
-                out.append(("unknown", s, f"the file does not say whether `{k}` is true for {s}"))
+                out.append(("unknown", s, f"the description does not say whether `{k}` is true for {s}"))
             elif has != v:
                 out.append(("violation", s, f"is in {s}, where `{k}` is {str(has).lower()}"))
     return out
 
 
-def check(g, a: dict, today: dt.date) -> dict:
+def check(g, a: dict, today: dt.date, told: bool = False) -> dict:
     exceptions, used, findings = a.get("exceptions") or [], set(), []
     for d in rules(g):
         for name in a["data"]:
-            for state, system, text in judge(a, d.meta["rule"], name):
+            for state, system, text in judge(a, d.meta["rule"], name, told):
                 f = {"rule": d.meta["id"], "title": d.meta["title"], "severity": d.meta["rule"]["severity"], "data": name, "system": system, "state": state, "finding": text}
                 for i, x in enumerate(exceptions):
                     if state == "violation" and x["rule"] == f["rule"] and x["data"] == name and x.get("system") in (None, system):
@@ -186,6 +196,18 @@ def render(res: dict) -> str:
             out.append(f"  {label}: {f['data']}: {f['finding']}{note}")
     out += [f"Exception {i} matches no finding, and can be removed." for i in res["unused_exceptions"]]
     return "\n".join(out + [f"{len(res['rules'])} rules checked: {count['violation']} violations, {count['excepted']} accepted exceptions, {count['unknown']} unknown"])
+
+
+def tell_the_user(g, res: dict) -> list[str]:
+    """What a person must hear with the findings: how many there are, what was not checked, and how far the rules can be trusted."""
+    count = {s: sum(f["state"] == s for f in res["findings"]) for s in ("violation", "excepted", "unknown")}
+    checked = [d for d in rules(g) if d.meta["id"] in res["rules"]]
+    out = [f"Findings that break a rule: {count['violation']}. Accepted exceptions: {count['excepted']}. Not possible to judge, because the description does not say enough: {count['unknown']}.",
+           f"Only these points were checked: {'; '.join(d.stem for d in checked)}. This says nothing about the rest of the architecture, or about systems and flows that were not mentioned."]
+    drafts = [d.stem for d in checked if not reviews.is_reviewed(d)]
+    if drafts:
+        out.append("No person has reviewed " + ("these rules" if len(drafts) == len(checked) else f"these rules: {'; '.join(drafts)}") + " yet: they are drafts.")
+    return out
 
 
 def cmd_conformance(args) -> int:
