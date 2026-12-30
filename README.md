@@ -66,7 +66,7 @@ Add `--adr "../my-project/Keep Claims History.md"` to `advise` to get a draft de
 
 ### Ask it from an AI assistant
 
-A first version of the MCP server lets an assistant that supports the [Model Context Protocol](https://modelcontextprotocol.io) search the graph, read objects and get the same advice. It runs on your own computer and cannot change the graph.
+A first version of the MCP server lets an assistant that supports the [Model Context Protocol](https://modelcontextprotocol.io) search the graph, read objects, get the same advice and [check your own architecture](#check-your-own-architecture). It runs on your own computer and cannot change the graph.
 
 1. Install it, in the folder you cloned:
 
@@ -185,7 +185,7 @@ Early version, tried on a fictitious example only. Describe your systems, sets o
 python 00-system/validation/dakb.py conformance 23-examples/architecture-check/web-shop.yaml
 ```
 
-Copy the example to a place outside this repository to describe your own. The command reads the file on your computer, and stores or sends nothing. See the [worked example](https://archknowledge.github.io/knowledge/da-exa-0005.html) for the answer it gives.
+Copy the example to a place outside this repository to describe your own. The command reads the file on your computer, and stores or sends nothing. You can also describe your architecture to [an AI assistant with the MCP server](#ask-it-from-an-ai-assistant): it runs the same check, and asks for what you did not mention. What you type then goes to the supplier of your assistant. See the [worked example](https://archknowledge.github.io/knowledge/da-exa-0005.html) for the answer it gives.
 
 ## Where it is heading: a decision machine
 

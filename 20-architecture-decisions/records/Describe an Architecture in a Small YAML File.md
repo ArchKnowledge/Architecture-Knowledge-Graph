@@ -12,9 +12,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
 - The Open Group, ArchiMate Model Exchange File Format, https://www.opengroup.org/open-group-archimate-model-exchange-file-format
 evidence:
@@ -63,12 +63,14 @@ Proposed: option 1, with three lists: `systems`, `data` and `flows`, and a list 
 - The file stays outside this repository. `dakb.py conformance` reads it on the user's own computer, and stores or sends nothing.
 - A word that the checker does not know is refused, so that a typing mistake cannot hide a finding.
 - What the file does not say is reported as unknown.
+- The MCP server takes the same description from a conversation, with `check_architecture`. There, an owner that the user did not mention is unknown; in a file it is a mistake.
 - An exception needs a reason, a person who decided it, and an end date.
 
 ## Consequences
 
 - People have to type what a tool may already know.
-- The answer is as good as the file. A flow that nobody wrote down is not checked.
+- The answer is as good as the description. A flow that nobody wrote down is not checked.
+- In a conversation, the description goes to the supplier of the AI assistant. For a confidential architecture, use the file.
 
 ## Assumptions
 
