@@ -1388,3 +1388,53 @@ scenarios:
   facts: {}
   expect: {options: [], asks: recovery.can_be_rebuilt}
   because: "First whether the data can be built again."
+
+# ---------------------------------------------------------------- glossary, dictionary or catalogue (DA-ADR-0045)
+- id: explain-two-customers
+  decision: DA-ADR-0045
+  situation: "Sales reports 9,000 customers and finance reports 7,000. In every meeting people argue about who is a customer."
+  facts: {metadata.main_question: word}
+  expect: {options: [Business Glossary]}
+  because: "The word is the problem, and not the data."
+- id: explain-codes
+  decision: DA-ADR-0045
+  situation: "Analysts work with one table of orders every day. They keep asking what the codes 1, 2 and 9 in the status column mean."
+  facts: {metadata.main_question: field}
+  expect: {options: [Data Dictionary]}
+  because: "They have the data and miss the explanation of a field."
+- id: explain-find-many
+  decision: DA-ADR-0045
+  situation: "A hospital has thousands of tables in thirty systems. Researchers ask every week which data exists and where it is."
+  facts: {metadata.main_question: find, metadata.many_or_changing: true}
+  expect: {options: [Data Catalogue], avoid: [Catalogue That Nobody Uses]}
+  because: "Too much to list by hand."
+- id: explain-find-few
+  decision: DA-ADR-0045
+  situation: "A housing association has thirty data sets that rarely change. New colleagues ask where they can find what."
+  facts: {metadata.main_question: find, metadata.many_or_changing: false}
+  expect: {options: [Shared List of Data Sets], avoid: [Catalogue That Nobody Uses]}
+  because: "A simple list is a catalogue too, and enough here."
+- id: explain-all-at-once
+  decision: DA-ADR-0045
+  situation: "People ask about words, about codes and about where data is, all equally often. Sales and finance also mean different things by turnover."
+  facts: {metadata.main_question: several, metadata.words_differ: true}
+  expect: {options: [Business Glossary]}
+  because: "The other two would use the unclear words."
+- id: explain-known-set
+  decision: DA-ADR-0045
+  situation: "Questions about fields and about finding data come up equally often. The words are clear, and most people know which data set they need."
+  facts: {metadata.main_question: several, metadata.words_differ: false, metadata.right_set_known: true}
+  expect: {options: [Data Dictionary]}
+  because: "They know the data set, so the fields come first."
+- id: explain-none
+  decision: DA-ADR-0045
+  situation: "The board wants a glossary, because another company has one. Nobody can name a question about data that stays without an answer."
+  facts: {metadata.main_question: nothing}
+  expect: {options: [], avoid: [Catalogue That Nobody Uses]}
+  because: "Without a question, nobody will use it."
+- id: explain-start
+  decision: DA-ADR-0045
+  situation: "Somebody asks whether the company needs a glossary, a dictionary or a catalogue."
+  facts: {}
+  expect: {options: [], asks: metadata.main_question}
+  because: "First which question people have."

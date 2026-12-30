@@ -12,13 +12,15 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-30
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/185", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing the formality of a semantic model — controlled vocabulary, SKOS taxonomy/thesaurus, or OWL ontology — and its link to information models.
+aliases:
+- Glossary, Taxonomy or Ontology
 decision_status: proposed
 addresses:
 - '[[Semantic Model]]'
@@ -42,7 +44,7 @@ How formal should the semantic model be?
 
 ## Options
 
-1. [[Controlled Vocabulary]]
+1. [[Controlled Vocabulary]], for example a [[Business Glossary]]
 2. [[Taxonomy]] / thesaurus in [[SKOS]]
 3. [[Ontology]] in [[OWL 2]]
 Cross-cutting: [[Concept-to-Model Traceability]] to information and data models.

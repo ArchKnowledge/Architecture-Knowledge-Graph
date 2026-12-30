@@ -851,7 +851,8 @@ def assistant_tests() -> list:
     g, listed = dakb.load_docs(), dakb.load_yaml(at.FILE)["scenarios"]
     short, everything, words = at.chosen(listed), at.chosen(listed, True), facts_vocabulary()
     paper = at.sheet(g, everything)
-    yes = {s["id"]: {f: True for f in logic_facts(linked_logic(g, find_object(g, s["decision"]))) if words[f]["type"] == "boolean"} for s in everything}
+    guess = lambda spec: True if spec["type"] == "boolean" else next(iter(spec["values"]))  # noqa: E731
+    yes = {s["id"]: {f: guess(words[f]) for f in logic_facts(linked_logic(g, find_object(g, s["decision"]))) if words[f]["type"] != "number"} for s in everything}
     score = lambda pick, facts: at.measure(g, pick, {at.key(s): {"decision": s["decision"], "facts": facts(s)} for s in pick})["results"]  # noqa: E731
     perfect, silent = score(everything, lambda s: s["facts"]), score(everything, lambda s: {})
     eager = score(everything, lambda s: {**yes[s["id"]], **s["facts"]})

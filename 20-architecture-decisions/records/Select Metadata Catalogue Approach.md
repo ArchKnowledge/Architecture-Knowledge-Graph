@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-24
 sources:
   - "GDPR, article 30 Records of processing activities, https://gdpr-info.eu/art-30-gdpr/"
 evidence:
@@ -82,6 +82,7 @@ Pending — per organisation. The [[Data Architect]] decides, together with the 
 ## Related Architecture
 
 - [[Metadata Management Reference Architecture]]
+- [[Select Glossary, Dictionary or Catalogue]]: whether you need a catalogue at all, or first a glossary or a dictionary.
 - [[Select Data Ownership Model]]: who describes and maintains.
 - [[Select Build or Buy]]: when you need a product.
 
