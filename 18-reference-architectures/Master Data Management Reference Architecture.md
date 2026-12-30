@@ -13,15 +13,18 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-12-26
+updated: 2026-12-30
 sources:
   - "Microsoft, Data governance with Semarchy, https://learn.microsoft.com/en-us/purview/data-governance-master-data-management-semarchy"
   - "Microsoft, Data governance with Profisee, https://learn.microsoft.com/en-us/purview/data-governance-master-data-management-profisee"
+  - "Vaughan and Stedman, What is master data management (MDM)?, TechTarget, https://www.techtarget.com/searchdatamanagement/tutorial/The-evolution-of-MDM-architecture"
 evidence:
   - {type: source-check, ref: "Semarchy with Microsoft Purview, data flow", date: 2026-12-26, note: "Grade C, about one product. Supports: load from sources, check, match and merge with survivorship rules into golden records, let people correct them, and pass them on to other systems, also as events. Checked by an AI assistant."}
   - {type: source-check, ref: "Profisee with Microsoft Purview, dataflow", date: 2026-12-26, note: "Grade C, about another product. Supports the same flow, and sends records that fail a check to data stewards. Neither covers a reference data hub, the four styles or approval of survivorship rules by owners. Checked by an AI assistant."}
+  - {type: source-check, ref: "Vaughan and Stedman, What is master data management (MDM)?", date: 2026-12-30, note: "Grade C, a trade magazine, not tied to one product. Supports the four styles: registry, consolidation, coexistence and centralized; with consolidation, the operational systems keep using their own data. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/229", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Reference architecture for managing shared master data with a hub, stewardship workflow, reference data management and distribution.
 realizes:
 - '[[Master Data]]'
@@ -77,7 +80,7 @@ Party data is typically personal data ([[GDPR]]): minimisation, purpose limitati
 
 ## Operational Considerations
 
-Match tuning, backlog of steward tasks, hub availability as critical service.
+Match tuning and the backlog of steward tasks. When the hub is down, other systems work on with their own copy. People may then see old data for a while, so decide for each system whether that is acceptable. Make sure that a merge can be undone; see [[Merging Without a Way Back]].
 
 ## Variants
 
@@ -89,4 +92,4 @@ Control and consistency vs. invasiveness and organisational change.
 
 ## Implementation Considerations
 
-Start with one entity and a consolidation style; evolve when ownership is established.
+Start with one entity, and evolve when ownership is established. Let the decision tree choose the style. Consolidation suits reports, but not systems that need the right data all day.

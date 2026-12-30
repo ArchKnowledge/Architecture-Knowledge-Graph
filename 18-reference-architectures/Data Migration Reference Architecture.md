@@ -13,17 +13,20 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Prudential Regulation Authority and Financial Conduct Authority, Final Notice to TSB Bank plc, 20 December 2022, https://www.fca.org.uk/publication/final-notices/tsb-bank-plc-2022.pdf"
   - "Microsoft, Cloud Adoption Framework, Migration execution, https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration"
   - "Ian Cartwright, Rob Horn and James Lewis, Patterns of Legacy Displacement, https://martinfowler.com/articles/patterns-legacy-displacement/"
+  - "PostgreSQL documentation, Logical Replication, Restrictions, https://www.postgresql.org/docs/current/logical-replication-restrictions.html"
 evidence:
   - {type: source-check, ref: "Final Notice 2022, paragraphs 2.28, 4.46 to 4.50", date: 2026-12-24, note: "Grade B, a finding of a public authority. Supports the phases: understand the sources, map, cleanse, extract, transform and load, test these steps, rehearse, and go live. In a single move without a way back, the plans for several incidents at once were not good enough. Checked by an AI assistant."}
   - {type: source-check, ref: "Microsoft, Migration execution", date: 2026-12-24, note: "Grade C, a vendor on a subject wider than its product. Supports: stop or synchronise the source, move, check before users return, and agree beforehand who decides to continue or go back. Checked by an AI assistant."}
   - {type: source-check, ref: "Patterns of Legacy Displacement", date: 2026-12-24, note: "Grade C, named authors. Supports: agree on the goal first, break the move into parts, and use temporary building blocks that are removed afterwards. Checked by an AI assistant."}
+  - {type: source-check, ref: "PostgreSQL documentation, Logical Replication, Restrictions", date: 2026-12-30, note: "Grade A for this product. Supports: changes of number counters are not passed on, so they have to be set before the switch. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/229", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Reference architecture for moving data to a new system, with a repeatable run, checks between the steps, a comparison with the source and a way back.
 aliases:
 - Data Migration Factory
@@ -80,7 +83,7 @@ new system
 | [[Data Quality Gate]] | stops records that break a rule, before they reach the new system |
 | [[Repeatable Load Step]] | gives the same result when it runs again |
 | Comparison | proves completeness; see [[Migration Is Reconciled]] |
-| Run list | the steps of the real move, with times, names, and the moment after which there is no way back |
+| Run list | the steps of the real move, with times, names, setting the counters that give out new numbers, and the moment after which there is no way back |
 
 ## Interfaces
 
@@ -130,7 +133,8 @@ Building a repeatable run costs more at the start than a one-time script. It pay
 
 ## Implementation Considerations
 
-- Start with the profile and one difficult group of records, and not with the easiest one.
+- Start with the profile, and practise with a difficult group of records. When the move goes in parts, go live first with a small and simple part.
+- Change as little as possible in both systems shortly before the move. Otherwise the last rehearsal no longer matches the real move.
 - Take a backup of the new system just before the real move; see [[Select Backup and Recovery Approach]].
 - Set a date on which the old system and all temporary parts are switched off.
 
