@@ -46,6 +46,7 @@ Objects are listed if their `domain` is **Data Platforms** or they live in `08-d
 - [[Search Index]] `DA-PAT-0054` · proposed — Keep a searchable copy of text beside the main database, with ranking, word forms and tolerance for typing errors.
 - [[Separate Vector Database]] `DA-PAT-0111` · proposed — Run a database that is made for vectors, beside the database that holds the records.
 - [[Servers Run by a Hosting Partner]] `DA-PAT-0116` · proposed — Let a hosting company run servers that are only for you, in its own building.
+- [[Time-Series Database]] `DA-PAT-0131` · proposed — Use a database that is made for very many measurements with a time, such as from sensors.
 - [[Vectors in the Existing Database]] `DA-PAT-0109` · proposed — Store the vector in the same database as the record, and search it there.
 - [[Vectors in the Search Index]] `DA-PAT-0110` · proposed — Store the vectors in the search engine, and combine search by words with search by meaning in one result.
 

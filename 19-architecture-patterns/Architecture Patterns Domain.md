@@ -33,6 +33,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Central Team with Embedded Specialists]] `DA-PAT-0124` · proposed — One central team builds and maintains the shared data, while some of its people work in the departments and learn to know the data there.
 - [[Change Data Capture]] `DA-PAT-0005` · proposed — Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to ta...
 - [[Check Before Publishing]] `DA-PAT-0067` · proposed — Load new data where users cannot see it, check it as a whole, and only then let it replace the old data.
+- [[Check Digit]] `DA-PAT-0130` · proposed — Add a calculated digit to a number, so that most typing mistakes are noticed at once.
 - [[Check at Entry]] `DA-PAT-0066` · proposed — Check data at the moment that somebody enters it, when the person who knows the answer is still there.
 - [[Cloud and Own Data Centre Together]] `DA-PAT-0118` · proposed — Run some applications in the cloud and others in your own data centre, with a planned connection between them.
 - [[Code List Inside One Application]] `DA-PAT-0081` · proposed — Keep a short list of values inside the only application that uses it, without a separate process.
@@ -101,6 +102,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Parallel Change]] `DA-PAT-0062` · proposed — Offer the old and the new form together for a while, let users move, and then remove the old form.
 - [[Partner Interface]] `DA-PAT-0091` · proposed — Let the partner ask a question and get just the answer it is allowed to see.
 - [[Phased Data Migration]] `DA-PAT-0015` · proposed — Migrate data in successive waves (by product, region or entity), with source and target coexisting and synchronised during the transition.
+- [[Polling for Changes]] `DA-PAT-0133` · proposed — Offer a list of changes, and let each receiver collect what is new when it suits them.
 - [[Property Graph Model]] `DA-PAT-0033` · proposed — Store things and the connections between them as equals, so that questions can follow a path of any length.
 - [[Pseudonymisation]] `DA-PAT-0022` · proposed — Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.
 - [[Public Cloud with Managed Services]] `DA-PAT-0115` · proposed — Run the application at a large cloud supplier, and let that supplier manage as much as possible.
@@ -138,7 +140,9 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Synthetic Data]] `DA-PAT-0125` · proposed — Made-up records that look like real ones, so that software can be tested without data about real people.
 - [[System-Versioned History Table]] `DA-PAT-0002` · proposed — Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states ca...
 - [[Time-Ordered UUID]] `DA-PAT-0047` · proposed — Let every place create its own identifiers of 128 bits that start with the time, so that they do not clash and stay fast in a database.
+- [[Time-Series Database]] `DA-PAT-0131` · proposed — Use a database that is made for very many measurements with a time, such as from sensors.
 - [[Tolerant Reader]] `DA-PAT-0065` · proposed — The reader uses only the fields that it needs, and ignores everything that it does not know.
+- [[Transactional Outbox]] `DA-PAT-0132` · proposed — Save the message together with the data, and send it afterwards, so that the two never disagree.
 - [[Translation Layer at the Border]] `DA-PAT-0089` · proposed — Put one separate part between your system and a system with a strange structure, and translate only there.
 - [[Vectors in the Existing Database]] `DA-PAT-0109` · proposed — Store the vector in the same database as the record, and search it there.
 - [[Vectors in the Search Index]] `DA-PAT-0110` · proposed — Store the vectors in the search engine, and combine search by words with search by meaning in one result.

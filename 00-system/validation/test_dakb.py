@@ -509,9 +509,37 @@ def review_words_tests(dist: Path) -> list:
             (-1 not in order and order == sorted(order), "website: what to check comes after the decisions to review", str(order))]
 
 
-def decide_page_tests(dist: Path) -> list:
-    """The logic in the browser (assets/decide.js) gives the same result as the Python engine for every combination of answers."""
+def answer_sets(logics: list[dict], possible: dict[str, list], others: list, limit: int) -> list[dict]:
+    """Sets of answers to test. `others` is what a fact can be besides an answer: "unknown", or None for not given.
+
+    Every combination when there are at most `limit`. A larger tree gets every set that somebody can reach by
+    answering the open questions, every set with all answers, and a fixed sample of the rest.
+    """
     import itertools
+    import math
+    import random
+    import decision_engine as de
+    values = [[*v, *others] for v in possible.values()]
+    named = lambda combination: {f: v for f, v in zip(possible, combination) if v is not None}
+    if math.prod(map(len, values)) <= limit:
+        return [named(c) for c in itertools.product(*values)]
+    pick, found, todo = random.Random(2), {}, [{}]
+    while todo:
+        given = todo.pop()
+        key = frozenset(given.items())
+        if key in found:
+            continue
+        found[key] = given
+        for logic in logics:
+            for node in de.combine(de.explore(logic, given))[2]:
+                fact = logic["nodes"][node]["fact"]
+                todo += [{**given, fact: v} for v in [*possible[fact], *others] if v is not None]
+    rest = [named(c) for c in itertools.product(*possible.values())] + [named([pick.choice(v) for v in values]) for _ in range(limit)]
+    return list({**found, **{frozenset(x.items()): x for x in rest}}.values())
+
+
+def decide_page_tests(dist: Path) -> list:
+    """The logic in the browser (assets/decide.js) gives the same result as the Python engine for every combination of answers (see answer_sets)."""
     from types import SimpleNamespace
     import advisor
     import dakb
@@ -531,8 +559,7 @@ def decide_page_tests(dist: Path) -> list:
         for name, portable, logic, words in [*cases, ("numbers and choices", None, typed, vocab)]:
             de.facts_vocabulary = (lambda: vocab) if words else original
             portable = portable or de.portable_logic(logic)
-            values = [[*f["candidates"], "unknown", None] for f in portable["facts"].values()]
-            given = [{f: v for f, v in zip(portable["facts"], c) if v is not None} for c in itertools.product(*values)]
+            given = answer_sets([logic], {k: f["candidates"] for k, f in portable["facts"].items()}, ["unknown", None], 60000)
             jobs.append({"logic": portable, "given": given})
             for facts in given:
                 _, outcomes, stops = de.combine(de.explore(logic, facts))
@@ -1431,14 +1458,13 @@ def advisor_tests() -> list:
         if not logic["decision-tree"]:
             continue
         facts, possible = advisor.logic_facts(logic), possible_answers(logic)
-        for values in itertools.product(*((None, *possible[f]) for f in facts)):
-            given = {f: v for f, v in zip(facts, values) if v is not None}
+        for given in answer_sets([t.meta["decision_logic"] for t in logic["decision-tree"]], {f: possible[f] for f in facts}, [None], 7000):
             a = advisor.advise(g, d.stem, given)
             options = [o for x in a["advice"] for o in x["options"]]
             chosen = {o["id"] for x in a["advice"] if x["from"]["type"] == "decision-tree" for o in x["options"]}
             differs = any(o["id"] not in chosen for o in options)
             reported = any(c["between"][-1].startswith("DA-RRL") for c in a["conflicts"])
-            if not (all(o["because"] and set(o["rests_on"]) <= ids for o in options) and (a["complete"] or None in values)
+            if not (all(o["because"] and set(o["rests_on"]) <= ids for o in options) and (a["complete"] or len(given) < len(facts))
                     and (not a["complete"] or differs == reported)):
                 bad.append((d.stem, given))
     res.append((not bad, "advise: every combination of facts names its objects and reports disagreement", str(bad[:3])))

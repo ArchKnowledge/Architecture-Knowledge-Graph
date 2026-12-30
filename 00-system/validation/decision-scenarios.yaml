@@ -551,22 +551,34 @@ scenarios:
   because: "The code is recognised, complete and stable."
 - id: ids-offline-inspections
   decision: DA-ADR-0022
-  situation: "Inspectors make reports on tablets without a connection. The reports are sent in later, and get no number from any other body."
-  facts: {identifier.recognised_code: false, identifier.several_places: true}
+  situation: "Inspectors make reports on tablets without a connection. The reports are sent in later, and get no number from any other body. Nobody outside sees the identifier, and nobody types it."
+  facts: {identifier.recognised_code: false, identifier.several_places: true, identifier.seen_outside: false, identifier.typed_by_people: false}
   expect: {options: [Time-Ordered UUID]}
   because: "No tablet can wait for a number from the database."
 - id: ids-invoice-link
   decision: DA-ADR-0022
-  situation: "Customers open their invoice with a link in an e-mail. One database stores the invoices and gives them their numbers."
-  facts: {identifier.recognised_code: false, identifier.several_places: false, identifier.seen_outside: true}
+  situation: "Customers open their invoice with a link in an e-mail. One database stores the invoices and gives them their numbers. Nobody types a number."
+  facts: {identifier.recognised_code: false, identifier.several_places: false, identifier.seen_outside: true, identifier.typed_by_people: false}
   expect: {options: [Sequence Number]}
   because: "A number inside, and a random identifier in the link."
 - id: ids-internal-log
   decision: DA-ADR-0022
-  situation: "One internal application stores order lines. Nobody outside sees them."
-  facts: {identifier.recognised_code: false, identifier.several_places: false, identifier.seen_outside: false}
+  situation: "One internal application stores order lines. Nobody outside sees them, and nobody types their number."
+  facts: {identifier.recognised_code: false, identifier.several_places: false, identifier.seen_outside: false, identifier.typed_by_people: false}
   expect: {options: [Sequence Number]}
   because: "The simplest option is enough."
+- id: ids-library-card
+  decision: DA-ADR-0022
+  situation: "A library gives its members a number from one database. Members read it out on the phone, and mistakes lead to the wrong person."
+  facts: {identifier.recognised_code: false, identifier.several_places: false, identifier.seen_outside: true, identifier.typed_by_people: true}
+  expect: {options: [Sequence Number, Check Digit]}
+  because: "People read the number out, so a mistake must show at once."
+- id: ids-market-tickets
+  decision: DA-ADR-0022
+  situation: "Volunteers sell tickets on phones without a connection. Visitors get a link with the identifier. Nobody types it."
+  facts: {identifier.recognised_code: false, identifier.several_places: true, identifier.seen_outside: true, identifier.typed_by_people: false}
+  expect: {options: [Time-Ordered UUID, Separate Public Identifier]}
+  because: "The UUID shows outsiders when the ticket was sold."
 - id: ids-start
   decision: DA-ADR-0022
   situation: "A team wants to use the e-mail address as the key for customers."
@@ -620,50 +632,68 @@ scenarios:
   because: "Large files do not belong in the database, but the claim does."
 - id: store-sales-reports
   decision: DA-ADR-0023
-  situation: "Analysts add up millions of sales of all shops over five years. Every sale is a short record in a table."
-  facts: {datastore.large_files: false, modeling.for_analysis: true, datastore.heavy_reports: true}
+  situation: "Analysts add up millions of sales of all shops over five years. Every sale is a short record in a table. A test shows that it is too much for one ordinary database."
+  facts: {datastore.large_files: false, datastore.measurements: false, modeling.for_analysis: true, datastore.heavy_reports: true, platform.one_database_enough: false}
   expect: {options: [Column-Oriented Database]}
   because: "Totals over many rows, with a few columns."
+- id: store-reports-slow-counter
+  decision: DA-ADR-0023
+  situation: "The monthly reports of a garage chain slow down the work at the counter. In a test, a copy in one ordinary database made them quickly, and the data grows slowly."
+  facts: {datastore.large_files: false, datastore.measurements: false, modeling.for_analysis: true, datastore.heavy_reports: true, platform.one_database_enough: true}
+  expect: {options: [Reporting Database], avoid: [A New Database for Every Need]}
+  because: "Keeping reports away from daily work is enough."
+- id: store-water-pressure
+  decision: DA-ADR-0023
+  situation: "A water company gets the pressure of ten thousand sensors every second. In a test, a relational database split by day could not keep up."
+  facts: {datastore.large_files: false, datastore.measurements: true, datastore.proven_shortfall: true}
+  expect: {options: [Time-Series Database]}
+  because: "Very many measurements, with proof."
+- id: store-greenhouse
+  decision: DA-ADR-0023
+  situation: "A grower measures the temperature in four greenhouses every minute. Nobody has tested whether a relational database falls short."
+  facts: {datastore.large_files: false, datastore.measurements: true, datastore.proven_shortfall: false}
+  expect: {options: [Relational Database]}
+  because: "Few measurements, and no proof that another product is needed."
 - id: store-small-reports
   decision: DA-ADR-0023
   situation: "A sports club wants a monthly report on its two thousand members. The present database makes it within a second."
-  facts: {datastore.large_files: false, modeling.for_analysis: true, datastore.heavy_reports: false}
+  facts: {datastore.large_files: false, datastore.measurements: false, modeling.for_analysis: true, datastore.heavy_reports: false}
   expect: {options: [Relational Database], avoid: [A New Database for Every Need]}
   because: "Reports are no reason for another product when there are few rows."
 - id: store-new-app
   decision: DA-ADR-0023
   situation: "A small team starts a new application for appointments and thinks about a document database. Nobody has tested whether a relational database falls short."
-  facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: false}
+  facts: {datastore.large_files: false, datastore.measurements: false, modeling.for_analysis: false, datastore.proven_shortfall: false}
   expect: {options: [Relational Database]}
   because: "There is no proof that a relational database is not enough."
 - id: store-fraud
   decision: DA-ADR-0023
   situation: "While it handles payments, a bank follows them through any number of accounts. A test showed that this takes minutes in the current relational database."
-  facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: true}
+  facts: {datastore.large_files: false, datastore.measurements: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: true}
   expect: {options: [Graph Database]}
   because: "Paths of unknown length, with proof."
 - id: store-carts
   decision: DA-ADR-0023
   situation: "A large web shop reads and saves millions of shopping carts, always by session number and nothing else. A test shows that the relational database cannot keep up."
-  facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: false, datastore.only_by_key: true}
+  facts: {datastore.large_files: false, datastore.measurements: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: false, datastore.only_by_key: true}
   expect: {options: [Key-Value Store]}
   because: "The key is always known."
 - id: store-product-search
   decision: DA-ADR-0023
   situation: "Customers search products by words, with typing errors, and want the best result first. In a test, the relational database gave poor results."
-  facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: false, datastore.only_by_key: false, datastore.text_search: true}
+  facts: {datastore.large_files: false, datastore.measurements: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: false, datastore.only_by_key: false, datastore.text_search: true}
   expect: {options: [Search Index]}
   because: "The index is a copy, the database stays."
 - id: store-marketplace
   decision: DA-ADR-0023
   situation: "A marketplace shows millions of products, each kind with its own properties. A product is always read and saved as one whole. Buyers choose on properties, not by searching in text. A JSON column in the relational database was tested and was too slow."
-  facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: false, datastore.only_by_key: false, datastore.text_search: false, modeling.read_as_whole: true}
+  facts: {datastore.large_files: false, datastore.measurements: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: false, datastore.only_by_key: false, datastore.text_search: false, modeling.read_as_whole: true}
   expect: {options: [Document Database]}
   because: "Items are read as a whole and differ in structure."
 - id: store-slow-orders
   decision: DA-ADR-0023
   situation: "The order system is slow in a realistic test on a relational database. The questions are ordinary, such as the open orders of a customer or a day, without searching in text. Several departments change parts of an order in their daily work."
-  facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: false, datastore.only_by_key: false, datastore.text_search: false, modeling.read_as_whole: false}
+  facts: {datastore.large_files: false, datastore.measurements: false, modeling.for_analysis: false, datastore.proven_shortfall: true, modeling.follows_paths: false, datastore.only_by_key: false, datastore.text_search: false, modeling.read_as_whole: false}
   expect: {options: [Relational Database]}
   because: "Another kind of store does not solve this. Look for the cause first."
 - id: store-start
@@ -688,20 +718,26 @@ scenarios:
   because: "The result is needed, but nobody can keep a connection open for two days."
 - id: interact-payment-news
   decision: DA-ADR-0024
-  situation: "A payment provider tells web shops that a payment has arrived. It does not need an answer to go on."
-  facts: {interaction.result_needed: false, interaction.outside_receiver: true}
-  expect: {options: [Webhook]}
+  situation: "A payment provider tells web shops that a payment has arrived. It does not need an answer to go on. Each shop has an address that can always be called. The provider saves the payment itself, and no shop may miss one."
+  facts: {interaction.result_needed: false, interaction.outside_receiver: true, interaction.receiver_can_be_called: true, interaction.saves_and_sends: true}
+  expect: {options: [Webhook, Transactional Outbox]}
   because: "The receivers are other organisations."
+- id: interact-small-care-providers
+  decision: DA-ADR-0024
+  situation: "A hospital passes referrals to small care providers. It does not wait for an answer. Their systems cannot be called from outside, and a delay of fifteen minutes is fine."
+  facts: {interaction.result_needed: false, interaction.outside_receiver: true, interaction.receiver_can_be_called: false}
+  expect: {options: [Polling for Changes]}
+  because: "The receivers cannot be called, so they collect the referrals."
 - id: interact-order-cancelled
   decision: DA-ADR-0024
-  situation: "The warehouse, finance and customer service of a company must react when an order is cancelled. The order system does not wait for them."
-  facts: {interaction.result_needed: false, interaction.outside_receiver: false, interaction.several_receivers: true}
-  expect: {options: [Event-Driven Integration]}
+  situation: "The warehouse, finance and customer service of a company must react when an order is cancelled. The order system does not wait for them. It saves the cancellation itself, and nobody may miss it."
+  facts: {interaction.result_needed: false, interaction.outside_receiver: false, interaction.several_receivers: true, interaction.saves_and_sends: true}
+  expect: {options: [Event-Driven Integration, Transactional Outbox]}
   because: "Several systems react to the same event."
 - id: interact-confirmation-mail
   decision: DA-ADR-0024
-  situation: "A web shop passes confirmation e-mails to its own mail system, which is sometimes down. No other system uses these messages, and the order goes on without them."
-  facts: {interaction.result_needed: false, interaction.outside_receiver: false, interaction.several_receivers: false}
+  situation: "A web shop passes confirmation e-mails to its own mail system, which is sometimes down. No other system uses these messages, and the order goes on without them. An e-mail that gets lost now and then is no problem."
+  facts: {interaction.result_needed: false, interaction.outside_receiver: false, interaction.several_receivers: false, interaction.saves_and_sends: false}
   expect: {options: [Message Queue]}
   because: "One receiver, and the shop does not have to wait."
 - id: interact-start
@@ -715,41 +751,53 @@ scenarios:
 - id: schema-new-field
   decision: DA-ADR-0025
   situation: "A team wants to add an optional delivery window to its order messages. Everyone who reads the messages can go on without a change."
-  facts: {schema.users_unaffected: true}
+  facts: {schema.meaning_changes: false, schema.users_unaffected: true}
   expect: {options: [Compatible Changes Only]}
   because: "Nobody has to do anything."
 - id: schema-own-database
   decision: DA-ADR-0025
   situation: "A team renames a column in the database of its own application. Nobody else reads it."
-  facts: {schema.users_unaffected: false, schema.all_users_at_once: true}
+  facts: {schema.meaning_changes: false, schema.users_unaffected: false, schema.all_users_at_once: true}
   expect: {options: [Coordinated Change]}
   because: "One team owns the data and all programs."
 - id: schema-split-name
   decision: DA-ADR-0025
   situation: "The customer name is split into two fields. Six teams inside the company use it. They cannot change on the same day, but all agree to move within three months."
-  facts: {schema.users_unaffected: false, schema.all_users_at_once: false, schema.users_will_move: true}
+  facts: {schema.meaning_changes: false, schema.users_unaffected: false, schema.all_users_at_once: false, schema.users_will_move: true}
   expect: {options: [Parallel Change]}
   because: "Known users who need some time."
 - id: schema-public-api
   decision: DA-ADR-0025
   situation: "A public interface needs another structure for addresses. Hundreds of unknown programs use it."
-  facts: {schema.users_unaffected: false, schema.all_users_at_once: false, schema.users_will_move: false}
+  facts: {schema.meaning_changes: false, schema.users_unaffected: false, schema.all_users_at_once: false, schema.users_will_move: false}
   expect: {options: [Versions Side by Side]}
   because: "Unknown users cannot be asked to move."
+- id: schema-price-with-tax
+  decision: DA-ADR-0025
+  situation: "The price in the order messages will include tax from now on. The structure stays the same. Five known teams use it, and all agree to move within two months, but not on the same day."
+  facts: {schema.meaning_changes: true, schema.all_users_at_once: false, schema.users_will_move: true}
+  expect: {options: [Parallel Change]}
+  because: "Every program keeps running and every total is wrong, so it counts as a breaking change."
 - id: schema-start
   decision: DA-ADR-0025
   situation: "A data owner asks for rules on changing tables that others use."
   facts: {}
-  expect: {options: [], asks: schema.users_unaffected}
-  because: "First see which changes users do not notice."
+  expect: {options: [], asks: schema.meaning_changes}
+  because: "A change in meaning is the most dangerous, because no program notices it."
 
 # ---------------------------------------------------------------- where data quality is checked (DA-ADR-0026)
 - id: quality-birth-date
   decision: DA-ADR-0026
-  situation: "Employees type dates of birth in the company's own system, and some are in the future."
-  facts: {quality.preventable_at_entry: true}
-  expect: {options: [Check at Entry]}
+  situation: "Employees type dates of birth in the company's own system, and some are in the future. That is annoying, but does little harm."
+  facts: {quality.preventable_at_entry: true, quality.harmful_if_used: false}
+  expect: {options: [Check at Entry, Data Quality Monitoring]}
   because: "The person who knows the answer is still there."
+- id: quality-medicine-dose
+  decision: DA-ADR-0026
+  situation: "Nurses type the dose of a medicine in the hospital's own system. The dose then goes to the pump through two other systems. Each dose can be checked by itself, and a wrong one is worse than a late one."
+  facts: {quality.preventable_at_entry: true, quality.harmful_if_used: true, quality.records_judged_alone: true}
+  expect: {options: [Check at Entry, Data Quality Gate]}
+  because: "The data can still be damaged after the entry, and a mistake does harm."
 - id: quality-supplier-accounts
   decision: DA-ADR-0026
   situation: "A supplier delivers payments, and some account numbers are not valid. The supplier cannot change its system. Each number can be checked by itself, and a payment to the wrong account is worse than a late one."

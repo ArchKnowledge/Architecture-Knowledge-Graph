@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.1
+version: 0.3.0
 created: 2026-09-29
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, https://doi.org/10.14778/3229863.3229867"
 evidence:
@@ -46,7 +46,7 @@ Pipelines between layers, producer interfaces, migrations.
 
 ## Solution
 
-At each gate, evaluate owned rules (per [[Data Quality Dimension|dimension]]) with a severity: **blocking** (stop/quarantine), **warning** (pass and flag), **info**. Record results as quality metadata and route issues to the owning steward.
+At each gate, evaluate owned rules (per [[Data Quality Dimension|dimension]]) with a severity: **blocking** (stop/quarantine), **warning** (pass and flag), **info**. Record results as quality metadata and route issues to the owning steward. Set a limit too: when more records fail than normal, hold back the whole load, because the mistake is then probably in the delivery itself.
 
 ## Architecture
 
