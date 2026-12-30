@@ -559,7 +559,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, conformance_tests, impact_tests, suspect_tests, link_tests, review_sheet_tests, vocabulary_tests, question_tests, honesty_tests, assistant_tests, meaning_tests, advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, conformance_tests, pipeline_tests, impact_tests, suspect_tests, link_tests, review_sheet_tests, vocabulary_tests, question_tests, honesty_tests, assistant_tests, meaning_tests, advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -1036,6 +1036,56 @@ def conformance_tests() -> list:
         (Path(tmp) / "x.yaml").write_text("systems: [", encoding="utf-8")
         codes = [run_tool("conformance", str(Path(tmp) / n)) for n in ("x.yaml", "none.yaml")]
     res.append((all(x.returncode == 2 and "cannot read" in x.stderr and "Traceback" not in x.stderr for x in codes), "conformance: a file that cannot be read is told apart", codes[0].stderr))
+    return res
+
+
+def pipeline_tests() -> list:
+    """The step of the reusable GitHub action, run here as GitHub runs it: with bash, and with its input in environment variables."""
+    import yaml
+    import dakb
+    folder = dakb.ROOT / ".github" / "actions" / "check-architecture"
+    action = yaml.safe_load((folder / "action.yml").read_text(encoding="utf-8"))
+    steps = action["runs"]["steps"]
+    script = steps[-1]["run"]
+    examples = dakb.ROOT / "23-examples" / "architecture-check"
+    res = []
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+
+        def step(file, fail="false", python=sys.executable):
+            note = t / "summary.md"
+            note.write_text("", encoding="utf-8")
+            r = subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", script], capture_output=True, text=True, cwd=t, env={
+                **os.environ, "ARCHITECTURE": str(file), "FAIL": fail, "GITHUB_ACTION_PATH": str(folder), "CHECK_ARCHITECTURE_PYTHON": python, "GITHUB_STEP_SUMMARY": str(note)})
+            return r, note.read_text(encoding="utf-8")
+        wrong, repaired = examples / "web-shop.yaml", examples / "web-shop-repaired.yaml"
+        r, note = step(wrong)
+        res.append((r.returncode == 0 and r.stdout.count("::warning ") == 4 and r.stdout.count("::notice ") == 1 and "::error" not in r.stdout
+                    and "break a rule: 4" in note and "drafts" in note, "pipeline: by default a broken rule is a warning, and the summary says what was not checked", r.stdout + r.stderr + note))
+        r, _ = step(wrong, "true")
+        res.append((r.returncode == 1 and r.stdout.count("::error ") == 4, "pipeline: stops the pull request when the organisation chooses that", r.stdout + r.stderr))
+        r, _ = step(repaired, "true")
+        res.append((r.returncode == 0 and "::" not in r.stdout, "pipeline: the repaired example passes without a message", r.stdout + r.stderr))
+        (t / "typo.yaml").write_text("systems: {A: {}}\ndata: {X: {onwer: B}}\n", encoding="utf-8")
+        failed = {"no file": step("none.yaml"), "a misspelled field": step("typo.yaml"), "an unclear choice": step(wrong, "maybe"), "a crash": step(wrong, python="/bin/false")}
+        res.append((all(r.returncode not in (0, None) for r, _ in failed.values()) and all("::error" in failed[k][0].stdout for k in list(failed)[:3]),
+                    "pipeline: what cannot be checked always stops the job, also when it only warns", str({k: (r.returncode, r.stdout, r.stderr[-200:]) for k, (r, _) in failed.items()})))
+        evil = "X\n::add-mask::a\r::error::b%0A::debug::c</pre><img src=x>"
+        name = "a b;$(touch hacked),c:d.yaml"
+        (t / name).write_text(yaml.safe_dump({"systems": {"A": {}}, "data": {evil: {"owner": []}}}), encoding="utf-8")
+        r, note = step(name)
+        commands = [x for x in re.split(r"[\r\n]", r.stdout) if x.startswith("::")]
+        res.append((r.returncode == 0 and len(commands) == 4 and all(re.match(r"::(warning|notice) file=a b;\$\(touch hacked\)%2Cc%3Ad\.yaml,title=", x) for x in commands)
+                    and "%250A" in r.stdout and note.count("</pre>") == 1 and "<img" not in note and not (t / "hacked").exists(),
+                    "pipeline: text from the description or its name cannot start a command", r.stdout + r.stderr + note))
+    used = [s["uses"] for s in steps if "uses" in s]
+    res.append((all(re.search(r"@[0-9a-f]{40}$", u) for u in used) and not any("${{" in s.get("run", "") for s in steps),
+                "pipeline: uses fixed versions, and puts no input in a script", str(used)))
+    readme = (dakb.ROOT / "README.md").read_text(encoding="utf-8")
+    shown = yaml.safe_load(readme.split("`.github/workflows/architecture.yml`:")[1].split("```yaml")[1].split("```")[0])
+    use = shown["jobs"]["check"]["steps"][-1]
+    res.append((use["uses"].split("@")[0].endswith("/" + folder.relative_to(dakb.ROOT).as_posix()) and set(use["with"]) == set(action["inputs"]) and shown["permissions"] == {"contents": "read"},
+                "pipeline: the README shows the action with its real place and inputs", str(use)))
     return res
 
 

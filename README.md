@@ -187,6 +187,28 @@ python 00-system/validation/dakb.py conformance 23-examples/architecture-check/w
 
 Copy the example to a place outside this repository to describe your own. The command reads the file on your computer, and stores or sends nothing. You can also describe your architecture to [an AI assistant with the MCP server](#ask-it-from-an-ai-assistant): it runs the same check, and asks for what you did not mention. What you type then goes to the supplier of your assistant. See the [worked example](https://archknowledge.github.io/knowledge/da-exa-0005.html) for the answer it gives.
 
+**Check it on every pull request.** Keep the description in a repository of your own on GitHub, and add this file there as `.github/workflows/architecture.yml`:
+
+```yaml
+name: architecture
+on:
+  pull_request:
+    paths: [architecture.yaml]
+permissions:
+  contents: read   # the check only reads
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ArchKnowledge/Architecture-Knowledge-Graph/.github/actions/check-architecture@COMMIT
+        with:
+          architecture: architecture.yaml
+          fail-on-violation: "false"   # "true" stops a pull request that breaks a rule
+```
+
+Replace `COMMIT` by the full ID of the [latest commit](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/commits/main). The rules are drafts and can change; with a fixed commit they change only when you choose a newer one. The check then runs on the computers of GitHub, where your repository already is, and sends nothing elsewhere. In a public repository, everybody can read the description and the findings. Start with warnings, and make it stop pull requests when the findings have been right for a while.
+
 **Before you change data that others use:** `dakb.py impact` says which changes break something, which ones a person must judge, and which systems get the data. An existing open-source tool compares the two versions. See the [worked example](https://archknowledge.github.io/knowledge/da-exa-0006.html).
 
 ## Where it is heading: a decision machine

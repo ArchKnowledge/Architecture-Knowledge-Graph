@@ -1,0 +1,40 @@
+name: Check an architecture
+description: Checks a described architecture (systems, data and flows) against the rules of the Architecture Knowledge Graph.
+# For use in any repository; see "Check it on every pull request" in the README. It only reads the file: it sends nothing,
+# changes nothing and needs no secret. Text from the file goes to the script as a file, and never into the script itself.
+inputs:
+  architecture:
+    description: Path of the YAML file that describes the architecture, for example architecture.yaml
+    required: true
+  fail-on-violation:
+    description: "true stops the pull request when a rule is broken; false only shows a warning"
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+      id: python
+      with:
+        python-version: "3.11"
+        update-environment: false  # the rest of the job keeps its own Python
+    - name: Install PyYAML, apart from the rest of the job
+      shell: bash
+      env:
+        BASE_PYTHON: ${{ steps.python.outputs.python-path }}
+      run: |
+        "$BASE_PYTHON" -m venv "$RUNNER_TEMP/check-architecture"
+        "$RUNNER_TEMP/check-architecture/bin/pip" install --quiet --disable-pip-version-check --only-binary :all: PyYAML==6.0.5
+        echo "CHECK_ARCHITECTURE_PYTHON=$RUNNER_TEMP/check-architecture/bin/python" >> "$GITHUB_ENV"
+    - name: Check
+      shell: bash
+      env:
+        ARCHITECTURE: ${{ inputs.architecture }}
+        FAIL: ${{ inputs.fail-on-violation }}
+      run: |
+        case "$FAIL" in
+          true) level=error ;;
+          false) level=warning ;;
+          *) echo "::error::fail-on-violation must be true or false"; exit 2 ;;
+        esac
+        # `warning` gives 0 for a broken rule. A file that cannot be checked always stops the job.
+        "$CHECK_ARCHITECTURE_PYTHON" "$GITHUB_ACTION_PATH/../../../00-system/validation/dakb.py" conformance --annotate "$level" -- "$ARCHITECTURE"

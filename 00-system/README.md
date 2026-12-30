@@ -38,7 +38,7 @@ The knowledge base's own architecture. Governed by the **maintainer** role (CODE
 | `assistant_test.py` | Tests an AI assistant: does it turn a situation in plain words into the right facts, and does it leave out what the text does not tell? Makes a sheet for the assistant and scores its answers |
 | `mcp_server.py` | MCP server: search, objects, advice and an architecture check for AI assistants, read-only; needs `requirements-mcp.txt` | started by an MCP client (see the main README) |
 | `rules_engine.py` | Validation engine (architecture rules) | `rules` |
-| `conformance.py` | Checks a described architecture against the architecture rules | `conformance FILE` |
+| `conformance.py` | Checks a described architecture against the architecture rules | `conformance FILE`; in the pipeline of any repository with `.github/actions/check-architecture` |
 | `change_impact.py` | Says what a change to shared data breaks, what a person must judge and which systems get the data; reads the result of the Data Contract CLI | `impact CHANGES --architecture FILE --data NAME` |
 | `generators.py` | Metamodel artifacts | `generate [--check]` |
 | `report.py` | Change reports | `report` |

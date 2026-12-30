@@ -5,7 +5,7 @@ Two licences apply. Both allow commercial use.
 | What | Licence | Full text |
 |---|---|---|
 | **Knowledge and documentation:** the knowledge objects, the metamodel in `00-system/` (vocabularies, schemas, templates, ontology, governance rules), the documentation, and the text of the website | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (`CC-BY-4.0`) | [`LICENSE`](LICENSE) |
-| **Code:** `00-system/validation/*.py`, `website/build.py`, `website/src/layout.html`, `website/src/assets/` and `.github/workflows/` | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) (`Apache-2.0`) | [`LICENSE-CODE`](LICENSE-CODE) |
+| **Code:** `00-system/validation/*.py`, `website/build.py`, `website/src/layout.html`, `website/src/assets/`, `.github/workflows/` and `.github/actions/` | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) (`Apache-2.0`) | [`LICENSE-CODE`](LICENSE-CODE) |
 
 Copyright 2026 DaLuSt and the contributors to the Architecture Knowledge Graph.
 
