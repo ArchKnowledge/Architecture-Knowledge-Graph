@@ -13,17 +13,21 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, https://doi.org/10.14778/3229863.3229867"
   - "UK Government, The Government Data Quality Framework: guidance, 2020, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance"
   - "AWS, AWS Glue Data Quality, https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html"
+  - "Google, Site Reliability Engineering, chapter 6, Monitoring Distributed Systems, https://sre.google/sre-book/monitoring-distributed-systems/"
 evidence:
   - {type: source-check, ref: "Schelter et al. 2018, sections 3.2 to 3.4", date: 2026-12-24, note: "Grade B. Supports: keep the measurements of each run, follow them over time, and look for values that differ from what is usual. Checked by an AI assistant."}
   - {type: source-check, ref: "UK Government 2020, guidance", date: 2026-12-24, note: "Grade B. Supports: write down the results of each check, so that you can compare later, and automate the checks. Checked by an AI assistant."}
   - {type: source-check, ref: "AWS, Glue Data Quality", date: 2026-12-24, note: "Grade A for AWS Glue, grade C in general. Supports: data can be checked while it moves and while it is stored, and unusual values can be found automatically. Checked by an AI assistant."}
+  - {type: source-check, ref: "Google, Site Reliability Engineering, chapter 6", date: 2026-12-30, note: "Grade B, about systems and not about data. Supports: every alarm must ask for action, or people stop reading them. Checked by an AI assistant."}
+  - {type: source-check, ref: "The Government Data Quality Framework: guidance, on reporting", date: 2026-12-30, note: "Grade B. Supports: tell the users about the quality of the data, so that they can use it in the right way. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/221", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Let data through, measure its quality regularly, and warn somebody when it differs from normal.
 realizes:
 - '[[Data Quality]]'
@@ -49,7 +53,7 @@ Much data with small mistakes, or mistakes that no fixed rule describes.
 
 ## Solution
 
-Measure the same things after every load: how much is empty, how many rows there are, how old the data is. Keep the results. Warn when a value differs clearly from normal. Give each warning to one person, and use it to find the cause at the source.
+Measure the same things after every load: how much is empty, how many rows there are, how old the data is. Keep the results. Show them to the users too, next to the data. Warn when a value differs clearly from normal. Give each warning to one person, and use it to find the cause at the source.
 
 ## Architecture
 
@@ -68,7 +72,7 @@ Data → measure → history of measurements → different from normal? → mess
 
 ## Risks
 
-- So many warnings that nobody reads them. Start with a few.
+- So many warnings that nobody reads them. Start with a few, and delete warnings that nobody acts on.
 - Slowly growing mistakes start to look normal.
 
 ## When to Use

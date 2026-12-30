@@ -13,13 +13,15 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-30
 sources:
   - "IETF, RFC 9562, Universally Unique IDentifiers (UUIDs), 2024, https://www.rfc-editor.org/rfc/rfc9562"
 evidence:
   - {type: source-check, ref: "IETF, RFC 9562", date: 2026-12-23, note: "Grade A. Supports: no central body is needed; version 7 starts with the time, so new values are close together in an index; random versions can be much slower there; do not assume that a UUID is hard to guess. Checked by an AI assistant."}
+  - {type: source-check, ref: "RFC 9562, sections 6.1 and 6.13", date: 2026-12-30, note: "Grade A. Supports: no guarantee about how close the time in it is to the real time; store it as 128 bits where possible, because text takes 288 bits. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/221", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Let every place create its own identifiers of 128 bits that start with the time, so that they do not clash and stay fast in a database.
 realizes:
 - '[[Identifier]]'
@@ -62,12 +64,13 @@ System C → UUID ┘
 
 ## Disadvantages
 
-- 16 bytes, where a number takes 4 or 8.
+- 16 bytes, where a number takes 4 or 8. Store it as a UUID and not as text, which takes more than twice the space.
 - Nobody can read it out over the phone.
 
 ## Risks
 
 - It is treated as a secret. The standard says not to do that: always check who may see the record.
+- The time in it is used as the date of the record. The standard does not guarantee that it is right, so keep a separate date field.
 - The identifier shows when the record was made. If that must stay hidden, add a [[Separate Public Identifier]].
 
 ## When to Use

@@ -13,13 +13,15 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "OWASP, Insecure Direct Object Reference Prevention Cheat Sheet, https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html"
 evidence:
   - {type: source-check, ref: "OWASP, identifier complexity", date: 2026-12-23, note: "Grade B. Supports: a value that is hard to guess makes it harder to find records of others, and checking access stays necessary. Checked by an AI assistant."}
+  - {type: source-check, ref: "OWASP, Insecure Direct Object Reference Prevention, on the check after fetching", date: 2026-12-30, note: "Grade B. Supports: the same answer for a record that is missing and one that is not allowed, when its existence is sensitive. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/221", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Keep a short number inside, and show outsiders a second, random identifier.
 realizes:
 - '[[Identifier]]'
@@ -45,7 +47,7 @@ Identifiers in web addresses, letters or interfaces for others.
 
 ## Solution
 
-Give each record a second identifier that is random and has no meaning. Use it everywhere outside, and translate it at the edge of the system. Check for every request whether this person may see the record.
+Give each record a second identifier that is random and has no meaning. Use it everywhere outside, and translate it at the edge of the system. Check for every request whether this person may see the record. Give the same answer for "does not exist" and "not allowed" when nobody may know that the record exists.
 
 ## Architecture
 
