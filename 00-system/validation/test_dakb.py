@@ -559,7 +559,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, conformance_tests, suspect_tests, link_tests, review_sheet_tests, vocabulary_tests, question_tests, honesty_tests, assistant_tests, meaning_tests, advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, conformance_tests, impact_tests, suspect_tests, link_tests, review_sheet_tests, vocabulary_tests, question_tests, honesty_tests, assistant_tests, meaning_tests, advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -1039,6 +1039,62 @@ def conformance_tests() -> list:
     return res
 
 
+def impact_tests() -> list:
+    """The example gives the answer on its page, a change in meaning is never safe, and unreadable input never means "nothing breaks"."""
+    import copy
+    import change_impact as c
+    import dakb
+    folder, shop = dakb.ROOT / "23-examples" / "shared-data-change", str(dakb.ROOT / "23-examples/architecture-check/web-shop.yaml")
+    file = str(folder / "orders-changes.json")
+    changes = json.loads(Path(file).read_text(encoding="utf-8"))
+    r = run_tool("impact", file, "--architecture", shop, "--data", "Order", "--system", "Shop")
+    page = (dakb.ROOT / "23-examples" / "Shared Data Change Example.md").read_text(encoding="utf-8")
+    res = [(r.returncode == 1 and r.stdout.strip() and r.stdout.strip() in page, "impact: the example gives the answer on its page", r.stdout + r.stderr)]
+    command = r.stdout.split("  python 00-system/validation/dakb.py ")[1].splitlines()[0].split()
+    advice = run_tool(*command)
+    res.append(("NEXT QUESTION" in advice.stdout and "one release" in advice.stdout, "impact: the command that it suggests works and asks the next question", advice.stdout + advice.stderr))
+
+    def e(path, change="updated", level="info", rule=c.FALLBACK, direction=None, old=None, new=None):
+        return {"path": path, "change_type": change, "level": level, "rule_id": rule, "direction": direction, "old_value": old, "new_value": new}
+
+    def kinds(*entries):
+        return {k: [x["what"] for x in v] for k, v in c.sort_changes(list(entries)).items() if v}
+    p = "schema.orders.properties."
+    cases = {
+        "a new description": (kinds(e(p + "amount.description", old="without tax", new="with tax")), {"judge": ["orders.amount.description"]}),
+        "something this command does not know": (kinds(e(p + "amount.somethingNew", "added")), {"judge": ["orders.amount.somethingNew"]}),
+        "a warning of the tool": (kinds(e(p + "amount.x", level="warning", rule="r")), {"judge": ["orders.amount.x"]}),
+        "a new field with personal data": (kinds(e(p + "phone", "added", rule="property-added-or-removed"), e(p + "phone.logicalType", "added", rule="type-changed"), e(p + "phone.classification", "added")),
+                                           {"judge": ["orders.phone.classification"], "safe": ["orders.phone"]}),
+        "a removed value in a list": (kinds(e(p + "status.enum.sent", "removed"), e(p + "status.enum.sent.value", "removed", rule="enum-constraint-changed")), {"safe": ["orders.status.enum.sent.value"]}),
+        "a removed field, once": (kinds(e(p + "note", "removed", "error", "property-added-or-removed"), e(p + "note.description", "removed")), {"breaks": ["orders.note"]}),
+        "a new version number": (kinds(e("version")), {}),
+        "a field called properties": (kinds(e(p + "properties", "removed", "error", "property-added-or-removed")), {"breaks": ["orders.properties"]})}
+    wrong = {k: got for k, (got, want) in cases.items() if got != want}
+    res.append((not wrong, "impact: sorts changes into breaking, to judge and safe", str(wrong)))
+
+    a = {"systems": dict.fromkeys("ABCD"), "data": {"X": {"source": "A"}, "Y": None},
+         "flows": [{"from": "A", "to": "B", "data": ["X"]}, {"from": "B", "to": "C", "data": ["X"]}, {"from": "C", "to": "A", "data": ["X"]}, {"from": "A", "to": "D", "data": ["Y"]}]}
+    res.append((c.users(a, "X", "A") == [{"system": "B", "through": []}, {"system": "C", "through": ["B"]}] and not c.users(a, "Y", "B"),
+                "impact: follows the data through other systems, also in a circle", str(c.users(a, "X", "A"))))
+
+    broken = {"not a result": {}, "no list": {"entries": 1}, "another perspective": {**changes, "perspective": "producer"}, "a contradiction": {**changes, "is_breaking": False}}
+    for name, change in {"an unknown level": {"level": "fatal"}, "no path": {"path": None}, "no rule": {"rule_id": None}}.items():
+        broken[name] = copy.deepcopy(changes)
+        broken[name]["entries"][0].update(change)
+    accepted = [k for k, v in broken.items() if not c.problems(v)]
+    res.append((not accepted and not c.problems(changes), "impact: refuses a result that it cannot read, instead of calling it safe", str(accepted)))
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "x.json").write_text("Traceback", encoding="utf-8")
+        calls = {"cannot read": [str(Path(tmp) / "x.json"), "--data", "Order", "--system", "Shop"], "2 sources": [file, "--data", "Order"],
+                 "not under data": [file, "--data", "Nope"], "not under systems": [file, "--data", "Stock", "--system", "Mars"]}
+        bad = {k: x.stderr for k, v in calls.items() if (x := run_tool("impact", *v, "--architecture", shop)).returncode != 2 or k not in x.stderr or "Traceback (" in x.stderr}
+    res.append((not bad, "impact: explains wrong input", str(bad)))
+    quiet = c.render({"data": "X", "system": "A", "owner": [], "breaks": [], "judge": [], "safe": [], "users": [], "decision": {"title": "T"}, "question": "Q"})
+    res.append(("names no system" in quiet, "impact: no known users is a reason to look, not to go ahead", quiet))
+    return res
+
+
 def link_tests() -> list:
     """Which web addresses count as broken. No internet needed: the visits are made up."""
     from types import SimpleNamespace
@@ -1172,7 +1228,7 @@ def advisor_tests() -> list:
     graph = dakb.load_docs()
     products = lambda name: [p["title"] for p in de.option_record(graph, name)["example_products"]]
     graph.by_stem["valkey"][0].meta["lifecycle_status"] = "end-of-support"
-    res.append((products("Message Queue") == ["RabbitMQ"] and not products("Key-Value Store") and not products("Data Contract"),
+    res.append((products("Message Queue") == ["RabbitMQ"] and not products("Key-Value Store") and not products("Tolerant Reader") and products("Data Contract") == ["Data Contract CLI"],
                 "advise: an option names example products, and none that is out of support", str(products("Message Queue"))))
     res.append((a["comparison"][0]["ranking"][0]["because"]["effort"] and not a["conflicts"],
                 "advise: scores come with reasons, and the default weights do not count as a disagreement", str(a["conflicts"])))

@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Kiran Prakash, Governing data products using fitness functions, martinfowler.com, 2024, https://martinfowler.com/articles/fitness-functions-data-products.html"
   - "Paul and Wang, Fitness function-driven development, Thoughtworks, 2019, https://www.thoughtworks.com/insights/articles/fitness-function-driven-development"
@@ -63,7 +63,7 @@ A sensible order to start with, from what gives most for the least work. This is
 | 6 | Code follows the agreed layers | the code | each pull request |
 | 7 | A decision is written down for each large change | a template in the pull request | by a person, in the design review |
 
-Checks 1, 3 and 4 can be tried with `dakb.py conformance`; see [[Architecture Check Example]].
+Checks 1, 3 and 4 can be tried with `dakb.py conformance`; see [[Architecture Check Example]]. Check 2 can be tried with `dakb.py impact`; see [[Shared Data Change Example]].
 
 ## Architecture
 

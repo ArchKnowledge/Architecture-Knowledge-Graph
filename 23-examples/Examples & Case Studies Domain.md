@@ -26,4 +26,5 @@ Objects are listed if their `domain` is **Examples & Case Studies** or they live
 - [[Insurance Policy History Example]] `DA-EXA-0001` · proposed — Fictitious worked example: taking a history-strategy decision for policy data from requirement to recommendation, using the decision tree...
 - [[Merged Clinics Patient Data Example]] `DA-EXA-0003` · proposed — Fictitious worked example of three merged clinics that bring their patient data together with care for safety and privacy, in six decisions.
 - [[Municipal Reporting Example]] `DA-EXA-0004` · proposed — Fictitious worked example of a municipality with a small data team that sets up reliable reports, in seven decisions.
+- [[Shared Data Change Example]] `DA-EXA-0006` · proposed — Fictitious worked example of finding out what a change to the orders of a web shop breaks, and which systems notice it.
 <!-- END GENERATED -->

@@ -1,0 +1,240 @@
+{
+  "v1": "23-examples/shared-data-change/orders-v1.odcs.yaml",
+  "v2": "23-examples/shared-data-change/orders-v2.odcs.yaml",
+  "perspective": "consumer",
+  "summary": [
+    {
+      "path": "schema.orders.properties.amount",
+      "change_type": "updated",
+      "level": "info",
+      "direction": null,
+      "message": "Info impact at schema.orders.properties.amount",
+      "rule_id": "summary:metadata-or-unknown-change",
+      "old_value": "Total amount without tax",
+      "new_value": "Total amount with tax"
+    },
+    {
+      "path": "schema.orders.properties.customer_name",
+      "change_type": "removed",
+      "level": "error",
+      "direction": null,
+      "message": "Error impact at schema.orders.properties.customer_name",
+      "rule_id": "summary:property-added-or-removed",
+      "old_value": null,
+      "new_value": null
+    },
+    {
+      "path": "schema.orders.properties.delivery_window",
+      "change_type": "added",
+      "level": "info",
+      "direction": null,
+      "message": "Info impact at schema.orders.properties.delivery_window",
+      "rule_id": "summary:property-added-or-removed",
+      "old_value": null,
+      "new_value": null
+    },
+    {
+      "path": "schema.orders.properties.first_name",
+      "change_type": "added",
+      "level": "info",
+      "direction": null,
+      "message": "Info impact at schema.orders.properties.first_name",
+      "rule_id": "summary:property-added-or-removed",
+      "old_value": null,
+      "new_value": null
+    },
+    {
+      "path": "schema.orders.properties.last_name",
+      "change_type": "added",
+      "level": "info",
+      "direction": null,
+      "message": "Info impact at schema.orders.properties.last_name",
+      "rule_id": "summary:property-added-or-removed",
+      "old_value": null,
+      "new_value": null
+    },
+    {
+      "path": "schema.orders.properties.status.enum.returned",
+      "change_type": "added",
+      "level": "error",
+      "direction": null,
+      "message": "Error impact at schema.orders.properties.status.enum.returned",
+      "rule_id": "summary:enum-constraint-changed",
+      "old_value": null,
+      "new_value": "returned"
+    },
+    {
+      "path": "version",
+      "change_type": "updated",
+      "level": "info",
+      "direction": null,
+      "message": "Info impact at version",
+      "rule_id": "summary:metadata-or-unknown-change",
+      "old_value": "1.0.0",
+      "new_value": "2.0.0"
+    }
+  ],
+  "entries": [
+    {
+      "path": "schema.orders.properties.amount.description",
+      "change_type": "updated",
+      "level": "info",
+      "direction": "untested",
+      "message": "Changed contract at schema.orders.properties.amount.description from 'Total amount without tax' to 'Total amount with tax'",
+      "rule_id": "metadata-or-unknown-change",
+      "old_value": "Total amount without tax",
+      "new_value": "Total amount with tax"
+    },
+    {
+      "path": "schema.orders.properties.customer_name",
+      "change_type": "removed",
+      "level": "error",
+      "direction": "loosens",
+      "message": "Removed property customer_name",
+      "rule_id": "property-added-or-removed",
+      "old_value": null,
+      "new_value": null
+    },
+    {
+      "path": "schema.orders.properties.customer_name.logicalType",
+      "change_type": "removed",
+      "level": "info",
+      "direction": null,
+      "message": "Removed type at schema.orders.properties.customer_name.logicalType",
+      "rule_id": "type-changed",
+      "old_value": "string",
+      "new_value": null
+    },
+    {
+      "path": "schema.orders.properties.customer_name.required",
+      "change_type": "removed",
+      "level": "info",
+      "direction": null,
+      "message": "Removed requiredness at schema.orders.properties.customer_name.required",
+      "rule_id": "required-changed",
+      "old_value": "True",
+      "new_value": null
+    },
+    {
+      "path": "schema.orders.properties.delivery_window",
+      "change_type": "added",
+      "level": "info",
+      "direction": "tightens",
+      "message": "Added property delivery_window",
+      "rule_id": "property-added-or-removed",
+      "old_value": null,
+      "new_value": null
+    },
+    {
+      "path": "schema.orders.properties.delivery_window.logicalType",
+      "change_type": "added",
+      "level": "info",
+      "direction": null,
+      "message": "Added type at schema.orders.properties.delivery_window.logicalType",
+      "rule_id": "type-changed",
+      "old_value": null,
+      "new_value": "string"
+    },
+    {
+      "path": "schema.orders.properties.delivery_window.required",
+      "change_type": "added",
+      "level": "info",
+      "direction": null,
+      "message": "Added requiredness at schema.orders.properties.delivery_window.required",
+      "rule_id": "required-changed",
+      "old_value": null,
+      "new_value": "False"
+    },
+    {
+      "path": "schema.orders.properties.first_name",
+      "change_type": "added",
+      "level": "info",
+      "direction": "tightens",
+      "message": "Added property first_name",
+      "rule_id": "property-added-or-removed",
+      "old_value": null,
+      "new_value": null
+    },
+    {
+      "path": "schema.orders.properties.first_name.logicalType",
+      "change_type": "added",
+      "level": "info",
+      "direction": null,
+      "message": "Added type at schema.orders.properties.first_name.logicalType",
+      "rule_id": "type-changed",
+      "old_value": null,
+      "new_value": "string"
+    },
+    {
+      "path": "schema.orders.properties.first_name.required",
+      "change_type": "added",
+      "level": "info",
+      "direction": null,
+      "message": "Added requiredness at schema.orders.properties.first_name.required",
+      "rule_id": "required-changed",
+      "old_value": null,
+      "new_value": "True"
+    },
+    {
+      "path": "schema.orders.properties.last_name",
+      "change_type": "added",
+      "level": "info",
+      "direction": "tightens",
+      "message": "Added property last_name",
+      "rule_id": "property-added-or-removed",
+      "old_value": null,
+      "new_value": null
+    },
+    {
+      "path": "schema.orders.properties.last_name.logicalType",
+      "change_type": "added",
+      "level": "info",
+      "direction": null,
+      "message": "Added type at schema.orders.properties.last_name.logicalType",
+      "rule_id": "type-changed",
+      "old_value": null,
+      "new_value": "string"
+    },
+    {
+      "path": "schema.orders.properties.last_name.required",
+      "change_type": "added",
+      "level": "info",
+      "direction": null,
+      "message": "Added requiredness at schema.orders.properties.last_name.required",
+      "rule_id": "required-changed",
+      "old_value": null,
+      "new_value": "True"
+    },
+    {
+      "path": "schema.orders.properties.status.enum.returned",
+      "change_type": "added",
+      "level": "info",
+      "direction": "untested",
+      "message": "Added contract at schema.orders.properties.status.enum.returned",
+      "rule_id": "metadata-or-unknown-change",
+      "old_value": null,
+      "new_value": null
+    },
+    {
+      "path": "schema.orders.properties.status.enum.returned.value",
+      "change_type": "added",
+      "level": "error",
+      "direction": "loosens",
+      "message": "Added allowed values at schema.orders.properties.status.enum.returned.value",
+      "rule_id": "enum-constraint-changed",
+      "old_value": null,
+      "new_value": "returned"
+    },
+    {
+      "path": "version",
+      "change_type": "updated",
+      "level": "info",
+      "direction": "untested",
+      "message": "Changed contract at version from '1.0.0' to '2.0.0'",
+      "rule_id": "metadata-or-unknown-change",
+      "old_value": "1.0.0",
+      "new_value": "2.0.0"
+    }
+  ],
+  "is_breaking": true
+}

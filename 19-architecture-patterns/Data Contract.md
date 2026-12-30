@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.4
+version: 0.2.5
 created: 2026-09-29
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Harrer & Wider, Data Contracts, martinfowler.com, 2026-11-18, https://martinfowler.com/articles/data-contracts.html"
   - "Bitol, Open Data Contract Standard v3.2.0, https://bitol-io.github.io/open-data-contract-standard/latest/"
@@ -28,7 +28,6 @@ realizes:
 mitigates:
 - '[[Point-to-Point Integration Sprawl]]'
 - '[[Implicit Semantics]]'
-no_example_product: It is an agreement between systems or teams, and works with any product.
 ---
 
 # Data Contract

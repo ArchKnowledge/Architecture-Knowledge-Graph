@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Google, AIP-180 Backwards compatibility, https://google.aip.dev/180"
   - "Confluent, Schema evolution and compatibility, https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html"
@@ -35,7 +35,6 @@ aliases:
 - Additive Change
 - Backward-Compatible Change
 - Schema Compatibility Check
-no_example_product: It is an agreement between systems or teams, and works with any product.
 ---
 
 # Compatible Changes Only
@@ -75,7 +74,7 @@ New structure → compare with earlier ones → only additions → publish
 
 ## Risks
 
-- The tool checks only the structure, and a changed meaning slips through.
+- The tool checks only the structure, and a changed meaning slips through. [[Shared Data Change Example]] shows how to put it before a person.
 - Optional fields are never filled in, because nothing asks for them.
 
 ## When to Use

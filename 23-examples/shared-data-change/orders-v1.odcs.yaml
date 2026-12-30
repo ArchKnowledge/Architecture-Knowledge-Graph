@@ -1,0 +1,15 @@
+# Fictitious data contract, in the Open Data Contract Standard. Version 2 has changes on purpose.
+version: 1.0.0
+apiVersion: v3.1.0
+kind: DataContract
+id: web-shop-orders
+name: Orders of a fictitious web shop
+status: active
+schema:
+- name: orders
+  logicalType: object
+  properties:
+  - {name: order_number, logicalType: string, required: true, unique: true}
+  - {name: customer_name, logicalType: string, required: true}
+  - {name: amount, logicalType: number, required: true, description: Total amount without tax}
+  - {name: status, logicalType: string, required: true, enum: [{value: placed}, {value: paid}, {value: sent}]}
