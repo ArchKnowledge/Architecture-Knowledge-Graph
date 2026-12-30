@@ -13,11 +13,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
-sources: []
-evidence: []
+updated: 2026-12-30
+sources:
+  - "United States Code, title 18, section 2713, https://www.law.cornell.edu/uscode/text/18/2713"
+evidence:
+  - {type: source-check, ref: "United States Code, title 18, section 2713", date: 2026-12-30, note: "Grade A for the text of the law, read on a site of Cornell Law School. Supports: a supplier under this law has to hand over data in its possession or control, whether that is stored inside or outside the United States. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/193", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided.
 aliases:
 - Cloud or On-Premises
@@ -73,7 +76,8 @@ Pending — per application. Calculate over five years, and include people, equi
 
 ## Constraints
 
-- Laws and contracts about where data may be, and which countries can demand access.
+- Laws and contracts about where data may be, and which countries can demand access. American law, for example, lets the authorities ask a supplier for data that it stores outside the United States too. A data centre in Europe is therefore not enough by itself. This is no legal advice.
+- Personal data at a supplier outside the EEA: see the constraint in [[Select Encryption Key Management]]. Encrypting before storing can be enough when only you hold the keys, but not when the supplier has to read the data.
 - Policy of your own organisation or government. In some, the public cloud is the rule, and another choice has to be explained.
 
 ## Related Architecture
@@ -84,4 +88,4 @@ Pending — per application. Calculate over five years, and include people, equi
 ## Open Questions
 
 - The sources disagree. The British government advises its organisations to use the public cloud unless that is impossible. One software company left it because of the costs. Both can be right for their own situation; independent research on costs has not been looked up yet.
-- Personal data at a supplier from outside the EU is a legal question, which this record does not answer.
+- Which European cloud suppliers cannot be forced by a foreign government? This record names none, because that depends on their owners and changes over time.

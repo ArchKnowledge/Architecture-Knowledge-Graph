@@ -766,10 +766,11 @@ def coverage_tests() -> list:
         json.dumps(w)  # no `default`: dates must be text
         return next((x["state"], x["next_review"]) for x in w["decisions"] if x["id"] == pairs[0][0].meta["id"])
     kept = [d.meta.get("evidence") for d in pairs[0]]
-    states = [after("2028-05-01", "2028-03-01"), after(dt.date(2028, 5, 1), dt.date(2027, 1, 20)), after("2028-05-01", None)]
-    # a scoring model that somebody reviewed counts too: older, or changed since then
     model = linked_logic(g, pairs[0][0])["scoring-model"][0]
     parts, was = [*pairs[0], model], (model.meta.get("evidence"), model.meta["version"])
+    model.meta["evidence"] = []  # first without a review of the scores
+    states = [after("2028-05-01", "2028-03-01"), after(dt.date(2028, 5, 1), dt.date(2027, 1, 20)), after("2028-05-01", None)]
+    # a scoring model that somebody reviewed counts too: older, or changed since then
 
     def with_model(version) -> dict:
         for d, date, by in zip(parts, ("2028-05-01", "2028-03-01", "2028-02-01"), "abc"):

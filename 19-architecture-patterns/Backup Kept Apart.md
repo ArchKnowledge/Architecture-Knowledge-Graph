@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "CISA, StopRansomware Guide, https://www.cisa.gov/stopransomware/ransomware-guide"
   - "UK National Cyber Security Centre, Principles for ransomware-resistant cloud backups, https://www.ncsc.gov.uk/guidance/principles-for-ransomware-resistant-cloud-backups"
@@ -49,7 +49,7 @@ All data that you cannot build again.
 
 ## Solution
 
-Make a copy at fixed times. Keep it in another place, under another account with its own rights. Make sure that nobody, administrators included, can change or delete it before its end date. Keep several versions, because damage is often found days later. Encrypt the copy, and keep the key somewhere else. Restore a copy as a test at fixed times, and measure how long that takes.
+Make a copy at fixed times. Keep it in another place, under another account with its own rights. Make sure that nobody, administrators included, can change or delete it before its end date. Keep several versions, because damage is often found days later. Encrypt the copy, and keep the key somewhere else. Restore a copy as a test at least once a year, and measure how long that takes.
 
 ## Architecture
 
@@ -73,6 +73,7 @@ system ──each night──► backup in another account: Mon, Tue, Wed ... (c
 
 - The copy turns out to be incomplete on the day that you need it. Only a test shows that.
 - Deleted personal data comes back with a restore. Delete it again.
+- After an attack, a backup can contain the attacker's software too. Check it in a separate, clean place first.
 
 ## When to Use
 
