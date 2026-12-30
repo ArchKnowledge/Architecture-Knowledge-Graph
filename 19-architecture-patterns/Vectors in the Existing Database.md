@@ -13,15 +13,20 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Microsoft, Choose an Azure service for vector search, https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/vector-search"
   - "Supabase, Vector indexes, https://supabase.com/docs/guides/ai/vector-indexes"
+  - "pgvector, README, https://github.com/pgvector/pgvector"
+  - "Morris et al., Text Embeddings Reveal (Almost) As Much As Text, 2023, https://arxiv.org/abs/2310.06816"
 evidence:
   - {type: source-check, ref: "Microsoft, Choose an Azure service for vector search", date: 2026-12-24, note: "Grade A for this platform. Supports: when you already run a database with vector search, using it can cost less than a separate service. A record and its vector are written together, so there is no second index to keep equal. Checked by an AI assistant."}
   - {type: source-check, ref: "Supabase, Vector indexes in PostgreSQL", date: 2026-12-24, note: "Grade A for this product. Supports: PostgreSQL with an extension searches vectors. Without an index it reads everything; with an index the result is approximate. Checked by an AI assistant."}
+  - {type: source-check, ref: "pgvector, README, on iterative index scans", date: 2026-12-30, note: "Grade A for this product. Supports: with an index a query can return fewer results than asked, and the search can be set to go on until there are enough. Checked by an AI assistant."}
+  - {type: source-check, ref: "Morris et al. 2023", date: 2026-12-30, note: "Grade C, read as a preprint, abstract only. Supports: 92% of short texts of 32 tokens could be recovered exactly from their vectors. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/215", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Store the vector in the same database as the record, and search it there.
 realizes:
 - '[[Data Store]]'
@@ -67,7 +72,8 @@ record + vector in one table → one query: filter on rights and fields, then th
 ## Risks
 
 - Heavy searches slow down the normal work. Use a copy for reading when that happens.
-- With a strict filter, an index can return too few results. Test with real filters.
+- With a strict filter, an index can return too few results. Let the database keep searching until it has enough, if it can. Test with real filters.
+- The vectors are seen as harmless numbers. The text can often be recovered from them, so protect them as well as the text, and delete both together.
 
 ## When to Use
 

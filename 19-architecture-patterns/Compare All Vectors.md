@@ -13,15 +13,18 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-24
 updated: 2026-12-30
 sources:
   - "Microsoft, Relevance in vector search, https://learn.microsoft.com/en-us/azure/search/vector-search-ranking"
   - "Qdrant, Indexing, https://qdrant.tech/documentation/manage-data/indexing/"
+  - "Microsoft, Generate embeddings, https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-generate-embeddings"
 evidence:
   - {type: source-check, ref: "Microsoft, About exhaustive KNN", date: 2026-12-24, note: "Grade A for this product. Supports: comparing with all vectors gives the exact nearest ones, and suits small to medium collections, or cases where being right matters more than speed. Checked by an AI assistant."}
   - {type: source-check, ref: "Qdrant, Indexing, full_scan_threshold", date: 2026-12-24, note: "Grade A for this product. Supports: with a small collection, going through everything is faster than an index. The standard border is 10,000 kilobytes, which is about 10,000 vectors of 256 numbers. Checked by an AI assistant."}
+  - {type: source-check, ref: "Microsoft, Generate embeddings", date: 2026-12-30, note: "Grade A for this product. Supports: use the same model for the content and for the question. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/215", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Keep the vectors in a file or in memory, and compare the question with every one of them.
 realizes:
 - '[[Data Store]]'
@@ -46,7 +49,7 @@ Up to roughly a hundred thousand passages that do not change every minute.
 
 ## Solution
 
-Calculate a vector for each passage, and save them in one file or table. Load them in memory. For each question, calculate its vector, compare it with all others, and take the best. Do the same again when the content changes.
+Calculate a vector for each passage, and save them in one file or table. Load them in memory. For each question, calculate its vector, compare it with all others, and take the best. Do the same again when the content changes. Save which model made the vectors. With another model, calculate all of them again, because vectors of different models cannot be compared.
 
 ## Architecture
 
