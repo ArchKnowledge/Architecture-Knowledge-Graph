@@ -13,13 +13,15 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-28
+updated: 2026-12-30
 sources:
   - "Sandhu, Coyne, Feinstein & Youman, Role-Based Access Control Models, IEEE Computer 29(2), 1996, https://csrc.nist.gov/csrc/media/projects/role-based-access-control/documents/sandhu96.pdf"
 evidence:
   - {type: source-check, ref: "Sandhu et al. 1996, section 1", date: 2026-12-23, note: "Grade B. Supports: permissions belong to roles and people get roles; this simplifies management, because roles change less often than people. Checked by an AI assistant."}
+  - {type: source-check, ref: "Sandhu et al. 1996, on roles that exclude each other", date: 2026-12-30, note: "Grade B. Supports: two roles can be set to exclude each other, so that one person cannot have both. The link with the staff system and the yearly check are our own advice. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/209", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Give permissions to roles that follow from a job, and give people roles instead of separate permissions.
 aliases:
 - RBAC
@@ -46,7 +48,7 @@ Organisations with stable job functions, and data sets that a whole function may
 
 ## Solution
 
-Define a role for each job function, for example claims handler. Give permissions to the role and roles to people. Remove a role when someone changes jobs.
+Define a role for each job function, for example claims handler. Give permissions to the role and roles to people. Remove a role automatically when someone changes jobs, for example from the staff system, and check the list each year. Make roles exclude each other where one person must not do both, such as entering and approving payments.
 
 ## Architecture
 

@@ -13,13 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-30
 updated: 2026-12-30
 sources:
   - "OpenFGA, Authorization Concepts, https://openfga.dev/docs/authorization-concepts"
+  - "Pang et al., Zanzibar: Google's Consistent, Global Authorization System, USENIX ATC 2019, https://www.usenix.org/system/files/atc19-pang.pdf"
 evidence:
   - {type: source-check, ref: "OpenFGA, Authorization Concepts, relationship-based access control", date: 2026-12-30, note: "Grade C, because it is the documentation of a product that works this way. Supports: rules depend on relationships between users and objects, and between objects themselves; roles can be expressed in this way too. No archived copy saved yet. Checked by an AI assistant."}
+  - {type: source-check, ref: "Pang et al. 2019, on the new enemy problem", date: 2026-12-30, note: "Grade B, a company about its own system in a reviewed paper. Supports: when changes in access are handled late or in the wrong order, somebody whose access has ended can see new content. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/209", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Decide on access by the link between a person and a record, such as a doctor and their own patients.
 aliases:
 - ReBAC
@@ -66,6 +69,7 @@ Rule: who treats the patient may read the file
 ## Risks
 
 - Links that nobody ends give access for ever. Give them an end date.
+- A link has ended, but the check still works with an old copy of the links. Somebody then sees information that was added afterwards. Make sure that ending a link works at once.
 - Somebody has to help outside their own cases → [[Emergency Access]].
 
 ## When to Use

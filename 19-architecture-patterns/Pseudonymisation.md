@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-23
 updated: 2026-12-30
 sources:
@@ -26,6 +26,8 @@ evidence:
   - {type: source-check, ref: "EDPB Guidelines 01/2025, executive summary and paragraphs 22 and 93", date: 2026-12-23, note: "Grade B. Supports: replacing identifiers by cryptography or lookup tables, records of one person can still be combined, and lookup tables are personal data. A consultation version, so it can still change. Checked by an AI assistant."}
   - {type: source-check, ref: "WP216, executive summary and the section on pseudonymisation", date: 2026-12-23, note: "Grade B. Supports: a useful security measure, but not a form of anonymisation. Checked by an AI assistant."}
   - {type: source-check, ref: "EDPS v SRB, paragraphs 52, 76, 77, 86, 111 and 112", date: 2026-12-30, note: "Grade A for the rules for EU institutions; the Court calls their definition of personal data essentially identical to that of the GDPR. Supports: pseudonymised data stays personal data for whoever can link it to a person, need not be so for a recipient who cannot, and the duty to inform is judged from the side of the sender when the data is collected. Checked by an AI assistant."}
+  - {type: source-check, ref: "EDPB, Guidelines 01/2025, section 3.3.1", date: 2026-12-30, note: "Grade B. Supports: with one fixed code per person the risk that somebody is recognised is comparatively high, and codes can be limited to one relationship or transaction. A consultation version, so it can still change. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/209", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.
 aliases:
 - Pseudonymization
@@ -53,7 +55,7 @@ Analysis, testing and data science on personal data.
 
 ## Solution
 
-Replace identifiers by codes, with a secret key or with a table that links code and person. Keep the key or table apart, with its own access. Also look at other fields: a postcode with a birth date can point to one person.
+Replace identifiers by codes, with a secret key or with a table that links code and person. Keep the key or table apart, with its own access. Use different codes for each purpose or recipient, unless records really have to be combined. Also look at other fields: a postcode with a birth date can point to one person.
 
 ## Architecture
 

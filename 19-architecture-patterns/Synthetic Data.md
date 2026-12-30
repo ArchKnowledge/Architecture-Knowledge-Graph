@@ -13,15 +13,18 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-30
 updated: 2026-12-30
 sources:
   - "European Data Protection Supervisor, TechSonar: Synthetic Data, https://www.edps.europa.eu/press-publications/publications/techsonar/synthetic-data_en"
   - "Stadler et al., Synthetic Data - Anonymisation Groundhog Day, arXiv:2011.07018v6, 2022, https://arxiv.org/abs/2011.07018"
+  - "Eastlake & Panitz, RFC 2606 Reserved Top Level DNS Names, 1999, https://www.rfc-editor.org/rfc/rfc2606.html"
 evidence:
   - {type: source-check, ref: "EDPS, TechSonar: Synthetic Data", date: 2026-12-30, note: "Grade B. Supports: synthetic data can be made from real data, from the knowledge of analysts, or from both; it can be used for software testing; it has to be assessed whether people can still be recognised in it; rare cases may be missing. Checked by an AI assistant."}
   - {type: source-check, ref: "Stadler et al., abstract", date: 2026-12-30, note: "Grade B. Supports: synthetic data that a model makes from real data does not give predictable protection, and what is lost cannot be predicted either. Only the abstract was read. Checked by an AI assistant."}
+  - {type: source-check, ref: "RFC 2606", date: 2026-12-30, note: "Grade A for internet names. Supports: example.com, example.net and example.org are reserved as examples, and names that end in .test are reserved for testing. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/209", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Made-up records that look like real ones, so that software can be tested without data about real people.
 aliases:
 - Made-Up Test Data
@@ -70,7 +73,7 @@ Rules for fields and values + difficult cases → generator → test system
 ## Risks
 
 - Data made from real data is called synthetic and therefore treated as safe, without a test.
-- A made-up e-mail address or phone number belongs to somebody. Use values that cannot exist, and block sending from the test system.
+- A made-up e-mail address or phone number belongs to somebody. Use values that are reserved for testing, such as addresses at `example.com`, and block sending from the test system.
 
 ## When to Use
 

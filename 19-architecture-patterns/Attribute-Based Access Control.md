@@ -13,13 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-30
 sources:
   - "NIST SP 800-162, Guide to Attribute Based Access Control (ABAC) Definition and Considerations, https://csrc.nist.gov/pubs/sp/800/162/upd2/final"
+  - "NIST, Computer Security Resource Center Glossary, policy-based access control, https://csrc.nist.gov/glossary/term/policy_based_access_control"
 evidence:
   - {type: source-check, ref: "NIST SP 800-162, abstract, and its definition in the NIST glossary", date: 2026-12-23, note: "Grade B. Supports: access is decided by comparing attributes of the user, the data and the circumstances with rules. Only the abstract and the glossary were read, not the whole guide. Checked by an AI assistant."}
+  - {type: source-check, ref: "NIST glossary, policy-based access control", date: 2026-12-30, note: "Grade B. Supports only that several definitions exist. The choice for this knowledge base is our own. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/209", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked. The reviewer settled how this knowledge base uses the name policy-based."}
 summary: Decide on access with rules that compare properties of the user, the data and the situation.
 aliases:
 - ABAC
@@ -46,7 +49,9 @@ Data sets shared by many departments, regions or companies, with rules per recor
 
 ## Solution
 
-Record properties of users (department, region) and of data (region, classification). Write rules that compare them, for example "a handler sees claims from their own region". A central component evaluates the rules for each request.
+Record properties of users (department, region) and of data (region, classification). Write rules that compare them, for example "a handler sees claims from their own region". A central component evaluates the rules for each request. When a property is missing, it refuses access. Where that can harm somebody, such as in care, offer [[Emergency Access]].
+
+This pattern is about what decides: properties. "Policy-based access control" means something else here: managing the rules in one place, as a policy, whichever pattern the rules follow. Others use that name in other ways.
 
 ## Architecture
 
@@ -91,7 +96,3 @@ Request → rule check (user properties + data properties + situation) → allow
 ## Related Decisions
 
 - [[Select Data Access Model]]
-
-## Open Questions
-
-- "Policy-based access control" is used both as another name for this pattern and for managing any access rules as code. This knowledge base has not chosen a definition yet.
