@@ -1606,7 +1606,7 @@ def mcp_tests() -> list:
             res.append(({f["state"] for f in silent["findings"]} == {"unknown"} and silent["found"] == 4,
                         "mcp: what the user did not say about their architecture is a question, not a mistake", text[:900]))
             _, short, text = await ask("check_architecture", owner="Me", systems={"Editor": {}, "A": {}, "B": {}}, flows=[{"from": "Editor", "to": "A", "data": ["Text"]}],
-                                       data={"Text": {"personal": False, "source": ["A", "B"], "separate_sources": True, "supplied_by": ["Editor"]}, "Note": {"personal": False, "source": "A"}})
+                                       data={"Text": {"personal": False, "source": ["A", "B"], "separate_sources": True, "supplied_by": ["Editor"]}, "Note": {"personal": False, "source": ["A"]}})
             res.append((short["found"] == 0 and any("counts as the owner of: Text, Note." in x for x in short["tell_the_user"]),
                         "mcp: the answers that close a question work in a conversation too, and an assumed owner is told", text[:900]))
             _, many, _ = await ask("check_architecture", systems={"Shop": {}}, data={f"d{i}": {"owner": []} for i in range(200)})
