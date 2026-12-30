@@ -13,11 +13,16 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
-sources: []
-evidence: []
+updated: 2026-12-30
+sources:
+  - "Regulation (EU) 2022/2554 (DORA), article 11 Response and recovery, https://www.digital-operational-resilience-act.com/Article_11.html"
+  - "CISA, StopRansomware Guide, https://www.cisa.gov/stopransomware/ransomware-guide"
+evidence:
+  - {type: source-check, ref: "DORA, article 11(6)", date: 2026-12-30, note: "Grade A for financial organisations in the EU, read on a site that copies the law. Supports: test the plans at least once a year, and when systems for critical functions change a lot. Using it as a minimum for others is our own advice. Checked by an AI assistant."}
+  - {type: source-check, ref: "CISA, StopRansomware Guide, recovery", date: 2026-12-30, note: "Grade B, a government agency. Supports: do not infect clean systems again during recovery. That the backup has to be older than the attack is our own addition. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/193", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing how to get data back after a mistake, a failure or an attack.
 aliases:
 - Backup Strategy
@@ -64,7 +69,8 @@ Pending — per system. First let the [[Data Owner]] set the [[Recovery Objectiv
 
 ## Consequences
 
-- Practise the recovery at fixed times, and write down how long it took.
+- Practise the recovery at least once a year and after every big change, and write down how long it took. The EU requires this of the financial sector, and it is a sensible minimum for others. Practise more often when much depends on it.
+- After an attack, do not restore straight away. First make sure that the attacker is out, that the system you restore to is clean, and that the backup was made before the attack.
 - Write down who decides to switch over or restore, also at night.
 
 ## Assumptions
@@ -83,4 +89,4 @@ Pending — per system. First let the [[Data Owner]] set the [[Recovery Objectiv
 
 ## Open Questions
 
-- How often is often enough to practise? The sources say "regularly", and give no number.
+None at the moment.

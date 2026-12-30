@@ -1311,15 +1311,21 @@ scenarios:
 - id: hosting-factory
   decision: DA-ADR-0039
   situation: "A factory controls machines that need an answer within milliseconds. Its own technicians run servers day and night, and will for years."
-  facts: {hosting.cloud_not_possible: true, hosting.can_run_servers: true}
+  facts: {hosting.cloud_not_possible: true, hosting.only_foreign_access: false, hosting.can_run_servers: true}
   expect: {options: [Own Data Centre]}
   because: "Distance is a physical reason."
 - id: hosting-housing
   decision: DA-ADR-0039
-  situation: "A housing association may not use a public cloud according to its contract, and has nobody to run servers."
-  facts: {hosting.cloud_not_possible: true, hosting.can_run_servers: false}
+  situation: "A housing association may not use any public cloud according to its contract, and has nobody to run servers."
+  facts: {hosting.cloud_not_possible: true, hosting.only_foreign_access: false, hosting.can_run_servers: false}
   expect: {options: [Servers Run by a Hosting Partner]}
   because: "Somebody else runs the servers."
+- id: hosting-youth-care
+  decision: DA-ADR-0039
+  situation: "A youth care organisation may not use a cloud supplier that a government outside Europe can force to hand over files. That is the only rule against it. Its load goes up and down, nobody has shown that servers of its own are cheaper, and it needs no system in its own building."
+  facts: {hosting.cloud_not_possible: true, hosting.only_foreign_access: true, hosting.proven_cheaper: false, hosting.needs_local_system: false}
+  expect: {options: [Public Cloud with Managed Services], outcomes: [european, cloud], avoid: [Moved to the Cloud Unchanged]}
+  because: "The rule is about who can demand the data, and not about every cloud."
 - id: hosting-steady
   decision: DA-ADR-0039
   situation: "A software company has a steady, heavy load, and no rule against the cloud. A full calculation over five years, with people and leaving, shows that servers of its own cost half. Its operations team runs servers day and night."
@@ -1342,10 +1348,16 @@ scenarios:
 # ---------------------------------------------------------------- backup and recovery (DA-ADR-0042)
 - id: recovery-index
   decision: DA-ADR-0042
-  situation: "A search index is filled from the shop database. Filling it again completely takes twenty minutes, which is fast enough, and was done last month."
-  facts: {recovery.can_be_rebuilt: true}
-  expect: {options: [Rebuild From the Source]}
+  situation: "A search index is filled from the shop database. Filling it again completely takes twenty minutes, which is fast enough, and was done last month. The shop can do without search for that long."
+  facts: {recovery.can_be_rebuilt: true, recovery.must_continue: false}
+  expect: {options: [Rebuild From the Source], outcomes: [rebuild, restore]}
   because: "Everything in it comes from somewhere else."
+- id: recovery-route-planner
+  decision: DA-ADR-0042
+  situation: "The route planner of an ambulance service works on map data that is loaded from a national register. Loading everything again takes three hours, and that was tried in spring. That is fast enough to repair the data, but in the meantime the crews must be able to continue within minutes."
+  facts: {recovery.can_be_rebuilt: true, recovery.must_continue: true}
+  expect: {options: [Rebuild From the Source, Standby Copy That Takes Over], outcomes: [rebuild, standby]}
+  because: "Nothing gets lost, but three hours without routes is too long."
 - id: recovery-school
   decision: DA-ADR-0042
   situation: "A school changes its records a few times a day, and can type one day again. The records exist nowhere else. A day without the system is no disaster."

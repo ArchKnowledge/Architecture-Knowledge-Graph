@@ -103,6 +103,7 @@ facts:
   sharing.one_item_at_a_time:       {type: boolean, question: "Does the receiver ask for one item at a time, such as the status of one order?"}
   sharing.can_read_in_place:        {type: boolean, question: "Can the receiver read chosen tables on your data platform directly, without a copy?"}
   hosting.cloud_not_possible:       {type: boolean, question: "Is there a written rule or a physical reason why this cannot run in a public cloud, such as state secrets or a machine that needs an answer within milliseconds?"}
+  hosting.only_foreign_access:      {type: boolean, question: "Is the only reason that a foreign government could force the supplier to hand over your data?"}
   hosting.proven_cheaper:           {type: boolean, question: "Is the load steady, and does a full calculation over five years, with people and leaving included, show that fixed servers are clearly cheaper?"}
   hosting.can_run_servers:          {type: boolean, question: "Do you have the people to run servers day and night, for years?"}
   hosting.needs_local_system:       {type: boolean, question: "Does the application need a system all the time that will stay in your own data centre?"}
