@@ -13,13 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-30
 sources:
   - "Edge et al., From Local to Global: A GraphRAG Approach to Query-Focused Summarization, 2025 version, https://arxiv.org/abs/2404.16130"
+  - "Han et al., RAG vs. GraphRAG: A Systematic Evaluation and Key Insights, https://arxiv.org/abs/2502.11371"
 evidence:
   - {type: source-check, ref: "Edge et al. 2025, abstract", date: 2026-12-23, note: "Grade A for the method, as its origin, with a preprint as text. Supports: for questions about a whole collection, a graph with summaries gave more complete and varied answers than fetching passages. Judged by a language model. Checked by an AI assistant."}
+  - {type: source-check, ref: "Han et al., RAG vs. GraphRAG", date: 2026-12-30, note: "Grade C, read as a preprint. Supports: passages do better on single, detailed questions and a graph on questions that combine facts; a graph often costs more to build, to search and to store; and combining both improved the results. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/215", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Store things and their connections in a graph, and let the model follow the connections or use summaries of groups.
 realizes:
 - '[[Grounding]]'
@@ -60,7 +63,7 @@ Question → start in the graph → connected facts → model → answer with re
 
 ## Disadvantages
 
-- More work to build and to keep up to date.
+- More work to build and to keep up to date. It often costs more and is slower too.
 - Needs agreement on what the things are.
 
 ## Risks
@@ -73,7 +76,7 @@ Question → start in the graph → connected facts → model → answer with re
 
 ## When Not to Use
 
-- The answer usually stands in one passage → [[Retrieval from Documents]].
+- The answer usually stands in one passage → [[Retrieval from Documents]]. That also does better on questions about details. When both kinds of question occur, combining the two can help.
 
 ## Alternatives
 
