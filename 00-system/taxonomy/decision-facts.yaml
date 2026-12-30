@@ -28,6 +28,7 @@ facts:
   mdm.single_authoring_point:       {type: boolean, question: "Can authoring be moved to one place?"}
   mdm.sources_accept_updates:       {type: boolean, question: "Can source systems accept updates back from the hub?"}
   matching.shared_identifier:       {type: boolean, question: "Do nearly all records carry the same recognised number, such as a company registration number, and is it nearly always right?"}
+  matching.some_without_number:     {type: boolean, question: "Are there also records without that number, which you have to match as well?"}
   matching.rules_are_enough:        {type: boolean, question: "Does a test with real records show that a few written rules find enough of the matches?"}
   matching.false_match_harmful:     {type: boolean, question: "Does a false match do real harm, such as showing the data of one person to another?"}
   migration.data_profiled:          {type: boolean, question: "Has the source data been profiled?"}

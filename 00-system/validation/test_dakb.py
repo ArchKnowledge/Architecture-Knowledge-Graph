@@ -1407,6 +1407,10 @@ def advisor_tests() -> list:
     res.append((r.returncode == 0 and top["id"] == "DA-PAT-0001" and top["rests_on"] == ["DA-PAT-0001", "DA-DTR-0001", "DA-RRL-0001", "DA-PRI-0010"]
                 and top["disadvantages"] and not top["trust"]["reviewed"], "advise: history decision from start to finish", r.stdout + r.stderr))
     graph = dakb.load_docs()
+    warned = lambda **facts: [[x["title"] for x in o["avoid"]] for o in advisor.advise(graph, "DA-ADR-0029", {f"matching.{k}": v for k, v in facts.items()})["advice"]]
+    sure = warned(shared_identifier=True, some_without_number=True, rules_are_enough=True, false_match_harmful=True)
+    unsure = warned(shared_identifier=advisor.UNKNOWN, some_without_number=False, rules_are_enough=True, false_match_harmful=True)
+    res.append((sure == [["Merging Without a Way Back"], []] and sum(map(len, unsure)) == 2, "advise: gives a warning once, and again only when the first was under a condition", f"{sure} {unsure}"))
     products = lambda name: [p["title"] for p in de.option_record(graph, name)["example_products"]]
     graph.by_stem["valkey"][0].meta["lifecycle_status"] = "end-of-support"
     res.append((products("Message Queue") == ["RabbitMQ"] and not products("Key-Value Store") and not products("Tolerant Reader") and products("Data Contract") == ["Data Contract CLI"],

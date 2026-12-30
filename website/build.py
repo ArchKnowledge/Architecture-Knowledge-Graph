@@ -137,6 +137,7 @@ class Site:
                 self.decisions.append((d, trees[0]))
         self.work = coverage.work_list(self.graph, self.decisions, self.published)  # what needs a review or a check
         self.n_reviewed = sum(map(reviews.is_reviewed, self.objects))
+        self.n_decisions_reviewed = sum(d["state"] in ("due", "done") for d in self.work["decisions"])
         self.n_approved = sum(d.meta["status"] in advisor.APPROVED for d in self.objects)
 
     # -- helpers
@@ -391,6 +392,7 @@ def fragments(site: Site, prefix: str) -> dict:
     f["n_domains"] = str(len(site.domains))
     f["n_rules"] = str(len(yaml.safe_load((REPO / "00-system/validation/rules.yaml").read_text())["rules"]))
     f["n_reviewed"], f["n_approved"] = str(site.n_reviewed), str(site.n_approved)
+    f["n_decisions"], f["n_decisions_reviewed"] = str(len(site.decisions)), str(site.n_decisions_reviewed)
     f["home_graph"] = home_graph(site, prefix)
     f["legend"] = legend_html()
     f["repo_link"] = site.repo_link(label="the source repository")
@@ -483,8 +485,9 @@ def fragments(site: Site, prefix: str) -> dict:
     f["reviews_todo"], f["reviews_done"], f["reviewers"] = review_lists(site, prefix)
     f["checks"] = check_list(site, prefix)
     total = cov["total"]
+    f["n_need_source"], f["n_have_source"] = str(total["need_source"]), str(total["have_source"])
     f["trust_lead"] = (f'{total["have_source"]} of the {total["need_source"]} objects that need a source have one. '
-                       f'A person has reviewed {total["reviewed"]} of all {total["objects"]} objects. {total["due"]} are due for a new review.')
+                       f'A person has reviewed {total["reviewed"]} of all {total["objects"]} objects, and the advice of {site.n_decisions_reviewed} of the {len(site.decisions)} decisions. {total["due"]} are due for a new review.')
     lc = site.kcfg.lifecycle
     main = ["draft", "proposed", "under-review", "validated", "approved", "published", "deprecated", "retired"]
     f["lifecycle_flow"] = "".join(

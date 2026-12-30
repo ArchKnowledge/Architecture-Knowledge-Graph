@@ -914,8 +914,8 @@ scenarios:
 # ---------------------------------------------------------------- record matching (DA-ADR-0029)
 - id: matching-suppliers
   decision: DA-ADR-0029
-  situation: "Two departments compare their lists of suppliers. Nearly every supplier has a number from the trade register, and it is nearly always right."
-  facts: {matching.shared_identifier: true}
+  situation: "Two departments compare their lists of suppliers. Nearly every supplier has a number from the trade register, and it is nearly always right. The few without a number may stay as they are."
+  facts: {matching.shared_identifier: true, matching.some_without_number: false}
   expect: {options: [Matching on a Shared Identifier], avoid: [Merging Without a Way Back]}
   because: "A recognised number stands for one company only."
 - id: matching-patients
@@ -942,6 +942,12 @@ scenarios:
   facts: {matching.shared_identifier: false, matching.rules_are_enough: false, matching.false_match_harmful: false}
   expect: {options: [Matching by Score], avoid: [Merging Without a Way Back]}
   because: "An estimate survives a few mistakes."
+- id: matching-schools
+  decision: DA-ADR-0029
+  situation: "A city matches the pupils of its schools. Nearly every pupil has a national number, and it is nearly always right. New arrivals have none, and must be matched too. In a test, rules on name and date of birth find enough of them. A wrong link shows the file of one child to the parents of another."
+  facts: {matching.shared_identifier: true, matching.some_without_number: true, matching.rules_are_enough: true, matching.false_match_harmful: true}
+  expect: {options: [Matching on a Shared Identifier, Matching with Fixed Rules], outcomes: [number, rulesreview], avoid: [Merging Without a Way Back]}
+  because: "The number does most of the work, and the rest gets rules and a person."
 - id: matching-start
   decision: DA-ADR-0029
   situation: "A manager asks to remove all duplicate customers before the summer."
@@ -1262,8 +1268,8 @@ scenarios:
   decision: DA-ADR-0038
   situation: "Four teams wait for each other. The borders are clear, but releases are done by hand at night."
   facts: {division.teams_wait: true, division.borders_stable: true, division.releases_automatic: false}
-  expect: {options: [One Part as a Separate Service], avoid: [Services That Must Be Released Together]}
-  because: "Learn it with one service first."
+  expect: {options: [One Application with Modules], outcomes: [automate], avoid: [Services That Must Be Released Together]}
+  because: "Automated releases may already end the waiting, and services need them anyway."
 - id: division-tangle
   decision: DA-ADR-0038
   situation: "Three teams wait for each other, but every change touches the whole application."

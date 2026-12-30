@@ -13,11 +13,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Guides the choice between platform keys, own keys, keys outside the platform and encryption before storing.
 recommends:
 - '[[Encryption Before Storing]]'
@@ -157,5 +158,5 @@ Each leaf above names the knowledge objects to evaluate, or the anti-pattern to 
 
 ## Limitations
 
-- It does not say which method or key length to use. Follow the current advice of your national security agency.
+- It does not say which method or key length to use. Follow the current advice of your national security agency, also about quantum computers.
 - Whether a law asks for one of these options is a legal question.
