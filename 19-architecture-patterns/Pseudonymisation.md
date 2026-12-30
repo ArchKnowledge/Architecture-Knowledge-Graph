@@ -13,17 +13,19 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-30
 sources:
   - "Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, https://eur-lex.europa.eu/eli/reg/2016/679/oj"
   - "EDPB, Guidelines 01/2025 on Pseudonymisation, version for public consultation, 2025, https://www.edpb.europa.eu/system/files/2025-01/edpb_guidelines_202501_pseudonymisation_en.pdf"
   - "Article 29 Working Party, Opinion 05/2014 on Anonymisation Techniques (WP216), 2014, https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf"
+  - "Court of Justice of the EU, EDPS v SRB, case C-413/23 P, 4 September 2025, https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023CJ0413"
 evidence:
-  - {type: source-check, ref: "GDPR, article 4(5) and recital 26", date: 2026-12-23, note: "Grade A for the legal definition: data that cannot be linked to a person without additional information, which is kept separately and protected; such data stays personal data. Read in the text of the EU Publications Office. Checked by an AI assistant."}
+  - {type: source-check, ref: "GDPR, article 4(5) and recital 26", date: 2026-12-23, note: "Grade A for the legal definition: data that cannot be linked to a person without additional information, which is kept separately and protected; such data is still considered information on a person who can be identified. Read in the text of the EU Publications Office. Checked by an AI assistant."}
   - {type: source-check, ref: "EDPB Guidelines 01/2025, executive summary and paragraphs 22 and 93", date: 2026-12-23, note: "Grade B. Supports: replacing identifiers by cryptography or lookup tables, records of one person can still be combined, and lookup tables are personal data. A consultation version, so it can still change. Checked by an AI assistant."}
   - {type: source-check, ref: "WP216, executive summary and the section on pseudonymisation", date: 2026-12-23, note: "Grade B. Supports: a useful security measure, but not a form of anonymisation. Checked by an AI assistant."}
+  - {type: source-check, ref: "EDPS v SRB, paragraphs 52, 76, 77, 86, 111 and 112", date: 2026-12-30, note: "Grade A for the rules for EU institutions; the Court calls their definition of personal data essentially identical to that of the GDPR. Supports: pseudonymised data stays personal data for whoever can link it to a person, need not be so for a recipient who cannot, and the duty to inform is judged from the side of the sender when the data is collected. Checked by an AI assistant."}
 summary: Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.
 aliases:
 - Pseudonymization
@@ -68,12 +70,14 @@ Source → replace identifiers → data with codes → analysts
 
 ## Disadvantages
 
-- The result is still personal data under the [[GDPR]], so all duties continue.
+- For you, and for everybody else who can link the codes to a person, the result is still personal data under the [[GDPR]], so all duties continue.
+- It may not be personal data for a recipient who cannot undo the codes and cannot recognise anybody in another way either. That has to be judged per case. You still have to tell people beforehand who receives the data.
 - The key or link table needs its own protection and management.
 
 ## Risks
 
 - People treat the data as anonymous and share it.
+- A recipient passes the data on to somebody who can recognise a person.
 - Someone recognises a person by combining the remaining fields.
 - A plain hash of a phone number or customer number can be guessed by trying all values.
 

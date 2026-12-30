@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-30
 sources: []
 evidence: []
 summary: Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.
@@ -55,7 +55,7 @@ Need for records per person; need for the identity; harm after a leak; ways to r
 
 ## Trade-offs
 
-The less the data says about a person, the smaller the risk and the less you can do with it. Only anonymous data falls outside the [[GDPR]]; pseudonymised and masked data do not.
+The less the data says about a person, the smaller the risk and the less you can do with it. Only anonymous data falls outside the [[GDPR]] for everybody. Pseudonymised data stays personal data for whoever can link it to a person; for a recipient who cannot, this has to be judged per case, see [[Pseudonymisation]].
 
 ## Decision
 
@@ -63,7 +63,7 @@ Pending — per context. The [[Data Owner]] decides, with advice from the [[Priv
 
 ## Consequences
 
-Every option except anonymisation keeps the duties for personal data, such as a legal basis, a retention period and the handling of requests.
+For your own organisation, every option except anonymisation keeps the duties for personal data, such as a legal basis, a retention period and the handling of requests.
 
 ## Assumptions
 
