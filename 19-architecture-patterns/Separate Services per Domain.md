@@ -13,17 +13,20 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Microsoft, Microservices architecture style, https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices"
   - "Amazon Web Services, Database-per-service pattern, https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/database-per-service.html"
   - "Martin Fowler, Microservice Prerequisites, https://martinfowler.com/bliki/MicroservicePrerequisites.html"
+  - "Microsoft, Saga design pattern, Azure Architecture Center, https://learn.microsoft.com/en-us/azure/architecture/patterns/saga"
 evidence:
   - {type: source-check, ref: "Microsoft, Microservices architecture style, benefits and challenges", date: 2026-12-24, note: "Grade A for this platform. Supports: small teams release on their own and parts can grow apart; in return the whole gets more complex, and data in several services is hard to keep equal. Checked by an AI assistant."}
   - {type: source-check, ref: "AWS, Database-per-service pattern", date: 2026-12-24, note: "Grade A for this platform. Supports: each service has its own data store, which others reach only through its interface. Questions and changes over several services become harder. Checked by an AI assistant."}
   - {type: source-check, ref: "Martin Fowler, Microservice Prerequisites", date: 2026-12-24, note: "Grade C, an expert's opinion. Supports: do not begin without quick set-up of servers, basic monitoring and quick releases. Checked by an AI assistant."}
+  - {type: source-check, ref: "Microsoft, Saga design pattern", date: 2026-12-30, note: "Grade C, a supplier. Supports: a process over several services is a row of separate steps, and earlier steps are undone when a later one fails. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/225", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Give each part of the business its own service, with its own data, team and release.
 realizes:
 - '[[Bounded Context]]'
@@ -49,7 +52,7 @@ Clear and stable borders between parts of the business, and teams that can run t
 
 ## Solution
 
-Give each service one part of the business, one team and its own data. Other services only use its interface; see [[Data Contract]]. Keep old and new versions of the interface beside each other for a while; see [[Select Schema Change Policy]]. Follow one request through all services with one number. Start with a few large services, and divide them further only when needed.
+Give each service one part of the business, one team and its own data. Other services only use its interface; see [[Data Contract]]. Keep old and new versions of the interface beside each other for a while; see [[Select Schema Change Policy]]. Follow one request through all services with one number. Agree for each step how to undo it if a later step fails, for example by cancelling the order when the payment is refused. Save a change and the message about it together, so that neither gets lost; see [[Transactional Outbox]]. Start with a few large services, and divide them further only when needed.
 
 ## Architecture
 
