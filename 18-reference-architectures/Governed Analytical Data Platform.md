@@ -14,13 +14,18 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.2
+version: 0.3.0
 created: 2026-09-29
-updated: 2026-12-26
+updated: 2026-12-30
 sources:
   - "Microsoft, What is the medallion lakehouse architecture?, https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion"
+  - "Giebler et al., A Zone Reference Model for Enterprise-Grade Data Lake Management, EDOC 2020, https://doi.org/10.1109/EDOC49727.2020.00017"
+  - "Microsoft, Delete records from Delta Lake tables, https://learn.microsoft.com/en-us/azure/databricks/security/privacy/gdpr-delta"
 evidence:
   - {type: source-check, ref: "Microsoft, medallion architecture", date: 2026-12-26, note: "Grade C, a vendor on a subject wider than its product. Supports in part: raw data without checks, then a layer with validation and cleaning, then a layer for business users. Not covered: a gate between layers, the catalogue, contracts and ownership. A second independent source is still missing. Checked by an AI assistant."}
+  - {type: source-check, ref: "Giebler et al. 2020, sections V and VI, read in the preprint", date: 2026-12-30, note: "Grade B, researchers from a university and a company, independent of the first source. Supports: layers in which data is refined, of which any but the raw one can be left out; a protected part for personal data in each layer; deletion from the raw layer where the law asks for it. Checked by an AI assistant."}
+  - {type: source-check, ref: "Microsoft, Delete records from Delta Lake tables", date: 2026-12-30, note: "Grade C, a vendor. Supports: delete in the raw layer first, and then in the later layers. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/229", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Reference architecture for an analytical data platform with layered refinement, embedded quality gates, metadata and lineage, and governance built in.
 realizes:
 - '[[Data Platform]]'
@@ -62,7 +67,7 @@ Sources ─(CDC / batch / events)─▶ RAW ─[DQ gate]─▶ CONFORMED ─[DQ 
 | Component | Responsibility | Pattern |
 |---|---|---|
 | Ingestion | acquire data with lineage | [[Change Data Capture]], [[Batch Extract-Transform-Load]] |
-| Raw layer | immutable landing, replay | [[Layered Data Refinement]] |
+| Raw layer | data as received, for replay; nothing changes, except that personal data can be deleted | [[Layered Data Refinement]] |
 | Conformed layer | cleansed, integrated, historized, concept-linked | [[Bitemporal Data Model]] or [[Slowly Changing Dimension Type 2]], [[Concept-to-Model Traceability]] |
 | Consumption layer | purpose-built models | dimensional marts |
 | Quality | rule evaluation at promotion | [[Data Quality Gate]] |
@@ -85,13 +90,15 @@ Owners per data product/layer; contracts at ingestion; quality rules owned by pr
 
 ## Security
 
-Classification per data set; masking/pseudonymisation in conformed layer for personal data; least-privilege access. [[Select Data Access Model]] and [[Select Personal Data Protection Technique]] help to choose.
+Classification per data set; least-privilege access. Protect personal data from the raw layer on: keep it in a separate, secured part that few people can read, and mask or pseudonymise it before it goes further. When a person's data has to be deleted, delete it in the raw layer first, and then in the later layers. [[Select Data Access Model]] and [[Select Personal Data Protection Technique]] help to choose.
 
 ## Operational Considerations
 
 Orchestration, observability (freshness, volume, quality), cost management, reprocessing from raw.
 
 ## Variants
+Three layers are not mandatory. Only the raw layer is always needed, and every other layer has to earn its place.
+
 
 [[Data Warehouse]]; [[Data Lakehouse]] (e.g. [[Apache Iceberg]] tables); [[Data Lake]] in front of a warehouse; virtualized consumption ([[Data Virtualization]]). [[Select Data Platform Architecture]] helps to choose.
 
