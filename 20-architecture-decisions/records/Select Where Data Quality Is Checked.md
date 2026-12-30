@@ -13,11 +13,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
-sources: []
-evidence: []
+updated: 2026-12-30
+sources:
+  - "dbt Labs, severity, error_if, and warn_if, https://docs.getdbt.com/reference/resource-configs/severity"
+evidence:
+  - {type: source-check, ref: "dbt, severity, error_if and warn_if", date: 2026-12-30, note: "Grade A for dbt, grade C in general. Supports: a check can warn for a few failures and stop when there are more than a limit. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/187", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing at which point data is checked, and what happens when a check fails.
 aliases:
 - Data Validation Strategy
@@ -44,7 +47,7 @@ At which point do we check a certain rule, and what happens to data that fails?
 ## Options
 
 1. [[Check at Entry]]
-2. [[Data Quality Gate]], which sets single records aside on the way
+2. [[Data Quality Gate]], which sets single records aside on the way, and holds back the whole load when too many fail
 3. [[Check Before Publishing]], which holds back a whole load
 4. [[Data Quality Monitoring]], which lets data through and warns
 
@@ -63,6 +66,7 @@ Pending — per context. Decide per rule, and start with the few rules whose vio
 ## Consequences
 
 - Each rule has an owner, and each failed check goes to a person.
+- Each gate has a limit: how many records may fail before the whole load waits.
 - Records that are set aside need somebody who repairs them and a date by which that is done.
 
 ## Assumptions

@@ -202,7 +202,7 @@ def advise(g, key: str, facts: dict | None = None, weights: dict | None = None) 
     state = {r.stem: rule_applies(r.meta["rule"], facts) for r in logic["recommendation-rule"]}
     fired = [r for r in logic["recommendation-rule"] if state[r.stem]]
     effect = influence(logic, facts)
-    advice, path, missing, used = [], [], {}, set()
+    advice, path, missing, used, warned = [], [], {}, set(), set()
     for tree in logic["decision-tree"]:
         nodes = tree.meta["decision_logic"]["nodes"]
         routes = explore(tree.meta["decision_logic"], facts)
@@ -210,9 +210,12 @@ def advise(g, key: str, facts: dict | None = None, weights: dict | None = None) 
         used |= {s["fact"] for r in routes for s in r["path"]}
         path += [{"tree": tree.meta["id"], **s} for s in steps]
         for o in outcomes:
+            avoid = [n for n in targets(o["outcome"].get("avoid")) if n.lower() not in warned]
+            if not o["only_if"]:
+                warned |= {n.lower() for n in avoid}  # one warning is enough, unless the first holds only under a condition
             advice.append({"label": o["outcome"]["label"], "from": {**ref_record(g, tree.stem), "outcome": o["id"]}, "only_if": o["only_if"],
                            "options": [option(g, n, i, tree, fired) for i, n in enumerate(targets(o["outcome"].get("recommends")), 1)],
-                           "avoid": [option_record(g, n) for n in targets(o["outcome"].get("avoid"))]})
+                           "avoid": [option_record(g, n) for n in avoid]})
         for stop in stops:
             missing[nodes[stop]["fact"]] = {"required": True, "for": tree.meta["id"]}
     complete = not missing

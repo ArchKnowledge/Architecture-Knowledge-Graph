@@ -13,12 +13,13 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-23
 updated: 2026-12-30
 sources: []
-evidence: []
-summary: Reusable decision record for choosing between anonymisation, pseudonymisation, masking and identifiable data, and for planning deletion.
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/183", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
+summary: Reusable decision record for choosing between anonymisation, pseudonymisation, masking, identifiable data and made-up data, and for planning deletion.
 decision_status: proposed
 decided-by:
 - '[[Data Owner]]'
@@ -46,6 +47,7 @@ How much of the personal data does this purpose need, and how is the rest remove
 2. [[Pseudonymisation]]
 3. [[Data Masking]]
 4. Identifiable data with strict access rules
+5. [[Synthetic Data]], for testing software
 
 For data that must be stored where records cannot be deleted: add [[Crypto-Shredding]].
 
@@ -63,7 +65,9 @@ Pending — per context. The [[Data Owner]] decides, with advice from the [[Priv
 
 ## Consequences
 
-For your own organisation, every option except anonymisation keeps the duties for personal data, such as a legal basis, a retention period and the handling of requests.
+Totals can still point to a person when a group is small: "3 people in this district use care" says much about each of them. Leave out or combine small groups, and test the result; see [[Anonymisation]].
+
+For your own organisation, every option for real data except anonymisation keeps the duties for personal data, such as a legal basis, a retention period and the handling of requests.
 
 ## Assumptions
 

@@ -13,11 +13,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/187", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing how one system asks or tells another something, and whether it waits for the answer.
 aliases:
 - Synchronous or Asynchronous Communication
@@ -48,8 +49,9 @@ How should the two systems interact, so that the sender gets what it needs and a
 3. [[Message Queue]]
 4. [[Event-Driven Integration]]
 5. [[Webhook]]
+6. [[Polling for Changes]], when the receiver cannot be called
 
-Goes with most of them: [[Idempotent Receiver]].
+Goes with most of them: [[Idempotent Receiver]], and [[Transactional Outbox]] when the sender also saves something.
 
 ## Evaluation Criteria
 
@@ -66,6 +68,7 @@ Pending — per context. Decide per step in the process, and not once for a whol
 ## Consequences
 
 - With waiting: a time limit and a plan for failure on every call.
+- When the sender saves its own data and sends a message, one of the two can fail. Then the systems no longer agree.
 - Without waiting: someone who watches the messages that failed, and receivers that can handle repeats.
 - In all cases, agree on the content in a [[Data Contract]].
 

@@ -53,7 +53,7 @@ Each entry of `advice`:
 | `from` | The tree or rule that it comes from |
 | `only_if` | The answers under which it holds, when something is unknown |
 | `options` | What to choose, the first choice first |
-| `avoid` | Anti-patterns to stay away from, with what they lead to and what to do instead |
+| `avoid` | Anti-patterns to stay away from, with what they lead to and what to do instead. Each is given once, unless the first one holds only under a condition |
 
 An option has a `rank`, its `disadvantages` and `risks`, the objects it is chosen `because` of, every object that it `rests_on`, the number of its `sources`, and its `trust`. An option that needs no product says so in `no_example_product`; `example_products` are examples, not recommendations.
 

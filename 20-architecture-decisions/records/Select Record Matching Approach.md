@@ -13,11 +13,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing how to find out which records are about the same person, organisation or thing — by a shared number, with rules, with a score, and with or without people who check.
 aliases:
 - Entity Resolution Strategy
@@ -48,7 +49,7 @@ How do we decide that two records are about the same person, organisation or thi
 2. [[Matching with Fixed Rules]]
 3. [[Matching by Score]]
 
-With each of them, [[Human Review of Doubtful Matches]] can be added.
+With each of them, [[Human Review of Doubtful Matches]] can be added. Option 1 often needs option 2 or 3 as well, for the records without the number.
 
 ## Evaluation Criteria
 

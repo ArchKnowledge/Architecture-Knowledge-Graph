@@ -13,11 +13,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing who keeps a shared list of codes, and how it reaches the systems — inside one application, from a standard, as a published list or from a hub.
 aliases:
 - Code List Management
@@ -48,7 +49,7 @@ Who decides what is on a list, and how do all systems get the same version?
 3. [[Published Code List]]
 4. [[Reference Data Hub]]
 
-When a system cannot take over the codes, [[Code List Mapping]] is added.
+When a system cannot take over the codes, [[Code List Mapping]] is added. A standard list can also reach the systems through a hub, when there are too many lists or changes to do by hand.
 
 ## Evaluation Criteria
 
@@ -84,5 +85,4 @@ Pending — per list. An organisation can use a standard for countries, a publis
 
 ## Open Questions
 
-- The [[Master Data Architecture Decision Tree]] advises a [[Reference Data Hub]] for every shared code list. This decision advises one only when files are too much work. Should that tree refer to this decision instead?
-- The options mix two questions: who decides on the content, and how the list is distributed. A standard list can also be distributed through a hub.
+- The options mix two questions: who decides on the content, and how the list is distributed. Should these become two decisions?

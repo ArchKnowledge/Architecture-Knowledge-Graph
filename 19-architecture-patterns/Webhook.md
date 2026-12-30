@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Standard Webhooks specification, version 1.0.0, https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md"
   - "GitHub documentation, Best practices for using webhooks, https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks"
@@ -82,7 +82,7 @@ Sender ── event 551, signed ──→ address of the receiver ──→ save
 
 ## Alternatives
 
-Let the receiver ask at fixed times for everything that is new. That is slower, but simpler to secure.
+[[Polling for Changes]]: let the receiver ask at fixed times for everything that is new. That is slower, but simpler to secure.
 
 ## Examples
 

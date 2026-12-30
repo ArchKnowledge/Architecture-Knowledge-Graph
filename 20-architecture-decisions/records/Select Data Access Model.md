@@ -13,12 +13,13 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-30
 sources: []
-evidence: []
-summary: Reusable decision record for choosing between access by role and access by attributes for a data set or platform.
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/185", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
+summary: Reusable decision record for choosing between access by role, by attributes and by relationship for a data set or platform.
 decision_status: proposed
 decided-by:
 - '[[Security Architect]]'
@@ -43,6 +44,9 @@ How do we decide who may see which data, in a way that is precise enough and can
 1. [[Role-Based Access Control]]
 2. [[Role-Based Access Control]] with a few rules on records
 3. [[Attribute-Based Access Control]] on top of roles
+4. [[Relationship-Based Access Control]] on top of roles, when the link between a person and a record decides
+
+Goes with rules per record: [[Emergency Access]], where refusing access can harm people.
 
 ## Evaluation Criteria
 

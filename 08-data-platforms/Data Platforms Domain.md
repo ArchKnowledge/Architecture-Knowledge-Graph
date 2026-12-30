@@ -40,11 +40,13 @@ Objects are listed if their `domain` is **Data Platforms** or they live in `08-d
 - [[Public Cloud with Managed Services]] `DA-PAT-0115` · proposed — Run the application at a large cloud supplier, and let that supplier manage as much as possible.
 - [[Questions Turned into Queries]] `DA-PAT-0042` · proposed — Let the model turn the question into a query on governed data, run it, and show the result together with the query.
 - [[Relational Database]] `DA-PAT-0049` · proposed — Keep data in tables with rules that the database guards, and ask any question with SQL.
+- [[Reporting Database]] `DA-PAT-0126` · proposed — Copy the data for reports to one ordinary database, apart from the systems for daily work.
 - [[Retrieval from Documents]] `DA-PAT-0040` · proposed — Look up the passages that fit the question, give them to the model, and let it answer from those passages with a reference to each.
 - [[Retrieval over a Knowledge Graph]] `DA-PAT-0041` · proposed — Store things and their connections in a graph, and let the model follow the connections or use summaries of groups.
 - [[Search Index]] `DA-PAT-0054` · proposed — Keep a searchable copy of text beside the main database, with ranking, word forms and tolerance for typing errors.
 - [[Separate Vector Database]] `DA-PAT-0111` · proposed — Run a database that is made for vectors, beside the database that holds the records.
 - [[Servers Run by a Hosting Partner]] `DA-PAT-0116` · proposed — Let a hosting company run servers that are only for you, in its own building.
+- [[Time-Series Database]] `DA-PAT-0131` · proposed — Use a database that is made for very many measurements with a time, such as from sensors.
 - [[Vectors in the Existing Database]] `DA-PAT-0109` · proposed — Store the vector in the same database as the record, and search it there.
 - [[Vectors in the Search Index]] `DA-PAT-0110` · proposed — Store the vectors in the search engine, and combine search by words with search by meaning in one result.
 

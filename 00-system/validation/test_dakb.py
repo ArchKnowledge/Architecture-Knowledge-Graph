@@ -509,9 +509,37 @@ def review_words_tests(dist: Path) -> list:
             (-1 not in order and order == sorted(order), "website: what to check comes after the decisions to review", str(order))]
 
 
-def decide_page_tests(dist: Path) -> list:
-    """The logic in the browser (assets/decide.js) gives the same result as the Python engine for every combination of answers."""
+def answer_sets(logics: list[dict], possible: dict[str, list], others: list, limit: int) -> list[dict]:
+    """Sets of answers to test. `others` is what a fact can be besides an answer: "unknown", or None for not given.
+
+    Every combination when there are at most `limit`. A larger tree gets every set that somebody can reach by
+    answering the open questions, every set with all answers, and a fixed sample of the rest.
+    """
     import itertools
+    import math
+    import random
+    import decision_engine as de
+    values = [[*v, *others] for v in possible.values()]
+    named = lambda combination: {f: v for f, v in zip(possible, combination) if v is not None}
+    if math.prod(map(len, values)) <= limit:
+        return [named(c) for c in itertools.product(*values)]
+    pick, found, todo = random.Random(2), {}, [{}]
+    while todo:
+        given = todo.pop()
+        key = frozenset(given.items())
+        if key in found:
+            continue
+        found[key] = given
+        for logic in logics:
+            for node in de.combine(de.explore(logic, given))[2]:
+                fact = logic["nodes"][node]["fact"]
+                todo += [{**given, fact: v} for v in [*possible[fact], *others] if v is not None]
+    rest = [named(c) for c in itertools.product(*possible.values())] + [named([pick.choice(v) for v in values]) for _ in range(limit)]
+    return list({**found, **{frozenset(x.items()): x for x in rest}}.values())
+
+
+def decide_page_tests(dist: Path) -> list:
+    """The logic in the browser (assets/decide.js) gives the same result as the Python engine for every combination of answers (see answer_sets)."""
     from types import SimpleNamespace
     import advisor
     import dakb
@@ -531,8 +559,7 @@ def decide_page_tests(dist: Path) -> list:
         for name, portable, logic, words in [*cases, ("numbers and choices", None, typed, vocab)]:
             de.facts_vocabulary = (lambda: vocab) if words else original
             portable = portable or de.portable_logic(logic)
-            values = [[*f["candidates"], "unknown", None] for f in portable["facts"].values()]
-            given = [{f: v for f, v in zip(portable["facts"], c) if v is not None} for c in itertools.product(*values)]
+            given = answer_sets([logic], {k: f["candidates"] for k, f in portable["facts"].items()}, ["unknown", None], 60000)
             jobs.append({"logic": portable, "given": given})
             for facts in given:
                 _, outcomes, stops = de.combine(de.explore(logic, facts))
@@ -620,7 +647,7 @@ def scenario_tests() -> list:
         tree.write_text(after, encoding="utf-8")
         changed = subprocess.run(tool, env={**os.environ, "DAKB_ROOT": tmp}, capture_output=True, text=True)
     res.append((before != after and same.returncode == 0 and "No advice changed" in same.stdout and changed.returncode == 1
-                and "Phased Data Migration (phased) → Big Bang Data Migration (phased)" in changed.stdout and "- migration-always-on-shop:" in changed.stdout,
+                and "Phased Data Migration (phased, full) → Big Bang Data Migration (phased, full)" in changed.stdout and "- migration-always-on-shop:" in changed.stdout,
                 "scenarios: a changed tree shows which advice and which scenarios changed", same.stdout[-500:] + same.stderr[-500:] + changed.stdout[-900:] + changed.stderr[-500:]))
     return res
 
@@ -633,7 +660,7 @@ def decision_record_tests() -> list:
              ("DA-ADR-0007", "Connect Stock Levels", ["integration.copy_allowed=yes", "integration.business_events_needed=no", "processing.max_delay_minutes=unknown", "integration.cross_team=yes"]),
              ("DA-ADR-0008", "Manage Supplier Data", []),
              ("DA-ADR-0009", "Move the Pension Records", ["migration.data_profiled=no"]),
-             ("DA-ADR-0010", "Describe Our Terms", ["semantic.reasoning_required=no", "semantic.hierarchy_or_mappings=no", "semantic.represented_in_data_models=yes"])]
+             ("DA-ADR-0010", "Describe Our Terms", ["semantic.check_data=no", "semantic.reasoning_required=no", "semantic.hierarchy_or_mappings=no", "semantic.represented_in_data_models=yes"])]
     with tempfile.TemporaryDirectory() as tmp:
         repo = Path(tmp) / "repo"
         shutil.copytree(dakb.ROOT, repo, ignore=shutil.ignore_patterns(".git", "__pycache__", "build", "dist", ".venv", "venv"))
@@ -1380,6 +1407,10 @@ def advisor_tests() -> list:
     res.append((r.returncode == 0 and top["id"] == "DA-PAT-0001" and top["rests_on"] == ["DA-PAT-0001", "DA-DTR-0001", "DA-RRL-0001", "DA-PRI-0010"]
                 and top["disadvantages"] and not top["trust"]["reviewed"], "advise: history decision from start to finish", r.stdout + r.stderr))
     graph = dakb.load_docs()
+    warned = lambda **facts: [[x["title"] for x in o["avoid"]] for o in advisor.advise(graph, "DA-ADR-0029", {f"matching.{k}": v for k, v in facts.items()})["advice"]]
+    sure = warned(shared_identifier=True, some_without_number=True, rules_are_enough=True, false_match_harmful=True)
+    unsure = warned(shared_identifier=advisor.UNKNOWN, some_without_number=False, rules_are_enough=True, false_match_harmful=True)
+    res.append((sure == [["Merging Without a Way Back"], []] and sum(map(len, unsure)) == 2, "advise: gives a warning once, and again only when the first was under a condition", f"{sure} {unsure}"))
     products = lambda name: [p["title"] for p in de.option_record(graph, name)["example_products"]]
     graph.by_stem["valkey"][0].meta["lifecycle_status"] = "end-of-support"
     res.append((products("Message Queue") == ["RabbitMQ"] and not products("Key-Value Store") and not products("Tolerant Reader") and products("Data Contract") == ["Data Contract CLI"],
@@ -1394,7 +1425,7 @@ def advisor_tests() -> list:
     c = json.loads(r.stdout)["conflicts"]
     res.append((len(c) == 1 and "puts Registry style first" in c[0]["text"] and "Centralized style" in c[0]["text"],
                 "advise: compares the styles of one pattern", r.stdout + r.stderr))
-    both = [x for f in ("platform.large_or_historical", "integration.copy_allowed", "platform.files_or_ml", "platform.trusted_reports", "platform.keep_warehouse") for x in ("--fact", f"{f}=yes")]
+    both = [x for f in ("platform.large_or_historical", "integration.copy_allowed", "platform.not_in_tables", "platform.trusted_reports", "platform.keep_warehouse") for x in ("--fact", f"{f}=yes")]
     r = run_tool("advise", "Select Data Platform Architecture", *both, "--weight", "effort=9", "--json")
     c = json.loads(r.stdout)["conflicts"]
     res.append((len(c) == 1 and "puts Data lake with data warehouse first" in c[0]["text"], "advise: a labelled option goes before the plain option of the same object", r.stdout + r.stderr))
@@ -1413,7 +1444,7 @@ def advisor_tests() -> list:
         res.append((r.returncode == 1 and expect in r.stderr, f"advise: rejects an {name}", r.stdout + r.stderr))
     r = run_tool("advise", "Metadata")
     res.append((r.returncode == 1 and hist in r.stderr, "advise: names the decisions it can advise on", r.stdout + r.stderr))
-    r = run_tool("advise", "Select Data Processing Style", "--fact", "processing.max_delay_minutes=10", "--fact", "processing.acts_within_delay=yes")
+    r = run_tool("advise", "Select Data Processing Style", "--fact", "processing.max_delay_minutes=10", "--fact", "processing.acts_within_delay=yes", "--fact", "processing.several_consumers=no")
     res.append((r.returncode == 0 and r.stdout.count("→ 10 minutes") == 1 and "(at least" not in r.stdout.split("\nADVICE")[0] and "Micro-Batch Processing" in r.stdout,
                 "advise: shows a number as it was given, once", r.stdout + r.stderr))
 
@@ -1431,14 +1462,13 @@ def advisor_tests() -> list:
         if not logic["decision-tree"]:
             continue
         facts, possible = advisor.logic_facts(logic), possible_answers(logic)
-        for values in itertools.product(*((None, *possible[f]) for f in facts)):
-            given = {f: v for f, v in zip(facts, values) if v is not None}
+        for given in answer_sets([t.meta["decision_logic"] for t in logic["decision-tree"]], {f: possible[f] for f in facts}, [None], 7000):
             a = advisor.advise(g, d.stem, given)
             options = [o for x in a["advice"] for o in x["options"]]
             chosen = {o["id"] for x in a["advice"] if x["from"]["type"] == "decision-tree" for o in x["options"]}
             differs = any(o["id"] not in chosen for o in options)
             reported = any(c["between"][-1].startswith("DA-RRL") for c in a["conflicts"])
-            if not (all(o["because"] and set(o["rests_on"]) <= ids for o in options) and (a["complete"] or None in values)
+            if not (all(o["because"] and set(o["rests_on"]) <= ids for o in options) and (a["complete"] or len(given) < len(facts))
                     and (not a["complete"] or differs == reported)):
                 bad.append((d.stem, given))
     res.append((not bad, "advise: every combination of facts names its objects and reports disagreement", str(bad[:3])))

@@ -13,11 +13,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/187", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing the kind of database for an application, or for staying with the database that is already there.
 aliases:
 - Database Selection
@@ -51,6 +52,8 @@ Which kind of data store fits the way the data is used, without more products th
 5. [[Column-Oriented Database]]
 6. [[Search Index]], next to a main database
 7. [[Object Storage]], for files
+8. [[Time-Series Database]], for very many measurements
+9. [[Reporting Database]], a copy for reports
 
 ## Evaluation Criteria
 

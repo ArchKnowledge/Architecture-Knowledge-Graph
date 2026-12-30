@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Microsoft, Relevance in vector search, https://learn.microsoft.com/en-us/azure/search/vector-search-ranking"
   - "Qdrant, Indexing, https://qdrant.tech/documentation/manage-data/indexing/"
@@ -38,7 +38,7 @@ You want to search by meaning in a small collection, and every example starts wi
 
 ## Context
 
-Some thousands of passages that do not change every minute.
+Up to roughly a hundred thousand passages that do not change every minute.
 
 ## Forces
 
@@ -71,7 +71,7 @@ question → vector → compare with all → the best ten
 
 ## When to Use
 
-- Up to roughly ten thousand passages, and as the reference to test a faster method against.
+- Up to roughly a hundred thousand passages with few searches at the same time, and as the reference to test a faster method against.
 
 ## When Not to Use
 

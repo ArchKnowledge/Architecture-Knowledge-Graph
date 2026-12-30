@@ -22,6 +22,7 @@ Objects are listed if their `domain` is **Data Migration** or they live in `11-d
 ### Patterns
 
 - [[Big Bang Data Migration]] `DA-PAT-0016` · proposed — Migrate all data in a single cut-over event after rehearsals, switching all users from source to target at once.
+- [[Migration with a Running Copy]] `DA-PAT-0134` · proposed — Copy all data while the old system runs, keep the copy up to date, and then switch everybody in a few minutes.
 - [[Phased Data Migration]] `DA-PAT-0015` · proposed — Migrate data in successive waves (by product, region or entity), with source and target coexisting and synchronised during the transition.
 
 ### Anti-Patterns

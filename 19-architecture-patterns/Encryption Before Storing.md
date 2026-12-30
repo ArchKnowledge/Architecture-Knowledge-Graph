@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Microsoft, Data encryption models in Microsoft Azure, https://learn.microsoft.com/en-us/azure/security/fundamentals/encryption-models"
   - "OWASP, Cryptographic Storage Cheat Sheet, https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
@@ -71,7 +71,7 @@ application (encrypts, has the right to use the key) → unreadable field → st
 ## Risks
 
 - A lost key means lost data.
-- Replacing a key later is hard when nobody thought of it at the start.
+- Replacing a key or the method later is hard when nobody thought of it at the start. Save with each field which key and which method were used.
 
 ## When to Use
 

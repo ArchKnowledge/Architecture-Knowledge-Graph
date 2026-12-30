@@ -13,11 +13,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
-sources: []
-evidence: []
+updated: 2026-12-30
+sources:
+  - "Martin Fowler, Microservice Prerequisites, https://martinfowler.com/bliki/MicroservicePrerequisites.html"
+evidence:
+  - {type: source-check, ref: "Martin Fowler, Microservice Prerequisites", date: 2026-12-30, note: "Grade C, an expert's opinion. Supports: quick setup of servers, basic monitoring and quick releases must be in place before you use services. That automated releases may already end the waiting is our own reasoning. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing between one application, one part split off, and separate services per domain.
 aliases:
 - Monolith or Microservices
@@ -47,7 +50,7 @@ Do we build and release this as one application, or as separate services?
 2. [[One Part as a Separate Service]]
 3. [[Separate Services per Domain]]
 
-You can go from 1 to 2 to 3, one part at a time. Going back is possible too, but costs more. Not an option: [[Services That Must Be Released Together]].
+You can go from 1 to 2 to 3, one part at a time. Automate the releases of the one application before the first step, because that may already end the waiting. Going back is possible too, but costs more. Not an option: [[Services That Must Be Released Together]].
 
 ## Evaluation Criteria
 

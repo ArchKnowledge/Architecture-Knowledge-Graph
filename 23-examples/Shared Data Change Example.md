@@ -10,7 +10,7 @@ epistemic_status: hypothesis
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-30
 updated: 2026-12-30
 sources: []
@@ -64,7 +64,7 @@ Systems that get Order:
   Parcel service, through Warehouse
 Ask each of them which of these fields they use: the description does not say that.
 How to go on: Select Schema Change Policy
-  python 00-system/validation/dakb.py advise DA-ADR-0025 --fact schema.users_unaffected=no
+  python 00-system/validation/dakb.py advise DA-ADR-0025 --fact schema.meaning_changes=unknown --fact schema.users_unaffected=no
 2 breaking, 1 to judge, 3 safe; 3 systems get the data
 ```
 

@@ -10,9 +10,9 @@ epistemic_status: hypothesis
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
 evidence: []
 summary: Fictitious worked example of a web shop with one team that keeps its architecture simple while it grows, in five decisions.
@@ -29,16 +29,16 @@ steps:
   advice: [One Application with Modules]
 - decision: '[[Select Data Store]]'
   situation: "Orders, customers and products are records. Nobody has tested whether a normal database is too slow."
-  facts: {datastore.large_files: false, modeling.for_analysis: false, datastore.proven_shortfall: false}
+  facts: {datastore.large_files: false, datastore.measurements: false, modeling.for_analysis: false, datastore.proven_shortfall: false}
   advice: [Relational Database]
 - decision: '[[Select Identifier Strategy]]'
-  situation: "Orders are also made at a market without a connection. Customers see the order number in a web address."
-  facts: {identifier.recognised_code: false, identifier.several_places: true, identifier.seen_outside: true}
-  advice: [Time-Ordered UUID]
+  situation: "Orders are also made at a market without a connection. Customers see the order number in a web address, and read it out on the phone."
+  facts: {identifier.recognised_code: false, identifier.several_places: true, identifier.seen_outside: true, identifier.typed_by_people: true}
+  advice: [Time-Ordered UUID, Separate Public Identifier, Check Digit]
 - decision: '[[Select Interaction Style Between Systems]]'
-  situation: "After an order, both the warehouse and the bookkeeping have to act. The customer does not have to wait for that."
-  facts: {interaction.result_needed: false, interaction.outside_receiver: false, interaction.several_receivers: true}
-  advice: [Event-Driven Integration]
+  situation: "After an order, both the warehouse and the bookkeeping have to act. The customer does not have to wait for that. No saved order may be missed."
+  facts: {interaction.result_needed: false, interaction.outside_receiver: false, interaction.several_receivers: true, interaction.saves_and_sends: true}
+  advice: [Event-Driven Integration, Transactional Outbox]
 - decision: '[[Select Vector Search Placement]]'
   situation: "Customers search for products. The team has not tested how often search on words fails."
   facts: {vector.words_miss_too_much: false}
@@ -62,19 +62,22 @@ Each step takes one decision. The answers come from the situation, and the advic
     - Advice: [[One Application with Modules]]
 2. **[[Select Data Store]]**. Orders, customers and products are records. Nobody has tested whether a normal database is too slow.
     - Is this about large files, such as photos, scans or videos? **No**
+    - Is this about a steady stream of measurements with a time, such as from sensors? **No**
     - Is the model mainly for reports and analysis? **No**
     - Is there proof, such as a test with realistic data, that a relational database is not enough for this? **No**
     - Advice: [[Relational Database]]
-3. **[[Select Identifier Strategy]]**. Orders are also made at a market without a connection. Customers see the order number in a web address.
+3. **[[Select Identifier Strategy]]**. Orders are also made at a market without a connection. Customers see the order number in a web address, and read it out on the phone.
     - Does a recognised body already give every item a code that never changes and is never reused, such as a country code? **No**
     - Are records created in several places that cannot ask one database for a number, such as offline apps or several systems? **Yes**
     - Will people outside the organisation see the identifier, for example in a web address? **Yes**
-    - Advice: [[Time-Ordered UUID]]
-4. **[[Select Interaction Style Between Systems]]**. After an order, both the warehouse and the bookkeeping have to act. The customer does not have to wait for that.
+    - Do people type the number or read it out, for example on the phone? **Yes**
+    - Advice: [[Time-Ordered UUID]], [[Separate Public Identifier]], [[Check Digit]]
+4. **[[Select Interaction Style Between Systems]]**. After an order, both the warehouse and the bookkeeping have to act. The customer does not have to wait for that. No saved order may be missed.
     - Does the sender need the result before the process can go on? **No**
     - Is the receiver another organisation, connected over the internet? **No**
     - Must several systems react to the same message, now or later? **Yes**
-    - Advice: [[Event-Driven Integration]]
+    - Does the sender also save something itself, and must that never disagree with the message? **Yes**
+    - Advice: [[Event-Driven Integration]], [[Transactional Outbox]]
 5. **[[Select Vector Search Placement]]**. Customers search for products. The team has not tested how often search on words fails.
     - Did a test with real questions show that search on words misses too much, or are you searching pictures or sound? **No**
     - Advice: [[Search Index]]

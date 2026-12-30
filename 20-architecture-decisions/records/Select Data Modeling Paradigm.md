@@ -12,12 +12,13 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
-evidence: []
-summary: Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform.
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/185", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
+summary: Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, or one wide table, per layer of a platform.
 aliases:
 - Data Vault or Star Schema
 decision_status: proposed
@@ -48,6 +49,7 @@ Which structure fits the questions that are asked and the way the data changes?
 3. [[Data Vault]]
 4. [[Document Model]]
 5. [[Property Graph Model]]
+6. [[Wide Table]], for one report or analysis
 
 ## Evaluation Criteria
 
@@ -55,7 +57,7 @@ Main questions; who changes the data; number of sources and how often they chang
 
 ## Trade-offs
 
-Storing each fact once keeps changes safe but makes reading harder. Models for reading repeat data. Data Vault makes adding sources easier and needs a second model for users.
+Storing each fact once keeps changes safe but makes reading harder. Models for reading repeat data. Data Vault makes adding sources easier and needs a second model for users. It also takes people and tools that can maintain it. Without those, keep each delivery as it was received, and put a dimensional model on top: see [[Layered Data Refinement]].
 
 ## Decision
 

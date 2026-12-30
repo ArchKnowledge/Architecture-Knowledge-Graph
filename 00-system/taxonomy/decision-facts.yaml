@@ -28,20 +28,28 @@ facts:
   mdm.single_authoring_point:       {type: boolean, question: "Can authoring be moved to one place?"}
   mdm.sources_accept_updates:       {type: boolean, question: "Can source systems accept updates back from the hub?"}
   matching.shared_identifier:       {type: boolean, question: "Do nearly all records carry the same recognised number, such as a company registration number, and is it nearly always right?"}
+  matching.some_without_number:     {type: boolean, question: "Are there also records without that number, which you have to match as well?"}
   matching.rules_are_enough:        {type: boolean, question: "Does a test with real records show that a few written rules find enough of the matches?"}
   matching.false_match_harmful:     {type: boolean, question: "Does a false match do real harm, such as showing the data of one person to another?"}
   migration.data_profiled:          {type: boolean, question: "Has the source data been profiled?"}
   migration.downtime_tolerated:     {type: boolean, question: "Can the business tolerate the downtime of a single cut-over, including rollback margin?"}
   migration.partitionable:          {type: boolean, question: "Can the data be partitioned into independent waves?"}
   migration.single_event_risk_acceptable: {type: boolean, question: "Is the risk of one cut-over event acceptable after rehearsals?"}
+  migration.brief_switch_acceptable: {type: boolean, question: "Is one switch with a few minutes without the system acceptable, when everything has been copied beforehand?"}
+  migration.old_history_needed:     {type: boolean, question: "Does somebody or a rule still need the history that people no longer use every day?"}
+  migration.history_in_new_system:  {type: boolean, question: "Must that history be in the new system itself, for example for calculations or overviews?"}
   platform.large_or_historical:     {type: boolean, question: "Do the analyses read large amounts of data, or need history that the sources do not keep?"}
-  platform.files_or_ml:             {type: boolean, question: "Must the platform hold data that is not in tables (documents, images, sensor files), or feed machine learning?"}
+  platform.not_in_tables:           {type: boolean, question: "Must the platform hold data that is not in tables, such as documents, images or sensor files?"}
   platform.open_storage:            {type: boolean, question: "Must several engines or products read the same stored data directly, in an open format?"}
+  platform.one_database_enough:     {type: boolean, question: "Can one ordinary database hold all this data and answer the questions fast enough, now and in the coming years?"}
   platform.trusted_reports:         {type: boolean, question: "Must this platform also deliver reports with figures that people have to trust?"}
   platform.keep_warehouse:          {type: boolean, question: "Is there a data warehouse that works well and has to stay?"}
   access.depends_on_record:         {type: boolean, question: "Does access depend on the record itself, such as its region or classification, and not only on someone's job?"}
   access.properties_reliable:       {type: boolean, question: "Are the properties that decide this recorded reliably, for both users and data?"}
+  access.by_relationship:           {type: boolean, question: "Does the link between a person and a single record decide, such as a doctor and their own patients, rather than a shared property such as a region?"}
   access.many_combinations:         {type: boolean, question: "Would a role for every combination lead to more roles than you can oversee?"}
+  access.refusal_harms:             {type: boolean, question: "Can people be harmed when access is refused at the wrong moment, such as in an emergency?"}
+  privacy.only_for_testing:         {type: boolean, question: "Is the data only meant for building or testing software?"}
   privacy.records_per_person:       {type: boolean, question: "Does the purpose need separate records per person, rather than totals?"}
   privacy.identity_needed:          {type: boolean, question: "Must the user know who the person is, for example to contact them?"}
   privacy.all_fields_needed:        {type: boolean, question: "Does every user need all sensitive fields of the record?"}
@@ -49,16 +57,19 @@ facts:
   processing.max_delay_minutes:     {type: number, unit: minutes, min: 0, max: 10080, question: "How old may the data or the result be at most?"}
   processing.acts_within_delay:     {type: boolean, question: "Does a person or system really act on the result within that time?"}
   processing.several_consumers:     {type: boolean, question: "Must several systems read the same events, or read them again later?"}
+  ai.figures_and_texts:             {type: boolean, question: "Will people ask the AI assistant both for figures or records and for things that are written in texts, such as rules or explanations?"}
   ai.asks_for_figures:              {type: boolean, question: "Do most questions to the AI assistant ask for figures or single records, such as revenue per region or the status of an order?"}
   ai.sources_fit_at_once:           {type: boolean, question: "Are the sources so few that all of them fit in one question to the AI model, and may every user see all of them?"}
   ai.connected_questions:           {type: boolean, question: "Must answers combine many connected facts, or give an overview of the whole collection?"}
-  metrics.several_tools:            {type: boolean, question: "Are the same metrics needed in more than one tool, such as two reporting tools, an application or an AI assistant?"}
+  metrics.several_tools:            {type: boolean, question: "Are the same metrics needed in more than one tool, now or soon, such as two reporting tools, an application or an AI assistant?"}
   metrics.free_grouping:            {type: boolean, question: "Must people be able to group the metrics in ways that are not known beforehand?"}
   metrics.tools_can_connect:        {type: boolean, question: "Can all those tools connect to a shared semantic layer?"}
   identifier.recognised_code:       {type: boolean, question: "Does a recognised body already give every item a code that never changes and is never reused, such as a country code?"}
   identifier.several_places:        {type: boolean, question: "Are records created in several places that cannot ask one database for a number, such as offline apps or several systems?"}
   identifier.seen_outside:          {type: boolean, question: "Will people outside the organisation see the identifier, for example in a web address?"}
+  identifier.typed_by_people:       {type: boolean, question: "Do people type the number or read it out, for example on the phone?"}
   datastore.large_files:            {type: boolean, question: "Is this about large files, such as photos, scans or videos?"}
+  datastore.measurements:           {type: boolean, question: "Is this about a steady stream of measurements with a time, such as from sensors?"}
   datastore.heavy_reports:          {type: boolean, question: "Do the reports add up very many rows, or do they slow down daily work?"}
   datastore.proven_shortfall:       {type: boolean, question: "Is there proof, such as a test with realistic data, that a relational database is not enough for this?"}
   datastore.only_by_key:            {type: boolean, question: "Does the application always know the exact key, and never search on anything else?"}
@@ -66,6 +77,7 @@ facts:
   interaction.result_needed:        {type: boolean, question: "Does the sender need the result before the process can go on?"}
   interaction.takes_long:           {type: boolean, question: "Can the work take longer than the sender can keep waiting, for example more than a few seconds?"}
   interaction.outside_receiver:     {type: boolean, question: "Is the receiver another organisation, connected over the internet?"}
+  interaction.receiver_can_be_called: {type: boolean, question: "Does the receiver have an address that you can call at any time?"}
   interaction.several_receivers:    {type: boolean, question: "Must several systems react to the same message, now or later?"}
   refdata.used_by_several:          {type: boolean, question: "Does more than one system, report or organisation use the codes?"}
   refdata.standard_fits:            {type: boolean, question: "Is there a list from a recognised body that fits, apart from a few missing values?"}
@@ -76,6 +88,8 @@ facts:
   exchange.agree_on_meaning:        {type: boolean, question: "Do those parties agree on what the data means, and is somebody available to look after a shared model?"}
   exchange.several_receivers:       {type: boolean, question: "Do several systems receive this data from the same source?"}
   exchange.strange_structure:       {type: boolean, question: "Would the format of the other side bring an old or strange structure into your own system?"}
+  interaction.saves_and_sends:      {type: boolean, question: "Does the sender also save something itself, and must that never disagree with the message?"}
+  schema.meaning_changes:           {type: boolean, question: "Does the meaning of existing data change, such as a price that goes from excluding to including tax?"}
   schema.users_unaffected:          {type: boolean, question: "Can everyone who uses the data go on without changing anything, for example because you only add an optional field?"}
   schema.all_users_at_once:         {type: boolean, question: "Can you change everything that uses the data in one release, for example because one team owns it all?"}
   schema.users_will_move:           {type: boolean, question: "Do you know all users, and will they move to the new form within an agreed period?"}
@@ -100,7 +114,7 @@ facts:
   division.releases_automatic:      {type: boolean, question: "Can a team test, release and watch its own software within a day, mostly automated?"}
   division.part_differs:            {type: boolean, question: "Does one part need something very different from the rest, such as much more load or stricter security?"}
   vector.words_miss_too_much:       {type: boolean, question: "Did a test with real questions show that search on words misses too much, or are you searching pictures or sound?"}
-  vector.small_collection:          {type: boolean, question: "Are there fewer than about ten thousand passages, and few searches at the same time?"}
+  vector.small_collection:          {type: boolean, question: "Are there fewer than about a hundred thousand passages, and few searches at the same time?"}
   vector.search_engine:             {type: boolean, question: "Do you already have a search engine that supports vectors, or do you need one search over several sources?"}
   vector.database_fast_enough:      {type: boolean, question: "Does your existing database support vectors, and is it fast enough in a test with your own numbers?"}
   keys.supplier_must_not_read:      {type: boolean, question: "Must the party that stores the data be unable to read it, even its administrators?"}
@@ -116,21 +130,26 @@ facts:
   pipeline.steps_depend:            {type: boolean, question: "Do steps need the result of other steps?"}
   pipeline.several_tools:           {type: boolean, question: "Do the steps run in several tools or systems?"}
   sourcing.exists_already:          {type: boolean, question: "Do you already have software that does most of what is needed, or can you share that of another organisation?"}
+  sourcing.existing_has_future:     {type: boolean, question: "Will that software be maintained for years, and can it take the extra users?"}
   sourcing.product_fits:            {type: boolean, question: "Is there a product that does most of what is needed with settings alone, without changes to its program?"}
   sourcing.special_to_us:           {type: boolean, question: "Is this task what makes you better than others, or something that only you have to do?"}
   sourcing.can_maintain:            {type: boolean, question: "Do you have the people and the money to maintain your own software for years?"}
   retention.on_hold:                {type: boolean, question: "Is the data needed for a running or expected dispute, investigation or audit?"}
   retention.reason_to_keep:         {type: boolean, question: "Is there still a legal duty to keep the data, or a purpose that is written down?"}
+  retention.keep_for_good:          {type: boolean, question: "Must the data be kept for good, for example because a law on public archives says so?"}
   retention.needed_often:           {type: boolean, question: "Do people need the data regularly, or must they have it within seconds?"}
   retention.totals_are_useful:      {type: boolean, question: "Are figures still useful in which nobody can be recognised?"}
   modeling.follows_paths:           {type: boolean, question: "Do the main questions follow connections of unknown length, such as who is linked to whom through others?"}
   modeling.for_analysis:            {type: boolean, question: "Is the model mainly for reports and analysis?"}
+  modeling.single_use:              {type: boolean, question: "Is it for one report or one analysis only, and will nothing else use it?"}
   modeling.many_changing_sources:   {type: boolean, question: "Does it combine many changing sources, and must you show later what each source delivered?"}
+  modeling.can_maintain_vault:      {type: boolean, question: "Does the team have the people and tools to build and maintain a Data Vault?"}
   modeling.read_as_whole:           {type: boolean, question: "Is the data always read and saved as one whole, with a structure that differs per item?"}
   ownership.central_bottleneck:     {type: boolean, question: "Do people wait too long because one central team does all data work?"}
   ownership.central_knows_data:     {type: boolean, question: "Does the central team know the data of the departments well enough to deliver it right?"}
   ownership.capable_teams:          {type: boolean, question: "Are there several independent teams with people and time to build and maintain their own data?"}
   ownership.shared_rules:           {type: boolean, question: "Are there shared rules for identifiers, descriptions, quality and access, and a platform that all teams can use?"}
-  semantic.reasoning_required:      {type: boolean, question: "Must machines infer new facts or check logical consistency from the model?"}
+  semantic.check_data:              {type: boolean, question: "Must software check whether data follows the rules of the model, such as every order having a customer?"}
+  semantic.reasoning_required:      {type: boolean, question: "Must software draw new conclusions from the definitions in the model?"}
   semantic.hierarchy_or_mappings:   {type: boolean, question: "Are hierarchy, synonyms or mappings to external vocabularies needed?"}
   semantic.represented_in_data_models: {type: boolean, question: "Will data models represent these concepts?"}

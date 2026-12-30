@@ -22,7 +22,7 @@ import conformance
 import dakb
 from decision_engine import facts_vocabulary, find_object, ref_record
 
-DECISION, FACT = "DA-ADR-0025", "schema.users_unaffected"
+DECISION, FACT, MEANING = "DA-ADR-0025", "schema.users_unaffected", "schema.meaning_changes"  # the tool cannot see a change in meaning
 LEVELS, CHANGES = {"info", "warning", "error"}, {"added", "removed", "updated"}
 FALLBACK = "metadata-or-unknown-change"  # the rule of the tool for everything that it does not grade itself
 # Parts of a contract that say nothing about the data itself.
@@ -92,7 +92,7 @@ def users(a: dict, name: str, system: str) -> list[dict]:
 
 def impact(g, changes: dict, a: dict, name: str, system: str) -> dict:
     sorted_, spec = sort_changes(changes["entries"]), a["data"][name] or {}
-    question = facts_vocabulary()[FACT]["question"]
+    question = facts_vocabulary()[MEANING if not sorted_["breaks"] else FACT]["question"]
     return {"data": name, "system": system, "owner": conformance.values(spec.get("owner")), **sorted_, "users": users(a, name, system),
             "decision": ref_record(g, find_object(g, DECISION).stem), "question": question, "graph_version": dakb.graph_version(g)}
 
@@ -121,7 +121,7 @@ def render(res: dict) -> str:
         if res["breaks"] or res["judge"]:
             out.append("Ask each of them which of these fields they use: the description does not say that.")
     if res["breaks"]:
-        out += [f"How to go on: {res['decision']['title']}", f"  python 00-system/validation/dakb.py advise {DECISION} --fact {FACT}=no"]
+        out += [f"How to go on: {res['decision']['title']}", f"  python 00-system/validation/dakb.py advise {DECISION} --fact {MEANING}=unknown --fact {FACT}=no"]
     elif res["judge"]:
         out += [f"Before you go on, ask the owner{' (' + ', '.join(res['owner']) + ')' if res['owner'] else ''}: {res['question']}",
                 "  A changed meaning breaks its users, also when every program keeps running."]

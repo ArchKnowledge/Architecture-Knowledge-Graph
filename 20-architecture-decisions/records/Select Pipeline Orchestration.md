@@ -13,11 +13,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing how the steps of a data pipeline are started, ordered and repeated.
 aliases:
 - Pipeline Scheduling
@@ -66,6 +67,7 @@ Pending — per platform, not per pipeline. The [[Solution Architect]] decides t
 
 - Each pipeline has an owner who gets the message when it fails.
 - The order of steps is written down where the machine reads it.
+- For everything that starts at a fixed time, it is known what happens when summer time starts or ends. A job at night can be skipped or run twice.
 
 ## Assumptions
 

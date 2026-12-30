@@ -13,11 +13,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/183", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing how an AI assistant gets its facts, from documents, a knowledge graph, queries on data, or all sources in the prompt.
 aliases:
 - RAG or Knowledge Graph
@@ -49,6 +50,7 @@ Where does the assistant get its facts, so that people can check the answers?
 2. [[Retrieval over a Knowledge Graph]]
 3. [[Questions Turned into Queries]]
 4. [[All Sources in the Prompt]]
+5. A combination: queries for figures, and one of the others for texts
 
 In all cases: [[Answers Within User Rights]]. Not an option for facts: [[Training a Model to Teach It Facts]].
 
@@ -58,7 +60,7 @@ Right answers for the questions that are asked; traceable to a source; up to dat
 
 ## Trade-offs
 
-Documents are the usual start. A graph handles connections, and costs more to maintain. Queries are the only good way to get figures. Sending everything is simplest, for as long as it fits.
+Documents are the usual start. A graph handles connections, and costs more to maintain. Queries are the only good way to get figures. Sending everything is simplest, for as long as it fits. A combination answers more kinds of questions, but the assistant then has to choose the right way for each question, and that choice needs a test too.
 
 ## Decision
 

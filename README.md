@@ -4,7 +4,7 @@
 
 [Website](https://archknowledge.github.io) · [Contribute](CONTRIBUTING.md) · [Open work](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues) · [Licences](LICENSING.md) · [Privacy](PRIVACY.md)
 
-> **Early preview: everything is a draft.** The knowledge was written with AI assistance. No human architect has reviewed or approved it, and most objects have no verified source yet. Use it for ideas and discussion, not as an authority. Every object shows its own status, confidence and sources.
+> **Early preview: everything is a draft.** The knowledge was written with AI assistance. A person has reviewed the advice of a number of decisions, but most other objects have not been reviewed, and nothing is approved. The sources were mostly checked by an AI assistant. The [website](https://archknowledge.github.io) shows the current numbers. Use it for ideas and discussion, not as an authority. Every object shows its own status, confidence and sources.
 
 ## What it is for
 
@@ -119,7 +119,7 @@ python 00-system/validation/dakb.py assistant-test --answers answers.json
 <!-- BEGIN GENERATED -->
 | Type | Objects |
 |---|---|
-| pattern | 124 |
+| pattern | 134 |
 | concept | 46 |
 | decision | 44 |
 | technology | 41 |
@@ -127,9 +127,9 @@ python 00-system/validation/dakb.py assistant-test --answers answers.json
 | scoring-model | 31 |
 | anti-pattern | 27 |
 | role | 15 |
+| standard | 11 |
 | assessment-criterion | 10 |
 | principle | 10 |
-| standard | 10 |
 | control | 8 |
 | governance | 8 |
 | architecture-rule | 6 |
@@ -145,7 +145,7 @@ python 00-system/validation/dakb.py assistant-test --answers answers.json
 | process | 1 |
 | requirement | 1 |
 
-**439 knowledge objects · 1103 typed relationships · 59 relationship types · 25 domains · 76 validation rules.** Lifecycle: 439 proposed.
+**450 knowledge objects · 1128 typed relationships · 59 relationship types · 25 domains · 76 validation rules.** Lifecycle: 450 proposed.
 <!-- END GENERATED -->
 
 </details>

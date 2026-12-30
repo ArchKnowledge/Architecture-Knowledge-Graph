@@ -13,11 +13,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/187", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing how records are identified, with an existing code, a sequence number, a UUID or a separate public identifier.
 aliases:
 - Primary Key Strategy
@@ -46,7 +47,9 @@ How do we identify records, so that the identifier never has to change?
 1. [[Natural Identifier]]
 2. [[Sequence Number]]
 3. [[Time-Ordered UUID]]
-4. [[Separate Public Identifier]], next to a sequence number
+4. [[Separate Public Identifier]], next to a sequence number or a UUID
+
+Goes with numbers that people type or read out: [[Check Digit]].
 
 ## Evaluation Criteria
 
@@ -54,7 +57,7 @@ Never changes; can be created without asking one place; small and fast; shows ou
 
 ## Trade-offs
 
-An existing code is readable, but somebody else controls it. A number is small, but comes from one place and can be guessed. A UUID can be made anywhere, but is long.
+An existing code is readable, but somebody else controls it. A number is small, but comes from one place and can be guessed. A UUID can be made anywhere, but is long, and a time-ordered one shows when the record was made.
 
 ## Decision
 

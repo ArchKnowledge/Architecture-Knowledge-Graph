@@ -33,6 +33,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Central Team with Embedded Specialists]] `DA-PAT-0124` · proposed — One central team builds and maintains the shared data, while some of its people work in the departments and learn to know the data there.
 - [[Change Data Capture]] `DA-PAT-0005` · proposed — Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to ta...
 - [[Check Before Publishing]] `DA-PAT-0067` · proposed — Load new data where users cannot see it, check it as a whole, and only then let it replace the old data.
+- [[Check Digit]] `DA-PAT-0130` · proposed — Add a calculated digit to a number, so that most typing mistakes are noticed at once.
 - [[Check at Entry]] `DA-PAT-0066` · proposed — Check data at the moment that somebody enters it, when the person who knows the answer is still there.
 - [[Cloud and Own Data Centre Together]] `DA-PAT-0118` · proposed — Run some applications in the cloud and others in your own data centre, with a planned connection between them.
 - [[Code List Inside One Application]] `DA-PAT-0081` · proposed — Keep a short list of values inside the only application that uses it, without a separate process.
@@ -64,6 +65,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Direct Mapping]] `DA-PAT-0085` · proposed — Translate straight from the format of one system to that of the other, with one translation per connection.
 - [[Document Database]] `DA-PAT-0050` · proposed — Keep each item as one document that may have its own structure, and find it by any of its fields.
 - [[Document Model]] `DA-PAT-0032` · proposed — Store what belongs together as one document with its own structure, instead of spreading it over tables.
+- [[Emergency Access]] `DA-PAT-0128` · proposed — Let people open data in an emergency that they normally may not see, record it, and check it afterwards.
 - [[Encryption Before Storing]] `DA-PAT-0107` · proposed — Let the application encrypt sensitive fields before it sends them to the store, so that the store never sees them.
 - [[Event Sourcing]] `DA-PAT-0004` · proposed — Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.
 - [[Event-Driven Integration]] `DA-PAT-0028` · proposed — Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.
@@ -89,6 +91,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Metrics in a Shared Semantic Layer]] `DA-PAT-0038` · proposed — Define metrics once in a layer that all tools query, so that each tool gets the same number for any grouping.
 - [[Metrics in the Reporting Tool]] `DA-PAT-0037` · proposed — Define metrics in the data model of the one reporting tool that everybody uses.
 - [[Micro-Batch Processing]] `DA-PAT-0026` · proposed — Process new data in small groups every few minutes, with the tools and habits of batch processing.
+- [[Migration with a Running Copy]] `DA-PAT-0134` · proposed — Copy all data while the old system runs, keep the copy up to date, and then switch everybody in a few minutes.
 - [[Natural Identifier]] `DA-PAT-0045` · proposed — Use a number or code that already exists outside your systems, such as a country code.
 - [[Normalised Model]] `DA-PAT-0029` · proposed — Store every fact once, in the table where it belongs, so that a change is made in one place.
 - [[Object Storage]] `DA-PAT-0055` · proposed — Keep files as whole objects in cheap, almost unlimited storage, and keep what you know about them in a database.
@@ -100,6 +103,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Parallel Change]] `DA-PAT-0062` · proposed — Offer the old and the new form together for a while, let users move, and then remove the old form.
 - [[Partner Interface]] `DA-PAT-0091` · proposed — Let the partner ask a question and get just the answer it is allowed to see.
 - [[Phased Data Migration]] `DA-PAT-0015` · proposed — Migrate data in successive waves (by product, region or entity), with source and target coexisting and synchronised during the transition.
+- [[Polling for Changes]] `DA-PAT-0133` · proposed — Offer a list of changes, and let each receiver collect what is new when it suits them.
 - [[Property Graph Model]] `DA-PAT-0033` · proposed — Store things and the connections between them as equals, so that questions can follow a path of any length.
 - [[Pseudonymisation]] `DA-PAT-0022` · proposed — Replace names and other identifiers by codes, and keep the key that leads back to the person apart and protected.
 - [[Public Cloud with Managed Services]] `DA-PAT-0115` · proposed — Run the application at a large cloud supplier, and let that supplier manage as much as possible.
@@ -111,7 +115,9 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Recovery to Any Moment]] `DA-PAT-0121` · proposed — Keep a full copy and the log of all changes since, so that you can return to the moment just before a mistake.
 - [[Reference Data Hub]] `DA-PAT-0013` · proposed — Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.
 - [[Relational Database]] `DA-PAT-0049` · proposed — Keep data in tables with rules that the database guards, and ask any question with SQL.
+- [[Relationship-Based Access Control]] `DA-PAT-0127` · proposed — Decide on access by the link between a person and a record, such as a doctor and their own patients.
 - [[Repeatable Load Step]] `DA-PAT-0099` · proposed — Build each step so that running it again gives the same result, without double or half data.
+- [[Reporting Database]] `DA-PAT-0126` · proposed — Copy the data for reports to one ordinary database, apart from the systems for daily work.
 - [[Request and Response]] `DA-PAT-0056` · proposed — The sender calls another system and waits for the answer before it goes on.
 - [[Retrieval from Documents]] `DA-PAT-0040` · proposed — Look up the passages that fit the question, give them to the model, and let it answer from those passages with a reference to each.
 - [[Retrieval over a Knowledge Graph]] `DA-PAT-0041` · proposed — Store things and their connections in a graph, and let the model follow the connections or use summaries of groups.
@@ -132,14 +138,18 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Standby Copy That Takes Over]] `DA-PAT-0122` · proposed — Keep a second, running copy up to date in another place, so that it can take over within minutes.
 - [[Start When Data Arrives]] `DA-PAT-0098` · proposed — Start processing as soon as the data is there, instead of at a fixed time.
 - [[Stream Processing]] `DA-PAT-0027` · proposed — Process each record as it arrives, without waiting for a complete set of data.
+- [[Synthetic Data]] `DA-PAT-0125` · proposed — Made-up records that look like real ones, so that software can be tested without data about real people.
 - [[System-Versioned History Table]] `DA-PAT-0002` · proposed — Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states ca...
 - [[Time-Ordered UUID]] `DA-PAT-0047` · proposed — Let every place create its own identifiers of 128 bits that start with the time, so that they do not clash and stay fast in a database.
+- [[Time-Series Database]] `DA-PAT-0131` · proposed — Use a database that is made for very many measurements with a time, such as from sensors.
 - [[Tolerant Reader]] `DA-PAT-0065` · proposed — The reader uses only the fields that it needs, and ignores everything that it does not know.
+- [[Transactional Outbox]] `DA-PAT-0132` · proposed — Save the message together with the data, and send it afterwards, so that the two never disagree.
 - [[Translation Layer at the Border]] `DA-PAT-0089` · proposed — Put one separate part between your system and a system with a strange structure, and translate only there.
 - [[Vectors in the Existing Database]] `DA-PAT-0109` · proposed — Store the vector in the same database as the record, and search it there.
 - [[Vectors in the Search Index]] `DA-PAT-0110` · proposed — Store the vectors in the search engine, and combine search by words with search by meaning in one result.
 - [[Versions Side by Side]] `DA-PAT-0063` · proposed — Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.
 - [[Webhook]] `DA-PAT-0059` · proposed — A system calls an address that the receiver gave it, as soon as something happens.
+- [[Wide Table]] `DA-PAT-0129` · proposed — Put everything that one report or analysis needs in one table, with a column for each property.
 - [[Workflow Inside the Platform]] `DA-PAT-0096` · proposed — Use the workflow function of the data platform or tool that you already have, for steps that all run there.
 
 ### Anti-Patterns

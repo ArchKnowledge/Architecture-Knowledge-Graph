@@ -28,6 +28,7 @@ Objects are listed if their `domain` is **Data Modeling** or they live in `03-da
 ### Patterns
 
 - [[Bitemporal Data Model]] `DA-PAT-0001` · proposed — Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.
+- [[Check Digit]] `DA-PAT-0130` · proposed — Add a calculated digit to a number, so that most typing mistakes are noticed at once.
 - [[Data Vault]] `DA-PAT-0031` · proposed — Split the data of an integration layer into keys, connections and dated descriptions, so that sources can be added and every delivery can...
 - [[Dimensional Model]] `DA-PAT-0030` · proposed — Arrange data for reports as measurements surrounded by the things people want to group them by.
 - [[Document Model]] `DA-PAT-0032` · proposed — Store what belongs together as one document with its own structure, instead of spreading it over tables.
@@ -39,6 +40,7 @@ Objects are listed if their `domain` is **Data Modeling** or they live in `03-da
 - [[Sequence Number]] `DA-PAT-0046` · proposed — Let the database give each new record the next number.
 - [[System-Versioned History Table]] `DA-PAT-0002` · proposed — Let the database automatically keep every prior version of a row, with system-maintained transaction-time periods, so that past states ca...
 - [[Time-Ordered UUID]] `DA-PAT-0047` · proposed — Let every place create its own identifiers of 128 bits that start with the time, so that they do not clash and stay fast in a database.
+- [[Wide Table]] `DA-PAT-0129` · proposed — Put everything that one report or analysis needs in one table, with a column for each property.
 
 ### Anti-Patterns
 
@@ -47,7 +49,7 @@ Objects are listed if their `domain` is **Data Modeling** or they live in `03-da
 
 ### Decisions
 
-- [[Select Data Modeling Paradigm]] `DA-ADR-0016` · proposed — Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, per layer of a platform.
+- [[Select Data Modeling Paradigm]] `DA-ADR-0016` · proposed — Reusable decision record for choosing between a normalised, dimensional, Data Vault, document or graph model, or one wide table, per laye...
 - [[Select Historical Data Strategy]] `DA-ADR-0006` · proposed — Reusable decision record for choosing how history is kept for a data set — none, system-versioned, SCD2, bitemporal or event-sourced — ba...
 - [[Select Identifier Strategy]] `DA-ADR-0022` · proposed — Reusable decision record for choosing how records are identified, with an existing code, a sequence number, a UUID or a separate public i...
 

@@ -13,11 +13,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
-sources: []
-evidence: []
+updated: 2026-12-30
+sources:
+  - "Regulation (EU) 2016/679 (GDPR), Official Journal of the European Union, https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+evidence:
+  - {type: source-check, ref: "GDPR, article 5(1)(e)", date: 2026-12-30, note: "Grade A for personal data in the European Union. Supports: personal data may be stored longer when it is processed solely for archiving in the public interest, for research or for statistics, with safeguards. Read in an unofficial copy of the text. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/183", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing what happens to data when it is no longer in daily use — keep it at hand, archive it, make it anonymous or delete it.
 aliases:
 - Data Retention Policy
@@ -47,7 +50,7 @@ What happens to a certain kind of data when its daily use ends?
 ## Options
 
 1. [[Old Data Kept in Place]], divided by age
-2. [[Separate Archive]]
+2. [[Separate Archive]], with an end date, or for good when a rule asks for that
 3. [[Anonymisation]], which keeps the figures but not the persons
 4. [[Deletion on Schedule]]
 
@@ -68,7 +71,7 @@ Pending — per context. Decide per kind of data, not per system: one system oft
 ## Consequences
 
 - Each kind of data has a written [[Retention Period]], with an owner.
-- Also when data is archived or kept in place, it is deleted at the end.
+- Also when data is archived or kept in place, it is deleted at the end. The only exception is data that must be kept for good, such as the records that a government selects for a public archive. Write down which rule says so.
 - Copies follow the same rule: reports, exports, test systems and backups.
 
 ## Assumptions

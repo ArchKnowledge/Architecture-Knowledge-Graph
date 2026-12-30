@@ -13,11 +13,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Guides the choice between descriptions beside the data, a shared list, a catalogue product and connected catalogues.
 recommends:
 - '[[Descriptions Beside the Data]]'
@@ -130,3 +131,4 @@ Each leaf above names the knowledge objects to evaluate, or the anti-pattern to 
 
 - It does not compare products. For that choice, see [[Select Build or Buy]].
 - The border of about fifty data sets is a rough one.
+- A catalogue does not replace the register of personal data processing that the [[GDPR]] asks for. Link the two.

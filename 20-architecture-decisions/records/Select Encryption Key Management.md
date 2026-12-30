@@ -13,11 +13,16 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
-sources: []
-evidence: []
+updated: 2026-12-30
+sources:
+  - "NIST, NIST Releases First 3 Finalized Post-Quantum Encryption Standards, 2024, https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards"
+  - "European Data Protection Board, Recommendations 01/2020 on supplementary measures, version 2.0, 2021, https://www.edpb.europa.eu/system/files/2021-06/edpb_recommendations_202001vo.2.0_supplementarymeasurestransferstools_en.pdf"
+evidence:
+  - {type: source-check, ref: "NIST, news of 13 August 2024", date: 2026-12-30, note: "Grade A for the standards. Supports: three methods that withstand quantum computers are final, and the change should start as soon as possible. To begin with data that stays secret longest is our own advice. Checked by an AI assistant."}
+  - {type: source-check, ref: "EDPB, Recommendations 01/2020, paragraph 84 and paragraphs 93 to 97", date: 2026-12-30, note: "Grade A for the view of the regulators. Supports: encryption before sending with keys held by the sender is effective for storage. For a supplier that needs readable data they cannot think of an effective technical measure. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing who looks after the keys with which stored data is encrypted.
 aliases:
 - Encryption Key Strategy
@@ -66,6 +71,7 @@ Pending — per kind of data. The [[Security Architect]] decides, with the [[Dat
 
 - For options 2 to 4, somebody looks after the keys: rights, a log, replacing them, and practising a loss.
 - Access rights stay necessary in every option; see [[Select Data Access Model]].
+- The encryption method can be replaced later without rebuilding the application. Quantum computers may break some of today's methods, and NIST advises to start moving to new ones as soon as possible. Write down which method protects which data, and begin with data that must stay secret for many years.
 
 ## Assumptions
 
@@ -74,6 +80,7 @@ Pending — per kind of data. The [[Security Architect]] decides, with the [[Dat
 ## Constraints
 
 - Laws and contracts can prescribe where keys are, how strong they are, or which equipment is used.
+- Personal data in a country outside the EEA where the government can demand too much access: the European privacy regulators see strong encryption before sending as an effective measure for storage, if only you hold the keys, or somebody you trust in the EEA or in a country with equal protection. If the supplier has to work with readable data, they know no technical measure that is enough.
 
 ## Related Architecture
 
@@ -82,5 +89,5 @@ Pending — per kind of data. The [[Security Architect]] decides, with the [[Dat
 
 ## Open Questions
 
-- Does a certain option meet the rules for sending personal data outside the EU? That is a legal question, which this record does not answer.
+- May you send this personal data outside the EEA? The constraint above is a summary of advice by the regulators, and no legal advice. Ask the [[Privacy Specialist]] or a lawyer.
 - Not covered: methods that calculate with encrypted data, and equipment that also shields data during the work.

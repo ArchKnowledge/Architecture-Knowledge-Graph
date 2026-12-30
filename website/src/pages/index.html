@@ -16,7 +16,7 @@ description: A structured and governed knowledge graph for data, information and
       <ul class="hero-facts">
         <li><strong>{{ n_objects }}</strong> knowledge objects</li>
         <li><strong>{{ n_edges }}</strong> typed relationships</li>
-        <li><strong>{{ n_rel_types }}</strong> relationship types</li>
+        <li><strong>{{ n_decisions_reviewed }} of {{ n_decisions }}</strong> decisions reviewed by a person</li>
         <li><strong>{{ n_domains }}</strong> domains</li>
       </ul>
     </div>
@@ -74,6 +74,8 @@ description: A structured and governed knowledge graph for data, information and
       <h2>Where the project stands</h2>
       <ul class="checklist">
         <li>The {{ n_objects }} objects were written with AI assistance. A person has reviewed <strong>{{ n_reviewed }}</strong> of them, and approved <strong>{{ n_approved }}</strong>.</li>
+        <li>A person has reviewed the advice of <strong>{{ n_decisions_reviewed }}</strong> of the {{ n_decisions }} decisions. <a href="review.html">See which ones</a>.</li>
+        <li><strong>{{ n_have_source }}</strong> of the {{ n_need_source }} objects that need a source have one. Mostly an AI assistant checked those sources.</li>
         <li>A validator checks every change against {{ n_rules }} rules for metadata, relationships, terminology and lifecycle.</li>
         <li>The knowledge exports to JSON, CSV and RDF, and opens as an Obsidian vault.</li>
         <li>The knowledge is free to reuse with credit (CC BY 4.0), and the code is open source (Apache 2.0): {{ repo_link }}.</li>

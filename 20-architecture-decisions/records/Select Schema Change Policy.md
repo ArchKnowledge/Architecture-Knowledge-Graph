@@ -13,11 +13,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/187", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for how to change the structure or meaning of data that others use, without breaking their work.
 aliases:
 - Schema Evolution Policy
@@ -67,7 +68,7 @@ Pending — per context. A workable policy often combines the options: compatibl
 
 - Somebody records who uses the data.
 - Each form that will disappear has an end date and an owner.
-- A change in meaning counts as a breaking change, also when the structure stays the same.
+- A change in meaning counts as a breaking change, also when the structure stays the same. An automatic check does not see it. Give the field a new name, so that nobody uses the new values with the old meaning.
 
 ## Assumptions
 

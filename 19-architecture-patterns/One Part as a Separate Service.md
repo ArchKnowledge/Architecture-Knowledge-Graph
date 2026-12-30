@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Martin Fowler, Monolith First, https://martinfowler.com/bliki/MonolithFirst.html"
   - "Microsoft, Microservices architecture style, https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices"
@@ -71,7 +71,7 @@ Choose the part with the clearest border. Give it its own data and its own relea
 ## When to Use
 
 - One part clearly differs in load, security or technique.
-- As a first step for an organisation that wants more services.
+- As a first step for an organisation that wants more services, once releases are automated.
 
 ## When Not to Use
 

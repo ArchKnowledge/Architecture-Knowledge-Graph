@@ -15,9 +15,10 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.1
 created: 2026-12-23
-updated: 2026-12-24
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/185", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
 summary: Reusable decision record for choosing between batch, small batches and streaming, and for deciding whether an event log is needed.
 decision_status: proposed
 decided-by:

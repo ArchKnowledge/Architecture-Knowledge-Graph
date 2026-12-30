@@ -12,7 +12,7 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-28
+updated: 2026-12-30
 sources: []
 evidence: []
 summary: Fictitious worked example of a municipality with a small data team that sets up reliable reports, in seven decisions.
@@ -34,9 +34,9 @@ steps:
   facts: {ownership.central_bottleneck: false, ownership.central_knows_data: true}
   advice: [Central Data Team]
 - decision: '[[Select Data Platform Architecture]]'
-  situation: "Reports compare ten years, while the systems keep two. The data consists of tables, may be copied, and is read by one product."
-  facts: {integration.copy_allowed: true, platform.large_or_historical: true, platform.files_or_ml: false, platform.open_storage: false}
-  advice: [Data Warehouse]
+  situation: "Reports compare ten years, while the systems keep two. The data consists of tables, may be copied, and is read by one product. A test shows that one ordinary database is fast enough."
+  facts: {integration.copy_allowed: true, platform.large_or_historical: true, platform.not_in_tables: false, platform.open_storage: false, platform.one_database_enough: true}
+  advice: [Reporting Database]
 - decision: '[[Select Data Processing Style]]'
   situation: "Figures of yesterday are early enough."
   facts: {processing.max_delay_minutes: 1440}
@@ -76,12 +76,13 @@ Each step takes one decision. The answers come from the situation, and the advic
     - Do people wait too long because one central team does all data work? **No**
     - Does the central team know the data of the departments well enough to deliver it right? **Yes**
     - Advice: [[Central Data Team]]
-3. **[[Select Data Platform Architecture]]**. Reports compare ten years, while the systems keep two. The data consists of tables, may be copied, and is read by one product.
+3. **[[Select Data Platform Architecture]]**. Reports compare ten years, while the systems keep two. The data consists of tables, may be copied, and is read by one product. A test shows that one ordinary database is fast enough.
     - May the data be physically copied to the consumer's environment? **Yes**
     - Do the analyses read large amounts of data, or need history that the sources do not keep? **Yes**
-    - Must the platform hold data that is not in tables (documents, images, sensor files), or feed machine learning? **No**
+    - Must the platform hold data that is not in tables, such as documents, images or sensor files? **No**
     - Must several engines or products read the same stored data directly, in an open format? **No**
-    - Advice: [[Data Warehouse]]
+    - Can one ordinary database hold all this data and answer the questions fast enough, now and in the coming years? **Yes**
+    - Advice: [[Reporting Database]]
 4. **[[Select Data Processing Style]]**. Figures of yesterday are early enough.
     - How old may the data or the result be at most? **1440**
     - Advice: [[Batch Extract-Transform-Load]]
@@ -96,7 +97,7 @@ Each step takes one decision. The answers come from the situation, and the advic
     - Does wrong data do so much harm that older or incomplete data is better? **No**
     - Advice: [[Data Quality Monitoring]]
 7. **[[Select Where Metrics Are Defined]]**. There is one reporting tool.
-    - Are the same metrics needed in more than one tool, such as two reporting tools, an application or an AI assistant? **No**
+    - Are the same metrics needed in more than one tool, now or soon, such as two reporting tools, an application or an AI assistant? **No**
     - Advice: [[Metrics in the Reporting Tool]]
 <!-- END GENERATED -->
 
