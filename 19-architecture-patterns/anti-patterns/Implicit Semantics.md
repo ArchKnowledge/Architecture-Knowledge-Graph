@@ -12,15 +12,16 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-12-26
+updated: 2026-12-30
 sources:
   - "Halevy et al., Goods: Organizing Google's Datasets, SIGMOD 2016, https://doi.org/10.1145/2882903.2903730"
   - "UK Government Data Quality Hub, The Government Data Quality Framework, 2020, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework"
 evidence:
   - {type: source-check, ref: "Halevy et al. 2016, section 2.6", date: 2026-12-26, note: "Grade B. Supports: working out from the data itself what it means is hard, because the data rarely holds enough information. Checked by an AI assistant."}
   - {type: source-check, ref: "Government Data Quality Framework, principle 4.2 and the data lifecycle", date: 2026-12-26, note: "Grade B. Supports: sharing metadata reduces ambiguity, and a lack of informative metadata is a possible quality problem. Neither source covers the other symptoms and consequences listed here. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/233", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: The meaning of data exists only implicitly in column names, application code or people's heads, instead of in governed definitions.
 violates:
 - '[[Meaning Before Representation]]'
@@ -55,6 +56,7 @@ Data meaning is inferred from names (`status`, `date1`, `klant_type`) and code, 
 ## Remediation
 
 - Introduce governed [[Business Concept|concepts]] for high-value data first; link models ([[Concept-to-Model Traceability]]); require definitions in [[Data Contract|data contracts]].
+- An AI tool may propose a meaning. A person who knows the data confirms it before others use it.
 
 ## Alternative Patterns
 

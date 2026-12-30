@@ -12,13 +12,14 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-12-26
+updated: 2026-12-30
 sources:
   - "DORA, Capabilities: Streamlining change approval, https://dora.dev/capabilities/streamlining-change-approval/"
 evidence:
   - {type: source-check, ref: "DORA, Streamlining change approval", date: 2026-12-26, note: "Grade C. Supports in part, for software changes: approval by people outside the team slows delivery, no evidence was found that it makes fewer changes fail, and review during development works better. Not covered: data governance and architecture boards. A second independent source is still missing. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/233", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Governance is applied as a documentation and approval step at the end of delivery, instead of being embedded in the architecture and workflow.
 violates:
 - '[[Governance Is Embedded in Delivery]]'
@@ -52,6 +53,7 @@ Architecture review and data governance happen after design is finished, as a ga
 
 ## Remediation
 
+- Let a colleague and automated tests check normal changes during the work. Changes with a high risk get more attention; see [[Governance Is Embedded in Delivery]].
 - Define decision rights per layer ([[Decision Rights Model]]); embed controls in the workflow ([[Architecture Change Process]]); automate evidence.
 
 ## Alternative Patterns

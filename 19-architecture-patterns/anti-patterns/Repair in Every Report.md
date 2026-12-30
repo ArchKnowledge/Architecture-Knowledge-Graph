@@ -13,15 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "UK Government, The Government Data Quality Framework: guidance, 2020, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance"
   - "UK Government, The Government Data Quality Framework, 2020, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework"
 evidence:
   - {type: source-check, ref: "UK Government 2020, guidance", date: 2026-12-24, note: "Grade B. Supports: superficial repairs become part of the daily work and cost time, while the cause at the source stays. Checked by an AI assistant."}
   - {type: source-check, ref: "UK Government 2020, principles", date: 2026-12-24, note: "Grade B. Supports: symptoms are often treated instead of causes, which wastes money. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/233", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Everyone who uses the data repairs the same mistakes again, each in their own way, and the source stays wrong.
 aliases:
 - Downstream Data Fixes
@@ -61,7 +62,7 @@ The source delivers mistakes. Each report maker repairs them in their own report
 
 - Collect the repairs, and count how many places make each one.
 - Repair the cause at the source; see [[Check at Entry]].
-- If the source cannot change, repair it once in a shared place, and write that down.
+- If the source cannot change, repair it once in a shared place, keep the original value, and write that down.
 
 ## Alternative Patterns
 
