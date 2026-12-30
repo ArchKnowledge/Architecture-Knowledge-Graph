@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "UK Government, Define your purchasing strategy (Technology Code of Practice, point 11), page updated 2026-09-03, https://www.gov.uk/guidance/define-your-purchasing-strategy"
   - "18F, De-risking Government Technology, Understanding and choosing a software solution, archived 2025-01-20, https://guides.18f.org/derisking-government-tech/software-solutions/"
@@ -24,6 +24,8 @@ evidence:
   - {type: source-check, ref: "UK Government 2026, purchasing strategy", date: 2026-12-24, note: "Grade B. Supports: buy when a product meets most needs with settings and without changes; use it as it was meant, because even small changes can take away most of the benefits; try it on a small scale first. Checked by an AI assistant."}
   - {type: source-check, ref: "18F, Understanding and choosing a software solution", date: 2026-12-24, note: "Grade B, a guide that is no longer maintained. Supports: a product is the right choice for a need that many others have. Checked by an AI assistant."}
   - {type: source-check, ref: "Basili and Boehm 2001", date: 2026-12-24, note: "Grade B, called hypotheses by its authors, and from 2001. Supports: costs after the start are higher than before it, and products get new versions that you have to follow. Checked by an AI assistant."}
+  - {type: source-check, ref: "UK Government, Define your purchasing strategy, on costs", date: 2026-12-30, note: "Grade B. Supports: understand as much of the full cost as possible, and the whole life of a product until it is retired. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/227", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Take a product that many others use, adjust only its settings, and adapt your way of working to it.
 realizes:
 - '[[Software Sourcing]]'
@@ -51,7 +53,7 @@ Common tasks, such as e-mail, bookkeeping, salaries and planning. Also open sour
 
 ## Solution
 
-Choose a product that does most of what is needed. Use its settings, and leave its program alone. Where it works differently from what people are used to, change the way of working first. Try the most difficult task in a short test, with your own data and your own connections. Before you sign, arrange how you get your data out and what leaving costs.
+Choose a product that does most of what is needed. Use its settings, and leave its program alone. Where it works differently from what people are used to, change the way of working first. Try the most difficult task in a short test, with your own data and your own connections. Compare the full costs, from buying to replacing, and not only the price of the licence. Before you sign, arrange how you get your data out and what leaving costs.
 
 ## Architecture
 

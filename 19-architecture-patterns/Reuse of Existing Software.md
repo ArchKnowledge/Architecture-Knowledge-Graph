@@ -13,15 +13,17 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "UK Government, Share, reuse and collaborate (Technology Code of Practice, point 8), page updated 2026-10-29, https://www.gov.uk/guidance/share-and-reuse-technology"
   - "UK Government, Service Manual, Choosing technology: an introduction, https://www.gov.uk/service-manual/technology/choosing-technology-an-introduction"
 evidence:
   - {type: source-check, ref: "UK Government 2026, share and reuse", date: 2026-12-24, note: "Grade B. Supports: check first what already exists, and consider a shared solution before you buy or build your own. Checked by an AI assistant."}
   - {type: source-check, ref: "UK Government, Choosing technology", date: 2026-12-24, note: "Grade B. Supports: use common components and software that other departments have built. Checked by an AI assistant."}
+  - {type: source-check, ref: "UK Government, Share, reuse and collaborate, on how to apply this principle", date: 2026-12-30, note: "Grade B. Supports: the depth of the search should fit the size and risk of what you want to build. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/227", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Look first at software that the organisation already has or can share, and use that.
 realizes:
 - '[[Software Sourcing]]'
@@ -47,7 +49,7 @@ Larger organisations, and organisations that work together.
 
 ## Solution
 
-Before you compare products, ask who else has this task. Look at the list of systems, and talk to their owners. Check that the owner wants more users, and agree who pays, who helps and who decides about changes. If a small part is missing, ask for it in the shared software rather than making a copy.
+Before you compare products, ask who else has this task. Look at the list of systems, and talk to their owners. A quick look is enough for something small, while something large deserves a full search. Check that the owner wants more users, and agree who pays, who helps and who decides about changes. If a small part is missing, ask for it in the shared software rather than making a copy.
 
 ## Architecture
 

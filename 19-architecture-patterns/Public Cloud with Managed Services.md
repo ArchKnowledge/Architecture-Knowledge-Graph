@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-24
 updated: 2026-12-30
 sources:
@@ -21,11 +21,14 @@ sources:
   - "UK National Cyber Security Centre, Cloud security shared responsibility model, https://www.ncsc.gov.uk/collection/cloud/understanding-cloud-services/cloud-security-shared-responsibility-model"
   - "European Commission, Data Act explained, https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained"
   - "Regulation (EU) 2023/2854 (Data Act), https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202302854"
+  - "Google Cloud, Create, edit, or delete budgets and budget alerts, https://cloud.google.com/billing/docs/how-to/budgets"
 evidence:
   - {type: source-check, ref: "GOV.UK, Use cloud first", date: 2026-12-24, note: "Grade B, a government about its own organisations. Supports: nothing to buy beforehand, pay for what you use, and managed services bring updates and protection that are hard to reach in a data centre of your own. Checked by an AI assistant."}
   - {type: source-check, ref: "NCSC, Shared responsibility model", date: 2026-12-24, note: "Grade B, a government agency. Supports: security is a shared task; the more the supplier manages, the smaller your own part, but it never becomes zero. Checked by an AI assistant."}
   - {type: source-check, ref: "European Commission, Data Act explained, chapter VI", date: 2026-12-24, note: "Grade B. Supports: in the EU, the Data Act sets minimum requirements for cloud suppliers so that customers can switch. Checked by an AI assistant."}
   - {type: source-check, ref: "Data Act, articles 25, 29, 31 and 34", date: 2026-12-30, note: "Grade A for the EU. Supports: a contract has to allow switching, in principle within 30 days after the notice period, no switching charges from 12 January 2027 and only the costs of the switch before that, and exceptions for services built for one customer and for using two suppliers side by side. Checked by an AI assistant."}
+  - {type: source-check, ref: "Google Cloud, budgets and budget alerts", date: 2026-12-30, note: "Grade A for this supplier. Supports: a budget with only alerts does not stop use or costs; a real limit exists for some services. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/227", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Run the application at a large cloud supplier, and let that supplier manage as much as possible.
 realizes:
 - '[[Data Platform]]'
@@ -51,7 +54,7 @@ An application without a reason to stay in the building, and a load that is unkn
 
 ## Solution
 
-Use services that the supplier manages, such as a database and a queue, instead of renting servers and doing everything yourself. Describe the whole environment in files, so that you can build it again. Set a limit and a warning on the costs. Write down what leaving would take, and decide which parts may depend on this supplier. Choose the region where the data may be.
+Use services that the supplier manages, such as a database and a queue, instead of renting servers and doing everything yourself. Describe the whole environment in files, so that you can build it again. Set a budget with a warning on the costs, and check whether it also stops anything, because often it only sends a message. Write down what leaving would take, and decide which parts may depend on this supplier. Choose the region where the data may be.
 
 ## Architecture
 
