@@ -13,17 +13,20 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "UK Government, Define your purchasing strategy (Technology Code of Practice, point 11), page updated 2026-09-03, https://www.gov.uk/guidance/define-your-purchasing-strategy"
   - "18F, De-risking Government Technology, Understanding and choosing a software solution, archived 2025-01-20, https://guides.18f.org/derisking-government-tech/software-solutions/"
   - "Fowler, Utility Vs Strategic Dichotomy, 2010, https://martinfowler.com/bliki/UtilityVsStrategicDichotomy.html"
+  - "OWASP, Vulnerable Dependency Management Cheat Sheet, https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html"
 evidence:
   - {type: source-check, ref: "UK Government 2026, purchasing strategy", date: 2026-12-24, note: "Grade B. Supports: build when the need is unique or rare, when products cannot be adapted or connected, and when you have the people and means; if not, have it built, and plan who looks after it afterwards. Checked by an AI assistant."}
   - {type: source-check, ref: "18F, Understanding and choosing a software solution", date: 2026-12-24, note: "Grade B, a guide that is no longer maintained. Supports: custom software for a unique need that no large market serves; it can be made by your own people or by a supplier. Checked by an AI assistant."}
   - {type: source-check, ref: "Fowler 2010", date: 2026-12-24, note: "Grade C. Supports: do not use the same software as your competitors for what makes you better than they are. Checked by an AI assistant."}
+  - {type: source-check, ref: "OWASP, Vulnerable Dependency Management Cheat Sheet", date: 2026-12-30, note: "Grade B. Supports: check the parts of others automatically from the start, because starting later means a lot of repair work. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/227", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Have software made for your own need, by your own people or by a supplier, and look after it for as long as it is used.
 realizes:
 - '[[Software Sourcing]]'
@@ -50,7 +53,7 @@ A small number of tasks that are special to the organisation.
 
 ## Solution
 
-Build only the part that is special, and use ready-made parts for the rest, such as the database and signing in. Begin small, let real users try it, and add to it. Give it an owner and a fixed team, also after the start. When a supplier builds it, agree that the program and the data are yours, and that others can take over.
+Build only the part that is special, and use ready-made parts for the rest, such as the database and signing in. From the first day, check those parts automatically for known security problems. Begin small, let real users try it, and add to it. Give it an owner and a fixed team, also after the start. When a supplier builds it, agree that the program and the data are yours, and that others can take over.
 
 ## Architecture
 
