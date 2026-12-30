@@ -13,13 +13,14 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Snowflake, Overview of semantic views, https://docs.snowflake.com/en/user-guide/views-semantic/overview"
 evidence:
   - {type: source-check, ref: "Snowflake, Overview of semantic views", date: 2026-12-23, note: "Grade C for this pattern. Supports: without one definition, reports calculate the same metric in different ways and give wrong results. Does not describe ownership or versions. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/217", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Give every important metric one definition, one owner and a version, and announce changes before they take effect.
 realizes:
 - '[[Metric]]'
@@ -53,10 +54,13 @@ Write down for each important metric:
 |---|---|
 | Name and meaning | Net revenue: what we earn from delivered orders |
 | Calculation | Gross revenue minus discounts, without cancelled orders |
+| Which data counts | Orders from the sales system, by delivery date, without test orders |
 | Unit and level of detail | Euros, per order line |
 | How it is added up | Sum |
 | Owner | Head of finance |
 | Version and date | 2.0, from 1 January 2027 |
+
+Add a small worked example with a known result, so that every tool can be tested against it.
 
 The [[Data Owner]] decides on changes. A change in meaning gets a new version and is announced. Old figures keep the old version, or are recalculated and marked. If a department needs a different calculation, it gets a different name.
 

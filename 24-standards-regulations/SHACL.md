@@ -10,7 +10,7 @@ epistemic_status: external-standard
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-30
 updated: 2026-12-30
 sources:
@@ -19,6 +19,8 @@ sources:
 evidence:
   - {type: source-check, ref: "W3C, SHACL, abstract", date: 2026-12-30, note: "Grade A. Supports: a language for validating RDF graphs against a set of conditions, which are written as shapes in RDF themselves. Checked by an AI assistant."}
   - {type: source-check, ref: "OWL 2 Primer, section 2 on what OWL 2 is not", date: 2026-12-30, note: "Grade A. Supports: OWL 2 cannot enforce that a piece of information is present, and a fact that is missing counts as unknown, not as false. Checked by an AI assistant."}
+  - {type: source-check, ref: "W3C, SHACL, section 2.1.4 on severity", date: 2026-12-30, note: "Grade A. Supports: the three levels, and that they do not change the result of the check. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/217", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Shapes Constraint Language - a W3C language for checking whether data in RDF follows a set of rules.
 aliases:
 - Shapes Constraint Language
@@ -37,7 +39,7 @@ Checking whether data in RDF is complete and follows the rules, for example that
 
 ## Requirements
 
-Rules are written as shapes (paraphrased): which things a shape is about, which properties they must have, how many, and which values are allowed. A check gives a report with the violations.
+Rules are written as shapes (paraphrased): which things a shape is about, which properties they must have, how many, and which values are allowed. A check gives a report with the violations. Each rule can have a level: information, warning or violation. So you can start with warnings. The level is only a label: data with a warning still does not conform.
 
 ## Applicability
 
