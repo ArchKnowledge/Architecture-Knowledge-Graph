@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-24
 updated: 2026-12-30
 sources:
@@ -24,6 +24,8 @@ evidence:
   - {type: source-check, ref: "Google SRE book, chapter 24", date: 2026-12-24, note: "Grade B. Supports: a timer can skip a run or start it twice; which of the two is worse depends on the job, and the owner should watch the result. Checked by an AI assistant."}
   - {type: source-check, ref: "Kubernetes documentation, CronJob", date: 2026-12-24, note: "Grade A for this product. Supports: what happens when a run is not finished before the next one starts is a choice, and jobs should be safe to repeat. Checked by an AI assistant."}
   - {type: source-check, ref: "cron(8), description", date: 2026-12-30, note: "Grade A for this scheduler. Supports: it treats the change to and from summer time in a special way, runs skipped jobs at once and avoids running the same job twice. Other schedulers may not. Checked by an AI assistant."}
+  - {type: source-check, ref: "Google, Site Reliability Engineering, chapter 24, on spikes", date: 2026-12-30, note: "Grade B. Supports: when many teams start their daily job at midnight, the load has large peaks; spreading the times helps. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/223", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Start each job at its own fixed time, independent of all others.
 realizes:
 - '[[Data Integration]]'
@@ -49,7 +51,7 @@ The job needs nothing from other jobs.
 
 ## Solution
 
-Give each job its own time. Decide what happens when the last run is not finished yet: wait, skip or stop the old one. Let someone know when a run failed, and also when a run did not start at all. Find out what your scheduler does when summer time starts or ends. If you do not know, choose a time outside those hours, or let the scheduler use UTC.
+Give each job its own time. Spread the times, and do not start everything at midnight. Decide what happens when the last run is not finished yet: wait, skip or stop the old one. Let someone know when a run failed, and also when a run did not start at all. Find out what your scheduler does when summer time starts or ends. If you do not know, choose a time outside those hours, or let the scheduler use UTC.
 
 ## Architecture
 

@@ -13,15 +13,20 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "Apache Airflow 3.4.1 documentation, What is Airflow?, https://airflow.apache.org/docs/apache-airflow/stable/index.html"
   - "Apache Airflow 3.4.1 documentation, Dags, https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html"
+  - "Apache Airflow documentation, Checking Airflow Health Status, https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/logging-monitoring/check-health.html"
+  - "Apache Airflow documentation, Secrets Backend, https://airflow.apache.org/docs/apache-airflow/stable/security/secrets/secrets-backend/index.html"
 evidence:
   - {type: source-check, ref: "Apache Airflow, What is Airflow?", date: 2026-12-24, note: "Grade A for this product. Supports: workflows as code with versions and tests, one place to see and repair them, running only the failed steps again, and processing old periods again. It is meant for work with a clear start and end. Checked by an AI assistant."}
   - {type: source-check, ref: "Apache Airflow, Dags", date: 2026-12-24, note: "Grade A for this product. Supports: the orchestrator does not care what happens inside a step, only about order, repeating and time limits. Checked by an AI assistant."}
+  - {type: source-check, ref: "Apache Airflow, Checking Airflow Health Status", date: 2026-12-30, note: "Grade A for this product. Supports: other systems can ask at an address whether it is still healthy. Checked by an AI assistant."}
+  - {type: source-check, ref: "Apache Airflow, Secrets Backend", date: 2026-12-30, note: "Grade A for this product. Supports: passwords and connections can be kept in a separate system for secrets. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/223", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Let one separate tool start the steps in all other tools, in the right order.
 realizes:
 - '[[Data Integration]]'
@@ -68,8 +73,8 @@ Describe the whole workflow as code in a separate tool. It starts each step in t
 
 ## Risks
 
-- When it stops, everything stops.
-- It holds the keys to all other systems, which makes it a target.
+- When it stops, everything stops. Let another system watch whether it is still running, because it cannot report its own failure.
+- It holds the keys to all other systems, which makes it a target. Keep those in a separate safe for secrets, and give it only the rights that it needs.
 
 ## When to Use
 
