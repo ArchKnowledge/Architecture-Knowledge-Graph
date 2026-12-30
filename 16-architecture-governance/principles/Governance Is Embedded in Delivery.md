@@ -12,11 +12,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
-sources: []
-evidence: []
+updated: 2026-12-30
+sources:
+  - "DORA, Capabilities: Streamlining change approval, https://dora.dev/capabilities/streamlining-change-approval/"
+evidence:
+  - {type: source-check, ref: "DORA, Streamlining change approval", date: 2026-12-30, note: "Grade C, about software delivery only. Supports: review by a colleague and automated tests during the work; approval by outsiders slows delivery, and no evidence was found that it lowers the share of failed changes. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/231", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Governance controls are built into the delivery workflow as automated and review steps, rather than applied as a separate documentation phase at the end.
 realized-by:
 - '[[Mandatory Metadata Control]]'
@@ -35,6 +38,7 @@ End-of-process governance finds problems when they are most expensive to fix and
 ## Implications
 
 - Controls have triggers inside the workflow (pull request, model check-in, deployment).
+- A colleague and automated tests check normal changes. Changes with a high risk get more attention.
 - Automated validation produces VALID / WARNING / BLOCKING ERROR, as this repository does with `00-system/validation/dakb.py`.
 
 ## Consequences

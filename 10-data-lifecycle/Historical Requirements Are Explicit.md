@@ -13,11 +13,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
-sources: []
-evidence: []
+updated: 2026-12-30
+sources:
+  - "General Data Protection Regulation, article 5, https://gdpr-info.eu/art-5-gdpr/"
+evidence:
+  - {type: source-check, ref: "GDPR, article 5(1)(e)", date: 2026-12-30, note: "Grade A, the law. Supports: personal data is kept no longer than the purpose needs, with exceptions for archives, research and statistics. It says nothing about time dimensions. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/231", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Requirements for history — which data, which time dimensions, which reconstruction questions and retention — are stated explicitly at the information layer before a history mechanism is chosen.
 assessed-by:
 - '[[History Requirements Are Specified]]'
@@ -36,6 +39,8 @@ History mechanisms are expensive to change after go-live. Choosing [[System-Vers
 ## Implications
 
 - Information models annotate history requirements per entity/attribute.
+- Record for personal data how long it may be kept. The law does not allow keeping it for longer than the purpose needs.
+- When you are not sure whether history is needed, and it is not personal data, keep the changes. They cannot be recovered later. Compare this with the cost of storing them.
 - The mechanism is selected with [[Database History Pattern Decision Tree]].
 
 ## Consequences

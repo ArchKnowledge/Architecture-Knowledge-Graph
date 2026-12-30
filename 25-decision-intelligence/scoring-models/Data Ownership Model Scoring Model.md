@@ -10,11 +10,12 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-23
-updated: 2026-12-28
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/231", note: "Prepared by an AI assistant. Verdict: good, without changes. All scores were shown to the reviewer, without the reasons."}
 summary: Comparison of a central data team, a central team with embedded specialists, and federated ownership on speed, knowledge, consistency, skills and effort to start.
 scoring_model:
   scale:
@@ -127,7 +128,7 @@ Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 
 ## Options
 
-Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.
+Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. A review by a person, if there is one, is listed under `evidence`.
 
 ## How to Use
 

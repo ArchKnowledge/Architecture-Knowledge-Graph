@@ -10,11 +10,12 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.1
+version: 0.3.0
 created: 2026-09-29
-updated: 2026-12-28
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/231", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The reviewer was shown the totals and the changed scores."}
 summary: Weighted comparison of history patterns against criteria such as retroactive corrections, query simplicity, change intent, effort and tool support.
 scoring_model:
   scale:
@@ -23,16 +24,16 @@ scoring_model:
   criteria:
   - id: retroactive
     name: Retroactive corrections
-    weight: 3
+    weight: 1
   - id: query
     name: Query simplicity
-    weight: 2
+    weight: 1
   - id: intent
     name: Change intent captured
     weight: 1
   - id: effort
     name: Low implementation effort
-    weight: 2
+    weight: 1
   - id: tooling
     name: Tool and platform support
     weight: 1
@@ -54,26 +55,26 @@ scoring_model:
     scores:
       retroactive: 2
       query: 4
-      intent: 1
+      intent: 2
       effort: 5
       tooling: 4
     because:
       retroactive: "Keeps the old and the new record, but not from when a correction applies."
       query: "The current state is a normal query; earlier states use 'as of'."
-      intent: "Records states. A reason is there only if the application fills in a field for it."
+      intent: "Shows when a value changed. The reason is there only if the application fills in a field for it."
       effort: "The database keeps the versions by itself."
       tooling: "Several databases have it, each in its own way."
   - option: '[[Slowly Changing Dimension Type 2]]'
     scores:
       retroactive: 2
       query: 4
-      intent: 1
+      intent: 2
       effort: 4
       tooling: 5
     because:
       retroactive: "Has one period per row, so corrections in the past are awkward."
       query: "A fact joins to the right version by its key."
-      intent: "Records the new value, not the reason."
+      intent: "Shows when a value changed, not why."
       effort: "A well-known way of loading a dimension."
       tooling: "Widely supported by tools for data warehouses."
   - option: '[[Event Sourcing]]'
@@ -109,12 +110,12 @@ Compare history patterns once the [[Database History Pattern Decision Tree]] has
 ## Criteria
 
 <!-- BEGIN GENERATED -->
-| Option | Retroactive corrections (w3) | Query simplicity (w2) | Change intent captured (w1) | Low implementation effort (w2) | Tool and platform support (w1) | Weighted |
+| Option | Retroactive corrections (w1) | Query simplicity (w1) | Change intent captured (w1) | Low implementation effort (w1) | Tool and platform support (w1) | Weighted |
 |---|---|---|---|---|---|---|
-| [[Bitemporal Data Model]] | 5 | 2 | 2 | 1 | 2 | 55.6% |
-| [[System-Versioned History Table]] | 2 | 4 | 1 | 5 | 4 | 64.4% |
-| [[Slowly Changing Dimension Type 2]] | 2 | 4 | 1 | 4 | 5 | 62.2% |
-| [[Event Sourcing]] | 4 | 2 | 5 | 1 | 2 | 55.6% |
+| [[Bitemporal Data Model]] | 5 | 2 | 2 | 1 | 2 | 48.0% |
+| [[System-Versioned History Table]] | 2 | 4 | 2 | 5 | 4 | 68.0% |
+| [[Slowly Changing Dimension Type 2]] | 2 | 4 | 2 | 4 | 5 | 68.0% |
+| [[Event Sourcing]] | 4 | 2 | 5 | 1 | 2 | 56.0% |
 
 Why these scores:
 
@@ -127,13 +128,13 @@ Why these scores:
 - **[[System-Versioned History Table]]**
     - Retroactive corrections, 2: Keeps the old and the new record, but not from when a correction applies.
     - Query simplicity, 4: The current state is a normal query; earlier states use 'as of'.
-    - Change intent captured, 1: Records states. A reason is there only if the application fills in a field for it.
+    - Change intent captured, 2: Shows when a value changed. The reason is there only if the application fills in a field for it.
     - Low implementation effort, 5: The database keeps the versions by itself.
     - Tool and platform support, 4: Several databases have it, each in its own way.
 - **[[Slowly Changing Dimension Type 2]]**
     - Retroactive corrections, 2: Has one period per row, so corrections in the past are awkward.
     - Query simplicity, 4: A fact joins to the right version by its key.
-    - Change intent captured, 1: Records the new value, not the reason.
+    - Change intent captured, 2: Shows when a value changed, not why.
     - Low implementation effort, 4: A well-known way of loading a dimension.
     - Tool and platform support, 5: Widely supported by tools for data warehouses.
 - **[[Event Sourcing]]**
@@ -148,9 +149,10 @@ Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 
 ## Options
 
-The options are the history patterns; each score is a judgement on a 1–5 scale, flagged as expert interpretation with low confidence until reviewed.
+The options are the history patterns; each score is a judgement on a scale of 1 to 5, with its reason. A review by a person, if there is one, is listed under `evidence`.
 
 ## How to Use
+All weights start at 1, because the situation decides what matters. When corrections with a date in the past are important, give them a higher weight.
 
 `python 00-system/validation/dakb.py score "History Strategy Scoring Model" --weight retroactive=5 --weight effort=1` re-ranks the options with weights for your context. Record the chosen weights in the architecture decision.
 

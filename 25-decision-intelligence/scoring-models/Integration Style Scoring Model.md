@@ -10,12 +10,13 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-23
-updated: 2026-12-28
+updated: 2026-12-30
 sources: []
-evidence: []
-summary: Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application and effort.
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/231", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The reviewer was shown the new scores and two totals."}
+summary: Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application, effort, and whether it works when the source is down.
 scoring_model:
   scale:
     min: 1
@@ -39,6 +40,9 @@ scoring_model:
   - id: effort
     name: Low effort to build and run
     weight: 1
+  - id: independence
+    name: Works when the source is down
+    weight: 1
   options:
   - option: '[[Batch Extract-Transform-Load]]'
     scores:
@@ -48,6 +52,7 @@ scoring_model:
       meaning: 2
       source_change: 4
       effort: 4
+      independence: 4
     because:
       freshness: "The data is as old as the last run."
       source_load: "Reads large sets, but outside busy hours."
@@ -55,6 +60,7 @@ scoring_model:
       meaning: "Delivers the tables of the source; meaning is added in the transformation."
       source_change: "Needs read access only."
       effort: "Simple, easy to restart and to reconcile."
+      independence: "The receiver has its own copy, as old as the last run."
   - option: '[[Micro-Batch Processing]]'
     scores:
       freshness: 3
@@ -63,6 +69,7 @@ scoring_model:
       meaning: 2
       source_change: 4
       effort: 3
+      independence: 4
     because:
       freshness: "The data is some minutes old."
       source_load: "Reads the source every few minutes, also in busy hours."
@@ -70,6 +77,7 @@ scoring_model:
       meaning: "Delivers the tables of the source; meaning is added in the transformation."
       source_change: "Needs read access only."
       effort: "Works like batch, but each run has to be finished before the next one starts."
+      independence: "The receiver has its own copy, some minutes old."
   - option: '[[Change Data Capture]]'
     scores:
       freshness: 5
@@ -78,6 +86,7 @@ scoring_model:
       meaning: 1
       source_change: 4
       effort: 2
+      independence: 4
     because:
       freshness: "Changes arrive shortly after they happen."
       source_load: "Reads the log instead of the tables."
@@ -85,6 +94,7 @@ scoring_model:
       meaning: "Shows which rows changed, not why, in the structure of the source tables."
       source_change: "The application stays as it is, but the database must give access to its log."
       effort: "Needs a connector, monitoring and repair after gaps."
+      independence: "The receiver has its own copy; changes wait until the source is back."
   - option: '[[Event-Driven Integration]]'
     scores:
       freshness: 5
@@ -93,6 +103,7 @@ scoring_model:
       meaning: 5
       source_change: 2
       effort: 2
+      independence: 4
     because:
       freshness: "Events are passed on as they happen."
       source_load: "Consumers read the channel, not the operational tables."
@@ -100,6 +111,7 @@ scoring_model:
       meaning: "An event says what happened in business terms."
       source_change: "The application has to publish the events."
       effort: "Needs a channel, agreements on events, and receivers that can handle a message twice."
+      independence: "The receiver works on with what it has kept; new events wait until the source is back."
   - option: '[[Data Virtualization]]'
     scores:
       freshness: 5
@@ -108,6 +120,7 @@ scoring_model:
       meaning: 3
       source_change: 4
       effort: 4
+      independence: 1
     because:
       freshness: "Reads the source at the moment of the question."
       source_load: "Every question runs on the source systems."
@@ -115,6 +128,7 @@ scoring_model:
       meaning: "The view can add shared names and definitions."
       source_change: "Needs read access only."
       effort: "Quick to set up; there are no copies to manage."
+      independence: "Without the source there is no answer."
 assesses:
 - '[[Batch Extract-Transform-Load]]'
 - '[[Micro-Batch Processing]]'
@@ -136,13 +150,13 @@ Make the trade-offs between integration styles explicit. The [[Data Integration 
 ## Criteria
 
 <!-- BEGIN GENERATED -->
-| Option | Fresh data (w1) | Low load on the source (w1) | Keeps history (w1) | Carries business meaning (w1) | No change to the source application (w1) | Low effort to build and run (w1) | Weighted |
-|---|---|---|---|---|---|---|---|
-| [[Batch Extract-Transform-Load]] | 1 | 3 | 3 | 2 | 4 | 4 | 56.7% |
-| [[Micro-Batch Processing]] | 3 | 2 | 3 | 2 | 4 | 3 | 56.7% |
-| [[Change Data Capture]] | 5 | 4 | 4 | 1 | 4 | 2 | 66.7% |
-| [[Event-Driven Integration]] | 5 | 4 | 3 | 5 | 2 | 2 | 70.0% |
-| [[Data Virtualization]] | 5 | 1 | 1 | 3 | 4 | 4 | 60.0% |
+| Option | Fresh data (w1) | Low load on the source (w1) | Keeps history (w1) | Carries business meaning (w1) | No change to the source application (w1) | Low effort to build and run (w1) | Works when the source is down (w1) | Weighted |
+|---|---|---|---|---|---|---|---|---|
+| [[Batch Extract-Transform-Load]] | 1 | 3 | 3 | 2 | 4 | 4 | 4 | 60.0% |
+| [[Micro-Batch Processing]] | 3 | 2 | 3 | 2 | 4 | 3 | 4 | 60.0% |
+| [[Change Data Capture]] | 5 | 4 | 4 | 1 | 4 | 2 | 4 | 68.6% |
+| [[Event-Driven Integration]] | 5 | 4 | 3 | 5 | 2 | 2 | 4 | 71.4% |
+| [[Data Virtualization]] | 5 | 1 | 1 | 3 | 4 | 4 | 1 | 54.3% |
 
 Why these scores:
 
@@ -153,6 +167,7 @@ Why these scores:
     - Carries business meaning, 2: Delivers the tables of the source; meaning is added in the transformation.
     - No change to the source application, 4: Needs read access only.
     - Low effort to build and run, 4: Simple, easy to restart and to reconcile.
+    - Works when the source is down, 4: The receiver has its own copy, as old as the last run.
 - **[[Micro-Batch Processing]]**
     - Fresh data, 3: The data is some minutes old.
     - Low load on the source, 2: Reads the source every few minutes, also in busy hours.
@@ -160,6 +175,7 @@ Why these scores:
     - Carries business meaning, 2: Delivers the tables of the source; meaning is added in the transformation.
     - No change to the source application, 4: Needs read access only.
     - Low effort to build and run, 3: Works like batch, but each run has to be finished before the next one starts.
+    - Works when the source is down, 4: The receiver has its own copy, some minutes old.
 - **[[Change Data Capture]]**
     - Fresh data, 5: Changes arrive shortly after they happen.
     - Low load on the source, 4: Reads the log instead of the tables.
@@ -167,6 +183,7 @@ Why these scores:
     - Carries business meaning, 1: Shows which rows changed, not why, in the structure of the source tables.
     - No change to the source application, 4: The application stays as it is, but the database must give access to its log.
     - Low effort to build and run, 2: Needs a connector, monitoring and repair after gaps.
+    - Works when the source is down, 4: The receiver has its own copy; changes wait until the source is back.
 - **[[Event-Driven Integration]]**
     - Fresh data, 5: Events are passed on as they happen.
     - Low load on the source, 4: Consumers read the channel, not the operational tables.
@@ -174,6 +191,7 @@ Why these scores:
     - Carries business meaning, 5: An event says what happened in business terms.
     - No change to the source application, 2: The application has to publish the events.
     - Low effort to build and run, 2: Needs a channel, agreements on events, and receivers that can handle a message twice.
+    - Works when the source is down, 4: The receiver works on with what it has kept; new events wait until the source is back.
 - **[[Data Virtualization]]**
     - Fresh data, 5: Reads the source at the moment of the question.
     - Low load on the source, 1: Every question runs on the source systems.
@@ -181,13 +199,14 @@ Why these scores:
     - Carries business meaning, 3: The view can add shared names and definitions.
     - No change to the source application, 4: Needs read access only.
     - Low effort to build and run, 4: Quick to set up; there are no copies to manage.
+    - Works when the source is down, 1: Without the source there is no answer.
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->
 
 ## Options
 
-Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.
+Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. A review by a person, if there is one, is listed under `evidence`.
 
 ## How to Use
 
