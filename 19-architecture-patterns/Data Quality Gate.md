@@ -13,13 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.0
+version: 0.4.0
 created: 2026-09-29
 updated: 2026-12-30
 sources:
   - "Schelter et al., Automating Large-Scale Data Quality Verification, PVLDB 11(12), 2018, pp. 1781-1794, https://doi.org/10.14778/3229863.3229867"
+  - "dbt Labs, severity, error_if, and warn_if, https://docs.getdbt.com/reference/resource-configs/severity"
 evidence:
   - {type: source-check, ref: "Schelter et al. 2018, sections 3.1 and 6, listing 1", date: 2026-12-23, note: "Grade B. Supports in part: declared checks with a level (error or warning) that run in ingestion pipelines, and producers that stop publishing when data fails. Not covered: quarantine and routing issues to a steward. Checked by an AI assistant."}
+  - {type: source-check, ref: "dbt Labs, severity", date: 2026-12-30, note: "Grade A for dbt. Supports: a rule can have one limit for a warning and another for an error. The order, first warn and then block, is our advice. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.4.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/221", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Validate data against explicit quality rules at defined points in a data flow and block, quarantine or flag data that fails, with evidence recorded.
 aliases:
 - Quality Firewall
@@ -46,7 +49,7 @@ Pipelines between layers, producer interfaces, migrations.
 
 ## Solution
 
-At each gate, evaluate owned rules (per [[Data Quality Dimension|dimension]]) with a severity: **blocking** (stop/quarantine), **warning** (pass and flag), **info**. Record results as quality metadata and route issues to the owning steward. Set a limit too: when more records fail than normal, hold back the whole load, because the mistake is then probably in the delivery itself.
+At each gate, evaluate owned rules (per [[Data Quality Dimension|dimension]]) with a severity: **blocking** (stop/quarantine), **warning** (pass and flag), **info**. Record results as quality metadata and route issues to the owning steward. Give records that are set aside an owner and a deadline, or they stay there and are missing from every report. Set a limit too: when more records fail than normal, hold back the whole load, because the mistake is then probably in the delivery itself.
 
 ## Architecture
 
@@ -64,7 +67,7 @@ This repository applies the same pattern to knowledge: VALID / WARNING / BLOCKIN
 
 ## Disadvantages
 
-- Rule sprawl; false positives.
+- Rule sprawl; false positives. Start a new rule as a warning, see how often it goes off, and only then let it block. Do not do that where a mistake does direct harm, such as in payments.
 
 ## Risks
 

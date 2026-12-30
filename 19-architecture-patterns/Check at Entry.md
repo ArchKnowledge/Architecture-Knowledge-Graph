@@ -13,15 +13,20 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "UK Government, The Government Data Quality Framework: guidance, 2020, https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework-guidance"
   - "PostgreSQL documentation, Constraints, https://www.postgresql.org/docs/current/ddl-constraints.html"
+  - "OWASP, Input Validation Cheat Sheet, https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+  - "W3C, Personal names around the world, https://www.w3.org/International/questions/qa-personal-names"
 evidence:
   - {type: source-check, ref: "UK Government 2020, guidance", date: 2026-12-24, note: "Grade B. Supports: solve problems at the source, for example with checks while data is entered, training and guidance. Checked by an AI assistant."}
   - {type: source-check, ref: "PostgreSQL, Constraints", date: 2026-12-24, note: "Grade A for PostgreSQL. Supports: a database can refuse values that break a rule, whatever program sends them. Checked by an AI assistant."}
+  - {type: source-check, ref: "OWASP, Input Validation Cheat Sheet", date: 2026-12-30, note: "Grade B. Supports: checks in the browser can be bypassed, so repeat them on the server. Checked by an AI assistant."}
+  - {type: source-check, ref: "W3C, Personal names around the world", date: 2026-12-30, note: "Grade B. Supports: names are built in many ways, and forms often assume too much. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/221", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Check data at the moment that somebody enters it, when the person who knows the answer is still there.
 realizes:
 - '[[Quality Is Managed at the Source]]'
@@ -48,7 +53,7 @@ Forms, apps and interfaces of systems that you can change.
 
 ## Solution
 
-Check each value while it is entered, and say what is wrong in plain words. Put the hardest rules in the database too, so that no program can go around them. Be careful with obligatory fields: people who do not know the answer make something up. Offer "unknown" as an answer.
+Check each value while it is entered, and say what is wrong in plain words. Put the hardest rules in the database too, so that no program can go around them. Always repeat a check of the browser on the server, because the one in the browser can be bypassed. Be careful with obligatory fields: people who do not know the answer make something up. Offer "unknown" as an answer.
 
 ## Architecture
 
@@ -70,6 +75,7 @@ Person or system → form or interface: "this date is in the future" → databas
 
 - Too many obligatory fields lead to invented answers that look right.
 - A value can have the right form and still be wrong.
+- Rules for names are too strict. Not everybody has a first and a last name.
 
 ## When to Use
 
