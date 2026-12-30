@@ -40,6 +40,7 @@ Objects are listed if their `domain` is **Data Platforms** or they live in `08-d
 - [[Public Cloud with Managed Services]] `DA-PAT-0115` · proposed — Run the application at a large cloud supplier, and let that supplier manage as much as possible.
 - [[Questions Turned into Queries]] `DA-PAT-0042` · proposed — Let the model turn the question into a query on governed data, run it, and show the result together with the query.
 - [[Relational Database]] `DA-PAT-0049` · proposed — Keep data in tables with rules that the database guards, and ask any question with SQL.
+- [[Reporting Database]] `DA-PAT-0126` · proposed — Copy the data for reports to one ordinary database, apart from the systems for daily work.
 - [[Retrieval from Documents]] `DA-PAT-0040` · proposed — Look up the passages that fit the question, give them to the model, and let it answer from those passages with a reference to each.
 - [[Retrieval over a Knowledge Graph]] `DA-PAT-0041` · proposed — Store things and their connections in a graph, and let the model follow the connections or use summaries of groups.
 - [[Search Index]] `DA-PAT-0054` · proposed — Keep a searchable copy of text beside the main database, with ranking, word forms and tolerance for typing errors.

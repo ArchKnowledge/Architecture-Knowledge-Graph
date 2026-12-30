@@ -119,7 +119,7 @@ python 00-system/validation/dakb.py assistant-test --answers answers.json
 <!-- BEGIN GENERATED -->
 | Type | Objects |
 |---|---|
-| pattern | 125 |
+| pattern | 129 |
 | concept | 46 |
 | decision | 44 |
 | technology | 41 |
@@ -127,9 +127,9 @@ python 00-system/validation/dakb.py assistant-test --answers answers.json
 | scoring-model | 31 |
 | anti-pattern | 27 |
 | role | 15 |
+| standard | 11 |
 | assessment-criterion | 10 |
 | principle | 10 |
-| standard | 10 |
 | control | 8 |
 | governance | 8 |
 | architecture-rule | 6 |
@@ -145,7 +145,7 @@ python 00-system/validation/dakb.py assistant-test --answers answers.json
 | process | 1 |
 | requirement | 1 |
 
-**440 knowledge objects · 1105 typed relationships · 59 relationship types · 25 domains · 76 validation rules.** Lifecycle: 440 proposed.
+**445 knowledge objects · 1116 typed relationships · 59 relationship types · 25 domains · 76 validation rules.** Lifecycle: 445 proposed.
 <!-- END GENERATED -->
 
 </details>

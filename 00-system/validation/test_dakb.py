@@ -633,7 +633,7 @@ def decision_record_tests() -> list:
              ("DA-ADR-0007", "Connect Stock Levels", ["integration.copy_allowed=yes", "integration.business_events_needed=no", "processing.max_delay_minutes=unknown", "integration.cross_team=yes"]),
              ("DA-ADR-0008", "Manage Supplier Data", []),
              ("DA-ADR-0009", "Move the Pension Records", ["migration.data_profiled=no"]),
-             ("DA-ADR-0010", "Describe Our Terms", ["semantic.reasoning_required=no", "semantic.hierarchy_or_mappings=no", "semantic.represented_in_data_models=yes"])]
+             ("DA-ADR-0010", "Describe Our Terms", ["semantic.check_data=no", "semantic.reasoning_required=no", "semantic.hierarchy_or_mappings=no", "semantic.represented_in_data_models=yes"])]
     with tempfile.TemporaryDirectory() as tmp:
         repo = Path(tmp) / "repo"
         shutil.copytree(dakb.ROOT, repo, ignore=shutil.ignore_patterns(".git", "__pycache__", "build", "dist", ".venv", "venv"))
@@ -1394,7 +1394,7 @@ def advisor_tests() -> list:
     c = json.loads(r.stdout)["conflicts"]
     res.append((len(c) == 1 and "puts Registry style first" in c[0]["text"] and "Centralized style" in c[0]["text"],
                 "advise: compares the styles of one pattern", r.stdout + r.stderr))
-    both = [x for f in ("platform.large_or_historical", "integration.copy_allowed", "platform.files_or_ml", "platform.trusted_reports", "platform.keep_warehouse") for x in ("--fact", f"{f}=yes")]
+    both = [x for f in ("platform.large_or_historical", "integration.copy_allowed", "platform.not_in_tables", "platform.trusted_reports", "platform.keep_warehouse") for x in ("--fact", f"{f}=yes")]
     r = run_tool("advise", "Select Data Platform Architecture", *both, "--weight", "effort=9", "--json")
     c = json.loads(r.stdout)["conflicts"]
     res.append((len(c) == 1 and "puts Data lake with data warehouse first" in c[0]["text"], "advise: a labelled option goes before the plain option of the same object", r.stdout + r.stderr))
@@ -1413,7 +1413,7 @@ def advisor_tests() -> list:
         res.append((r.returncode == 1 and expect in r.stderr, f"advise: rejects an {name}", r.stdout + r.stderr))
     r = run_tool("advise", "Metadata")
     res.append((r.returncode == 1 and hist in r.stderr, "advise: names the decisions it can advise on", r.stdout + r.stderr))
-    r = run_tool("advise", "Select Data Processing Style", "--fact", "processing.max_delay_minutes=10", "--fact", "processing.acts_within_delay=yes")
+    r = run_tool("advise", "Select Data Processing Style", "--fact", "processing.max_delay_minutes=10", "--fact", "processing.acts_within_delay=yes", "--fact", "processing.several_consumers=no")
     res.append((r.returncode == 0 and r.stdout.count("→ 10 minutes") == 1 and "(at least" not in r.stdout.split("\nADVICE")[0] and "Micro-Batch Processing" in r.stdout,
                 "advise: shows a number as it was given, once", r.stdout + r.stderr))
 

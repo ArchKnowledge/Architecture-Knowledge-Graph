@@ -10,11 +10,12 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-30
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/185", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
 summary: Comparison of batch, small batches and streaming on delay, correct results, repair, skills and running cost.
 scoring_model:
   scale:
@@ -40,13 +41,13 @@ scoring_model:
   - option: '[[Batch Extract-Transform-Load]]'
     scores:
       delay: 1
-      correctness: 5
+      correctness: 4
       repair: 5
       skills: 5
       operations: 4
     because:
       delay: "The result is as old as the last run."
-      correctness: "Works on a complete set of data."
+      correctness: "Works on a whole set of data, but records that arrive late are missed until a later run."
       repair: "Run the job again."
       skills: "The best-known way of processing data."
       operations: "Runs at fixed times, mostly at night."
@@ -97,7 +98,7 @@ Make the trade-offs between ways to process new data explicit. The [[Data Proces
 <!-- BEGIN GENERATED -->
 | Option | Short delay (w1) | Correct results without extra work (w1) | Easy to repeat after a mistake (w1) | Fits common skills (w1) | Low effort to run (w1) | Weighted |
 |---|---|---|---|---|---|---|
-| [[Batch Extract-Transform-Load]] | 1 | 5 | 5 | 5 | 4 | 80.0% |
+| [[Batch Extract-Transform-Load]] | 1 | 4 | 5 | 5 | 4 | 76.0% |
 | [[Micro-Batch Processing]] | 3 | 4 | 4 | 4 | 3 | 72.0% |
 | [[Stream Processing]] | 5 | 2 | 2 | 2 | 1 | 48.0% |
 
@@ -105,7 +106,7 @@ Why these scores:
 
 - **[[Batch Extract-Transform-Load]]**
     - Short delay, 1: The result is as old as the last run.
-    - Correct results without extra work, 5: Works on a complete set of data.
+    - Correct results without extra work, 4: Works on a whole set of data, but records that arrive late are missed until a later run.
     - Easy to repeat after a mistake, 5: Run the job again.
     - Fits common skills, 5: The best-known way of processing data.
     - Low effort to run, 4: Runs at fixed times, mostly at night.
@@ -127,7 +128,7 @@ Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 
 ## Options
 
-Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. No architect has reviewed them yet.
+Every score is a judgement on a scale of 1 to 5, with its reason. The scores were drafted with AI assistance from the texts of the options. A review by a person, if there is one, is listed under `evidence`.
 
 ## How to Use
 

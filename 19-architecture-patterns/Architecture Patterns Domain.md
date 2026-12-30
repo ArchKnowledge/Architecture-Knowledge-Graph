@@ -64,6 +64,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Direct Mapping]] `DA-PAT-0085` · proposed — Translate straight from the format of one system to that of the other, with one translation per connection.
 - [[Document Database]] `DA-PAT-0050` · proposed — Keep each item as one document that may have its own structure, and find it by any of its fields.
 - [[Document Model]] `DA-PAT-0032` · proposed — Store what belongs together as one document with its own structure, instead of spreading it over tables.
+- [[Emergency Access]] `DA-PAT-0128` · proposed — Let people open data in an emergency that they normally may not see, record it, and check it afterwards.
 - [[Encryption Before Storing]] `DA-PAT-0107` · proposed — Let the application encrypt sensitive fields before it sends them to the store, so that the store never sees them.
 - [[Event Sourcing]] `DA-PAT-0004` · proposed — Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.
 - [[Event-Driven Integration]] `DA-PAT-0028` · proposed — Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.
@@ -111,7 +112,9 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Recovery to Any Moment]] `DA-PAT-0121` · proposed — Keep a full copy and the log of all changes since, so that you can return to the moment just before a mistake.
 - [[Reference Data Hub]] `DA-PAT-0013` · proposed — Maintain code lists centrally with versions, validity periods and cross-list mappings, and distribute them to consuming systems.
 - [[Relational Database]] `DA-PAT-0049` · proposed — Keep data in tables with rules that the database guards, and ask any question with SQL.
+- [[Relationship-Based Access Control]] `DA-PAT-0127` · proposed — Decide on access by the link between a person and a record, such as a doctor and their own patients.
 - [[Repeatable Load Step]] `DA-PAT-0099` · proposed — Build each step so that running it again gives the same result, without double or half data.
+- [[Reporting Database]] `DA-PAT-0126` · proposed — Copy the data for reports to one ordinary database, apart from the systems for daily work.
 - [[Request and Response]] `DA-PAT-0056` · proposed — The sender calls another system and waits for the answer before it goes on.
 - [[Retrieval from Documents]] `DA-PAT-0040` · proposed — Look up the passages that fit the question, give them to the model, and let it answer from those passages with a reference to each.
 - [[Retrieval over a Knowledge Graph]] `DA-PAT-0041` · proposed — Store things and their connections in a graph, and let the model follow the connections or use summaries of groups.
@@ -141,6 +144,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Vectors in the Search Index]] `DA-PAT-0110` · proposed — Store the vectors in the search engine, and combine search by words with search by meaning in one result.
 - [[Versions Side by Side]] `DA-PAT-0063` · proposed — Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.
 - [[Webhook]] `DA-PAT-0059` · proposed — A system calls an address that the receiver gave it, as soon as something happens.
+- [[Wide Table]] `DA-PAT-0129` · proposed — Put everything that one report or analysis needs in one table, with a column for each property.
 - [[Workflow Inside the Platform]] `DA-PAT-0096` · proposed — Use the workflow function of the data platform or tool that you already have, for steps that all run there.
 
 ### Anti-Patterns

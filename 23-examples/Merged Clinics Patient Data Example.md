@@ -10,7 +10,7 @@ epistemic_status: hypothesis
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
 updated: 2026-12-30
 sources: []
@@ -33,9 +33,9 @@ steps:
   facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.operational_consistency: true, mdm.single_authoring_point: false, mdm.sources_accept_updates: true}
   advice: [Master Data Hub]
 - decision: '[[Select Data Access Model]]'
-  situation: "A doctor may only see patients whom they treat. Who treats whom is recorded well. A role for each combination would be endless."
-  facts: {access.depends_on_record: true, access.properties_reliable: true, access.many_combinations: true}
-  advice: [Attribute-Based Access Control]
+  situation: "A doctor may only see patients whom they treat. Who treats whom is recorded well. In an emergency, another doctor must be able to open the file at once."
+  facts: {access.depends_on_record: true, access.properties_reliable: true, access.by_relationship: true, access.refusal_harms: true}
+  advice: [Relationship-Based Access Control, Emergency Access]
 - decision: '[[Select Personal Data Protection Technique]]'
   situation: "Researchers follow the course of an illness per patient, but do not need to know who it is."
   facts: {privacy.only_for_testing: false, privacy.records_per_person: true, privacy.identity_needed: false, privacy.cannot_delete_records: false}
@@ -73,11 +73,12 @@ Each step takes one decision. The answers come from the situation, and the advic
     - Can authoring be moved to one place? **No**
     - Can source systems accept updates back from the hub? **Yes**
     - Advice: [[Master Data Hub]]
-3. **[[Select Data Access Model]]**. A doctor may only see patients whom they treat. Who treats whom is recorded well. A role for each combination would be endless.
+3. **[[Select Data Access Model]]**. A doctor may only see patients whom they treat. Who treats whom is recorded well. In an emergency, another doctor must be able to open the file at once.
     - Does access depend on the record itself, such as its region or classification, and not only on someone's job? **Yes**
     - Are the properties that decide this recorded reliably, for both users and data? **Yes**
-    - Would a role for every combination lead to more roles than you can oversee? **Yes**
-    - Advice: [[Attribute-Based Access Control]]
+    - Does the link between a person and a single record decide, such as a doctor and their own patients, rather than a shared property such as a region? **Yes**
+    - Can people be harmed when access is refused at the wrong moment, such as in an emergency? **Yes**
+    - Advice: [[Relationship-Based Access Control]], [[Emergency Access]]
 4. **[[Select Personal Data Protection Technique]]**. Researchers follow the course of an illness per patient, but do not need to know who it is.
     - Is the data only meant for building or testing software? **No**
     - Does the purpose need separate records per person, rather than totals? **Yes**

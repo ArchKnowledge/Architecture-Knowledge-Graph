@@ -35,13 +35,16 @@ facts:
   migration.partitionable:          {type: boolean, question: "Can the data be partitioned into independent waves?"}
   migration.single_event_risk_acceptable: {type: boolean, question: "Is the risk of one cut-over event acceptable after rehearsals?"}
   platform.large_or_historical:     {type: boolean, question: "Do the analyses read large amounts of data, or need history that the sources do not keep?"}
-  platform.files_or_ml:             {type: boolean, question: "Must the platform hold data that is not in tables (documents, images, sensor files), or feed machine learning?"}
+  platform.not_in_tables:           {type: boolean, question: "Must the platform hold data that is not in tables, such as documents, images or sensor files?"}
   platform.open_storage:            {type: boolean, question: "Must several engines or products read the same stored data directly, in an open format?"}
+  platform.one_database_enough:     {type: boolean, question: "Can one ordinary database hold all this data and answer the questions fast enough, now and in the coming years?"}
   platform.trusted_reports:         {type: boolean, question: "Must this platform also deliver reports with figures that people have to trust?"}
   platform.keep_warehouse:          {type: boolean, question: "Is there a data warehouse that works well and has to stay?"}
   access.depends_on_record:         {type: boolean, question: "Does access depend on the record itself, such as its region or classification, and not only on someone's job?"}
   access.properties_reliable:       {type: boolean, question: "Are the properties that decide this recorded reliably, for both users and data?"}
+  access.by_relationship:           {type: boolean, question: "Does the link between a person and a single record decide, such as a doctor and their own patients, rather than a shared property such as a region?"}
   access.many_combinations:         {type: boolean, question: "Would a role for every combination lead to more roles than you can oversee?"}
+  access.refusal_harms:             {type: boolean, question: "Can people be harmed when access is refused at the wrong moment, such as in an emergency?"}
   privacy.only_for_testing:         {type: boolean, question: "Is the data only meant for building or testing software?"}
   privacy.records_per_person:       {type: boolean, question: "Does the purpose need separate records per person, rather than totals?"}
   privacy.identity_needed:          {type: boolean, question: "Must the user know who the person is, for example to contact them?"}
@@ -128,12 +131,15 @@ facts:
   retention.totals_are_useful:      {type: boolean, question: "Are figures still useful in which nobody can be recognised?"}
   modeling.follows_paths:           {type: boolean, question: "Do the main questions follow connections of unknown length, such as who is linked to whom through others?"}
   modeling.for_analysis:            {type: boolean, question: "Is the model mainly for reports and analysis?"}
+  modeling.single_use:              {type: boolean, question: "Is it for one report or one analysis only, and will nothing else use it?"}
   modeling.many_changing_sources:   {type: boolean, question: "Does it combine many changing sources, and must you show later what each source delivered?"}
+  modeling.can_maintain_vault:      {type: boolean, question: "Does the team have the people and tools to build and maintain a Data Vault?"}
   modeling.read_as_whole:           {type: boolean, question: "Is the data always read and saved as one whole, with a structure that differs per item?"}
   ownership.central_bottleneck:     {type: boolean, question: "Do people wait too long because one central team does all data work?"}
   ownership.central_knows_data:     {type: boolean, question: "Does the central team know the data of the departments well enough to deliver it right?"}
   ownership.capable_teams:          {type: boolean, question: "Are there several independent teams with people and time to build and maintain their own data?"}
   ownership.shared_rules:           {type: boolean, question: "Are there shared rules for identifiers, descriptions, quality and access, and a platform that all teams can use?"}
-  semantic.reasoning_required:      {type: boolean, question: "Must machines infer new facts or check logical consistency from the model?"}
+  semantic.check_data:              {type: boolean, question: "Must software check whether data follows the rules of the model, such as every order having a customer?"}
+  semantic.reasoning_required:      {type: boolean, question: "Must software draw new conclusions from the definitions in the model?"}
   semantic.hierarchy_or_mappings:   {type: boolean, question: "Are hierarchy, synonyms or mappings to external vocabularies needed?"}
   semantic.represented_in_data_models: {type: boolean, question: "Will data models represent these concepts?"}
