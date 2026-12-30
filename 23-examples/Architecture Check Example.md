@@ -10,7 +10,7 @@ epistemic_status: hypothesis
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.2
+version: 0.1.3
 created: 2026-12-24
 updated: 2026-12-30
 sources: []
@@ -50,19 +50,19 @@ The answer:
 
 ```text
 DA-ARL-0003 Data Set Names One Owner
-  ERROR: Stock: `owner` is empty; needed: exactly 1
+  ERROR: Stock: `owner` is empty; needed: exactly 1 (line 16)
 DA-ARL-0004 Data Set Names One Source
-  ERROR: Order: `source` has 2 values (Shop, Warehouse); needed: exactly 1
+  ERROR: Order: `source` has 2 values (Shop, Warehouse); needed: exactly 1 (line 14)
 DA-ARL-0005 Every Copy Comes From the Source
-  EXCEPTED: Price: the copy in Old price list does not come from the source, Shop. Exception until 2099-12-31, decided by Head of Purchasing: The old list is switched off after the summer sale
-  ERROR: Price: the copy in Reporting does not come from the source, Shop
+  EXCEPTED: Price: the copy in Old price list does not come from the source, Shop. Exception until 2099-12-31, decided by Head of Purchasing: The old list is switched off after the summer sale (line 24)
+  ERROR: Price: the copy in Reporting does not come from the source, Shop (line 24)
 DA-ARL-0006 Personal Data Stays in Approved Systems
-  ERROR: Customer: is in Newsletter tool, where `may_hold_personal_data` is false
-  UNKNOWN: Order: the description does not say whether `may_hold_personal_data` is true for Parcel service
+  ERROR: Customer: is in Newsletter tool, where `may_hold_personal_data` is false (line 20)
+  UNKNOWN: Order: the description does not say whether `may_hold_personal_data` is true for Parcel service (line 11)
 4 rules checked: 4 violations, 1 accepted exceptions, 1 unknown
 ```
 
-A test compares this answer with the real one after each change.
+A test compares this answer with the real one after each change. The line is the place to repair it: here the flow that brings customers to the newsletter tool, not the line of the tool itself.
 
 ## Lessons
 

@@ -7,7 +7,7 @@ inputs:
     description: Path of the YAML file that describes the architecture, for example architecture.yaml
     required: true
   fail-on-violation:
-    description: "true stops the pull request when a rule is broken; false only shows a warning"
+    description: "false only shows warnings; new stops the pull request when it adds a problem; true stops it for older problems too"
     default: "false"
 runs:
   using: composite
@@ -30,11 +30,25 @@ runs:
       env:
         ARCHITECTURE: ${{ inputs.architecture }}
         FAIL: ${{ inputs.fail-on-violation }}
+        BASE: ${{ github.event.pull_request.base.sha }}
+        GIT_TERMINAL_PROMPT: "0"
       run: |
         case "$FAIL" in
-          true) level=error ;;
-          false) level=warning ;;
-          *) echo "::error::fail-on-violation must be true or false"; exit 2 ;;
+          true) fail_on=any ;;
+          new) fail_on=new ;;
+          false) fail_on=none ;;
+          *) echo "::error::fail-on-violation must be true, new or false"; exit 2 ;;
         esac
-        # `warning` gives 0 for a broken rule. A file that cannot be checked always stops the job.
-        "$CHECK_ARCHITECTURE_PYTHON" "$GITHUB_ACTION_PATH/../../../00-system/validation/dakb.py" conformance --annotate "$level" -- "$ARCHITECTURE"
+        # Compare with the branch that the pull request goes into. GitHub checks out a trial merge, and its first parent is
+        # that branch as it is now. Without an earlier version every finding counts as new, and the summary says why.
+        since=""
+        if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+          folder=$(dirname -- "$ARCHITECTURE")
+          since=$BASE
+          if [ "$(git -C "$folder" rev-parse HEAD 2>/dev/null)" = "$GITHUB_SHA" ]; then
+            since=$(git -C "$folder" cat-file -p HEAD | sed -n '1,/^$/s/^parent //p' | sed -n 1p)
+          fi
+          git -C "$folder" cat-file -e "$since^{commit}" 2>/dev/null || git -C "$folder" fetch --quiet --no-tags --depth=1 origin "$since" || echo "The earlier version could not be fetched."
+        fi
+        # `none` gives 0 for a broken rule. A file that cannot be checked always stops the job.
+        "$CHECK_ARCHITECTURE_PYTHON" "$GITHUB_ACTION_PATH/../../../00-system/validation/dakb.py" conformance --annotate --fail-on "$fail_on" --since "$since" -- "$ARCHITECTURE"
