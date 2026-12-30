@@ -13,15 +13,20 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-23
 updated: 2026-12-30
 sources:
   - "Dehghani, Data Mesh Principles and Logical Architecture, 2020, https://martinfowler.com/articles/data-mesh-principles.html"
   - "Goedegebuure et al., Data Mesh: A Systematic Gray Literature Review, 2024 version, https://arxiv.org/abs/2304.01062"
+  - "Prakash, Designing data products, 2024, https://martinfowler.com/articles/designing-data-products.html"
+  - "Bitol, Open Data Product Standard, Fundamentals, https://bitol-io.github.io/open-data-product-standard/latest/fundamentals/"
 evidence:
   - {type: source-check, ref: "Dehghani 2020", date: 2026-12-23, note: "Grade C, by the author of the data mesh idea. Supports: data, code and infrastructure treated as one unit, with a product owner who knows the users. Checked by an AI assistant."}
   - {type: source-check, ref: "Goedegebuure et al. 2024, applicability", date: 2026-12-23, note: "Grade B, a review of articles from practice. Supports: the same three parts, repeated across the articles. Checked by an AI assistant."}
+  - {type: source-check, ref: "Prakash 2024, Designing data products", date: 2026-12-30, note: "Grade C. Supports: start from a use and work back to the data products that it needs. Checked by an AI assistant."}
+  - {type: source-check, ref: "Open Data Product Standard, status", date: 2026-12-30, note: "Grade A for this standard. Supports: a data product has a status, among them deprecated and retired. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/219", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 aliases:
 - Data as a Product
 definition: A set of data that a team offers to others and keeps working for them, with an owner, a description, agreed quality and everything needed to deliver it.
@@ -39,6 +44,8 @@ A Data Product is a set of data that a team offers to others and keeps working f
 ## Explanation
 
 The word "product" says that someone looks after it for its users. The owner knows who uses the data and why, and answers for its quality. The unit includes the data, its description, the code that makes it and the systems it runs on.
+
+Start from a real use, and not from the tables that you happen to have. Say how the product ends too. An open standard has the statuses "deprecated" and "retired" for this.
 
 [[Data Ownership]] says who is accountable. A [[Data Contract]] records what users can count on. A data product is the thing that is owned and delivered.
 
