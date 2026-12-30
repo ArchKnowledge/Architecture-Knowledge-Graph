@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "AWS, Locking objects with Object Lock, Amazon S3 User Guide, https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
   - "United States, Federal Rules of Civil Procedure, Rule 37(e) with committee notes of 2006, https://www.law.cornell.edu/rules/frcp/rule_37"
@@ -24,6 +24,9 @@ evidence:
   - {type: source-check, ref: "AWS, Object Lock", date: 2026-12-24, note: "Grade A for Amazon S3, grade C in general. Supports: a hold has no end date, stays until somebody lifts it, and is separate from the retention period. Checked by an AI assistant."}
   - {type: source-check, ref: "Rule 37(e), and the committee note of 2006 on litigation holds", date: 2026-12-24, note: "Grade A for federal courts in the United States only. Supports: whoever expects a court case has to take reasonable steps to keep the information, and may have to stop systems from deleting it. Checked by an AI assistant."}
   - {type: source-check, ref: "GDPR, article 5(1)(e) and article 17", date: 2026-12-24, note: "Grade A for personal data in the European Union. Supports: the right to deletion does not apply where the data is needed for legal claims. Article 17(3)(e), read in the text of the EU Publications Office. Checked by an AI assistant."}
+  - {type: source-check, ref: "Federal Rules of Civil Procedure, Rule 37, committee notes of 2006", date: 2026-12-30, note: "Grade A for federal courts in the United States only. Supports: whoever has to keep information may have to change or stop functions of a system that delete it by themselves. Applying it to e-mail and chat is our own wording. Checked by an AI assistant."}
+  - {type: source-check, ref: "Regulation (EU) 2016/679 (GDPR), Article 18", date: 2026-12-30, note: "Grade A for personal data in the European Union. Supports: a person can ask to restrict the use of data that they need for a legal claim, and it may then be stored but hardly used otherwise. Read in the text of the EU Publications Office. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/213", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Stop the deletion of data that is needed for a dispute or an investigation, until somebody lifts the stop.
 realizes:
 - '[[Retention Period]]'
@@ -52,7 +55,7 @@ Disputes, investigations by an authority, and audits.
 
 ## Solution
 
-Give each record, file or case a mark "on hold", with the reason, the person who set it and the date. Every job that deletes or changes data looks at this mark first. Hold only what the case is about. Ask every few months whether the hold is still needed. When it is lifted, the normal period applies again, and data that is past its end goes at once.
+Give each record, file or case a mark "on hold", with the reason, the person who set it and the date. Every job that deletes or changes data looks at this mark first. Stop automatic deletion in e-mail and chat as well. Hold only what the case is about. Ask every few months whether the hold is still needed. When it is lifted, the normal period applies again, and data that is past its end goes at once.
 
 ## Architecture
 
@@ -74,7 +77,7 @@ Case closed → hold lifted → normal period applies again
 
 - A hold is set on everything "to be safe", and is never lifted.
 - A copy in another system is deleted after all.
-- Data on hold is used for other things. Limit who can see it.
+- Data on hold is used for other things. Limit who can see it. When a person asks you to keep their data for their own legal claim, the [[GDPR]] lets you do little more than store it.
 
 ## When to Use
 

@@ -13,13 +13,15 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 sources:
   - "PostgreSQL documentation, Table Partitioning, https://www.postgresql.org/docs/current/ddl-partitioning.html"
 evidence:
   - {type: source-check, ref: "PostgreSQL, Table Partitioning", date: 2026-12-24, note: "Grade A for PostgreSQL. Supports: a table can be divided by time; queries then skip the parts that they do not need, and an old part can be removed or taken apart in one step. Checked by an AI assistant."}
+  - {type: source-check, ref: "PostgreSQL documentation, Table Partitioning, on skipping parts", date: 2026-12-30, note: "Grade A for PostgreSQL. Supports: the database skips a part only when the conditions of the question show that nothing in it can match. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/213", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Keep old data in the same system, but divided by age, so that daily work is not slowed down and a whole period can be removed at once.
 realizes:
 - '[[Data Lifecycle]]'
@@ -62,7 +64,7 @@ Orders 2026 | Orders 2025 | Orders 2024 | Orders 2019 → end of the period → 
 ## Disadvantages
 
 - Stays on expensive storage.
-- Questions about all years stay slow.
+- Questions about all years stay slow, and so do questions that do not say which date they are about. The database then opens every part.
 
 ## Risks
 
