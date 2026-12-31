@@ -146,7 +146,10 @@ facts:
   pipeline.several_tools:           {type: boolean, question: "Do the steps run in several tools or systems?"}
   pipeline.few_jobs:                {type: boolean, question: "Is it only a handful of jobs, that one person or team can keep an eye on?"}
   sourcing.exists_already:          {type: boolean, question: "Do you already have software that does most of what is needed, or can you share that of another organisation?"}
-  sourcing.existing_has_future:     {type: boolean, question: "Will that software be maintained for years, and can it take the extra users?"}
+  sourcing.existing_has_future:     {type: boolean, question: "Will that software be maintained and kept secure for years, and can it take the use that you expect?"}
+  sourcing.existing_falls_short:    {type: boolean, question: "Does it fall short on something that really matters, such as much work by hand or a missing connection?"}
+  sourcing.small_change_solves:     {type: boolean, question: "Did a trial show that settings, a small change or a small part beside it solve that well enough for the coming years?"}
+  sourcing.others_depend:           {type: boolean, question: "Do other systems, teams or releases depend on old software that this replaces?"}
   sourcing.office_programs_enough:  {type: boolean, question: "Can you do it well enough with the office programs that you have, such as a shared list, a form and a calendar?"}
   sourcing.product_fits:            {type: boolean, question: "Is there a product that does most of what is needed with settings alone, without changes to its program?"}
   sourcing.special_to_us:           {type: boolean, question: "Is this task what makes you better than others, or something that only you have to do?"}

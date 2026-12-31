@@ -1,0 +1,107 @@
+---
+id: DA-PAT-0144
+type: pattern
+title: Replacement in Steps
+domain: Architecture
+layer:
+- logical
+- technical
+status: proposed
+quality: draft
+confidence: medium
+epistemic_status: common-practice
+owner: unassigned
+reviewer: unassigned
+authority: unreviewed
+version: 0.1.0
+created: 2026-12-31
+updated: 2026-12-31
+sources:
+  - "UK Government, Service Manual, Moving away from legacy systems, https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems"
+  - "Microsoft, Strangler Fig pattern, Azure Architecture Center, https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig"
+  - "Cartwright, Horn and Lewis, Patterns of Legacy Displacement, https://martinfowler.com/articles/patterns-legacy-displacement/"
+  - "Cartwright, Horn and Lewis, Feature Parity, 2021, https://martinfowler.com/articles/patterns-legacy-displacement/feature-parity.html"
+evidence:
+  - {type: source-check, ref: "UK Government, Moving away from legacy systems", date: 2026-12-31, note: "Grade B. Supports: put the interface that you want around the old system first, so that you can replace the system behind it independently; and do not plan the change close to the end of a contract. Checked by an AI assistant."}
+  - {type: source-check, ref: "Microsoft, Strangler Fig pattern", date: 2026-12-31, note: "Grade C, a supplier on a subject wider than its product. Supports: a layer in front sends each request to the old or the new system, while the parts move one by one. Checked by an AI assistant."}
+  - {type: source-check, ref: "Cartwright, Horn and Lewis, Patterns of Legacy Displacement", date: 2026-12-31, note: "Grade C, experience of a consultancy. Supports: replacements often stay half done, and it helps to decide what you want to reach, split the work and deliver part by part. Checked by an AI assistant."}
+  - {type: source-check, ref: "Cartwright, Horn and Lewis 2021, Feature Parity", date: 2026-12-31, note: "Grade C, experience of the same consultancy. Supports: copying everything that the old system does is much more work than people think, and seldom sensible. Checked by an AI assistant."}
+summary: Loosen the other systems from the old software first, and then replace it part by part while it keeps running.
+aliases:
+- Strangler Fig
+- Strangler Pattern
+- Gradual Replacement
+- Legacy Displacement
+realizes:
+- '[[Software Sourcing]]'
+no_example_product: It is a way to plan the work, with the tools that you already have.
+---
+
+# Replacement in Steps
+
+## Problem
+
+Other systems, teams or releases need the old software every day. If you replace it in one go and something goes wrong, everything stops.
+
+## Context
+
+Software with more than one task, or with many connections, that has to be replaced.
+
+## Forces
+
+- Keep working all the time vs. be finished soon.
+
+## Solution
+
+1. **Make a list** of everything that depends on the old software. Ask for each point whether it is a rule or a technical connection. A rule needs a decision, and a connection has to be rebuilt.
+2. **Loosen the others.** Put one interface or one check in between, that belongs to you and not to the product. The others use only that.
+3. **Replace part by part** behind it. Start with a part that is small but real. Agree for each kind of data which system leads.
+4. **Switch the old part off** before you begin with the next one or two.
+
+Do not copy the old software. Ask for each function who still needs it.
+
+## Architecture
+
+```text
+other systems, releases → your own interface or check ─┬→ old software (gets smaller)
+                                                       └→ new software (grows)
+```
+
+## Advantages
+
+- A mistake touches one part, and you can go back.
+- Step 2 is useful by itself, also when you keep the old software in the end.
+
+## Disadvantages
+
+- For a while you run and pay for two systems.
+- The layer in between has to be built, watched and later removed or kept.
+
+## Risks
+
+- You stop halfway, and keep both for good. Plan the end of each old part, and the money for it.
+- Something still uses the old software directly, and nobody knew. Look at its logs before you switch it off.
+- The contract of the old software ends before you are finished.
+
+## When to Use
+
+- Others depend on the software, and it can go on for as long as the move takes.
+
+## When Not to Use
+
+- It is small and nothing depends on it → switch in one go.
+- The old software has to stop very soon.
+
+## Alternatives
+
+Replace it all at once. For moving the data, see [[Select Data Migration Approach]].
+
+## Examples
+
+- A hospital wants a new planning program, but five other programs read the old one. They first get one shared interface. After that, the departments move one at a time.
+
+## Related Decisions
+
+- [[Select Build or Buy]]
+- [[Phased Data Migration]] moves the data in parts. This pattern is about the software and what depends on it.
+- [[Translation Layer at the Border]] translates between the old and the new words.

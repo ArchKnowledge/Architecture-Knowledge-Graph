@@ -72,6 +72,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Encryption Before Storing]] `DA-PAT-0107` · proposed — Let the application encrypt sensitive fields before it sends them to the store, so that the store never sees them.
 - [[Event Sourcing]] `DA-PAT-0004` · proposed — Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.
 - [[Event-Driven Integration]] `DA-PAT-0028` · proposed — Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.
+- [[Existing Software Improved]] `DA-PAT-0143` · proposed — Keep the software that you have, and solve what is missing with settings, a small change or a small part beside it.
 - [[Federated Data Ownership]] `DA-PAT-0035` · proposed — Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared...
 - [[File Exchange]] `DA-PAT-0090` · proposed — Hand over a file at agreed moments, in an agreed format, through a protected place.
 - [[Governed Metric Definition]] `DA-PAT-0036` · proposed — Give every important metric one definition, one owner and a version, and announce changes before they take effect.
@@ -123,6 +124,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Relational Database]] `DA-PAT-0049` · proposed — Keep data in tables with rules that the database guards, and ask any question with SQL.
 - [[Relationship-Based Access Control]] `DA-PAT-0127` · proposed — Decide on access by the link between a person and a record, such as a doctor and their own patients.
 - [[Repeatable Load Step]] `DA-PAT-0099` · proposed — Build each step so that running it again gives the same result, without double or half data.
+- [[Replacement in Steps]] `DA-PAT-0144` · proposed — Loosen the other systems from the old software first, and then replace it part by part while it keeps running.
 - [[Reporting Database]] `DA-PAT-0126` · proposed — Copy the data for reports to one ordinary database, apart from the systems for daily work.
 - [[Request and Response]] `DA-PAT-0056` · proposed — The sender calls another system and waits for the answer before it goes on.
 - [[Retrieval from Documents]] `DA-PAT-0040` · proposed — Look up the passages that fit the question, give them to the model, and let it answer from those passages with a reference to each.

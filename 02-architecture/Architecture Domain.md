@@ -20,7 +20,7 @@ Objects are listed if their `domain` is **Architecture** or they live in `02-arc
 - [[Architecture Decision]] `DA-CON-0004` · proposed — A justified choice between alternatives that affects the structure, qualities or constraints of an architecture, recorded independently o...
 - [[Data Architecture]] `DA-CON-0001` · proposed — The discipline and resulting structures that define how an organisation's data is described, organised, integrated, governed and realized...
 - [[Information Architecture]] `DA-CON-0002` · proposed — The structuring of information — its meaning, organisation, classification and relationships — so that people and processes can find, und...
-- [[Software Sourcing]] `DA-CON-0040` · proposed — The way in which an organisation gets the software for a task — use what is there, take a ready-made product, have it made, or combine th...
+- [[Software Sourcing]] `DA-CON-0040` · proposed — The way in which an organisation gets the software for a task — use what is there, improve it, take a ready-made product, have it made, o...
 
 ### Principles
 
@@ -32,9 +32,11 @@ Objects are listed if their `domain` is **Architecture** or they live in `02-arc
 
 - [[Custom Part Beside a Product]] `DA-PAT-0072` · proposed — Buy a product for the common part, leave it unchanged, and build only what sets you apart next to it.
 - [[Custom Software]] `DA-PAT-0071` · proposed — Have software made for your own need, by your own people or by a supplier, and look after it for as long as it is used.
+- [[Existing Software Improved]] `DA-PAT-0143` · proposed — Keep the software that you have, and solve what is missing with settings, a small change or a small part beside it.
 - [[One Application with Modules]] `DA-PAT-0112` · proposed — Build and release one application, with firm borders between the parts inside it.
 - [[One Part as a Separate Service]] `DA-PAT-0113` · proposed — Keep one application, and move only the part that has very different needs to a service of its own.
 - [[Ready-Made Software]] `DA-PAT-0070` · proposed — Take a product that many others use, adjust only its settings, and adapt your way of working to it.
+- [[Replacement in Steps]] `DA-PAT-0144` · proposed — Loosen the other systems from the old software first, and then replace it part by part while it keeps running.
 - [[Reuse of Existing Software]] `DA-PAT-0069` · proposed — Look first at software that the organisation already has or can share, and use that.
 - [[Separate Services per Domain]] `DA-PAT-0114` · proposed — Give each part of the business its own service, with its own data, team and release.
 
@@ -45,7 +47,7 @@ Objects are listed if their `domain` is **Architecture** or they live in `02-arc
 
 ### Decisions
 
-- [[Select Build or Buy]] `DA-ADR-0027` · proposed — Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.
+- [[Select Build or Buy]] `DA-ADR-0027` · proposed — Reusable decision record for choosing between reusing software, improving it, taking a ready-made product, building your own, and a combi...
 - [[Select One Application or Separate Services]] `DA-ADR-0038` · proposed — Reusable decision record for choosing between one application, one part split off, and separate services per domain.
 
 ### Roles

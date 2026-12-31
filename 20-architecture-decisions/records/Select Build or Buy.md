@@ -13,20 +13,28 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.0
+version: 0.4.0
 created: 2026-12-24
 updated: 2026-12-31
 sources:
   - "Regulation (EU) 2023/2854 (Data Act), article 25 Contractual terms concerning switching, https://www.eu-data-act.com/Data_Act_Article_25.html"
+  - "UK Government, Managing legacy technology, page updated 2026-10-15, https://www.gov.uk/guidance/managing-legacy-technology"
+  - "Budzier and Flyvbjerg, Overspend? Late? Failure? What the Data Say About IT Project Risk in the Public Sector, 2013, https://arxiv.org/abs/1304.4525"
+  - "Polites and Karahanna, Shackled to the Status Quo, MIS Quarterly 36(1), 2012, https://aisel.aisnet.org/misq/vol36/iss1/5"
 evidence:
   - {type: source-check, ref: "Data Act, article 25(1) and (2)", date: 2026-12-30, note: "Grade A for the text of the law, read on a site that copies it. Supports: a written contract with the rights to switch, help from the supplier, in principle at most 30 days after a notice period of at most two months, and a list of the data that can be moved. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
   - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/249", note: "Prepared by an AI assistant. Verdict: good, given on a description. The reviewer saw one small situation with the advice before and after, not the wording of the new question."}
-summary: Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.
+  - {type: source-check, ref: "UK Government 2026, Managing legacy technology", date: 2026-12-31, note: "Grade B. Supports: gradual improvement is generally cheaper and simpler than one large project, and most of the reasons to replace. Checked by an AI assistant."}
+  - {type: source-check, ref: "Budzier and Flyvbjerg 2013, abstract", date: 2026-12-31, note: "Grade B, on average large projects. Supports: the 18 and 24 percent. It does not compare replacing with improving. Checked by an AI assistant."}
+  - {type: source-check, ref: "Polites and Karahanna 2012, abstract", date: 2026-12-31, note: "Grade B. Supports: habit and money already spent make people hold on to the system they have. Checked by an AI assistant."}
+summary: Reusable decision record for choosing between reusing software, improving it, taking a ready-made product, building your own, and a combination.
 aliases:
 - Make or Buy Decision
 - Software Sourcing Strategy
 - Buy Versus Build
+- Replace or Improve
+- Buying a New Platform
 decision_status: proposed
 decided-by:
 - '[[Solution Architect]]'
@@ -40,38 +48,58 @@ decides:
 
 ## Context
 
-A task needs software. The same question returns for each part of a system, and the answer binds the organisation for years. Decision archetype.
+A task needs software: a small program or a whole platform. Or there is one already, and people think of buying a new one. The same question returns for each part of a system, and the answer binds the organisation for years. Decision archetype.
 
 ## Problem
 
-Do we use what is there, take a product, have our own software made, or combine these?
+Do we use what is there, improve it, take a product, have our own software made, or combine these?
 
 ## Options
 
 1. [[Reuse of Existing Software]]
-2. [[Ready-Made Software]]
-3. [[Custom Part Beside a Product]]
-4. [[Custom Software]]
-5. Nothing new: the office programs that you have, for example with [[One Shared Spreadsheet]]
+2. [[Existing Software Improved]]
+3. [[Ready-Made Software]]
+4. [[Custom Part Beside a Product]]
+5. [[Custom Software]]
+6. Nothing new: the office programs that you have, for example with [[One Shared Spreadsheet]]
 
 ## Evaluation Criteria
 
-How soon it can be used; how well it fits; freedom to change it; work and knowledge that you need yourself; how easily you can leave.
+How soon it can be used; how well it fits; freedom to change it; work and knowledge that you need yourself; how easily you can leave; how badly it can go wrong.
 
 ## Trade-offs
 
-A shared list and a form cost nothing extra and show what you really need, but they guard almost no rules. A product is quick and maintained by others, but you work the way it wants. Your own software does exactly what you want, but all the work is yours. Combining gives a part of both, and a connection to look after.
+Improving what you have is a small step, but what is wrong at the core stays wrong. A shared list and a form cost nothing extra and show what you really need, but they guard almost no rules. A product is quick and maintained by others, but you work the way it wants. Your own software does exactly what you want, but all the work is yours. Combining gives a part of both, and a connection to look after.
 
 ## Decision
 
 Pending — per context. Decide for each part, and write down why the special parts are special.
 
+**When there is software already, improve it first.** Buying new has to earn its place, because a replacement also means moving data, connections and people. In a study of 1,355 projects of governments, 18 percent went more than a quarter over budget, and with standard software 24 percent. One of these is a good reason to replace:
+
+- it is no longer maintained, or cannot be kept secure;
+- a trial showed that a small change does not solve what hurts;
+- keeping it costs more than replacing it, with the work by hand included;
+- hardly anybody is left who understands it.
+
+"It is old" and "others have something newer" are no reasons by themselves.
+
+**Keep the comparison honest.** People also hold on to what they know, and to what they spent much money on. So:
+
+1. Write down what hurts, and what would make you replace it, before you look at products.
+2. Give each option the same trial: one difficult, real case.
+3. Compare the costs over the same years. Count the work by hand of the old software, and the move to the new one.
+4. Let somebody judge who has not chosen the old software and does not sell the new one.
+5. Set a date to look again.
+
 ## Consequences
 
 - With software that is already there, its owner agrees to the extra users and keeps maintaining it.
+- When you improve what you have, somebody keeps a list of the changes and what they cost.
+- When other systems or releases depend on the old software, loosen them first; see [[Replacement in Steps]].
 - With a product, somebody follows its versions, its price and its supplier.
 - With your own software, there is a team and a budget for every year that it is used.
-- In both cases, it is arranged how you get your data out.
+- In all cases, it is arranged how you get your data out.
 
 ## Assumptions
 
@@ -91,5 +119,7 @@ Pending — per context. Decide for each part, and write down why the special pa
 
 ## Open Questions
 
+- How often is improving enough? Experience says: usually. We found no study that compares improving with replacing, so this record gives no number.
+- The five steps for an honest comparison are our own advice.
 - Running open source yourself or paying a supplier to run it is a choice of its own. It is not worked out here.
 - The strongest sources are written for governments. Do the same rules hold for a company that is starting up?

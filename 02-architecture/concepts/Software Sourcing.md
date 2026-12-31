@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-24
 updated: 2026-12-31
 sources:
@@ -26,7 +26,7 @@ evidence:
 aliases:
 - Make or Buy
 - Software Acquisition
-definition: The way in which an organisation gets the software for a task — use what is there, take a ready-made product, have it made, or combine these.
+definition: The way in which an organisation gets the software for a task — use what is there, improve it, take a ready-made product, have it made, or combine these.
 maturity: 1
 related-to:
 - '[[Architecture Decision]]'
@@ -36,11 +36,13 @@ related-to:
 
 ## Definition
 
-Software Sourcing is the way in which an organisation gets the software for a task: use what is there, take a ready-made product, have it made, or combine these.
+Software Sourcing is the way in which an organisation gets the software for a task: use what is there, improve it, take a ready-made product, have it made, or combine these.
 
 ## Explanation
 
-Ask first whether you need new software at all. For a short list or a simple form, the office programs that you have can be enough; see [[One Shared Spreadsheet]]. [[Select Build or Buy]] begins with this question.
+Ask first whether you need new software at all. For a short list or a simple form, the office programs that you have can be enough; see [[One Shared Spreadsheet]]. [[Select Build or Buy]] helps with this.
+
+When there is software that falls short, see first whether a small change is enough; see [[Existing Software Improved]]. Replacing is more than buying: data, connections and people have to move too.
 
 The choice is made for each part of a system, not once for the whole. A web shop can have its own search page, a bought payment service and a customer database that another department already runs.
 

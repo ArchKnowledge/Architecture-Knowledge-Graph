@@ -53,6 +53,6 @@ decisions:
 - {decision: Select Retention and Archiving Approach, often: sometimes, hard_to_reverse: hard, general_advice: partly, after: [Select Historical Data Strategy, Select Personal Data Protection Technique]}
 - {decision: Select Encryption Key Management, often: sometimes, hard_to_reverse: medium, general_advice: partly, guides: [aws], after: [Select Personal Data Protection Technique]}
 - {decision: Select One Application or Separate Services, often: rarely, hard_to_reverse: hard, general_advice: partly, guides: [azure, aws]}
-- {decision: Select Build or Buy, often: sometimes, hard_to_reverse: hard, general_advice: partly}
+- {decision: Select Build or Buy, often: often, hard_to_reverse: hard, general_advice: partly}
 - {decision: Select Cloud or Own Data Centre, often: rarely, hard_to_reverse: hard, general_advice: "no", guides: [azure]}
 - {decision: Select Backup and Recovery Approach, often: often, hard_to_reverse: medium, general_advice: "yes", guides: [azure, aws]}

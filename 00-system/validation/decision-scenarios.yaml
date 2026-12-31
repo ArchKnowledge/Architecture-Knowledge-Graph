@@ -833,45 +833,69 @@ scenarios:
 - id: sourcing-appointments
   decision: DA-ADR-0027
   situation: "The town hall wants an appointment system. The library of the same town already has one that would do. Its supplier maintains it for years to come, and it can take the extra users."
-  facts: {sourcing.exists_already: true, sourcing.existing_has_future: true}
+  facts: {sourcing.exists_already: true, sourcing.existing_has_future: true, sourcing.existing_falls_short: false}
   expect: {options: [Reuse of Existing Software]}
   because: "It works already, and one system is easier to look after than two."
 - id: sourcing-old-booking-tool
   decision: DA-ADR-0027
   situation: "A sports centre wants to book its halls online. The swimming pool next door has a program for that, but its supplier stops next year. Several products for sale do this with settings alone, and every sports centre has to do it."
-  facts: {sourcing.exists_already: true, sourcing.existing_has_future: false, sourcing.office_programs_enough: false, sourcing.product_fits: true, sourcing.special_to_us: false}
+  facts: {sourcing.exists_already: true, sourcing.existing_has_future: false, sourcing.office_programs_enough: false, sourcing.product_fits: true, sourcing.special_to_us: false, sourcing.others_depend: false}
   expect: {options: [Ready-Made Software], avoid: [Product Rebuilt to Fit]}
   because: "Software without a future is no reason to skip the other options."
 - id: sourcing-salaries
   decision: DA-ADR-0027
   situation: "A company with 80 employees has no software to pay salaries yet. Many products for sale do this without changes, and every company has to do it."
-  facts: {sourcing.exists_already: false, sourcing.office_programs_enough: false, sourcing.product_fits: true, sourcing.special_to_us: false}
+  facts: {sourcing.exists_already: false, sourcing.office_programs_enough: false, sourcing.product_fits: true, sourcing.special_to_us: false, sourcing.others_depend: false}
   expect: {options: [Ready-Made Software], avoid: [Product Rebuilt to Fit]}
   because: "Everybody needs this, and nobody wins customers with it."
 - id: sourcing-trips
   decision: DA-ADR-0027
   situation: "A travel company has no booking system yet. It can buy one that does most of the work with settings alone, but the way it puts trips together is why customers choose it."
-  facts: {sourcing.exists_already: false, sourcing.office_programs_enough: false, sourcing.product_fits: true, sourcing.special_to_us: true}
+  facts: {sourcing.exists_already: false, sourcing.office_programs_enough: false, sourcing.product_fits: true, sourcing.special_to_us: true, sourcing.others_depend: false}
   expect: {options: [Custom Part Beside a Product], avoid: [Product Rebuilt to Fit]}
   because: "Buy the common part, and keep the special part in your own hands."
 - id: sourcing-old-habits
   decision: DA-ADR-0027
   situation: "A company with two thousand employees has no software for leave requests yet. No product handles them in the way it has worked for twenty years. That way gives it no advantage, and no rule asks for it."
-  facts: {sourcing.exists_already: false, sourcing.office_programs_enough: false, sourcing.product_fits: false, sourcing.special_to_us: false}
-  expect: {options: [Ready-Made Software], outcomes: [adapt]}
+  facts: {sourcing.exists_already: false, sourcing.office_programs_enough: false, sourcing.product_fits: false, sourcing.special_to_us: false, sourcing.others_depend: false}
+  expect: {options: [Ready-Made Software], outcomes: [adapt, at_once]}
   because: "The habit is special, not the task."
 - id: sourcing-rare-risk
   decision: DA-ADR-0027
   situation: "An insurer calculates the price of a rare risk in its own way, and that is why customers choose it. It has no software for this yet, and no product can do it. A team of developers can look after it for years."
-  facts: {sourcing.exists_already: false, sourcing.office_programs_enough: false, sourcing.product_fits: false, sourcing.special_to_us: true, sourcing.can_maintain: true}
-  expect: {options: [Custom Software], outcomes: [build]}
+  facts: {sourcing.exists_already: false, sourcing.office_programs_enough: false, sourcing.product_fits: false, sourcing.special_to_us: true, sourcing.can_maintain: true, sourcing.others_depend: false}
+  expect: {options: [Custom Software], outcomes: [build, at_once]}
   because: "Special, not for sale, and maintenance is arranged."
 - id: sourcing-small-museum
   decision: DA-ADR-0027
   situation: "A museum lends thousands of instruments a year in a unique way. No product supports that, a list goes wrong, and no software for it yet. It has no developers."
-  facts: {sourcing.exists_already: false, sourcing.office_programs_enough: false, sourcing.product_fits: false, sourcing.special_to_us: true, sourcing.can_maintain: false}
-  expect: {options: [Custom Software], outcomes: [partner]}
+  facts: {sourcing.exists_already: false, sourcing.office_programs_enough: false, sourcing.product_fits: false, sourcing.special_to_us: true, sourcing.can_maintain: false, sourcing.others_depend: false}
+  expect: {options: [Custom Software], outcomes: [partner, at_once]}
   because: "Someone else has to build and maintain it."
+- id: sourcing-improve-library
+  decision: DA-ADR-0027
+  situation: "A library wants a new lending program, because new members are typed over by hand from a web form. The program does the rest well, and its supplier maintains it for years. In a trial, a small connection with the form solved it."
+  facts: {sourcing.exists_already: true, sourcing.existing_has_future: true, sourcing.existing_falls_short: true, sourcing.small_change_solves: true}
+  expect: {options: [Existing Software Improved]}
+  because: "One missing connection is no reason to replace a program that works."
+- id: sourcing-replace-planning
+  decision: DA-ADR-0027
+  situation: "A hospital has a planning program that is maintained and does most of the work, but it cannot plan by skill. The supplier tried to add that, and it failed. Products for sale do it with settings alone, every hospital needs it, and office programs cannot. Five other programs read the old one."
+  facts: {sourcing.exists_already: true, sourcing.existing_has_future: true, sourcing.existing_falls_short: true, sourcing.small_change_solves: false, sourcing.office_programs_enough: false, sourcing.product_fits: true, sourcing.special_to_us: false, sourcing.others_depend: true}
+  expect: {options: [Ready-Made Software, Replacement in Steps], avoid: [Product Rebuilt to Fit]}
+  because: "The small change was tried and failed, so replacing is right. The five others come loose first."
+- id: sourcing-unsafe-but-loved
+  decision: DA-ADR-0027
+  situation: "Everybody at a housing association likes the old repairs program and wants to patch it once more. Its maker has stopped, and it gets no security updates. Office programs cannot do the work. Products for sale can, with settings alone, and every housing association needs this. The website and the bookkeeping read from the old program."
+  facts: {sourcing.exists_already: true, sourcing.existing_has_future: false, sourcing.office_programs_enough: false, sourcing.product_fits: true, sourcing.special_to_us: false, sourcing.others_depend: true}
+  expect: {options: [Ready-Made Software, Replacement in Steps], avoid: [Product Rebuilt to Fit]}
+  because: "Habit is no reason to keep software that nobody can keep secure."
+- id: sourcing-trial-first
+  decision: DA-ADR-0027
+  situation: "A school wants to replace its timetable program. It is maintained and does most of the work, but making changes takes hours by hand. Nobody has looked at whether a small change would help."
+  facts: {sourcing.exists_already: true, sourcing.existing_has_future: true, sourcing.existing_falls_short: true}
+  expect: {options: [], asks: sourcing.small_change_solves}
+  because: "Try the small change before you compare products."
 - id: sourcing-start
   decision: DA-ADR-0027
   situation: "A department asks for a budget to build an application."
