@@ -2,7 +2,7 @@ name: ci
 # Everything a change must pass, except the pull-request gateway (governance-check.yml).
 # The job names schema, knowledge, links and build are the checks the ruleset
 # `protect-main` requires: renaming one means updating the ruleset too. See
-# CONTRIBUTING.md, "Repository setup decisions".
+# 00-system/governance/repository-setup.md.
 # Locally: python 00-system/validation/dakb.py check
 on:
   pull_request:

@@ -80,7 +80,9 @@ def technology(support_ends):
     return title, text.replace("sources: []", "sources: [the supplier's page]")
 
 
-APPROVED = dict(status="approved", owner="carol", authority="domain-owner", evidence='[{type: expert-judgement, ref: "PR 1"}]')
+REVIEWER = yaml.safe_load((REPO / "00-system/governance/roles.yaml").read_text(encoding="utf-8"))["repository_roles"]["reviewer"]["members"][0]
+REVIEWED = "[{type: review, by: %s, date: 2026-01-02, version: %s, ref: 'issue 1'}]"
+APPROVED = dict(status="approved", owner="carol", authority="domain-owner", evidence=REVIEWED % (REVIEWER, "0.1.0"))
 
 
 def record(obj_id="DA-CON-9001", decisions=None, proposed="@alice", to="approved", frm="validated", kind="approval"):
@@ -150,6 +152,8 @@ CASES = {
     "E092-unapproved-status": [obj("A", "DA-CON-9001", **APPROVED)],
     "E093-authority": [obj("A", "DA-CON-9001", **{**APPROVED, "authority": "unreviewed"}), record(), ROLES_WITH_BOB],
     "E094-no-evidence": [obj("A", "DA-CON-9001", status="validated", owner="carol")],
+    "requires a review by a person of version 0.1.0": [obj("A", "DA-CON-9001", status="validated", owner="carol", evidence="[{type: source-check, ref: 'a book', date: 2026-01-02}]")],
+    "requires a review by a person": [obj("A", "DA-CON-9001", status="approved", owner="carol", authority="domain-owner", evidence=REVIEWED % (REVIEWER, "0.0.9")), record(), ROLES_WITH_BOB],
     "E095-missing-level-decision": [obj("A", "DA-CON-9001", layer="[conceptual, logical]", **APPROVED), record(), ROLES_WITH_BOB],
     "E096-separation-of-duties": [obj("A", "DA-CON-9001", **APPROVED), record(proposed="@bob"), ROLES_WITH_BOB],
     "E097-decision-rights": [obj("A", "DA-CON-9001", **APPROVED), record()],
@@ -176,6 +180,7 @@ CLEAN = {
     "tree on a number and a choice": ([obj("T", "DA-DTR-9001", type="decision-tree", extra=TYPED_TREE), obj("B", "DA-CON-9002"), "TYPED_FACTS"], ["E101", "E106", "W101"]),
     "valid approval record": ([obj("A", "DA-CON-9001", **APPROVED), record(), ROLES_WITH_BOB],
                               ["E092", "E093", "E094", "E095", "E096", "E097", "E099"]),
+    "a reviewed topic may be validated": ([obj("A", "DA-CON-9001", status="validated", owner="carol", evidence=REVIEWED % (REVIEWER, "0.1.0"))], ["E060", "E09"]),
     "valid decision tree": ([obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required")), obj("B", "DA-CON-9002")],
                             ["E101", "E105", "W101"]),
     "tree that warns against an anti-pattern": ([obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required").replace('recommends: ["[[B]]"]', 'avoid: ["[[B]]"]', 1).replace('\nrecommends:', '\nwarns-against:')), obj("B", "DA-APT-9002", type="anti-pattern")],
@@ -1089,7 +1094,8 @@ def manual_tests() -> list:
     import dakb
     anchor = lambda h: re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-")
     headings = lambda f: {anchor(h.strip()) for h in re.findall(r"^#+ (.+)$", re.sub(r"```.*?```", "", f.read_text(encoding="utf-8"), flags=re.S), re.M)}
-    pages, broken, seen = [dakb.ROOT / "README.md", *sorted((dakb.ROOT / "docs").glob("*.md"))], [], 0
+    pages = [dakb.ROOT / "README.md", dakb.ROOT / "CONTRIBUTING.md", *sorted((dakb.ROOT / "docs").glob("*.md")), *sorted((dakb.ROOT / "00-system/governance").glob("*.md"))]
+    broken, seen = [], 0
     for page in pages:
         for link in re.findall(r"\]\((?!https?:|mailto:)([^)\s]+)\)", page.read_text(encoding="utf-8")):
             path, _, heading = link.partition("#")

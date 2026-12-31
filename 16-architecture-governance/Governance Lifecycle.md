@@ -12,7 +12,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-31
 sources: []
@@ -37,31 +37,33 @@ All objects in this repository; reusable for data definitions and models.
 
 ## States
 
+The usual route has five steps:
+
 ```text
-draft ─▶ proposed ─▶ under-review ─▶ validated ─▶ approved ─▶ published ─▶ implemented*
-  ▲          │            │  │            │                     │   │           │
-  └──────────┘            │  └▶ rejected ◀┘                     │   ▼           ▼
-  ▲  (withdraw/rework)    │        │                            │ deprecated ─▶ retired
-  └───────────────────────┘◀───────┘            (revision) under-review ◀┘
-* implemented: decision-type objects only
+draft ─▶ proposed ─▶ validated ─▶ approved ─▶ published
 ```
 
 | State | Meaning | Who sets it |
 |---|---|---|
-| draft | being authored | author |
-| proposed | submitted for governance; **maximum state an LLM may set** | author / LLM |
-| under-review | reviewer assigned and reviewing | domain owner |
-| validated | review and automated validation passed | reviewer |
-| approved | approved by role with decision rights | approver ([[Decision Rights Model]]) |
-| published | released in a knowledge release | publisher |
-| implemented | decision realized in architecture | owner, with evidence |
+| draft | being written | author |
+| proposed | ready for others; **the furthest that AI may go** | author / AI |
+| validated | a person has reviewed this version, and the checks pass | reviewer |
+| approved | a second person with the right role has decided | approver ([[Decision Rights Model]]) |
+| published | part of a release | publisher |
+
+The other states are for special cases:
+
+| State | Meaning | Who sets it |
+|---|---|---|
+| under-review | a reviewer is looking at it; optional | reviewer |
+| rejected | not accepted; can be reworked | reviewer / approver |
+| implemented | carried out in a real architecture; decisions only | owner, with evidence |
 | deprecated | no longer recommended | approver |
-| retired | withdrawn, kept for traceability | approver |
-| rejected | not accepted | reviewer / approver |
+| retired | withdrawn, kept so that old links still work | approver |
 
 ## Allowed Transitions
 
-`draft→proposed`, `proposed→draft`, `proposed→under-review`, `under-review→proposed`, `under-review→validated`, `under-review→draft`, `under-review→rejected`, `validated→approved`, `validated→under-review`, `validated→rejected`, `approved→published`, `approved→deprecated`, `published→implemented`, `published→under-review` (revision, requires explicit approval), `published→deprecated`, `implemented→deprecated`, `deprecated→retired`, `rejected→draft`.
+`draft→proposed`, `proposed→draft`, `proposed→validated`, `proposed→under-review`, `under-review→proposed`, `under-review→validated`, `under-review→draft`, `under-review→rejected`, `validated→approved`, `validated→under-review`, `validated→rejected`, `approved→published`, `approved→deprecated`, `published→implemented`, `published→under-review` (revision, requires explicit approval), `published→deprecated`, `implemented→deprecated`, `deprecated→retired`, `rejected→draft`.
 
 ## Invalid Transitions (examples)
 
@@ -73,6 +75,10 @@ draft ─▶ proposed ─▶ under-review ─▶ validated ─▶ approved ─�
 | deprecated → published | reinstatement requires a new review |
 | retired → anything | terminal; create a superseding object |
 | any → implemented (non-decision) | only decisions are implemented |
+
+## Validated Requires a Review
+
+From `validated` on, `evidence` holds a review by a person of the version as it is now. A source that somebody checked is not enough. The validator refuses the status without it.
 
 ## Approval Requires a Governance Record
 

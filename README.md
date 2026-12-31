@@ -27,6 +27,7 @@
 | Run it on your own computer, or browse it in Obsidian | [The command line](docs/COMMAND-LINE.md) |
 | Use the data in your own program | [The files for programs](docs/AI-ASSISTANT.md#for-programs) |
 | Say what is wrong or missing | [Contribute](#contribute) |
+| Approve a topic | [The two steps](docs/APPROVE.md) |
 
 ## How it works
 
@@ -123,7 +124,7 @@ You can help without writing any code:
 |---|---|
 | `01-foundations/` to `24-standards-regulations/` | The knowledge, by subject |
 | `25-decision-intelligence/` | The questions, decision trees and score tables |
-| `docs/` | The manuals: AI assistant, architecture check and command line |
+| `docs/` | The manuals: AI assistant, architecture check, approval and command line |
 | `00-system/` | The rules for the knowledge, and the programs; see [its own README](00-system/README.md) |
 | `website/` | The program that makes the website |
 

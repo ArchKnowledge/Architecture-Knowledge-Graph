@@ -16,12 +16,13 @@ import subprocess
 from pathlib import Path
 
 import dakb
+import reviews
 
 RECORD_DIR_REL = "00-system/governance/records"
 RECORD_REQUIRED = ["id", "kind", "object", "object_version", "transition", "date", "proposed_by", "change_ref"]
 DECISIONS = {"approved", "approved-with-conditions", "rejected", "not-applicable"}
 POSITIVE = {"approved", "approved-with-conditions"}
-BRANCH_OK = re.compile(r"^((feature|fix)/DA-[A-Z]{3}-\d{4}-[a-z0-9-]+|(schema|taxonomy|governance|release|website|docs|system)/[a-z0-9.-]+)$")
+BRANCH_OK = re.compile(r"^(feature|fix|review|schema|taxonomy|governance|release|website|docs|system)/[A-Za-z0-9.-]+$")
 ACK = re.compile(r"-\s*\[[xX]\]\s*I acknowledge the validation warnings")
 
 
@@ -120,8 +121,8 @@ def check(v, objs: list) -> None:
         if st in ("approved", "published", "implemented"):
             if m.get("authority") not in ("domain-owner", "governance-body", "external-authority"):
                 v.err("E093-authority", d, f"status '{st}' requires authority domain-owner, governance-body or external-authority (is '{m.get('authority')}')")
-        if st in ("validated", "approved", "published", "implemented") and not m.get("evidence"):
-            v.err("E094-no-evidence", d, f"status '{st}' requires evidence")
+        if st in ("validated", "approved", "published", "implemented") and not reviews.is_reviewed(d):
+            v.err("E094-no-evidence", d, f"status '{st}' requires a review by a person of version {m.get('version')} in `evidence` (AR-006)")
         if st not in reqs or st == "rejected":
             continue
         mine = [r for rel, r in records if str(r["object"]) == str(m.get("id"))
@@ -223,7 +224,7 @@ def cmd_governance_check(args) -> int:
 
     # 1. branch conventions
     if branch and not BRANCH_OK.match(branch):
-        notes.append(f"G02 branch '{branch}' does not follow feature/<id>-<name>, fix/<id>-<name>, schema/, taxonomy/, governance/ (warning)")
+        notes.append(f"G02 branch '{branch}' does not follow 00-system/governance/branching-strategy.md (warning)")
 
     # 2. CODEOWNERS present and covering changed files
     rules = codeowners()

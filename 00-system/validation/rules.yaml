@@ -71,7 +71,7 @@ rules:
   - {code: E049-relationship-cycle,   level: ERROR,   stage: relationships,  rule: "No cycles through relationships declared acyclic (specializes, part-of, depends-on, requires, realizes, precedes, supersedes, derived-from)."}
   - {code: E092-unapproved-status,    level: ERROR,   stage: governance,     rule: "Approved/published/implemented/deprecated/retired status is established by a governance record for the current version (AR-001).", spec: "status alone is never approval"}
   - {code: E093-authority,            level: ERROR,   stage: governance,     rule: "Approved states require authority domain-owner, governance-body or external-authority (AR-006)."}
-  - {code: E094-no-evidence,          level: ERROR,   stage: governance,     rule: "Validated or later requires non-empty evidence (AR-006)."}
+  - {code: E094-no-evidence,          level: ERROR,   stage: governance,     rule: "Validated or later requires a review by a person of the current version in `evidence` (AR-006)."}
   - {code: E095-missing-level-decision, level: ERROR, stage: governance,     rule: "One positive decision per required governance level (AR-002)."}
   - {code: E096-separation-of-duties, level: ERROR,   stage: governance,     rule: "Deciders are neither proposer nor owner (AR-003)."}
   - {code: E097-decision-rights,      level: ERROR,   stage: governance,     rule: "Deciders are members of an approver role for the level (AR-004)."}
@@ -87,7 +87,7 @@ rules:
   - {code: E106-decision-facts,       level: ERROR,   stage: decision-logic, rule: "Every decision fact has a question and a type: boolean, choice (values with labels) or number (unit, optional min and max)."}
   - {code: E104-governance-rule-ref,  level: ERROR,   stage: governance,     rule: "governance-rule objects reference an existing rule id in approval-rules.yaml."}
   # pull-request checks (dakb.py governance-check; not part of `validate`)
-  - {code: G02, level: WARNING, stage: governance, rule: "Branch naming: feature/<id>-<name>, fix/<id>-<name>, schema/, taxonomy/, governance/, release/, website/, docs/, system/."}
+  - {code: G02, level: WARNING, stage: governance, rule: "Branch naming: feature/, fix/, review/, schema/, taxonomy/, governance/, release/, website/, docs/ or system/, and a short name."}
   - {code: G03, level: ERROR,   stage: governance, rule: ".github/CODEOWNERS exists."}
   - {code: G04, level: ERROR,   stage: governance, rule: "A status escalation is accompanied by a governance record added in the same pull request."}
   - {code: G05, level: ERROR,   stage: governance, rule: "Validation warnings on changed files are acknowledged in the pull request description (AR-007)."}

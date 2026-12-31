@@ -7,12 +7,12 @@
 # lifecycle as starting at "Proposed" but its transition example starts at
 # "Draft → Review". This KB keeps both: `draft` = being authored, not yet
 # submitted; `proposed` = submitted for governance. See DA-ADR-0004.
-version: 0.1.0
+version: 0.2.0
 states:
   draft:        {description: "Being authored. Not submitted.", approved: false}
   proposed:     {description: "Submitted for governance. Maximum state an LLM may assign.", approved: false}
-  under-review: {description: "Assigned reviewer is assessing content and relationships.", approved: false}
-  validated:    {description: "Passed review and automated validation; awaiting approval decision.", approved: false}
+  under-review: {description: "A reviewer is looking at it. Optional: a finished review can go straight to validated.", approved: false}
+  validated:    {description: "A person has reviewed this version, and the checks pass; waiting for the decision of a second person.", approved: false}
   approved:     {description: "Approved by the approver with decision rights for its layer/domain.", approved: true}
   published:    {description: "Approved and released as part of a knowledge release.", approved: true}
   implemented:  {description: "Decision realized in an actual architecture. Only for decision-type objects.", approved: true}
@@ -27,6 +27,7 @@ allowed_transitions:
   - [draft, proposed]
   - [proposed, draft]            # withdrawn for rework
   - [proposed, under-review]
+  - [proposed, validated]        # the review is finished and in `evidence` (E094)
   - [under-review, validated]
   - [under-review, proposed]     # returned to proposer
   - [under-review, draft]        # returned for rework
