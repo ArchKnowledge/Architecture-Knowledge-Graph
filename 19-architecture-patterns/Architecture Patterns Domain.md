@@ -26,6 +26,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Asynchronous Request and Reply]] `DA-PAT-0057` · proposed — The receiver confirms at once that it has the request, and the sender gets the result later.
 - [[Attribute-Based Access Control]] `DA-PAT-0021` · proposed — Decide on access with rules that compare properties of the user, the data and the situation.
 - [[Backup Kept Apart]] `DA-PAT-0120` · proposed — Copy the data at fixed times to a place that an accident or attacker in the first place cannot reach.
+- [[Basic Rules for All Data]] `DA-PAT-0153` · proposed — Give all data the same few simple rules, and keep extra care for the data that can do harm.
 - [[Batch Extract-Transform-Load]] `DA-PAT-0006` · proposed — Periodically extract data sets from sources, transform them and load them into a target, in scheduled batches (ETL or ELT).
 - [[Big Bang Data Migration]] `DA-PAT-0016` · proposed — Migrate all data in a single cut-over event after rehearsals, switching all users from source to target at once.
 - [[Bitemporal Data Model]] `DA-PAT-0001` · proposed — Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.
@@ -36,6 +37,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Change Data Capture]] `DA-PAT-0005` · proposed — Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to ta...
 - [[Check Before Publishing]] `DA-PAT-0067` · proposed — Load new data where users cannot see it, check it as a whole, and only then let it replace the old data.
 - [[Check Digit]] `DA-PAT-0130` · proposed — Add a calculated digit to a number, so that most typing mistakes are noticed at once.
+- [[Check Where the Data Is Used]] `DA-PAT-0152` · proposed — Let the people or the program that use the data check it just before the use, and report what is wrong to the source.
 - [[Check at Entry]] `DA-PAT-0066` · proposed — Check data at the moment that somebody enters it, when the person who knows the answer is still there.
 - [[Cloud and Own Data Centre Together]] `DA-PAT-0118` · proposed — Run some applications in the cloud and others in your own data centre, with a planned connection between them.
 - [[Code List Inside One Application]] `DA-PAT-0081` · proposed — Keep a short list of values inside the only application that uses it, without a separate process.
@@ -77,6 +79,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Federated Data Governance]] `DA-PAT-0146` · proposed — The domains decide about their own data, and together they set a short list of rules that all must follow.
 - [[Federated Data Ownership]] `DA-PAT-0035` · proposed — Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared...
 - [[File Exchange]] `DA-PAT-0090` · proposed — Hand over a file at agreed moments, in an agreed format, through a protected place.
+- [[Full Care for Critical Data]] `DA-PAT-0151` · proposed — Give a critical data element an owner, a limit, a known origin and checks from the source to its use.
 - [[Governed Metric Definition]] `DA-PAT-0036` · proposed — Give every important metric one definition, one owner and a version, and announce changes before they take effect.
 - [[Graph Database]] `DA-PAT-0052` · proposed — Store connections as data of their own, so that following many of them stays fast.
 - [[Human Review of Doubtful Matches]] `DA-PAT-0080` · proposed — Let a person decide about the pairs that a program is not sure of, with enough information to do it well.
@@ -177,6 +180,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Data Sent Without an Agreement]] `DA-APT-0020` · proposed — Somebody sends data to another organisation because it was asked for, without agreeing what it may be used for.
 - [[Data Silos by Design]] `DA-APT-0009` · proposed — Every team builds its own data in its own way, without shared rules, so the data of two teams can no longer be combined.
 - [[Data Swamp]] `DA-APT-0007` · proposed — Data is collected in a data lake without recording its origin, meaning, owner or quality, so nobody can find it or trust it.
+- [[Everything Is Critical]] `DA-APT-0029` · proposed — The list of critical data grows until it holds nearly everything, so that nothing gets extra care any more.
 - [[Governance as Afterthought]] `DA-APT-0004` · proposed — Governance is applied as a documentation and approval step at the end of delivery, instead of being embedded in the architecture and work...
 - [[Guessing When the Previous Step Is Done]] `DA-APT-0021` · proposed — A job starts at three o'clock, because the job before it is usually done by half past two.
 - [[Implicit Semantics]] `DA-APT-0001` · proposed — The meaning of data exists only implicitly in column names, application code or people's heads, instead of in governed definitions.
