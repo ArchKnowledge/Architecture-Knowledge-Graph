@@ -10,9 +10,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
 evidence: []
 summary: Five-level maturity model for an architecture knowledge base, from fragmented to executable, with observable indicators and automatable checks per level.
@@ -28,7 +28,7 @@ supported-by:
 
 ## Purpose
 
-Assess and steer the maturity of this (or any) architecture knowledge base (spec §18). Target: Level 5.
+Assess and steer the maturity of this (or any) architecture knowledge base. Target: Level 5.
 
 ## Scope
 

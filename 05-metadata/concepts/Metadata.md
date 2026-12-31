@@ -13,13 +13,15 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-31
 sources:
   - "Riley, Understanding Metadata: What Is Metadata, and What Is It For?, NISO Primer, 2017, https://groups.niso.org/higherlogic/ws/public/download/17446/Understanding%20Metadata.pdf"
 evidence:
   - {type: source-check, ref: "Riley 2017, Introduction and Types of Metadata", date: 2026-12-23, note: "Grade B. Supports the general definition: information created to describe things. Does not support the nine categories. No archived copy saved yet. Checked by an AI assistant."}
+  - {type: source-check, ref: "Riley 2017, Types of Metadata, read again", date: 2026-12-31, note: "Grade B. Supports the four types in the comparison: descriptive, administrative with technical, preservation and rights, structural, and markup languages. The comparison itself is our own. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/252", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 definition: Data that describes other data or data-related assets — their meaning, structure, origin, quality, ownership, usage, security and processing.
 supports:
 - '[[Data Quality]]'
@@ -38,7 +40,7 @@ Metadata is data that describes other data or data-related assets — their mean
 
 ## Explanation
 
-This knowledge base distinguishes nine metadata categories (spec §9). The categories overlap; a single attribute may serve several.
+This knowledge base distinguishes nine metadata categories. The categories overlap; a single attribute may serve several.
 
 | Category | Describes | Examples | Typical owner |
 |---|---|---|---|
@@ -54,6 +56,17 @@ This knowledge base distinguishes nine metadata categories (spec §9). The categ
 
 Architectural concerns: metadata **ownership**, **lifecycle** (metadata also goes through [[Governance Lifecycle|draft → approved → deprecated]]), **standards** ([[ISO IEC 11179 Metadata Registries]]), **quality**, **repositories and APIs**, and **automation** ([[Metadata Harvesting]]). See [[Metadata Management Reference Architecture]].
 
+The NISO primer *Understanding Metadata* (2017) uses four types. This is our own comparison; the primer does not make it:
+
+| Type in the primer | Closest categories here |
+|---|---|
+| Descriptive: to find and understand something | Business, Semantic |
+| Administrative: to manage something, or about its creation (technical, preservation, rights) | Technical, Process, Governance, Security, Lineage |
+| Structural: how parts belong together | part of Technical, such as keys |
+| Markup languages: marks inside a text | none |
+
+Operational and Quality have no clear place in the primer, which is written for libraries and archives.
+
 ## Distinctions
 
 - Metadata vs [[Reference Data]]: reference data are values used *in* business data; metadata *describes* data.
@@ -65,4 +78,4 @@ Architectural concerns: metadata **ownership**, **lifecycle** (metadata also goe
 
 ## Open Questions
 
-- The nine categories are this knowledge base's own. The NISO primer *Understanding Metadata* (2017) uses four types: descriptive, administrative (technical, preservation, rights), structural, and markup languages. A mapping is an open task.
+- The nine categories are this knowledge base's own. No source with the same nine has been found.

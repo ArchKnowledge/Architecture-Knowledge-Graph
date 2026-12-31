@@ -12,9 +12,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
 evidence: []
 summary: How preferred terms, definitions, synonyms, forbidden terms and abbreviations are governed and how terminology inconsistencies are detected.
@@ -28,7 +28,7 @@ validated-by:
 
 ## Purpose
 
-Ensure consistent terminology across the knowledge base and the data landscape (spec §24).
+Ensure consistent terminology across the knowledge base and the data landscape.
 
 ## Scope
 

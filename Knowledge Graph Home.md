@@ -20,7 +20,7 @@ The **Data Architecture Knowledge Base (DAKB)** is a governed knowledge graph of
 - How it is governed: [[Architecture Governance Model]] · [[Decision Rights Model]] · [[Governance Lifecycle]]
 - How knowledge quality is judged: [[Knowledge Quality Model]] · [[Knowledge Base Maturity Model]]
 
-## Navigating the chain (spec §37)
+## Navigating the chain
 
 One example path from concept to assessment, without leaving the knowledge base:
 

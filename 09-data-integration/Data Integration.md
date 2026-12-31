@@ -15,15 +15,16 @@ maturity: 2
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
-updated: 2026-12-28
+updated: 2026-12-31
 sources:
 - IBM, What is data integration?, https://www.ibm.com/think/topics/data-integration
 - AWS, What is data integration?, https://aws.amazon.com/what-is/data-integration/
 evidence:
   - {type: source-check, ref: "IBM, What is data integration?", date: 2026-12-24, note: "Grade C, a vendor on a wide subject. Supports the definition: combining data from several sources into one coherent form for a purpose. The table of styles is not from this source. Checked by an AI assistant."}
   - {type: source-check, ref: "AWS, What is data integration?", date: 2026-12-24, note: "Grade C, a vendor on a wide subject. Supports: data can be moved to one place, or combined virtually without moving it. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/252", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 definition: The combination of data from different sources, and its movement between systems, so that it can be used consistently for a shared purpose.
 part-of:
 - '[[Data Architecture]]'
@@ -50,6 +51,7 @@ Integration styles differ in latency, coupling, and where transformation happens
 | Change-based | seconds–minutes | medium | [[Change Data Capture]] |
 | Event-based | seconds | domain events as contract | [[Event-Driven Integration]] |
 | Virtual | query-time | high runtime coupling | [[Data Virtualization]] |
+| By hand | as old as the last time somebody did it | none | [[Small Job by Hand]], for a few figures a few times a year |
 
 The semantic side of integration (do these fields mean the same?) is often the harder part; see [[Meaning Before Representation]]. Interfaces should be governed by explicit [[Data Contract|data contracts]]. Anti-pattern: [[Point-to-Point Integration Sprawl]].
 

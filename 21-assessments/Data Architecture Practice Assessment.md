@@ -10,9 +10,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
 evidence: []
 summary: Assessment of an organisation's data architecture practice, with criteria derived from the principles, patterns and controls in this knowledge base.
@@ -24,7 +24,7 @@ assesses:
 
 ## Purpose
 
-Assess a data architecture practice and derive gaps and actions linked to knowledge objects (spec §26: Assessment → Domain → Criteria → Questions → Evidence → Maturity → Gap → Recommended Action).
+Assess a data architecture practice and derive gaps and actions linked to knowledge objects (Assessment → Domain → Criteria → Questions → Evidence → Maturity → Gap → Recommended Action).
 
 ## Scope
 
