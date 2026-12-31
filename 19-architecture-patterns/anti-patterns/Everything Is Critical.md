@@ -22,6 +22,7 @@ sources:
 evidence:
   - {type: source-check, ref: "UK Government, guidance, identify your critical data", date: 2026-12-31, note: "Grade B. Supports: not all data is critical, critical data is what success and important decisions depend on, ask what happens when its quality is low, and pick out the fields with the most impact. Checked by an AI assistant."}
   - {type: source-check, ref: "Microsoft, Critical data elements", date: 2026-12-31, note: "Grade C, a supplier about its own product, which it is ending. Supports: one critical data element stands for columns with different names in several tables, and guarding the quality of all data alike is impractical and costly. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/294", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: The list of critical data grows until it holds nearly everything, so that nothing gets extra care any more.
 aliases:
 - Too Many Critical Data Elements

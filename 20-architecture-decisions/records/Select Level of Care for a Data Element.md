@@ -22,6 +22,7 @@ sources:
 evidence:
   - {type: source-check, ref: "UK Government, guidance, identify your critical data", date: 2026-12-31, note: "Grade B. Supports: not all data is critical, critical data is what success and important decisions depend on, ask what happens when its quality is low, and pick out the fields with the most impact. Checked by an AI assistant."}
   - {type: source-check, ref: "ECB 2024, section 3.2 and footnote 19", date: 2026-12-31, note: "Grade A for what this supervisor expects of large banks. Supports: critical data elements are the ones used to calculate key risk indicators, with a direct or significant impact on them, and the institution must name them. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/294", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Reusable decision record for finding out whether a piece of data is critical, and how much care it needs - full care, a check where it is used, or the basic rules for all data.
 aliases:
 - Is This Data Element Critical

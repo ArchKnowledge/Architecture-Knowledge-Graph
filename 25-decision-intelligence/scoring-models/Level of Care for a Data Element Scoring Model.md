@@ -14,7 +14,8 @@ version: 0.1.0
 created: 2026-12-31
 updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/294", note: "Prepared by an AI assistant. Verdict: good, given on a description. The separate scores were not shown. Whether the reviewer read the whole page was not asked."}
 summary: Comparison of full care, a check where the data is used, and basic rules for all data, on faults found, proof, work, speed and reach.
 scoring_model:
   scale:
