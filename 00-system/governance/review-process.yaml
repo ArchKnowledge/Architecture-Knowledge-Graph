@@ -1,29 +1,48 @@
 # Review process (spec §11). Each change to the knowledge graph is a pull request.
-version: 1.0.0
+version: 1.1.0
+# A change is merged first. Review and approval are separate steps, which can come later.
+# Being on `main` or on the website does not mean that an object is approved.
 steps:
   - id: submit
+    phase: every-change
     actor: contributor
     action: "Open a pull request from a feature/fix/schema/taxonomy/governance branch using the PR template; disclose AI assistance."
   - id: validate
+    phase: every-change
     actor: automation
     action: "The workflows ci and governance-check run; the validation report is written to the job summary and uploaded as JSON."
-    outcome: "BLOCKED (errors) | READY FOR ARCHITECT REVIEW (with or without acknowledged warnings)"
-  - id: triage
-    actor: domain-owner
-    action: "Assign a reviewer; confirm the governance levels required (from the report)."
+    outcome: "BLOCKED (errors) | READY (with or without acknowledged warnings)"
+  - id: merge
+    phase: every-change
+    actor: contributor
+    action: "Merge when all required checks pass (owner decision, 2026-12-24). Git preserves who changed what and when."
+    waits_for_repository_owner_when:
+      - "somebody else opened the pull request"
+      - "it names a person in a role"
+      - "it records a person's review in `evidence`"
+      - "it moves an object beyond `proposed`"
+  - id: show
+    phase: every-change
+    actor: automation
+    action: "The website is published after every merge. Objects keep their status."
   - id: content-review
+    phase: review
     actor: reviewer
-    action: "Review against the quality criteria (quality-model.yaml): accuracy, completeness, consistency, traceability, currency, applicability, clarity, reusability, authority, confidence. May move proposed -> under-review -> validated."
+    action: "Judge the object against the quality criteria (quality-model.yaml): accuracy, completeness, consistency, traceability, currency, applicability, clarity, reusability, authority, confidence. Record the review in `evidence`. Repeat it after two years. May move proposed -> under-review -> validated."
+  - id: triage
+    phase: approval
+    actor: domain-owner
+    action: "Confirm the governance levels required (from the report)."
   - id: level-decisions
+    phase: approval
     actor: "approvers per level (decision-rights.yaml)"
     action: "Decide in order: semantic -> information-model -> data-architecture -> technical. Each decision is recorded separately in a governance record."
   - id: record
+    phase: approval
     actor: approver
     action: "Add the governance record (00-system/governance/records/) in the same pull request as the status change."
-  - id: merge
-    actor: code owners
-    action: "Merge after required reviews and green checks. Git preserves who changed what and when."
-  - id: publish
+  - id: release
+    phase: approval
     actor: publisher
     action: "Tag a release; objects move to published with a publication record."
 audit_trail:
@@ -32,7 +51,7 @@ audit_trail:
   when: "commit and merge timestamps; record `date`"
   validation_rules_run: "validation report JSON (CI artifact) and record `validation_ref`"
   validation_results: "validation report JSON"
-  reviewed_by: "pull request reviews; record `reviewers`"
+  reviewed_by: "review entries in the `evidence` of the object; pull request reviews; record `reviewers`"
   approved_by: "record `decisions[].decided_by` per governance level"
   decision: "record `decisions[].decision` and `rationale`"
   published_when: "publication record and release tag"

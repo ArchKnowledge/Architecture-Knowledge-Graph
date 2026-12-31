@@ -12,11 +12,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Name each knowledge object file after its title (unique across the repository) and keep the immutable ID in front matter, so Obsidian wikilinks and graph labels are human-readable.
 decision_status: proposed
 depends-on:
@@ -27,7 +28,7 @@ depends-on:
 
 ## Context
 
-Obsidian resolves `[[wikilinks]]` by file name and labels graph nodes by file name. The spec example uses `[[Information Architecture]]`-style links.
+Obsidian resolves `[[wikilinks]]` by file name and labels graph nodes by file name. The first design used links such as `[[Information Architecture]]`.
 
 ## Problem
 

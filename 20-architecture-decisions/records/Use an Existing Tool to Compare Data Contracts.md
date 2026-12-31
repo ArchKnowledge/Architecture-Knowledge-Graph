@@ -14,7 +14,7 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "Data Contract CLI, README and release notes, https://github.com/datacontract/datacontract-cli"
   - "Bitol, Open Data Contract Standard v3.2.0, Schema, https://bitol-io.github.io/open-data-contract-standard/latest/schema/"
@@ -25,6 +25,7 @@ evidence:
   - {type: source-check, ref: "Open Data Contract Standard v3.2.0, Schema", date: 2026-12-30, note: "Grade A for the standard. Supports: a contract holds names, types, required fields, allowed values and descriptions of the data. Checked by an AI assistant."}
   - {type: source-check, ref: "dbt Labs, Model contracts", date: 2026-12-30, note: "Grade A for the product. Supports: dbt reports removed columns and changed types as breaking, for its own models. Checked by an AI assistant."}
   - {type: source-check, ref: "Buf, Breaking change rules", date: 2026-12-30, note: "Grade A for the product. Supports: rules in four groups, from strict to lenient, for Protocol Buffers. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Let the open-source Data Contract CLI find what a change breaks, and build only what it does not say.
 decision_status: proposed
 depends-on:

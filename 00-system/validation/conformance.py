@@ -47,6 +47,7 @@ import yaml
 
 import dakb
 import reviews
+from advisor import APPROVED
 
 TOP = {"name", "owner", "systems", "data", "flows", "exceptions"}
 FIELDS = {"systems": {"may_hold_personal_data": bool, "note": str}, "data": {"personal": bool, "owner": (str, list), "source": (str, list), "separate_sources": bool, "supplied_by": (str, list), "note": str}}
@@ -351,6 +352,8 @@ def tell_the_user(g, res: dict) -> list[str]:
     drafts = [d.stem for d in checked if not reviews.is_reviewed(d)]
     if drafts:
         out.append("No person has reviewed " + ("these rules" if len(drafts) == len(checked) else f"these rules: {'; '.join(drafts)}") + " yet: they are drafts.")
+    elif any(d.meta["status"] not in APPROVED for d in checked):
+        out.append("A person has reviewed these rules, but nobody has approved all of them.")
     return out
 
 

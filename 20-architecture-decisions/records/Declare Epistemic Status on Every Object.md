@@ -12,11 +12,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Every knowledge object declares epistemic_status (verified fact, external standard, common practice, expert interpretation, recommendation, hypothesis, experimental) and confidence, and leaves sources empty when no verified source exists.
 decision_status: proposed
 ---
@@ -25,7 +26,7 @@ decision_status: proposed
 
 ## Context
 
-Spec §3.5 requires distinguishing facts, standards, practice, interpretation, recommendation, hypothesis and experiment. Spec §20/§31 forbid invented sources.
+The first design asked to distinguish facts, standards, practice, interpretation, recommendation, hypothesis and experiment, and forbade invented sources.
 
 ## Problem
 
@@ -51,7 +52,7 @@ Proposed: option 1 now, claim-level annotation later where needed (e.g. "Open Qu
 
 ## Consequences
 
-- In release 0.1, almost all objects have `sources: []` and `confidence` reflecting the author's judgement. Standards objects carry a "Verification Notes" section: bibliographic details must be checked by a human before approval.
+- On 31 December 2026, about two thirds of the topics name a source. The others, mostly decision trees, scoring models and decisions about this project, have `sources: []`, and their `confidence` is the author's judgement. Standards objects carry a "Verification Notes" section: bibliographic details must be checked by a human before approval.
 
 ## Assumptions
 

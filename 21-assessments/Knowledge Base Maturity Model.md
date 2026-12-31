@@ -10,7 +10,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-31
 sources: []
@@ -51,7 +51,7 @@ Ordinal per domain: the highest level whose indicators are **all** met. No avera
 
 ## Interpretation
 
-On 31 December 2026, this repository is at **Level 3 (Structured)**. The mechanisms of Level 4 are in place (lifecycle, owner checks, CI), and a person has reviewed most topics. But no topic has an owner, and none is approved, so it cannot claim Level 4.
+On 31 December 2026, this repository is at **Level 3 (Structured)**. The mechanisms of Level 4 are in place (lifecycle, owner checks, CI), and a person has given every topic a first review. But no topic has an owner, and none is approved, so it cannot claim Level 4.
 
 ## Recommended Actions
 

@@ -4,7 +4,7 @@
 
 [Website](https://archknowledge.github.io) · [Contribute](CONTRIBUTING.md) · [Open work](https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues) · [Licences](LICENSING.md) · [Privacy](PRIVACY.md)
 
-> **Early preview: everything is a draft.** The knowledge was written with AI assistance. A person has reviewed the advice of a number of decisions, but most other objects have not been reviewed, and nothing is approved. The sources were mostly checked by an AI assistant. The [website](https://archknowledge.github.io) shows the current numbers. Use it for ideas and discussion, not as an authority. Every object shows its own status, confidence and sources.
+> **Early preview: everything is a draft.** The knowledge was written with AI assistance. One person, the owner of this project, has given every topic a first review, mostly from a short description and a link, and nothing is approved. The sources were mostly checked by an AI assistant. The [website](https://archknowledge.github.io) shows the current numbers. Use it for ideas and discussion, not as an authority. Every object shows its own status, confidence and sources.
 
 ## What it is for
 

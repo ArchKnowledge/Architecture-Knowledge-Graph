@@ -14,9 +14,10 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: The lifecycle states of governed artifacts and knowledge objects, the allowed and invalid transitions, and who may perform each transition.
 part-of:
 - '[[Architecture Governance Model]]'

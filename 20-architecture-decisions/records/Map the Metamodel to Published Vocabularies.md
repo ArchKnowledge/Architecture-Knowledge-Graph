@@ -14,7 +14,7 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-31
 sources:
   - "DCMI, DCMI Metadata Terms, https://www.dublincore.org/specifications/dublin-core/dcmi-terms/"
   - "W3C, SKOS Simple Knowledge Organization System Reference, Recommendation of 18 August 2009, https://www.w3.org/TR/skos-reference/"
@@ -26,6 +26,7 @@ evidence:
   - {type: source-check, ref: "SKOS vocabulary, definitions of the terms used", date: 2026-12-23, note: "Grade A. Supports: broader, related, exactMatch, definition and altLabel. Their use makes an object a SKOS concept. Checked by an AI assistant."}
   - {type: source-check, ref: "DCAT and ADMS vocabularies", date: 2026-12-23, note: "Grade A. Supports: keyword and version in DCAT, and status in ADMS, which expects a SKOS concept. Checked by an AI assistant."}
   - {type: source-check, ref: "PROV-O vocabulary, used and wasGeneratedBy", date: 2026-12-23, note: "Grade A. Supports: used and wasGeneratedBy connect an entity with an activity, so they do not fit relationships between two objects. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Keep our own relationship and field names, and say in the ontology which published terms they imply.
 aliases:
 - Vocabulary Mapping

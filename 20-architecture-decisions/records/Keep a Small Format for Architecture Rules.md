@@ -14,7 +14,7 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
 - Open Policy Agent, Policy language, https://www.openpolicyagent.org/docs/policy-language
 - W3C, Shapes Constraint Language (SHACL), 2017, https://www.w3.org/TR/shacl/
@@ -23,6 +23,7 @@ evidence:
   - {type: source-check, ref: "Open Policy Agent, Policy language", date: 2026-12-24, note: "Grade A for the product. Supports: Rego is made for rules about structured data such as JSON and configuration files. Checked by an AI assistant."}
   - {type: source-check, ref: "W3C, SHACL", date: 2026-12-24, note: "Grade A. Supports: SHACL is a W3C Recommendation for checking RDF graphs against conditions. Version 1.2 was a draft on 17 December 2026. Checked by an AI assistant."}
   - {type: source-check, ref: "ArchUnit, User guide, introduction", date: 2026-12-24, note: "Grade A for the product. Supports: ArchUnit checks the architecture of Java code by reading compiled Java. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Keep architecture rules in a small format of our own with three kinds of checks, and use Rego beside it when an organisation needs a rule that does not fit.
 decision_status: proposed
 depends-on:
