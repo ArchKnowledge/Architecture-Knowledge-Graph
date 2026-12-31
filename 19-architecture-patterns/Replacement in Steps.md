@@ -26,6 +26,7 @@ evidence:
   - {type: source-check, ref: "Microsoft, Strangler Fig pattern", date: 2026-12-31, note: "Grade C, a supplier on a subject wider than its product. Supports: a layer in front sends each request to the old or the new system, while the parts move one by one. Checked by an AI assistant."}
   - {type: source-check, ref: "Cartwright, Horn and Lewis, Patterns of Legacy Displacement", date: 2026-12-31, note: "Grade C, experience of a consultancy. Supports: replacements often stay half done, and it helps to decide what you want to reach, split the work and deliver part by part. Checked by an AI assistant."}
   - {type: source-check, ref: "Cartwright, Horn and Lewis 2021, Feature Parity", date: 2026-12-31, note: "Grade C, experience of the same consultancy. Supports: copying everything that the old system does is much more work than people think, and seldom sensible. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/275", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Loosen the other systems from the old software first, and then replace it part by part while it keeps running.
 aliases:
 - Strangler Fig

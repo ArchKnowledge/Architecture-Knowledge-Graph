@@ -28,6 +28,7 @@ evidence:
   - {type: source-check, ref: "UK Government 2026, Managing legacy technology", date: 2026-12-31, note: "Grade B. Supports: gradual improvement is generally cheaper and simpler than one large project, and most of the reasons to replace. Checked by an AI assistant."}
   - {type: source-check, ref: "Budzier and Flyvbjerg 2013, abstract", date: 2026-12-31, note: "Grade B, on average large projects. Supports: the 18 and 24 percent. It does not compare replacing with improving. Checked by an AI assistant."}
   - {type: source-check, ref: "Polites and Karahanna 2012, abstract", date: 2026-12-31, note: "Grade B. Supports: habit and money already spent make people hold on to the system they have. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.4.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/275", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Reusable decision record for choosing between reusing software, improving it, taking a ready-made product, building your own, and a combination.
 aliases:
 - Make or Buy Decision
