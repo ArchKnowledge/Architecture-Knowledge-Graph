@@ -10,11 +10,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/264", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Five-level maturity model for an architecture knowledge base, from fragmented to executable, with observable indicators and automatable checks per level.
 assesses:
 - '[[Knowledge Repository Governance]]'
@@ -50,7 +51,7 @@ Ordinal per domain: the highest level whose indicators are **all** met. No avera
 
 ## Interpretation
 
-Release 0.1 of this repository is expected to reach **Level 3 (Structured)** structurally, with Level 4 mechanisms in place (lifecycle, owner checks, CI) but not yet exercised: no object has passed human review, so it cannot claim Level 4.
+On 31 December 2026, this repository is at **Level 3 (Structured)**. The mechanisms of Level 4 are in place (lifecycle, owner checks, CI), and a person has reviewed most topics. But no topic has an owner, and none is approved, so it cannot claim Level 4.
 
 ## Recommended Actions
 

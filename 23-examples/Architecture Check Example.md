@@ -12,9 +12,10 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.4
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.4, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/264", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Fictitious worked example of checking the systems, data and flows of a web shop against four architecture rules.
 consumes:
 - '[[Data Set Names One Owner]]'

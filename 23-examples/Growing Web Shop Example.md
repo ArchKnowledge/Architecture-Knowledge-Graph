@@ -14,7 +14,8 @@ version: 0.2.1
 created: 2026-12-24
 updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/264", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Fictitious worked example of a web shop with one team that keeps its architecture simple while it grows, in five decisions.
 consumes:
 - '[[Select One Application or Separate Services]]'

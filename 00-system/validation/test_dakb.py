@@ -19,6 +19,7 @@ import tempfile
 import textwrap
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
+from types import SimpleNamespace
 
 import yaml
 
@@ -1432,7 +1433,10 @@ def advisor_tests() -> list:
     a = json.loads(r.stdout)
     top = a["advice"][0]["options"][0]
     res.append((r.returncode == 0 and top["id"] == "DA-PAT-0001" and top["rests_on"] == ["DA-PAT-0001", "DA-DTR-0001", "DA-RRL-0001", "DA-PRI-0010"]
-                and top["disadvantages"] and not top["trust"]["reviewed"], "advise: history decision from start to finish", r.stdout + r.stderr))
+                and top["disadvantages"] and top["trust"]["reviewed"], "advise: history decision from start to finish", r.stdout + r.stderr))
+    part = lambda *evidence: SimpleNamespace(meta={"confidence": "high", "status": "proposed", "version": "0.1.0", "evidence": list(evidence)})
+    done, new = part({"type": "review", "by": "x", "date": "2026-12-31", "version": "0.1.0"}), part()
+    res.append((advisor.trust([done])["reviewed"] and not advisor.trust([done, new])["reviewed"], "advise: one part without a review makes the advice not reviewed", ""))
     graph = dakb.load_docs()
     warned = lambda **facts: [[x["title"] for x in o["avoid"]] for o in advisor.advise(graph, "DA-ADR-0029", {f"matching.{k}": v for k, v in facts.items()})["advice"]]
     sure = warned(shared_identifier=True, some_without_number=True, few_records=False, rules_are_enough=True, false_match_harmful=True)
