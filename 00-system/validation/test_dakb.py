@@ -1327,11 +1327,11 @@ def link_tests() -> list:
     """Which web addresses count as broken. No internet needed: the visits are made up."""
     from types import SimpleNamespace
     import links
-    doc = SimpleNamespace(is_object=True, stem="A", meta={"id": "DA-X-1", "sources": ["Book, https://a.example/x/y.", "No address"]}, body="See (https://b.example/z). It starts with `https://c.example/`.\n```text\nhttps://d.example/\n```")
+    doc = SimpleNamespace(is_object=True, stem="A", meta={"id": "DA-X-1", "sources": ["Book, https://a.example/x/y.", "Study (https://a.example/01(94)90005-1).", "No address"]}, body="See (https://b.example/z). It starts with `https://c.example/`.\n```text\nhttps://d.example/\n```")
     other = SimpleNamespace(is_object=True, stem="B", meta={"id": "DA-X-2", "sources": ["https://a.example/x/y, page 3"]}, body="")
     where = links.addresses(SimpleNamespace(docs=[other, doc]))
     asked = links.addresses(SimpleNamespace(docs=[doc]), [{"id": "q", "source": {"url": "https://b.example/z"}}])
-    found = [o["id"] for o in asked["https://b.example/z"]] == ["DA-X-1", "q"] and list(where) == ["https://a.example/x/y", "https://b.example/z"] and [o["id"] for o in where["https://a.example/x/y"]] == ["DA-X-1", "DA-X-2"]
+    found = [o["id"] for o in asked["https://b.example/z"]] == ["DA-X-1", "q"] and list(where) == ["https://a.example/01(94)90005-1", "https://a.example/x/y", "https://b.example/z"] and [o["id"] for o in where["https://a.example/x/y"]] == ["DA-X-1", "DA-X-2"]
     page = "https://a.example/x/y"
     verdicts = [links.judge(page, *x)[0] for x in ((200, page), (200, "https://b.example/new"), (200, "https://a.example/"), (404,), (410,), (403,), (429,), (503,), (200, "https://a.example/?id=7"))] \
         + [links.judge("https://a.example/", 200, "https://a.example/")[0], links.judge(page, error="no such site")[0], links.judge(page, error="TimeoutError")[0]]

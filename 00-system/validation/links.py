@@ -22,7 +22,7 @@ from urllib.parse import urlsplit
 import dakb
 
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)  # an address in code is an example, not a place to visit
-ADDRESS = re.compile(r"https?://[^\s\"'<>\])}]+")
+ADDRESS = re.compile(r"https?://(?:[^\s\"'<>\]()}]|\([^\s\"'<>\]()}]*\))+")  # with brackets that belong to it, as in some DOIs
 GONE = {404: "the page does not exist", 410: "the page was removed"}
 
 
