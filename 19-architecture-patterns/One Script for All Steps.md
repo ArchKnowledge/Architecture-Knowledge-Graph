@@ -22,6 +22,7 @@ sources:
 evidence:
   - {type: source-check, ref: "GitHub Docs, Understanding GitHub Actions, jobs", date: 2026-12-31, note: "Grade A for this product. Supports: the steps of one job run in order and depend on each other, and a workflow can start at set times. Checked by an AI assistant."}
   - {type: source-check, ref: "The Turing Way, Reproducibility with Make", date: 2026-12-31, note: "Grade B, a handbook for researchers. Supports: one file can say which steps an analysis has and in which order they run, with a tool that is easy to learn and available on many platforms. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/243", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Put all steps of a small pipeline in one script that runs them in order, stops at the first mistake, and is started by one timer.
 realizes:
 - '[[Data Integration]]'
