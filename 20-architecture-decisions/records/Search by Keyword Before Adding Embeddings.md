@@ -12,7 +12,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.6.0
+version: 0.7.0
 created: 2026-12-23
 updated: 2026-12-31
 sources: []
@@ -115,6 +115,17 @@ On 31 December 2026, with 461 topics and 298 questions, both options were measur
 | 3. With embeddings | 181 of 217 | 62 of 81 | 243 of 298 |
 
 Searching by meaning helps most when somebody wants an explanation. For questions about a decision, keyword search does better.
+
+Later that day, with 482 topics, option 2 got two changes. A topic is also found by the common questions that it answers (`common-questions.yaml`), and at most two decisions stand among the first five results when nobody asked for a decision. Before the change, 40 new questions in everyday language were written and set aside:
+
+| Questions | Before | After |
+|---|---|---|
+| Known: to explain something | 169 of 227 | 174 of 227 |
+| Known: to decide something | 74 of 87 | 78 of 87 |
+| New, in everyday language | 23 of 40 | 27 of 40 |
+| Asked by people on Stack Exchange | 38 of 60 | 39 of 60 |
+
+So the gain is in everyday language, and hardly in technical questions. The new questions show that search does worse on words it has not seen than the known questions suggest. The same assistant wrote the common questions and the new questions, so part of the gain may not hold for other people. For a new question that several topics could answer, one of them was enough. Of the new questions, 39 are now in the question set, where each names one topic.
 
 Putting roles first when somebody asks "who" gave three more right answers. It was left out, because that is too few to justify an extra rule.
 

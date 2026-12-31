@@ -46,6 +46,7 @@ SRC = SITE / "src"
 DIST = SITE / "dist"
 sys.path.insert(0, str(REPO / "00-system" / "validation"))
 import advisor  # noqa: E402
+import catalogue  # noqa: E402
 import coverage  # noqa: E402
 import reviews  # noqa: E402
 import dakb  # noqa: E402
@@ -135,6 +136,8 @@ class Site:
                 raise SystemExit(f"{d.stem} has {len(trees)} decision trees; decide.js runs one per page")
             if trees and self.is_pub(d) and self.is_pub(trees[0]):
                 self.decisions.append((d, trees[0]))
+        self.questions = catalogue.common_questions()
+        self.question_of = {q["answer"]: q for group in self.questions["groups"] for q in group["questions"]}
         self.work = coverage.work_list(self.graph, self.decisions, self.published)  # what needs a review or a check
         self.n_reviewed = sum(map(reviews.is_reviewed, self.objects))
         self.n_decisions_reviewed = sum(d["state"] in ("due", "done") for d in self.work["decisions"])
@@ -459,10 +462,11 @@ def fragments(site: Site, prefix: str) -> dict:
 
     # decide
     f["repo_url"] = E(cfg["repository_url"])
-    f["decision_cards"] = "\n".join(
-        f'<article class="card"><h3><a href="{prefix}{decide_path(d)}">{E(d.meta["title"])}</a></h3>'
-        f'<p>{E(d.meta["summary"])}</p><p class="card-meta">Up to {decision_engine.longest_path(t.meta["decision_logic"])} questions</p></article>'
-        for d, t in site.decisions)
+    f["common_questions"] = "\n".join(
+        f'<section class="card asked"><h2>{E(group["name"])}</h2><ul>{items}</ul></section>'
+        for group in site.questions["groups"] if (items := "".join(question_item(site, q, prefix) for q in group["questions"])))
+    f["home_questions"] = "".join(question_item(site, q, prefix) for a in site.questions["home"] for q in [site.question_of[a]])
+    f["n_questions"] = str(sum(len(group["questions"]) for group in site.questions["groups"]))
 
     # roadmap
     st_label = {"done": "Done", "in-progress": "In progress", "planned": "Planned", "future": "Future"}
@@ -505,6 +509,17 @@ def fragments(site: Site, prefix: str) -> dict:
         f'<td>{E(v["accountable_for"])}</td><td>{E(", ".join(v.get("may", [])))}</td>'
         f'<td>{E(", ".join(v.get("may_not", [])) or "—")}</td></tr>' for k, v in roles.items())
     return f
+
+
+def question_item(site: Site, q: dict, prefix: str) -> str:
+    """A common question that leads to the advice on a decision, or to the page of another topic."""
+    d = site.by_title[q["answer"]]
+    if not site.is_pub(d):
+        return ""
+    tree = next((t for x, t in site.decisions if x is d), None)
+    href = decide_path(d) if tree else site.obj_href(d, "")
+    kind = f'advice in at most {decision_engine.longest_path(tree.meta["decision_logic"])} questions' if tree else "explanation"
+    return f'<li><a href="{prefix}{href}">{E(q["question"])}</a><span class="muted">{E(d.stem)} · {kind}</span></li>'
 
 
 def fill(text: str, frags: dict) -> str:
@@ -634,6 +649,7 @@ def decide_page(site: Site, d, tree) -> str:
 <div class="page-narrow">
   <p class="eyebrow"><a href="{prefix}decide.html">Decide</a></p>
   <h1>{E(d.stem)}</h1>
+  <p class="asked-as">{E(site.question_of[d.stem]["question"])}</p>
   <p class="lead">{E(d.meta["summary"])}</p>
   <noscript><p>Answering questions needs JavaScript. The whole decision tree is below as text.</p></noscript>
   <div id="machine" hidden></div>
@@ -903,7 +919,8 @@ def write_search_index(site: Site) -> None:
             entries.append({"u": href, "t": label, "k": "Page", "d": "", "id": "", "s": ""})
     weights = {s: [x for n, w in hits.items() if n in place for x in (place[n], round(w * 100))] for s, hits in search.weights(search.BORROWED).items()}
     table = {"weights": {s: w for s, w in weights.items() if w}, "everyday": search.everyday(), "everyday_counts": search.EVERYDAY,
-             "stopwords": sorted(search.STOPWORDS), "endings": search.SUFFIXES, "page_points": 100 * max(search.FIELD_WEIGHTS.values())}
+             "stopwords": sorted(search.STOPWORDS), "endings": search.SUFFIXES, "page_points": 100 * max(search.FIELD_WEIGHTS.values()),
+             "decision": TYPE_LABEL["decision"], "most_decisions": search.MOST_DECISIONS, "first": search.FIRST}
     for name, data in (("search-index.json", entries), ("search-words.json", table)):
         (DIST / name).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 

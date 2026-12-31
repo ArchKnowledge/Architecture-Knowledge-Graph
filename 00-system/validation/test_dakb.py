@@ -397,13 +397,30 @@ def website_tests() -> list:
         results += accessibility_tests(dist)
         bar = f'a person has reviewed {total["reviewed"]} of the {total["objects"]} topics, and approved '
         results.append((bar in page and bar in page_html and "awaiting human review" not in page + page_html, "website: every page says how much a person has reviewed", bar))
-        results += site_search_tests(dist)
+        results += site_search_tests(dist) + common_question_tests(dist)
         results += decide_page_tests(dist)
         results += review_page_tests(dist)
         results += review_words_tests(dist)
     except ImportError:
         print("SKIP website test (pip install markdown)")
     return results
+
+
+def common_question_tests(dist: Path) -> list:
+    """Somebody who knows no title gets from a question in plain words to the advice."""
+    import catalogue
+    decide, home = (dist / "decide.html").read_text(encoding="utf-8"), (dist / "index.html").read_text(encoding="utf-8")
+    asked = catalogue.common_questions()
+    qs = [q for group in asked["groups"] for q in group["questions"]]
+    links = dict((html.unescape(text), href) for href, text in re.findall(r'<li><a href="([^"]+)">([^<]+)</a>', decide))
+    unlinked = [q["question"] for q in qs if not (dist / links.get(q["question"], "none")).is_file()]
+    advice = {p.name for p in (dist / "decide").glob("*.html")}
+    not_reached = advice - {Path(h).name for h in links.values() if h.startswith("decide/")}
+    first = next(q["question"] for q in qs if q["answer"] == asked["home"][0])
+    same = html.escape(first) in (dist / links[first]).read_text(encoding="utf-8") if first in links else False
+    return [(not unlinked and not not_reached and advice, "website: every common question has a working link, and every advice page has a question", f"{unlinked[:3]} {sorted(not_reached)[:3]}"),
+            (home.count("<li><a href=\"decide/") >= 3 and same and all('name="q"' in page and 'action="search.html"' in page for page in (decide, home)),
+             "website: the home page starts with questions, the advice page repeats the question, and both have a search box", f"{first} {same}")]
 
 
 def site_search_tests(dist: Path) -> list:
@@ -931,6 +948,9 @@ def question_tests() -> list:
     now = decisions_shown()
     with mock.patch.object(engine, "BORROWED", 1):
         crowded = decisions_shown()
+    with mock.patch.object(engine, "MOST_DECISIONS", 99):
+        unlimited = decisions_shown()
+    most = max(sum(d.otype == "decision" for d in search(q)[0][:5]) for q in asks)
     trees = {t: sum(d.otype == "decision-tree" for d in search("record matching", t)[0]) for t in (None, "decision-tree")}
     with tempfile.TemporaryDirectory() as tmp:
         wrong = Path(tmp) / "a.json"
@@ -948,8 +968,8 @@ def question_tests() -> list:
             (first == "Select Master Data Hub Style" and "Physical Data Model" in words_first,
              "search: a decision is found by the words of its options, a full title still comes first", f"{first}; {words_first}"),
             (not says_nothing and 0 < EVERYDAY < 1 and stem("maturity") == stem("mature"), "search: every everyday word leads to words that the graph has", str(says_nothing)),
-            (now < crowded and not trees[None] and trees["decision-tree"],
-             "search: decisions and their trees leave room for other topics, unless they are asked for", f"{now}; {crowded}; {trees}"),
+            (now <= crowded and now < unlimited and most <= engine.MOST_DECISIONS and not trees[None] and trees["decision-tree"],
+             "search: decisions and their trees leave room for other topics, unless they are asked for", f"{now}; {crowded}; {unlimited}; {most}; {trees}"),
             (with_list > without_list and situation == "Select Historical Data Strategy" and unknown == ["sourdough"],
              "search: the everyday words give more right answers, a decision is found by an example situation, and still reports unknown words", f"{with_list}; {without_list}; {situation}; {unknown}"),
             (bad.returncode == 1 and "no-such-question" in bad.stderr, "questions: an answer to an unknown question is refused", bad.stdout + bad.stderr)]
@@ -1050,6 +1070,17 @@ def catalogue_tests() -> list:
     covered = sum(e["covered"] for e in data["decisions"])
     res.append((r.returncode == 0 and f"{covered} of {len(data['decisions'])} covered" in r.stdout and "PROBLEM" not in r.stdout,
                 "catalogue: readable list", r.stdout + r.stderr))
+    asked = catalogue.common_questions()
+    measured = [q["question"] for q in dakb.load_yaml(dakb.SYSTEM / "validation" / "question-set.yaml")["questions"]]
+    wrong = catalogue.question_problems(g, asked, measured)
+    res.append((not wrong, "common questions: every decision has one, and none is copied from the question set", str(wrong)))
+    bad = copy.deepcopy(asked)
+    bad["groups"][0]["questions"][0] |= {"answer": "No Such Topic", "also": [measured[0].upper()]}
+    bad["groups"][1]["questions"] = bad["groups"][1]["questions"][1:]
+    found = " ".join(catalogue.question_problems(g, bad, measured))
+    res.append((all(x in found for x in ("No Such Topic: answers a common question but does not exist", "Select Build or Buy: no common question",
+                                         "copied from question-set.yaml", "home: Select Build or Buy answers no common question")),
+                "common questions: a missing topic, a decision without one and a copied test question are noticed", found))
     return res
 
 

@@ -18,6 +18,7 @@ If you are not a member of the organisation, fork the repository and open the pu
 ## Before you start
 
 - Read *Knowledge Repository Governance* (`16-architecture-governance/`) and the *Governance Lifecycle*.
+- Add a question to `25-decision-intelligence/common-questions.yaml` when you add a decision, or when somebody asks one that is not there yet: it leads people from their own words to the answer.
 - Search for existing objects — titles **and** `aliases` — before creating one. Extend and link rather than duplicate (the validator flags likely duplicates).
 
 ## Workflow
