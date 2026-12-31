@@ -1606,3 +1606,40 @@ scenarios:
   facts: {modeling.for_analysis: false, modeling.plan_searches_first: false, modeling.meaning_for_computers: false, modeling.work_unclear: false, modeling.many_rules: false, modeling.existing_lists: false, modeling.uses_uml: false}
   expect: {options: [Entity-Relationship Modeling], outcomes: [er]}
   because: "Nothing special is the case, so the best known method will do."
+# ---------------------------------------------------------------- data governance model (DA-ADR-0047)
+- id: rules-holding
+  decision: DA-ADR-0047
+  situation: "A holding owns a hotel, a printing firm and a farm. They share no customers and no data, apart from one yearly result."
+  facts: {governance.many_share: false}
+  expect: {options: [Local Data Governance], outcomes: [local]}
+  because: "Shared rules would solve nothing."
+- id: rules-pharmacies
+  decision: DA-ADR-0047
+  situation: "A chain of pharmacies has forty branches that do the same work. Head office needs figures from all of them, and the supervisor demands that each branch records medicines in the same way."
+  facts: {governance.many_share: true, governance.same_rules_needed: true}
+  expect: {options: [Central Data Governance], outcomes: [central]}
+  because: "The same work and the same demand, so the same rules."
+- id: rules-no-people
+  decision: DA-ADR-0047
+  situation: "Five departments of a city need each other's data for one overview of residents. Their work differs. No department has anybody with time to decide about data."
+  facts: {governance.many_share: true, governance.same_rules_needed: false, governance.domains_have_people: false}
+  expect: {options: [Central Data Governance], outcomes: [short_list], avoid: [Ownership in Name Only]}
+  because: "Without people in the departments, giving them the decisions changes nothing."
+- id: rules-no-mandate
+  decision: DA-ADR-0047
+  situation: "The business units of an energy company need each other's customer data, and their work differs. Every unit has a data owner with time. They disagree about shared definitions, and nobody may decide for all of them."
+  facts: {governance.many_share: true, governance.same_rules_needed: false, governance.domains_have_people: true, governance.can_settle: false}
+  expect: {options: [Local Data Governance], outcomes: [mandate_first], avoid: [Data Silos by Design]}
+  because: "Rules that nobody can settle stay a wish."
+- id: rules-hospital-group
+  decision: DA-ADR-0047
+  situation: "Six hospitals in one group exchange patient data every day, but each works in its own way. Each has a data owner with time. The board has named a director who decides when they do not agree."
+  facts: {governance.many_share: true, governance.same_rules_needed: false, governance.domains_have_people: true, governance.can_settle: true}
+  expect: {options: [Federated Data Governance], outcomes: [federated]}
+  because: "The conditions are met."
+- id: rules-start
+  decision: DA-ADR-0047
+  situation: "Business domains use different definitions, names and quality rules. The organisation wants data that fits together, and the domains want to keep their freedom."
+  facts: {}
+  expect: {options: [], asks: governance.many_share}
+  because: "First find out how much the domains need each other's data."

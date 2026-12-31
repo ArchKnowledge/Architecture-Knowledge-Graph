@@ -13,7 +13,7 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.0
+version: 0.3.1
 created: 2026-09-29
 updated: 2026-12-31
 sources:
@@ -42,7 +42,7 @@ An Architecture Decision is a justified choice between alternatives that affects
 
 ## Explanation
 
-A decision record captures: context, problem, options, evaluation criteria, trade-offs, decision, consequences, assumptions and constraints. Recording decisions separately supports [[Architecture Decisions Are Traceable|traceability]] from knowledge to implementation.
+When you take a decision, write down: context, problem, options, evaluation criteria, trade-offs, the choice itself, consequences, assumptions and constraints. Recording decisions separately supports [[Architecture Decisions Are Traceable|traceability]] from knowledge to implementation.
 
 Decisions belong to a [[Architecture Layer|layer]]: semantic decisions (meaning) are taken by different roles than physical design decisions (see [[Decision Rights Model]]).
 

@@ -13,7 +13,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.0
+version: 0.3.1
 created: 2026-12-23
 updated: 2026-12-31
 sources: []
@@ -78,4 +78,5 @@ In all models, each data set has one accountable owner in the business. What cha
 
 ## Related Architecture
 
+- [[Select Data Governance Model]]: who makes the rules for data is a separate choice.
 - [[Governed Analytical Data Platform]]

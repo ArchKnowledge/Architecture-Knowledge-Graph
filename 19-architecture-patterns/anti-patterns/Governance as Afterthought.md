@@ -12,9 +12,9 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "DORA, Capabilities: Streamlining change approval, https://dora.dev/capabilities/streamlining-change-approval/"
 evidence:
@@ -31,7 +31,7 @@ mitigated-by:
 
 ## Problem
 
-Architecture review and data governance happen after design is finished, as a gate to "get the stamp".
+Architecture review and data governance are added only at the end of a project, when the design is finished, as a gate to "get the stamp".
 
 ## Symptoms
 

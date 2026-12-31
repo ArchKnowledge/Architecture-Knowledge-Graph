@@ -29,6 +29,7 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 - [[Backup and Recovery Decision Tree]] `DA-DTR-0031` · proposed — Guides the choice between a backup, recovery to any moment, a standby copy and building the data again.
 - [[Build or Buy Decision Tree]] `DA-DTR-0019` · proposed — Guides the choice between reusing or improving software, a ready-made product, your own software, and a custom part beside a product.
 - [[Data Access Model Decision Tree]] `DA-DTR-0007` · proposed — Guides the choice between access by role, by attributes and by relationship, and the need for emergency access.
+- [[Data Governance Model Decision Tree]] `DA-DTR-0034` · proposed — Guides the choice between central, federated and local rules for data, and warns when the conditions for federated rules are not there yet.
 - [[Data Integration Pattern Decision Tree]] `DA-DTR-0002` · proposed — Guides the choice of an integration style based on copy permission, the need for business events and how old the data may be.
 - [[Data Migration Approach Decision Tree]] `DA-DTR-0004` · proposed — Guides the choice between big-bang and phased migration and the history scope to migrate.
 - [[Data Modeling Method Decision Tree]] `DA-DTR-0033` · proposed — Guides the choice of a way to make a data model, with an ER diagram as the answer when nothing special is the case.

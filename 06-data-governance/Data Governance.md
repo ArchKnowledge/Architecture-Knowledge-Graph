@@ -14,7 +14,7 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.0
+version: 0.3.1
 created: 2026-09-29
 updated: 2026-12-31
 sources:
@@ -53,6 +53,7 @@ These questions are answered structurally in [[Decision Rights Model]], [[Govern
 ## Distinctions
 
 - Governance vs **management**: governance decides and oversees; data management executes.
+- Who makes the rules can be arranged in different ways: [[Select Data Governance Model]].
 - Data governance vs **architecture governance**: data governance is about data assets; architecture governance is about architecture decisions and artifacts. They share roles and decision rights and are modeled together in [[Architecture Governance Model]].
 
 ## Examples
