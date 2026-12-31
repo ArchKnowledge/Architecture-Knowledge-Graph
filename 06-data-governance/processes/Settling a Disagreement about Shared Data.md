@@ -26,6 +26,7 @@ evidence:
   - {type: source-check, ref: "Bezos 2016", date: 2026-12-31, note: "Grade C, the opinion of one manager. Supports: when views really differ, more meetings do not help. Bring it to somebody higher quickly, otherwise whoever has the most stamina wins. Checked by an AI assistant."}
   - {type: source-check, ref: "GitLab handbook", date: 2026-12-31, note: "Grade C, how one company works. Supports: one named person has the final say, and listens to others first. Checked by an AI assistant."}
   - {type: source-check, ref: "RFC 7282, section 3", date: 2026-12-31, note: "Grade C, how one standards body works. Supports: a group can decide when every objection has been looked at, even if not everybody agrees, and the chair judges that. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/284", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: How two domains settle a disagreement about shared data, such as a definition - who decides, by when, and what holds when nobody decides.
 aliases:
 - Who Decides When Data Owners Disagree
