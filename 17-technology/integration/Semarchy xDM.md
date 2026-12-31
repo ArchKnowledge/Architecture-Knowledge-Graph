@@ -12,11 +12,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-31
 sources:
   - "Semarchy xDM documentation, version 2025.1, Design a data hub, https://www.semarchy.com/doc/semarchy-xdm/xdm/latest/Design/app-builder/design-a-data-hub.html"
 evidence:
   - {type: source-check, ref: "Semarchy xDM 2025.1, Design a data hub", date: 2026-12-26, note: "Grade A for the product itself. Supports: a hub for master and reference data, with rules for quality, for finding records that belong together and for choosing the surviving value, and screens in which people correct the result. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/260", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Commercial product for managing master data in a hub.
 vendor: Semarchy
 technology_version: not pinned

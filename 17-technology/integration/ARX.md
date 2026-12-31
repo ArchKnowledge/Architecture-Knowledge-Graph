@@ -12,11 +12,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-31
 sources:
   - "ARX, Overview, https://arx.deidentifier.org/overview/"
 evidence:
   - {type: source-check, ref: "ARX, Overview", date: 2026-12-26, note: "Grade A for the product itself. Supports: removing direct identifiers, making other fields less precise until the data meets a chosen privacy model such as k-anonymity, and estimating the risk that people can still be recognised. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/260", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Open-source tool that makes a table with personal data anonymous and measures the risk that is left.
 vendor: ARX developers (open source)
 technology_version: not pinned

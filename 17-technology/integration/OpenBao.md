@@ -12,11 +12,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "OpenBao documentation, Transit secrets engine, https://openbao.org/docs/secrets/transit/"
 evidence:
   - {type: source-check, ref: "OpenBao, Transit secrets engine", date: 2026-12-24, note: "Grade A for the product itself. Supports: encryption as a service: the application sends a value, gets it back encrypted, and stores it in its own database. OpenBao does not keep the data. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/260", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Open-source service that keeps keys and encrypts values for applications.
 vendor: OpenBao project (open source)
 technology_version: not pinned

@@ -12,11 +12,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-31
 sources:
   - "WrenAI, README, https://github.com/Canner/WrenAI"
 evidence:
   - {type: source-check, ref: "WrenAI, README", date: 2026-12-26, note: "Grade A for the product itself. Supports: an AI assistant turns a business question into SQL with the help of defined metrics and descriptions, the SQL is checked before it runs, and the number of rows is limited. The definitions are files that people can review. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/260", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Open-source software that lets a language model turn a question into SQL, with defined metrics as a guide.
 vendor: Canner (open source)
 technology_version: not pinned

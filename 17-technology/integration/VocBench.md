@@ -12,7 +12,7 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-31
 sources:
   - "VocBench, home page, https://vocbench.uniroma2.it/"
   - "VocBench documentation, Versioning, https://vocbench.uniroma2.it/doc/user/versioning.jsf"
@@ -20,6 +20,7 @@ sources:
 evidence:
   - {type: source-check, ref: "VocBench, home page", date: 2026-12-26, note: "Grade A for the product itself. Supports: a free web application in which people maintain vocabularies and code lists together, managed by the Publications Office of the EU. Checked by an AI assistant."}
   - {type: source-check, ref: "VocBench, Versioning, and History and validation", date: 2026-12-26, note: "Grade A for the product itself. Supports: a version can be sealed so that it no longer changes, and every change is recorded. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/260", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Open-source web application in which a group maintains code lists and vocabularies together.
 vendor: Publications Office of the EU and University of Rome Tor Vergata (open source)
 technology_version: not pinned

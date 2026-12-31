@@ -12,11 +12,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "Data Contract CLI, README and release notes, https://github.com/datacontract/datacontract-cli"
 evidence:
   - {type: source-check, ref: "Data Contract CLI, README and release notes", date: 2026-12-30, note: "Grade A for the product itself. Supports: checks contracts in the Open Data Contract Standard, tests real data against them, and has a command that fails when a change breaks a guarantee. Version 1.3.1 was also tried on 29 planted changes in a fictitious contract. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/260", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Open-source command-line tool that checks data contracts, and compares two versions to find changes that break the users.
 vendor: Data Contract CLI project (open source, MIT licence)
 technology_version: 1.3.1 (tried on 30 December 2026)

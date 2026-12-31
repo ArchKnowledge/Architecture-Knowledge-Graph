@@ -12,11 +12,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "Great Expectations documentation, GX Core overview, https://docs.greatexpectations.io/docs/core/introduction/gx_overview"
 evidence:
   - {type: source-check, ref: "Great Expectations, GX Core overview", date: 2026-12-24, note: "Grade A for the product itself. Supports: rules about data as tests, checkpoints that run them in production, and actions such as a message after a result. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/260", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Open-source Python library that tests data against rules that you write down.
 vendor: Great Expectations (open source)
 technology_version: not pinned

@@ -12,11 +12,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "Haystack documentation, Introduction and Retrievers, https://docs.haystack.deepset.ai/docs/intro"
 evidence:
   - {type: source-check, ref: "Haystack, Introduction and Retrievers", date: 2026-12-24, note: "Grade A for the product itself. Supports: building applications that look up documents for a language model, from parts that each do one step. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/260", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Open-source framework for applications that let a language model answer from your documents.
 vendor: deepset (open source)
 technology_version: not pinned
