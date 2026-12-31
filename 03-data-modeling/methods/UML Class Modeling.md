@@ -24,6 +24,7 @@ evidence:
   - {type: source-check, ref: "OMG, about UML 2.5.1", date: 2026-12-31, note: "Grade A for the standard itself; only the page about the specification was read. Supports: a graphical language to specify and document parts of software systems. Checked by an AI assistant."}
   - {type: source-check, ref: "Bavota et al. 2011, abstract and results", date: 2026-12-31, note: "Grade B, scientific research with 156 students. Supports in part: people understood UML class diagrams generally better than ER diagrams, except for a few parts. One of its own tests, and earlier experiments that it names, found no significant difference. Checked by an AI assistant."}
   - {type: source-check, ref: "Halpin 2001, abstract and sections 1 to 3", date: 2026-12-31, note: "Grade C, written by a developer of this method. Supports: facts in sentences with examples let people from the business check a model, facts are used in place of attributes, and drawings without attributes often take more space. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/278", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Draw things, their attributes and how they relate as classes, in the same language as the drawings of the software.
 aliases:
 - UML Class Diagram

@@ -22,6 +22,7 @@ sources:
 evidence:
   - {type: source-check, ref: "Chen 1976, abstract and section 3.2", date: 2026-12-31, note: "Grade B, the paper that introduced the method. Supports: a drawing technique for database design, the four steps, and that it can be the basis for several forms of data. The steps for a first version and the signs to stop are our own. Checked by an AI assistant."}
   - {type: source-check, ref: "Bavota et al. 2011, abstract and results", date: 2026-12-31, note: "Grade B, scientific research with 156 students. Supports in part: people understood UML class diagrams generally better than ER diagrams, except for a few parts. One of its own tests, and earlier experiments that it names, found no significant difference. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/278", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Draw which things there are, how they relate and what you want to know about them, before you choose how to store the data.
 aliases:
 - ER Model

@@ -19,6 +19,7 @@ sources:
   - "Noy and McGuinness, Ontology Development 101, 2001, https://protege.stanford.edu/publications/ontology_development/ontology101-noy-mcguinness.html"
 evidence:
   - {type: source-check, ref: "Noy and McGuinness 2001, sections 2 and 3", date: 2026-12-31, note: "Grade B, a guide of a university that is often cited. Supports: questions decide the scope and are the test later, there is no single right model, and you work in rounds. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/278", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: List the questions that a model of meaning must answer, and add only the terms and relations that those questions need.
 aliases:
 - Competency Questions

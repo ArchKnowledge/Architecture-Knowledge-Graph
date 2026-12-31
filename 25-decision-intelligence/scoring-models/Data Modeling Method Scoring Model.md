@@ -14,7 +14,8 @@ version: 0.1.0
 created: 2026-12-31
 updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/278", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked. How well known each method is was named as an estimate."}
 summary: Comparison of ways to make a data model on how well others can check it, finding rules, effort, how many people know it and the way to a schema.
 scoring_model:
   scale:

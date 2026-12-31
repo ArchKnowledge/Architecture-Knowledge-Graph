@@ -19,6 +19,7 @@ sources:
   - "Microsoft, Database normalization description, https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description"
 evidence:
   - {type: source-check, ref: "Microsoft, Database normalization description", date: 2026-12-31, note: "Grade C, a supplier. Supports: the three steps, and that the third is enough for most applications. Its warning that many small tables can be slow is not repeated as a rule. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/278", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Take a spreadsheet, form or table with real data, and split it step by step until each fact is stored once.
 aliases:
 - Normalization

@@ -21,6 +21,7 @@ sources:
   - "Bavota et al., Identifying the Weaknesses of UML Class Diagrams during Data Model Comprehension, 2011, https://people.lu.usi.ch/bavotg/papers/models2011.pdf"
 evidence:
   - {type: source-check, ref: "Bavota et al. 2011, abstract and results", date: 2026-12-31, note: "Grade B, scientific research with 156 students. Supports in part: people understood UML class diagrams generally better than ER diagrams, except for a few parts. One of its own tests, and earlier experiments that it names, found no significant difference. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/278", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked. The order of the questions was named as our own advice."}
 summary: Guides the choice of a way to make a data model, with an ER diagram as the answer when nothing special is the case.
 aliases:
 - Which Modelling Method Tree
