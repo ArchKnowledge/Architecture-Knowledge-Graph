@@ -23,6 +23,7 @@ sources:
 evidence:
   - {type: source-check, ref: "Weber 2009, table 3-1", date: 2026-12-31, note: "Grade B, a dissertation in German with case studies. Supports: strong regulation, similar products, harmonised processes and a small organisation point to central decisions; a large organisation with different products and local processes points the other way. Most conditions come from research on the management of IT. Checked by an AI assistant."}
   - {type: source-check, ref: "Bode et al. 2024, C1 and IS1", date: 2026-12-31, note: "Grade B, 15 interviews. Supports: the move to federated governance is named as the main challenge, privacy and security rules are not always known in the domains, and a unit across domains helps to keep the rules. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/281", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Guides the choice between central, federated and local rules for data, and warns when the conditions for federated rules are not there yet.
 aliases:
 - Which Data Governance Model Tree

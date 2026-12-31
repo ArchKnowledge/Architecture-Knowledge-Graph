@@ -25,6 +25,7 @@ evidence:
   - {type: source-check, ref: "Dehghani 2020, federated computational governance", date: 2026-12-31, note: "Grade C, by the author of the idea. Supports: representatives of the domains agree on a few rules for all, the rest is decided in the domain, and the platform applies the rules. Checked by an AI assistant."}
   - {type: source-check, ref: "Bode et al. 2024, C1 and IS1", date: 2026-12-31, note: "Grade B, 15 interviews. Supports: the move to federated governance is named as the main challenge, privacy and security rules are not always known in the domains, and a unit across domains helps to keep the rules. Checked by an AI assistant."}
   - {type: source-check, ref: "Kernstock et al. 2024, sections 2 and 4", date: 2026-12-31, note: "Grade B, one company with independent business lines. Supports: governance lies on a scale from central to decentral, there is little research on the right balance, and this company needed central work first to make federation possible. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/281", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: The domains decide about their own data, and together they set a short list of rules that all must follow.
 aliases:
 - Federated Governance
