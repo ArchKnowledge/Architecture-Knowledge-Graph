@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-31
 updated: 2026-12-31
 sources:
@@ -103,6 +103,7 @@ Replace it all at once. For moving the data, see [[Select Data Migration Approac
 
 ## Related Decisions
 
+- [[Modernisation Alongside New Features]] uses this pattern for one part after the other.
 - [[Select Build or Buy]]
 - [[Phased Data Migration]] moves the data in parts. This pattern is about the software and what depends on it.
 - [[Translation Layer at the Border]] translates between the old and the new words.

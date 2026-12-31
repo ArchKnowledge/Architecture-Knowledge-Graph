@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-31
 updated: 2026-12-31
 sources:
@@ -29,7 +29,6 @@ summary: Keep the software that you have, and solve what is missing with setting
 aliases:
 - Improve What You Have
 - Keep and Improve
-- Incremental Modernisation
 realizes:
 - '[[Software Sourcing]]'
 no_example_product: It is a way to look after what you have, whichever product that is.
@@ -98,4 +97,5 @@ what hurts → smallest change → try on a real case → good enough?  yes → 
 
 ## Related Decisions
 
+- [[Modernisation Alongside New Features]] does this for many systems at once.
 - [[Select Build or Buy]]

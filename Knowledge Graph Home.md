@@ -45,7 +45,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | # | Domain | Objects | Map |
 |---|---|---|---|
 | 01 | Foundations | 8 | [[Foundations Domain]] |
-| 02 | Architecture ★ | 30 | [[Architecture Domain]] |
+| 02 | Architecture ★ | 37 | [[Architecture Domain]] |
 | 03 | Data Modeling ★ | 38 | [[Data Modeling Domain]] |
 | 04 | Semantic Architecture ★ | 14 | [[Semantic Architecture Domain]] |
 | 05 | Metadata Management ★ | 17 | [[Metadata Management Domain]] |
@@ -62,22 +62,22 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | 16 | Architecture Governance ★ | 28 | [[Architecture Governance Domain]] |
 | 17 | Technologies | 41 | [[Technologies Domain]] |
 | 18 | Reference Architectures | 4 | [[Reference Architectures Domain]] |
-| 19 | Architecture Patterns | 174 | [[Architecture Patterns Domain]] |
-| 20 | Architecture Decisions | 47 | [[Architecture Decisions Domain]] |
+| 19 | Architecture Patterns | 178 | [[Architecture Patterns Domain]] |
+| 20 | Architecture Decisions | 48 | [[Architecture Decisions Domain]] |
 | 21 | Assessments & Maturity | 12 | [[Assessments & Maturity Domain]] |
 | 22 | Templates & Artifacts | 4 | [[Templates & Artifacts Domain]] |
 | 23 | Examples & Case Studies | 7 | [[Examples & Case Studies Domain]] |
 | 24 | Standards & Regulations | 11 | [[Standards & Regulations Domain]] |
-| 25 | Decision Intelligence | 82 | [[Decision Intelligence Domain]] |
+| 25 | Decision Intelligence | 84 | [[Decision Intelligence Domain]] |
 
 | Type | Count |
 |---|---|
-| Concepts | 46 |
+| Concepts | 48 |
 | Principles | 10 |
-| Patterns | 147 |
-| Anti-Patterns | 27 |
-| Decisions | 47 |
-| Decision Trees | 34 |
+| Patterns | 150 |
+| Anti-Patterns | 28 |
+| Decisions | 48 |
+| Decision Trees | 35 |
 | Reference Architectures | 4 |
 | Technologies | 41 |
 | Standards | 11 |
@@ -90,5 +90,5 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Templates | 4 |
 | Requirements | 1 |
 | Examples | 6 |
-| **Total knowledge objects** | **482** |
+| **Total knowledge objects** | **491** |
 <!-- END GENERATED -->

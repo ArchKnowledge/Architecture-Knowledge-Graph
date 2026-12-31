@@ -13,7 +13,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.4.0
+version: 0.4.1
 created: 2026-12-24
 updated: 2026-12-31
 sources:
@@ -115,6 +115,7 @@ Pending — per context. Decide for each part, and write down why the special pa
 
 ## Related Architecture
 
+- [[Select Modernisation Strategy]]: when it is not about one piece of software, but about all old systems together.
 - [[Technology-Neutral Architecture First]]
 - [[Select Data Integration Style]] and [[Select Interaction Style Between Systems]]: how a product is connected.
 

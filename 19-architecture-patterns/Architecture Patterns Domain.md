@@ -99,7 +99,10 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Metrics in the Reporting Tool]] `DA-PAT-0037` · proposed — Define metrics in the data model of the one reporting tool that everybody uses.
 - [[Micro-Batch Processing]] `DA-PAT-0026` · proposed — Process new data in small groups every few minutes, with the tools and habits of batch processing.
 - [[Migration with a Running Copy]] `DA-PAT-0134` · proposed — Copy all data while the old system runs, keep the copy up to date, and then switch everybody in a few minutes.
+- [[Modernisation Alongside New Features]] `DA-PAT-0150` · proposed — Give a fixed part of the time and money to renewal, start with the parts that new features need, and keep delivering.
+- [[Modernisation Before New Features]] `DA-PAT-0149` · proposed — Replace the whole landscape first, and hold back new features until that is finished.
 - [[Natural Identifier]] `DA-PAT-0045` · proposed — Use a number or code that already exists outside your systems, such as a country code.
+- [[New Features on the Existing Landscape]] `DA-PAT-0148` · proposed — Keep the systems that you have, and spend nearly all time and money on new features.
 - [[Normalised Model]] `DA-PAT-0029` · proposed — Store every fact once, in the table where it belongs, so that a change is made in one place.
 - [[Object Storage]] `DA-PAT-0055` · proposed — Keep files as whole objects in cheap, almost unlimited storage, and keep what you know about them in a database.
 - [[Old Data Kept in Place]] `DA-PAT-0075` · proposed — Keep old data in the same system, but divided by age, so that daily work is not slowed down and a whole period can be removed at once.
@@ -181,6 +184,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Key Stored Beside the Data]] `DA-APT-0023` · proposed — The data is encrypted, but the key is in the same database, the same backup or the code.
 - [[Merging Without a Way Back]] `DA-APT-0017` · proposed — Records that look the same are merged into one, and the originals are thrown away, so a mistake can never be undone.
 - [[Migration Without Data Profiling]] `DA-APT-0005` · proposed — Migration mappings are designed from documentation and schema only, without profiling the actual source data.
+- [[Modernisation That Stops Halfway]] `DA-APT-0028` · proposed — Renewal starts with energy and then loses its people and money, so that old and new both stay for good.
 - [[Moved to the Cloud Unchanged]] `DA-APT-0026` · proposed — The old servers are copied to a cloud one by one, and everyone waits for the savings.
 - [[One Model for the Whole Enterprise]] `DA-APT-0019` · proposed — One model has to describe every customer, order and product for all departments, before systems may exchange data.
 - [[Overloaded Attribute]] `DA-APT-0002` · proposed — One attribute carries different meanings depending on context, record type or time, instead of separate, well-defined attributes.

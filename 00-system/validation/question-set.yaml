@@ -382,6 +382,10 @@ questions:
 - {id: plain-38, kind: explain, question: "How do I begin with data governance in a small organisation?", cite: [Select Data Governance Model], mistake: "Write a handbook first."}
 - {id: plain-39, kind: explain, question: "Why should we write down why we chose something?", cite: [Architecture Decision], mistake: "The result is enough."}
 - {id: plain-40, kind: explain, question: "Two departments keep arguing about what an active client is. What now?", cite: [Settling a Disagreement about Shared Data], mistake: "Wait until they agree."}
+- {id: d-debt-or-features, kind: decide, question: "We have a lot of technical debt, but the business wants new features. What should get priority?", cite: [Select Modernisation Strategy], mistake: "Always repay the debt first."}
+- {id: d-modernise-landscape, kind: decide, question: "Should we modernise our ten-year-old application landscape in one go or gradually?", cite: [Select Modernisation Strategy], mistake: "In one go, then it is done."}
+- {id: technical-debt, kind: explain, question: "What is technical debt?", cite: [Technical Debt], mistake: "Software that is old."}
+- {id: half-modernised, kind: explain, question: "We started to renew our systems two years ago, and now the old and the new ones both keep running. What went wrong?", cite: [Modernisation That Stops Halfway], mistake: "Nothing, that is normal."}
 - {id: n-rotate, kind: not-covered, question: "How often should we rotate API keys?", missing: [rotate]}
 - {id: n-kafka-partitions, kind: not-covered, question: "How many partitions should a Kafka topic have?", missing: [partitions, kafka]}
 - {id: n-encryption, kind: not-covered, question: "Which algorithm should we use to encrypt backups?", missing: [encrypt, algorithm, backups]}
