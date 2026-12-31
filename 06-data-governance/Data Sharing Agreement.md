@@ -13,17 +13,20 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "Regulation (EU) 2016/679 (GDPR), Articles 26 and 28, https://gdpr-info.eu/art-28-gdpr/"
   - "UK Central Digital and Data Office, Data Sharing Governance Framework, https://www.gov.uk/government/publications/data-sharing-governance-framework/data-sharing-governance-framework"
   - "NIST, SP 800-47 Rev. 1, Managing the Security of Information Exchanges, 2021, https://csrc.nist.gov/pubs/sp/800/47/r1/final"
+  - "Regulation (EU) 2016/679 (GDPR), Article 33, https://gdpr-info.eu/art-33-gdpr/"
 evidence:
   - {type: source-check, ref: "GDPR, Articles 26 and 28", date: 2026-12-24, note: "Grade A for personal data in the EU. Supports: who works with personal data for another needs a contract with subject, duration, purpose, kind of data, instructions, security, help, deletion or return, and proof; organisations that decide together lay down who does what. Checked by an AI assistant."}
   - {type: source-check, ref: "GOV.UK, Data Sharing Governance Framework", date: 2026-12-24, note: "Grade B. Supports: agreements are essential for good data sharing, and are best made by both sides together, with specialists involved early. Checked by an AI assistant."}
   - {type: source-check, ref: "NIST SP 800-47 Rev. 1, abstract", date: 2026-12-24, note: "Grade B; only the abstract was read. Supports: data needs about the same protection at the receiver as at the sender, before, during and after the exchange, and agreements help to manage that. Checked by an AI assistant."}
+  - {type: source-check, ref: "GDPR, article 33(2)", date: 2026-12-31, note: "Grade A for personal data in the EU. Supports: who works with personal data for another reports a leak to them without undue delay. The same day is our own example, not a limit in the law. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/254", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 aliases:
 - Data Exchange Agreement
 - Information Exchange Agreement
@@ -49,6 +52,7 @@ Once the data has left, you can no longer look over anyone's shoulder. What rema
 | How is it protected? | encrypted, and access is recorded |
 | When does it end, and is it deleted? | 30 days after delivery |
 | Whom do you call when something goes wrong? | a name and a number on both sides |
+| How soon do you tell each other about a leak? | the same day |
 
 For personal data, the law decides part of this. In the EU, see the [[GDPR]]. Ask a [[Privacy Specialist]] or lawyer, because this text is no legal advice.
 

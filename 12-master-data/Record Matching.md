@@ -13,15 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "Doidge, Christen & Harron, Quality assessment in data linkage, UK Government Analysis Function and Office for National Statistics, 2021, https://www.gov.uk/government/publications/joined-up-data-in-government-the-future-of-data-linking-methods/quality-assessment-in-data-linkage"
   - "Winkler, Overview of Record Linkage and Current Research Directions, U.S. Census Bureau, Research Report Series, Statistics 2006-2, https://www.census.gov/content/dam/Census/library/working-papers/2006/adrm/rrs2006-02.pdf"
 evidence:
   - {type: source-check, ref: "Doidge, Christen & Harron 2021", date: 2026-12-24, note: "Grade B. Supports: the aim is to decide for each pair of records whether they belong to the same person or thing; there are three kinds of methods, based on rules, on scores and on machine learning, and they overlap; the two kinds of errors are false links and missed links. Checked by an AI assistant."}
   - {type: source-check, ref: "Winkler 2006", date: 2026-12-24, note: "Grade B. Supports: matching finds duplicates when there is no unique identifier, mainly with names, addresses and other fields; names for the same work differ per field. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/254", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 aliases:
 - Entity Resolution
 - Record Linkage
@@ -53,6 +54,8 @@ Record Matching is deciding whether two or more records are about the same perso
 Which mistake is worse depends on the use, not on the technique. Decide that first.
 
 Most matching has the same steps: write the fields in the same way, choose which pairs are worth comparing, compare them, decide, and keep the result as a link between the records.
+
+For a few hundred records, once, you need no program: people can compare them; see [[Small Job by Hand]]. [[Select Record Matching Approach]] helps to choose.
 
 ## Distinctions
 

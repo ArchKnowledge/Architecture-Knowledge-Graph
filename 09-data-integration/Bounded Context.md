@@ -15,11 +15,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.1
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "Fowler, Bounded Context, 2014, https://martinfowler.com/bliki/BoundedContext.html"
 evidence:
   - {type: source-check, ref: "Fowler, Bounded Context", date: 2026-12-24, note: "Grade C, a recognised author who summarises the book by Evans. Supports: a large area is divided into parts that each have one consistent model; the same word can mean something slightly different in another part, and a mapping connects them; differences in language usually draw the border. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/254", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 aliases:
 - Model Boundary
 definition: A part of an organisation or system in which each word has one meaning and one model is used without contradictions.

@@ -15,11 +15,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
-updated: 2026-12-26
+updated: 2026-12-31
 sources:
   - "NIST, FIPS 184, Integration Definition for Information Modeling (IDEF1X), 1993, https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub184.pdf"
 evidence:
   - {type: source-check, ref: "FIPS 184, definition 2.59, section 3.10.1 and annex A2.2", date: 2026-12-26, note: "Grade B. Supports: a conceptual description of data does not depend on how data is stored or shown, and its first level has entities and relationships but no keys. Not covered: that it stays at a high level; there, the conceptual description can go down to all attributes and keys. The standard was withdrawn in 2008 (73 FR 51276). Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/254", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 definition: A data model that identifies the business things of interest and their high-level relationships, without attributes' technical detail and independent of any implementation.
 specializes:
 - '[[Data Model]]'
