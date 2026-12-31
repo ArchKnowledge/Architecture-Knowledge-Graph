@@ -171,6 +171,10 @@ facts:
   modeling.many_rules:              {type: boolean, question: "Are there many rules that people from the business must check one by one, and is a mistake costly?"}
   modeling.existing_lists:          {type: boolean, question: "Is it mainly about putting existing data in order, such as a spreadsheet or an old list?"}
   modeling.uses_uml:                {type: boolean, question: "Does the team already draw its software in UML?"}
+  governance.many_share:            {type: boolean, question: "Do many domains need each other's data, or must figures add up across the organisation?"}
+  governance.same_rules_needed:     {type: boolean, question: "Must all domains follow the same rules in detail, because a law or supervisor demands it or because they do nearly the same work?"}
+  governance.domains_have_people:   {type: boolean, question: "Does each domain have somebody with the time and the right to decide about its data?"}
+  governance.can_settle:            {type: boolean, question: "Is there somebody who can decide for all domains when they do not agree on a shared rule?"}
   ownership.central_bottleneck:     {type: boolean, question: "Do people wait too long because one central team does all data work?"}
   ownership.little_work:            {type: boolean, question: "Is there so little data work that one or two people can do it beside their other work?"}
   ownership.central_knows_data:     {type: boolean, question: "Does the central team know the data of the departments well enough to deliver it right?"}

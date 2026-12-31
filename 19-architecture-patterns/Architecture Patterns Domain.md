@@ -30,6 +30,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Big Bang Data Migration]] `DA-PAT-0016` · proposed — Migrate all data in a single cut-over event after rehearsals, switching all users from source to target at once.
 - [[Bitemporal Data Model]] `DA-PAT-0001` · proposed — Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.
 - [[Business Glossary]] `DA-PAT-0135` · proposed — One list with the words of the business, what each word means, and who decides about it.
+- [[Central Data Governance]] `DA-PAT-0145` · proposed — One central group makes the rules for definitions, names and quality, and every domain must follow them.
 - [[Central Data Team]] `DA-PAT-0034` · proposed — One team collects, prepares and delivers data for the whole organisation, while business owners stay accountable for its meaning.
 - [[Central Team with Embedded Specialists]] `DA-PAT-0124` · proposed — One central team builds and maintains the shared data, while some of its people work in the departments and learn to know the data there.
 - [[Change Data Capture]] `DA-PAT-0005` · proposed — Detect inserts, updates and deletes in a source database (typically from its transaction log) and propagate them as a change stream to ta...
@@ -73,6 +74,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Event Sourcing]] `DA-PAT-0004` · proposed — Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.
 - [[Event-Driven Integration]] `DA-PAT-0028` · proposed — Let a system publish what happened, so that any number of other systems can react without the publisher knowing them.
 - [[Existing Software Improved]] `DA-PAT-0143` · proposed — Keep the software that you have, and solve what is missing with settings, a small change or a small part beside it.
+- [[Federated Data Governance]] `DA-PAT-0146` · proposed — The domains decide about their own data, and together they set a short list of rules that all must follow.
 - [[Federated Data Ownership]] `DA-PAT-0035` · proposed — Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared...
 - [[File Exchange]] `DA-PAT-0090` · proposed — Hand over a file at agreed moments, in an agreed format, through a protected place.
 - [[Governed Metric Definition]] `DA-PAT-0036` · proposed — Give every important metric one definition, one owner and a version, and announce changes before they take effect.
@@ -85,6 +87,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Layered Data Refinement]] `DA-PAT-0009` · proposed — Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and gover...
 - [[Legal Hold]] `DA-PAT-0076` · proposed — Stop the deletion of data that is needed for a dispute or an investigation, until somebody lifts the stop.
 - [[Live Data Share]] `DA-PAT-0092` · proposed — Give the receiver the right to read a chosen part of your tables where they are, without sending a copy.
+- [[Local Data Governance]] `DA-PAT-0147` · proposed — Each domain makes its own rules, and domains only agree on standards for the data that they really exchange.
 - [[Master Data Hub]] `DA-PAT-0012` · proposed — Manage shared master data entities in a hub that performs identity resolution, maintains golden records and cross-references, and distrib...
 - [[Matching by Score]] `DA-PAT-0079` · proposed — Give each pair of records points for what agrees and what differs, and link them above a limit that you choose.
 - [[Matching on a Shared Identifier]] `DA-PAT-0077` · proposed — Link records that carry the same number from a recognised body, such as a company registration number.
