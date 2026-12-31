@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "Network of the National Library of Medicine, Data Dictionary, https://www.nnlm.gov/guides/data-glossary/data-dictionary"
   - "OSF Support, How to Make a Data Dictionary, https://help.osf.io/article/217-how-to-make-a-data-dictionary"
@@ -24,6 +24,7 @@ evidence:
   - {type: source-check, ref: "NNLM, Data Dictionary", date: 2026-12-30, note: "Grade B, a network of libraries. Supports: it describes the structure, content and meaning of each variable, with the allowed values and what they mean. Checked by an AI assistant."}
   - {type: source-check, ref: "OSF, How to Make a Data Dictionary", date: 2026-12-30, note: "Grade C, a support page for researchers. Supports: name as in the data, readable name, unit, allowed values, definition, synonyms and description. Checked by an AI assistant."}
   - {type: source-check, ref: "IBM, What is a data catalog?, data catalog vs. data dictionary", date: 2026-12-30, note: "Grade C, a supplier. Supports the difference: a catalogue gives an overview of all data, and a dictionary defines the structure and content of one data set. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/239", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: A description of every field or column in one data set, with its meaning, unit, codes and allowed values.
 realizes:
 - '[[Metadata]]'
@@ -68,6 +69,7 @@ For the whole data set: its name, what one row stands for, who maintains it, and
 | Whether it identifies the row, or refers to other data | No |
 | Where it comes from, or how it is calculated | Order system |
 | Whether it says something about a person | No |
+| Known problems | Often empty before 2020 |
 
 Use invented examples, and never real data about people.
 

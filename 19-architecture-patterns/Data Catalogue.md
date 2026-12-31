@@ -15,7 +15,7 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.3.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "Halevy et al., Goods: Organizing Google's Datasets, SIGMOD 2016, https://research.google/pubs/goods-organizing-googles-datasets/"
   - "OpenMetadata documentation, version 2.1, Data Discovery, https://docs.open-metadata.org/latest/how-to-guides/data-discovery"
@@ -29,6 +29,7 @@ evidence:
   - {type: source-check, ref: "OpenMetadata documentation, Auto-Classification", date: 2026-12-30, note: "Grade A for this product. Supports: a catalogue can suggest which columns contain personal data, from their names and from sample records. Checked by an AI assistant."}
   - {type: source-check, ref: "W3C, DCAT 3, sections 6.3, 6.4 and 6.6", date: 2026-12-30, note: "Grade A, an international standard. Supports most fields of an entry: title, description, theme, keywords, contact, publisher, access rights, licence, frequency, period and area. Quality, limits of use and personal data are our own additions. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/225", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/239", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Use a product that collects technical facts from all systems by itself, and lets people add the meaning.
 realizes:
 - '[[Metadata]]'
