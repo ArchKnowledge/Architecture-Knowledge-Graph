@@ -13,14 +13,17 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
+  - "NIST, Glossary, Software as a Service, https://csrc.nist.gov/glossary/term/software_as_a_service"
   - "United States Code, title 18, section 2713, https://www.law.cornell.edu/uscode/text/18/2713"
 evidence:
+  - {type: source-check, ref: "NIST Glossary, Software as a Service", date: 2026-12-31, note: "Grade A for the definition. Supports: the customer uses the program of the supplier and does not manage the servers, networks or storage below it. Checked by an AI assistant."}
   - {type: source-check, ref: "United States Code, title 18, section 2713", date: 2026-12-30, note: "Grade A for the text of the law, read on a site of Cornell Law School. Supports: a supplier under this law has to hand over data in its possession or control, whether that is stored inside or outside the United States. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/193", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/249", note: "Prepared by an AI assistant. Verdict: good, given on a description. The reviewer saw one small situation with the advice before and after, not the wording of the new question."}
 summary: Reusable decision record for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided.
 aliases:
 - Cloud or On-Premises
@@ -50,6 +53,7 @@ Who runs the equipment, and where?
 2. [[Servers Run by a Hosting Partner]]
 3. [[Own Data Centre]]
 4. [[Cloud and Own Data Centre Together]]
+5. Nothing to host: a ready-made program that its supplier runs
 
 Not an option: [[Moved to the Cloud Unchanged]].
 
@@ -59,7 +63,7 @@ Grows and shrinks with the load; little work; low costs at a steady load; short 
 
 ## Trade-offs
 
-A cloud sells flexibility. Who needs it gets good value, and who has a steady and heavy load may pay for something they do not use. An own data centre is only cheaper when the people are there anyway.
+A program that its supplier runs is the least work, but the supplier then holds your data and decides about changes. A cloud sells flexibility. Who needs it gets good value, and who has a steady and heavy load may pay for something they do not use. An own data centre is only cheaper when the people are there anyway.
 
 ## Decision
 

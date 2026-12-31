@@ -13,14 +13,15 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "Regulation (EU) 2023/2854 (Data Act), article 25 Contractual terms concerning switching, https://www.eu-data-act.com/Data_Act_Article_25.html"
 evidence:
   - {type: source-check, ref: "Data Act, article 25(1) and (2)", date: 2026-12-30, note: "Grade A for the text of the law, read on a site that copies it. Supports: a written contract with the rights to switch, help from the supplier, in principle at most 30 days after a notice period of at most two months, and a list of the data that can be moved. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/249", note: "Prepared by an AI assistant. Verdict: good, given on a description. The reviewer saw one small situation with the advice before and after, not the wording of the new question."}
 summary: Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.
 aliases:
 - Make or Buy Decision
@@ -51,6 +52,7 @@ Do we use what is there, take a product, have our own software made, or combine 
 2. [[Ready-Made Software]]
 3. [[Custom Part Beside a Product]]
 4. [[Custom Software]]
+5. Nothing new: the office programs that you have, for example with [[One Shared Spreadsheet]]
 
 ## Evaluation Criteria
 
@@ -58,7 +60,7 @@ How soon it can be used; how well it fits; freedom to change it; work and knowle
 
 ## Trade-offs
 
-A product is quick and maintained by others, but you work the way it wants. Your own software does exactly what you want, but all the work is yours. Combining gives a part of both, and a connection to look after.
+A shared list and a form cost nothing extra and show what you really need, but they guard almost no rules. A product is quick and maintained by others, but you work the way it wants. Your own software does exactly what you want, but all the work is yours. Combining gives a part of both, and a connection to look after.
 
 ## Decision
 

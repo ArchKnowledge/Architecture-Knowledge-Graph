@@ -61,6 +61,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Data Vault]] `DA-PAT-0031` · proposed — Split the data of an integration layer into keys, connections and dated descriptions, so that sources can be added and every delivery can...
 - [[Data Virtualization]] `DA-PAT-0007` · proposed — Provide an integrated, queryable view over multiple sources at query time without physically copying the data.
 - [[Data Warehouse]] `DA-PAT-0017` · proposed — Collect data from several systems into one separate store with a structure designed for reports and analysis, and keep its history.
+- [[Dated Copy]] `DA-PAT-0141` · proposed — Keep a copy of the data as it was at a few fixed moments, such as the last day of each year.
 - [[Deletion on Schedule]] `DA-PAT-0073` · proposed — Let the system delete data by itself when its retention period ends, everywhere, and record that it happened.
 - [[Descriptions Beside the Data]] `DA-PAT-0100` · proposed — Keep the description of a data set in the same place as the data or its code.
 - [[Dimensional Model]] `DA-PAT-0030` · proposed — Arrange data for reports as measurements surrounded by the things people want to group them by.
@@ -156,6 +157,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Versions Side by Side]] `DA-PAT-0063` · proposed — Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.
 - [[Webhook]] `DA-PAT-0059` · proposed — Tell a partner over the internet that something has happened, by calling an address that the partner gave you.
 - [[Wide Table]] `DA-PAT-0129` · proposed — Put everything that one report or analysis needs in one table, with a column for each property.
+- [[Work List in the Database]] `DA-PAT-0142` · proposed — Put work for later in a table of the database that you already have, instead of a separate queue.
 - [[Workflow Inside the Platform]] `DA-PAT-0096` · proposed — Use the workflow function of the data platform or tool that you already have, for steps that all run there.
 
 ### Anti-Patterns

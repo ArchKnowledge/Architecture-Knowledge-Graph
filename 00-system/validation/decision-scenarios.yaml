@@ -30,7 +30,7 @@ scenarios:
 - id: history-customer-segment
   decision: DA-ADR-0006
   situation: "Sales must be analysed by the segment a customer had when the sale took place. Only these reports use the old segments. Corrections are not backdated, and nobody has to reproduce an old report exactly."
-  facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: true, history.operational_queries: false, history.change_intent_required: false, history.reproducibility_required: false}
+  facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: true, history.operational_queries: false, history.change_intent_required: false, history.fixed_moments_enough: false, history.reproducibility_required: false}
   expect: {options: [Slowly Changing Dimension Type 2]}
   because: This is analytical history of a descriptive attribute.
 - id: history-support-desk
@@ -280,8 +280,8 @@ scenarios:
   because: "Raw files are enough, if people can find them and know their origin."
 - id: platform-service-desk
   decision: DA-ADR-0012
-  situation: A service desk looks up the current status of single orders in three systems. There are no reports and no history is needed.
-  facts: {platform.large_or_historical: false}
+  situation: A service desk looks up the current status of single orders in three systems, and wants to see it on one screen. There are no reports and no history is needed.
+  facts: {platform.built_in_reports: false, platform.large_or_historical: false}
   expect: {options: [Data Virtualization]}
   because: "A separate platform would cost more than it brings."
 - id: platform-may-not-copy
@@ -345,7 +345,7 @@ scenarios:
 - id: privacy-open-data
   decision: DA-ADR-0014
   situation: "A city publishes how many people use care, per district."
-  facts: {privacy.only_for_testing: false, privacy.records_per_person: false}
+  facts: {privacy.only_for_testing: false, privacy.not_needed: false, privacy.records_per_person: false}
   expect: {options: [Anonymisation]}
   because: "Totals are enough, and published data cannot be taken back."
 - id: privacy-test-system
@@ -357,25 +357,25 @@ scenarios:
 - id: privacy-research
   decision: DA-ADR-0014
   situation: "Researchers follow treatments per patient over ten years in a database. They never need a name."
-  facts: {privacy.only_for_testing: false, privacy.records_per_person: true, privacy.identity_needed: false, privacy.cannot_delete_records: false}
+  facts: {privacy.only_for_testing: false, privacy.not_needed: false, privacy.records_per_person: true, privacy.identity_needed: false, privacy.cannot_delete_records: false}
   expect: {options: [Pseudonymisation]}
   because: "Records of one patient must stay together, without the identity."
 - id: privacy-service-desk
   decision: DA-ADR-0014
   situation: "A service desk helps customers by name, but does not need the full account number. The records are in a database where a single one can be deleted."
-  facts: {privacy.only_for_testing: false, privacy.records_per_person: true, privacy.identity_needed: true, privacy.all_fields_needed: false, privacy.cannot_delete_records: false}
+  facts: {privacy.only_for_testing: false, privacy.not_needed: false, privacy.records_per_person: true, privacy.identity_needed: true, privacy.all_fields_needed: false, privacy.cannot_delete_records: false}
   expect: {options: [Data Masking]}
   because: "The person must be known; one field can be hidden."
 - id: privacy-event-store
   decision: DA-ADR-0014
   situation: "An order system stores every change as an event for good. The events contain names and addresses that all handlers need."
-  facts: {privacy.only_for_testing: false, privacy.records_per_person: true, privacy.identity_needed: true, privacy.all_fields_needed: true, privacy.cannot_delete_records: true}
+  facts: {privacy.only_for_testing: false, privacy.not_needed: false, privacy.records_per_person: true, privacy.identity_needed: true, privacy.all_fields_needed: true, privacy.cannot_delete_records: true}
   expect: {options: [Security Classification Control, Crypto-Shredding]}
   because: "The events cannot be deleted, so the personal fields must be able to become unreadable."
 - id: privacy-identity-open
   decision: DA-ADR-0014
   situation: "Analysts want records per customer. Nobody has asked whether they need to know who the customers are."
-  facts: {privacy.only_for_testing: false, privacy.records_per_person: true}
+  facts: {privacy.only_for_testing: false, privacy.not_needed: false, privacy.records_per_person: true}
   expect: {options: [], asks: privacy.identity_needed}
   because: "The identity is the largest risk, so that question comes first."
 
@@ -482,8 +482,8 @@ scenarios:
 # ---------------------------------------------------------------- data ownership (DA-ADR-0017)
 - id: ownership-small
   decision: DA-ADR-0017
-  situation: "A company of 80 people has one data analyst, who knows all the data. Reports are ready within a day."
-  facts: {ownership.central_bottleneck: false, ownership.central_knows_data: true}
+  situation: "A company of 80 people has one data analyst, who has a full week of work and knows all the data. Reports are ready within a day."
+  facts: {ownership.central_bottleneck: false, ownership.little_work: false, ownership.central_knows_data: true}
   expect: {options: [Central Data Team]}
   because: "There is no bottleneck to solve."
 - id: ownership-no-people
@@ -507,7 +507,7 @@ scenarios:
 - id: ownership-wrong-reports
   decision: DA-ADR-0017
   situation: "Reports are ready in time, but often wrong, because the data team does not know how the clinics work. The clinics have nobody who can build with data."
-  facts: {ownership.central_bottleneck: false, ownership.central_knows_data: false, ownership.capable_teams: false}
+  facts: {ownership.central_bottleneck: false, ownership.little_work: false, ownership.central_knows_data: false, ownership.capable_teams: false}
   expect: {options: [Central Team with Embedded Specialists], avoid: [Ownership in Name Only]}
   because: "The knowledge is missing, not the speed. People from the team can learn it in the clinics."
 - id: ownership-fashion
@@ -742,8 +742,8 @@ scenarios:
   because: "Several systems react to the same event."
 - id: interact-confirmation-mail
   decision: DA-ADR-0024
-  situation: "A web shop passes confirmation e-mails to its own mail system, which is sometimes down. No other system uses these messages, and the order goes on without them. An e-mail that gets lost now and then is no problem."
-  facts: {interaction.result_needed: false, interaction.outside_receiver: false, interaction.several_receivers: false, interaction.saves_and_sends: false}
+  situation: "A web shop passes confirmation e-mails to its own mail system, which has its own database and is sometimes down. No other system uses these messages, and the order goes on without them. An e-mail that gets lost now and then is no problem."
+  facts: {interaction.result_needed: false, interaction.outside_receiver: false, interaction.table_is_enough: false, interaction.several_receivers: false, interaction.saves_and_sends: false}
   expect: {options: [Message Queue]}
   because: "One receiver, and the shop does not have to wait."
 - id: interact-start
@@ -839,37 +839,37 @@ scenarios:
 - id: sourcing-old-booking-tool
   decision: DA-ADR-0027
   situation: "A sports centre wants to book its halls online. The swimming pool next door has a program for that, but its supplier stops next year. Several products for sale do this with settings alone, and every sports centre has to do it."
-  facts: {sourcing.exists_already: true, sourcing.existing_has_future: false, sourcing.product_fits: true, sourcing.special_to_us: false}
+  facts: {sourcing.exists_already: true, sourcing.existing_has_future: false, sourcing.office_programs_enough: false, sourcing.product_fits: true, sourcing.special_to_us: false}
   expect: {options: [Ready-Made Software], avoid: [Product Rebuilt to Fit]}
   because: "Software without a future is no reason to skip the other options."
 - id: sourcing-salaries
   decision: DA-ADR-0027
   situation: "A company with 80 employees has no software to pay salaries yet. Many products for sale do this without changes, and every company has to do it."
-  facts: {sourcing.exists_already: false, sourcing.product_fits: true, sourcing.special_to_us: false}
+  facts: {sourcing.exists_already: false, sourcing.office_programs_enough: false, sourcing.product_fits: true, sourcing.special_to_us: false}
   expect: {options: [Ready-Made Software], avoid: [Product Rebuilt to Fit]}
   because: "Everybody needs this, and nobody wins customers with it."
 - id: sourcing-trips
   decision: DA-ADR-0027
   situation: "A travel company has no booking system yet. It can buy one that does most of the work with settings alone, but the way it puts trips together is why customers choose it."
-  facts: {sourcing.exists_already: false, sourcing.product_fits: true, sourcing.special_to_us: true}
+  facts: {sourcing.exists_already: false, sourcing.office_programs_enough: false, sourcing.product_fits: true, sourcing.special_to_us: true}
   expect: {options: [Custom Part Beside a Product], avoid: [Product Rebuilt to Fit]}
   because: "Buy the common part, and keep the special part in your own hands."
 - id: sourcing-old-habits
   decision: DA-ADR-0027
-  situation: "A company has no software for leave requests yet. No product handles them in the way it has worked for twenty years. That way gives it no advantage, and no rule asks for it."
-  facts: {sourcing.exists_already: false, sourcing.product_fits: false, sourcing.special_to_us: false}
+  situation: "A company with two thousand employees has no software for leave requests yet. No product handles them in the way it has worked for twenty years. That way gives it no advantage, and no rule asks for it."
+  facts: {sourcing.exists_already: false, sourcing.office_programs_enough: false, sourcing.product_fits: false, sourcing.special_to_us: false}
   expect: {options: [Ready-Made Software], outcomes: [adapt]}
   because: "The habit is special, not the task."
 - id: sourcing-rare-risk
   decision: DA-ADR-0027
   situation: "An insurer calculates the price of a rare risk in its own way, and that is why customers choose it. It has no software for this yet, and no product can do it. A team of developers can look after it for years."
-  facts: {sourcing.exists_already: false, sourcing.product_fits: false, sourcing.special_to_us: true, sourcing.can_maintain: true}
+  facts: {sourcing.exists_already: false, sourcing.office_programs_enough: false, sourcing.product_fits: false, sourcing.special_to_us: true, sourcing.can_maintain: true}
   expect: {options: [Custom Software], outcomes: [build]}
   because: "Special, not for sale, and maintenance is arranged."
 - id: sourcing-small-museum
   decision: DA-ADR-0027
-  situation: "A museum has a unique way of lending instruments that no product supports, and no software for it yet. It has no developers."
-  facts: {sourcing.exists_already: false, sourcing.product_fits: false, sourcing.special_to_us: true, sourcing.can_maintain: false}
+  situation: "A museum lends thousands of instruments a year in a unique way. No product supports that, a list goes wrong, and no software for it yet. It has no developers."
+  facts: {sourcing.exists_already: false, sourcing.office_programs_enough: false, sourcing.product_fits: false, sourcing.special_to_us: true, sourcing.can_maintain: false}
   expect: {options: [Custom Software], outcomes: [partner]}
   because: "Someone else has to build and maintain it."
 - id: sourcing-start
@@ -1304,8 +1304,8 @@ scenarios:
 # ---------------------------------------------------------------- cloud or own data centre (DA-ADR-0039)
 - id: hosting-tickets
   decision: DA-ADR-0039
-  situation: "A ticket shop is quiet all year and extremely busy on one day. No rule stands in the way, and it does not need any system in the company's own data centre."
-  facts: {hosting.cloud_not_possible: false, hosting.proven_cheaper: false, hosting.needs_local_system: false}
+  situation: "A company has its own program for a ticket shop, which is quiet all year and extremely busy on one day. No rule stands in the way, and it does not need any system in the company's own data centre."
+  facts: {hosting.cloud_not_possible: false, hosting.supplier_runs_it: false, hosting.proven_cheaper: false, hosting.needs_local_system: false}
   expect: {options: [Public Cloud with Managed Services], avoid: [Moved to the Cloud Unchanged]}
   because: "The load goes up and down, which is what a cloud is good at."
 - id: hosting-factory
@@ -1322,20 +1322,20 @@ scenarios:
   because: "Somebody else runs the servers."
 - id: hosting-youth-care
   decision: DA-ADR-0039
-  situation: "A youth care organisation may not use a cloud supplier that a government outside Europe can force to hand over files. That is the only rule against it. Its load goes up and down, nobody has shown that servers of its own are cheaper, and it needs no system in its own building."
-  facts: {hosting.cloud_not_possible: true, hosting.only_foreign_access: true, hosting.proven_cheaper: false, hosting.needs_local_system: false}
+  situation: "A youth care organisation has its own program for its files. It may not use a cloud supplier that a government outside Europe can force to hand over files. That is the only rule against it. Its load goes up and down, nobody has shown that servers of its own are cheaper, and it needs no system in its own building."
+  facts: {hosting.cloud_not_possible: true, hosting.only_foreign_access: true, hosting.supplier_runs_it: false, hosting.proven_cheaper: false, hosting.needs_local_system: false}
   expect: {options: [Public Cloud with Managed Services], outcomes: [european, cloud], avoid: [Moved to the Cloud Unchanged]}
   because: "The rule is about who can demand the data, and not about every cloud."
 - id: hosting-steady
   decision: DA-ADR-0039
   situation: "A software company has a steady, heavy load, and no rule against the cloud. A full calculation over five years, with people and leaving, shows that servers of its own cost half. Its operations team runs servers day and night."
-  facts: {hosting.cloud_not_possible: false, hosting.proven_cheaper: true, hosting.can_run_servers: true}
+  facts: {hosting.cloud_not_possible: false, hosting.supplier_runs_it: false, hosting.proven_cheaper: true, hosting.can_run_servers: true}
   expect: {options: [Own Data Centre]}
   because: "The calculation is complete and the people are there."
 - id: hosting-portal
   decision: DA-ADR-0039
   situation: "An insurer builds a customer portal, and no rule stands in the way of the cloud. Nobody has shown that servers of its own are cheaper. The portal needs the old policy system all the time, which stays in the building."
-  facts: {hosting.cloud_not_possible: false, hosting.proven_cheaper: false, hosting.needs_local_system: true}
+  facts: {hosting.cloud_not_possible: false, hosting.supplier_runs_it: false, hosting.proven_cheaper: false, hosting.needs_local_system: true}
   expect: {options: [Cloud and Own Data Centre Together], avoid: [Moved to the Cloud Unchanged]}
   because: "The connection has to be planned."
 - id: hosting-start
@@ -1490,3 +1490,47 @@ scenarios:
   facts: {ai.page_or_report_enough: true}
   expect: {options: [], outcomes: [no-assistant]}
   because: "They want to find a page, not to get an answer."
+
+# ---------------------------------------------------------------- small situations, which need little or nothing built, part 2 (issue 245)
+- id: history-yearly-members
+  decision: DA-ADR-0006
+  situation: "Once a year, an association reports how many members each choir had on 1 January. Nobody asks about other moments, and nobody has to repeat an old report exactly."
+  facts: {history.required: true, history.retroactive_corrections: false, history.analytical_attributes_only: true, history.reproducibility_required: false, history.fixed_moments_enough: true}
+  expect: {options: [Dated Copy]}
+  because: "One dated list a year answers the only question."
+- id: platform-one-shop
+  decision: DA-ADR-0012
+  situation: "A shop owner wants to know each week what sells best. The till system can already show that."
+  facts: {platform.large_or_historical: false, platform.built_in_reports: true}
+  expect: {options: [], outcomes: [built-in]}
+  because: "The answer is already there."
+- id: privacy-reading-room
+  decision: DA-ADR-0014
+  situation: "A library wants to know how busy its reading room is. It thinks of a pass with a name for each visitor. A counter at the door gives the same answer."
+  facts: {privacy.only_for_testing: false, privacy.not_needed: true}
+  expect: {options: [], outcomes: [no-people]}
+  because: "What you do not collect, you do not have to protect."
+- id: ownership-beside-other-work
+  decision: DA-ADR-0017
+  situation: "An association with twelve employees has one overview of its members and one of its money. Two colleagues keep these up to date beside their own work, and nobody waits for them."
+  facts: {ownership.central_bottleneck: false, ownership.little_work: true}
+  expect: {options: [Data Has an Accountable Owner], outcomes: [beside-other-work]}
+  because: "There is no work for a team."
+- id: interact-dentist
+  decision: DA-ADR-0024
+  situation: "The application of a dentist sends a few hundred reminders a day. A small program of the same team does that later. It uses the same database, and nobody waits for it."
+  facts: {interaction.result_needed: false, interaction.outside_receiver: false, interaction.several_receivers: false, interaction.table_is_enough: true}
+  expect: {options: [Work List in the Database]}
+  because: "A separate queue would be one more system to look after."
+- id: sourcing-workshops
+  decision: DA-ADR-0027
+  situation: "A neighbourhood house wants people to sign up for its workshops, about forty a month. It has no software for this. A form and a shared list, which it already has, can do it."
+  facts: {sourcing.exists_already: false, sourcing.office_programs_enough: true}
+  expect: {options: [One Shared Spreadsheet]}
+  because: "A product would cost money and time, and solve nothing more."
+- id: hosting-bookkeeping
+  decision: DA-ADR-0039
+  situation: "A small company takes a bookkeeping program that its supplier runs, and that everybody opens in the browser. No rule stands in the way."
+  facts: {hosting.cloud_not_possible: false, hosting.supplier_runs_it: true}
+  expect: {options: [], outcomes: [supplier]}
+  because: "There is nothing to host."

@@ -13,12 +13,13 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-23
-updated: 2026-12-28
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-28, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/149", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Not all situations were asked; the scores were not judged."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/249", note: "Prepared by an AI assistant. Verdict: good, given on a description. The reviewer saw one small situation with the advice before and after, not the wording of the new question."}
 summary: Reusable decision record for choosing between one central data team, a central team with people in the departments, and business teams that own their data products.
 aliases:
 - Data Operating Model
@@ -49,6 +50,7 @@ Who builds and maintains data for others: one central team, the teams that know 
 1. [[Central Data Team]]
 2. [[Central Team with Embedded Specialists]], known as hub and spoke
 3. [[Federated Data Ownership]], known as data mesh
+4. No data team yet: one or two people do it beside their other work
 
 ## Evaluation Criteria
 
@@ -56,7 +58,7 @@ Where requests get stuck; how well the central team knows the data; number of in
 
 ## Trade-offs
 
-A central team uses scarce skills well and becomes a bottleneck when demand grows. Placing some of its people in the departments brings knowledge of the data, but those people serve two groups. Teams that own their data know it better, but each needs people, and the whole needs rules to keep fitting together.
+Without a team there is nothing to organise, but everything depends on one or two people. So let a second person know how it works. A central team uses scarce skills well and becomes a bottleneck when demand grows. Placing some of its people in the departments brings knowledge of the data, but those people serve two groups. Teams that own their data know it better, but each needs people, and the whole needs rules to keep fitting together.
 
 ## Decision
 

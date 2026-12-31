@@ -824,8 +824,8 @@ def honesty_tests() -> list:
     with mock.patch.object(reviews, "is_reviewed", lambda d: d.otype != "pattern"):
         some = plain("DA-ADR-0006", situation)
     with mock.patch.object(reviews, "is_reviewed", lambda d: True):
-        everybody = plain("DA-ADR-0006", situation)
-    open_question, doubt = plain("DA-ADR-0006", {}), plain("DA-ADR-0006", {"history.required": True, "history.retroactive_corrections": "unknown", "history.analytical_attributes_only": True})
+        everybody, open_question = plain("DA-ADR-0006", situation), plain("DA-ADR-0006", {})
+    doubt = plain("DA-ADR-0006", {"history.required": True, "history.retroactive_corrections": "unknown", "history.analytical_attributes_only": True})
     page = (dakb.SYSTEM / "ADVICE-RESULT.md").read_text(encoding="utf-8").split("## Fields of the result")[1]
     tables = [set(re.findall(r"^\| `(\w+)` \|", part, flags=re.M)) for part in page.split("Each entry of `advice`:")]
     result = advisor.advise(g, "DA-ADR-0006", situation)
@@ -1538,6 +1538,7 @@ def advisor_tests() -> list:
 def mcp_tests() -> list:
     """The MCP server through a real client: every tool, an assistant that asks for facts, wrong input, and no writes."""
     import asyncio
+    import reviews
     from unittest import mock
     try:
         from mcp import Client, StdioServerParameters, stdio_client
@@ -1619,7 +1620,8 @@ def mcp_tests() -> list:
             _, o, _ = await ask("get_object", id_or_title="da-pat-0001")
             targets = {(r["type"], r["target"]) for r in o["relationships"]}
             todo = next(d.meta["id"] for d in dakb.load_docs().docs if d.is_object and not any(e.get("type") == "review" for e in d.meta.get("evidence") or []))
-            (_, unread, _), (_, reviewed, _) = await ask("get_object", id_or_title=todo), await ask("get_object", id_or_title="DA-ADR-0006")
+            done = next(d for d in dakb.load_docs().docs if d.is_object and d.otype == "decision" and reviews.is_reviewed(d))
+            (_, unread, _), (_, reviewed, _) = await ask("get_object", id_or_title=todo), await ask("get_object", id_or_title=done.meta["id"])
             res.append(("No person has reviewed" in unread["tell_the_user"][0] and "reviewed this text on" in reviewed["tell_the_user"][0],
                         "mcp: an object says whether a person has reviewed it", str((unread["tell_the_user"], reviewed["tell_the_user"]))))
             res.append((graph_keys <= set(o) and o["sources"] and "## Disadvantages" in o["body_markdown"] and ("alternative-to", "DA-PAT-0002") in targets,
@@ -1636,10 +1638,10 @@ def mcp_tests() -> list:
             _, concept, _ = await ask("search_knowledge", query="golden record", limit=25)
             res.append((concept["results"][0]["title"] == "Golden Record" and all(x["summary"] for x in concept["results"]),
                         "mcp: every search result says what it is about, a concept too", str([x["title"] for x in concept["results"] if not x["summary"]])))
-            _, history_texts, _ = await ask("search_knowledge", query="Select Historical Data Strategy", limit=5)
-            res.append((concept["tell_the_user"] and "golden record" in concept["results"][0]["title"].lower() and all("Select Historical Data Strategy" not in s for s in history_texts["tell_the_user"])
-                        and "Select Historical Data Strategy" in [x["title"] for x in history_texts["results"]],
-                        "mcp: search says which results no person has reviewed", f"{concept['tell_the_user']} | {history_texts['tell_the_user']}"))
+            _, reviewed_texts, _ = await ask("search_knowledge", query=done.stem, limit=5)
+            res.append((concept["tell_the_user"] and "golden record" in concept["results"][0]["title"].lower() and all(done.stem not in s for s in reviewed_texts["tell_the_user"])
+                        and done.stem in [x["title"] for x in reviewed_texts["results"]],
+                        "mcp: search says which results no person has reviewed", f"{concept['tell_the_user']} | {reviewed_texts['tell_the_user']}"))
             shop = dakb.load_yaml(dakb.ROOT / "23-examples/architecture-check/web-shop.yaml")
             aslist = lambda d: {k: [v] if k in ("owner", "source") and isinstance(v, str) else v for k, v in d.items()}  # noqa: E731
             shop = json.loads(json.dumps({"systems": {k: {x: y for x, y in v.items() if x != "note"} for k, v in shop["systems"].items()},

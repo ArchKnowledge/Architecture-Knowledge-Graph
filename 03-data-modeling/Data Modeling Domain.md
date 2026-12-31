@@ -30,6 +30,7 @@ Objects are listed if their `domain` is **Data Modeling** or they live in `03-da
 - [[Bitemporal Data Model]] `DA-PAT-0001` · proposed — Record both valid time and transaction time for each fact so that any past state can be reconstructed as it was true and as it was known.
 - [[Check Digit]] `DA-PAT-0130` · proposed — Add a calculated digit to a number, so that most typing mistakes are noticed at once.
 - [[Data Vault]] `DA-PAT-0031` · proposed — Split the data of an integration layer into keys, connections and dated descriptions, so that sources can be added and every delivery can...
+- [[Dated Copy]] `DA-PAT-0141` · proposed — Keep a copy of the data as it was at a few fixed moments, such as the last day of each year.
 - [[Dimensional Model]] `DA-PAT-0030` · proposed — Arrange data for reports as measurements surrounded by the things people want to group them by.
 - [[Document Model]] `DA-PAT-0032` · proposed — Store what belongs together as one document with its own structure, instead of spreading it over tables.
 - [[Event Sourcing]] `DA-PAT-0004` · proposed — Persist every state change as an immutable domain event in an append-only log and derive current and past states by replaying events.

@@ -13,12 +13,16 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.0
+version: 0.4.0
 created: 2026-12-23
-updated: 2026-12-30
-sources: []
+updated: 2026-12-31
+sources:
+  - "GDPR, recital 39, https://gdpr-info.eu/recitals/no-39/"
+  - "GDPR, article 5 Principles relating to processing of personal data, https://gdpr-info.eu/art-5-gdpr/"
 evidence:
+  - {type: source-check, ref: "GDPR, recital 39 and article 5(1)(c)", date: 2026-12-31, note: "Grade A for the text of the law, read on a site that copies it. Supports: process personal data only if the purpose cannot reasonably be reached in another way, and no more than is necessary. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/183", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.4.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/249", note: "Prepared by an AI assistant. Verdict: good, given on a description. The reviewer saw one small situation with the advice before and after, not the wording of the new question."}
 summary: Reusable decision record for choosing between anonymisation, pseudonymisation, masking, identifiable data and made-up data, and for planning deletion.
 decision_status: proposed
 decided-by:
@@ -42,6 +46,8 @@ Personal data will be used for a new purpose, or by new people. Decision archety
 How much of the personal data does this purpose need, and how is the rest removed or hidden?
 
 ## Options
+
+First ask whether you need data about people at all. If the purpose can reasonably be reached without it, do not collect it: the [[GDPR]] asks for that. If you do need it:
 
 1. [[Anonymisation]]
 2. [[Pseudonymisation]]

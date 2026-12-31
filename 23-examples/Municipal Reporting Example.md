@@ -10,9 +10,9 @@ epistemic_status: hypothesis
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence: []
 summary: Fictitious worked example of a municipality with a small data team that sets up reliable reports, in seven decisions.
@@ -31,7 +31,7 @@ steps:
   advice: [Shared List of Data Sets]
 - decision: '[[Select Data Ownership Model]]'
   situation: "The data team keeps up with the questions."
-  facts: {ownership.central_bottleneck: false, ownership.central_knows_data: true}
+  facts: {ownership.central_bottleneck: false, ownership.little_work: false, ownership.central_knows_data: true}
   advice: [Central Data Team]
 - decision: '[[Select Data Platform Architecture]]'
   situation: "Reports compare ten years, while the systems keep two. The data consists of tables, may be copied, and is read by one product. A test shows that one ordinary database is fast enough."
@@ -74,6 +74,7 @@ Each step takes one decision. The answers come from the situation, and the advic
     - Advice: [[Shared List of Data Sets]]
 2. **[[Select Data Ownership Model]]**. The data team keeps up with the questions.
     - Do people wait too long because one central team does all data work? **No**
+    - Is there so little data work that one or two people can do it beside their other work? **No**
     - Does the central team know the data of the departments well enough to deliver it right? **Yes**
     - Advice: [[Central Data Team]]
 3. **[[Select Data Platform Architecture]]**. Reports compare ten years, while the systems keep two. The data consists of tables, may be copied, and is read by one product. A test shows that one ordinary database is fast enough.
