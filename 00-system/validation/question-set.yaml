@@ -309,6 +309,10 @@ questions:
 - {id: what-in-dictionary, kind: explain, question: "What do you write down for each field in a data dictionary?", cite: [Data Dictionary], mistake: "Only the name and the type."}
 - {id: d-gloss-dict-cat, kind: decide, question: "What is the difference between a data catalogue, a data dictionary and a business glossary?", cite: ["Select Glossary, Dictionary or Catalogue"], mistake: "They are three names for the same thing."}
 - {id: d-which-of-three, kind: decide, question: "Do we need a business glossary, a data dictionary or a data catalogue first?", cite: ["Select Glossary, Dictionary or Catalogue"], mistake: "Buy a catalogue, because it contains everything."}
+- {id: two-places-right, kind: explain, question: "The same document exists in two places and both get corrected. Which one is right?", cite: [One Existing System Leads], mistake: "The one that was changed last."}
+- {id: edit-two-systems, kind: explain, question: "Where should I edit when the same data is in two systems?", cite: [One Existing System Leads], mistake: "In both, at the same time."}
+- {id: leading-document, kind: explain, question: "Which version of my document should be the leading one?", cite: [One Existing System Leads], mistake: "The newest one."}
+- {id: small-weekly-job, kind: explain, question: "I have one small job with a few steps every week. What is the simplest way to run it?", cite: [One Script for All Steps], mistake: "Install an orchestrator."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-embedding-model, kind: not-covered, question: "Which embedding model works best for Dutch text?", missing: [dutch]}

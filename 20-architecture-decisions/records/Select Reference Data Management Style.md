@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
@@ -40,7 +40,7 @@ Lists of codes, such as countries, currencies, departments and statuses, are in 
 
 ## Problem
 
-Who decides what is on a list, and how do all systems get the same version?
+Who manages each code list and decides what is on it, and how do all systems get the same version? Does that need a special system?
 
 ## Options
 

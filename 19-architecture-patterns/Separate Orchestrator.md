@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "Apache Airflow 3.4.1 documentation, What is Airflow?, https://airflow.apache.org/docs/apache-airflow/stable/index.html"
   - "Apache Airflow 3.4.1 documentation, Dags, https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html"
@@ -39,7 +39,7 @@ aliases:
 
 ## Problem
 
-A result needs steps in several tools, and no tool sees them all.
+A result needs steps or jobs in several tools, and no tool sees them all. Nobody has an overview of what failed.
 
 ## Context
 

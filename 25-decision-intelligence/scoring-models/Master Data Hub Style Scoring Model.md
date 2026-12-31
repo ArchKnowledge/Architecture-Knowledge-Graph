@@ -10,13 +10,13 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-28, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/137"}
-summary: Comparison of the four master data hub styles on consistency, data quality, changes to source systems, central control and effort.
+summary: Comparison of one leading system and four master data hub styles on consistency, data quality, changes to source systems, central control and effort.
 scoring_model:
   scale:
     min: 1
@@ -38,6 +38,21 @@ scoring_model:
     name: Low effort to build and run
     weight: 1
   options:
+  - option: '[[One Existing System Leads]]'
+    label: One existing system leads
+    outcome: leading
+    scores:
+      consistency: 4
+      quality: 3
+      source_change: 2
+      control: 4
+      effort: 4
+    because:
+      consistency: "The others have the same values, once their copy is refreshed."
+      quality: "Corrected in one place, with the checks that this system happens to have."
+      source_change: "The others stop editing, and need a copy."
+      control: "Changed in one system only, which belongs to one department."
+      effort: "No new system, only copies to the others."
   - option: '[[Master Data Hub]]'
     label: Registry style
     outcome: registry
@@ -99,6 +114,7 @@ scoring_model:
       control: "Data is changed in the hub only."
       effort: "Applications and ways of working have to change."
 assesses:
+- '[[One Existing System Leads]]'
 - '[[Master Data Hub]]'
 supports:
 - '[[Select Master Data Hub Style]]'
@@ -117,6 +133,7 @@ Make the trade-offs between styles of a [[Master Data Hub]] explicit. The [[Mast
 <!-- BEGIN GENERATED -->
 | Option | Same values in every system (w1) | Better data quality (w1) | Few changes to source systems (w1) | Central control over changes (w1) | Low effort to build and run (w1) | Weighted |
 |---|---|---|---|---|---|---|
+| One existing system leads ([[One Existing System Leads]]) | 4 | 3 | 2 | 4 | 4 | 68.0% |
 | Registry style ([[Master Data Hub]]) | 2 | 2 | 5 | 1 | 4 | 56.0% |
 | Consolidation style ([[Master Data Hub]]) | 3 | 3 | 5 | 2 | 3 | 64.0% |
 | Coexistence style ([[Master Data Hub]]) | 4 | 4 | 2 | 3 | 1 | 56.0% |
@@ -124,6 +141,12 @@ Make the trade-offs between styles of a [[Master Data Hub]] explicit. The [[Mast
 
 Why these scores:
 
+- **One existing system leads ([[One Existing System Leads]])**
+    - Same values in every system, 4: The others have the same values, once their copy is refreshed.
+    - Better data quality, 3: Corrected in one place, with the checks that this system happens to have.
+    - Few changes to source systems, 2: The others stop editing, and need a copy.
+    - Central control over changes, 4: Changed in one system only, which belongs to one department.
+    - Low effort to build and run, 4: No new system, only copies to the others.
 - **Registry style ([[Master Data Hub]])**
     - Same values in every system, 2: Links the records, but every system keeps its own values.
     - Better data quality, 2: Finds duplicates, but does not correct them in the sources.

@@ -41,6 +41,7 @@ Objects are listed if their `domain` is **Data Integration** or they live in `09
 - [[Live Data Share]] `DA-PAT-0092` · proposed — Give the receiver the right to read a chosen part of your tables where they are, without sending a copy.
 - [[Message Queue]] `DA-PAT-0058` · proposed — The sender puts work in a queue and goes on, and one receiver handles each message at its own pace.
 - [[Micro-Batch Processing]] `DA-PAT-0026` · proposed — Process new data in small groups every few minutes, with the tools and habits of batch processing.
+- [[One Script for All Steps]] `DA-PAT-0138` · proposed — Put all steps of a small pipeline in one script that runs them in order, stops at the first mistake, and is started by one timer.
 - [[Parallel Change]] `DA-PAT-0062` · proposed — Offer the old and the new form together for a while, let users move, and then remove the old form.
 - [[Partner Interface]] `DA-PAT-0091` · proposed — Let the partner ask a question and get just the answer it is allowed to see.
 - [[Polling for Changes]] `DA-PAT-0133` · proposed — Offer a list of changes, and let each receiver collect what is new when it suits them.

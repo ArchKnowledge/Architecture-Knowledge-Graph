@@ -99,7 +99,9 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Object Storage]] `DA-PAT-0055` · proposed — Keep files as whole objects in cheap, almost unlimited storage, and keep what you know about them in a database.
 - [[Old Data Kept in Place]] `DA-PAT-0075` · proposed — Keep old data in the same system, but divided by age, so that daily work is not slowed down and a whole period can be removed at once.
 - [[One Application with Modules]] `DA-PAT-0112` · proposed — Build and release one application, with firm borders between the parts inside it.
+- [[One Existing System Leads]] `DA-PAT-0137` · proposed — Let one of the systems that you already have be the only place where the data is changed, and let all others take a copy.
 - [[One Part as a Separate Service]] `DA-PAT-0113` · proposed — Keep one application, and move only the part that has very different needs to a service of its own.
+- [[One Script for All Steps]] `DA-PAT-0138` · proposed — Put all steps of a small pipeline in one script that runs them in order, stops at the first mistake, and is started by one timer.
 - [[Own Data Centre]] `DA-PAT-0117` · proposed — Run the application on your own equipment, in your own building or a rented room, with your own people.
 - [[Own Keys in the Key Service]] `DA-PAT-0105` · proposed — Make your own keys in the key service of the platform, and decide yourself who may use them and when they stop.
 - [[Parallel Change]] `DA-PAT-0062` · proposed — Offer the old and the new form together for a while, let users move, and then remove the old form.
