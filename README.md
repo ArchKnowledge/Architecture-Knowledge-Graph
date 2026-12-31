@@ -140,12 +140,12 @@ python 00-system/validation/dakb.py assistant-test --answers answers.json
 | assessment | 3 |
 | governance-rule | 3 |
 | capability | 2 |
+| process | 2 |
 | recommendation-rule | 2 |
 | framework | 1 |
-| process | 1 |
 | requirement | 1 |
 
-**481 knowledge objects · 1229 typed relationships · 59 relationship types · 25 domains · 76 validation rules.** Lifecycle: 481 proposed.
+**482 knowledge objects · 1230 typed relationships · 59 relationship types · 25 domains · 76 validation rules.** Lifecycle: 482 proposed.
 <!-- END GENERATED -->
 
 </details>

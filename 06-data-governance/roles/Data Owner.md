@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-31
 sources:
@@ -61,7 +61,7 @@ Business domain authority; data literacy; ability to weigh risk.
 
 ## Escalation Paths
 
-Cross-domain conflicts → [[Architecture Board]] or data governance council.
+Cross-domain conflicts → [[Architecture Board]] or data governance council; see [[Settling a Disagreement about Shared Data]].
 
 ## Related Governance Processes
 
