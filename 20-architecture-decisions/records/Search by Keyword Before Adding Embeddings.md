@@ -18,6 +18,7 @@ updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.6.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.7.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/287", note: "Prepared by an AI assistant. Verdict: good, given on a description and the main figures. The exact words of the change were not shown."}
 summary: Let assistants search the knowledge graph by keyword, with a decision also findable by its options and example situations and with a list of everyday words, and offer a small embedding model as an optional extra now that a measurement shows that it is worth its cost.
 decision_status: proposed
 governed-by:
