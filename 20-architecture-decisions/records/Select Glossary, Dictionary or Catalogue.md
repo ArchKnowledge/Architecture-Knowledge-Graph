@@ -15,13 +15,14 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "IBM, What is a data catalog?, https://www.ibm.com/think/topics/data-catalog"
   - "OpenMetadata documentation, version 2.1, Glossary, https://docs.open-metadata.org/latest/how-to-guides/data-governance/glossary"
 evidence:
   - {type: source-check, ref: "IBM, What is a data catalog?, data catalog vs. data dictionary", date: 2026-12-30, note: "Grade C, a supplier. Supports the difference between a catalogue and a dictionary. The glossary is not in this comparison. Checked by an AI assistant."}
   - {type: source-check, ref: "OpenMetadata, Glossary", date: 2026-12-30, note: "Grade C, the documentation of a product. Supports: terms of a glossary are attached to data in a catalogue, so the two work together. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/239", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Reusable decision record for choosing what you need first - a business glossary, a data dictionary or a data catalogue.
 aliases:
 - Business Glossary or Data Dictionary or Data Catalogue

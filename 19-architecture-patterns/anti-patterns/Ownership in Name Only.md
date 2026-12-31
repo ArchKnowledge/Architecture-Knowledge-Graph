@@ -13,13 +13,14 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-31
 sources:
   - "Bode et al., Towards Avoiding the Data Mess: Industry Insights from Data Mesh Implementations, 2024 version, https://arxiv.org/abs/2302.01713"
 evidence:
   - {type: source-check, ref: "Bode et al. 2024, section 4", date: 2026-12-23, note: "Grade B, 15 interviews. Supports: teams use new terms without real change, see data products as extra work, and lack people and money. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/239", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: Teams are declared owners of their data, but get no time, people or authority for it, so nothing changes except the words.
 mitigated-by:
 - '[[Data Has an Accountable Owner]]'
@@ -54,7 +55,7 @@ Ask three owners what they decided last month, and how much time they have for i
 
 ## Remediation
 
-Start with one or two teams that want it. Give them named people and time. Show a result that others can use, and only then go on. Agree what an owner may decide: [[Decision Rights Model]].
+Start with one or two teams that want it. Give them named people and time. Put the data work in the goals of the owner, so that other work does not always win. Show a result that others can use, and only then go on. Agree what an owner may decide: [[Decision Rights Model]].
 
 ## Alternative Patterns
 
