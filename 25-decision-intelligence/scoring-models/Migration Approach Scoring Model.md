@@ -10,9 +10,9 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-23
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
@@ -87,10 +87,29 @@ scoring_model:
       interfaces: "The stream of changes has to be built, and is thrown away afterwards."
       duration: "One switch, after the time that is needed to build and compare the copy."
       inseparable: "Everything is copied and switched together, so nothing has to be split."
+  - option: '[[Small Job by Hand]]'
+    only_when:
+    - fact: migration.few_records
+      equals: true
+    scores:
+      downtime: 3
+      impact: 4
+      learning: 4
+      interfaces: 5
+      duration: 3
+      inseparable: 4
+    because:
+      downtime: "People can go on, but changes in those days have to be made in both systems."
+      impact: "Every record is checked, and the old data stays as it was."
+      learning: "People see each strange record while they move it."
+      interfaces: "Nothing is built between old and new."
+      duration: "A few days for little data, and not possible for much."
+      inseparable: "Everything moves in the same few days, so nothing has to be split."
 assesses:
 - '[[Big Bang Data Migration]]'
 - '[[Phased Data Migration]]'
 - '[[Migration with a Running Copy]]'
+- '[[Small Job by Hand]]'
 supports:
 - '[[Select Data Migration Approach]]'
 part-of:
@@ -111,6 +130,7 @@ Make the trade-offs between migration approaches explicit. The [[Data Migration 
 | [[Big Bang Data Migration]] | 1 | 1 | 2 | 5 | 4 | 5 | 60.0% |
 | [[Phased Data Migration]] | 4 | 4 | 5 | 1 | 2 | 1 | 56.7% |
 | [[Migration with a Running Copy]] | 5 | 2 | 3 | 2 | 3 | 5 | 66.7% |
+| [[Small Job by Hand]] | 3 | 4 | 4 | 5 | 3 | 4 | 76.7% |
 
 Why these scores:
 
@@ -135,6 +155,17 @@ Why these scores:
     - Few temporary interfaces, 2: The stream of changes has to be built, and is thrown away afterwards.
     - Short total duration, 3: One switch, after the time that is needed to build and compare the copy.
     - Works for data that cannot be split, 5: Everything is copied and switched together, so nothing has to be split.
+- **[[Small Job by Hand]]**
+    - Short interruption, 3: People can go on, but changes in those days have to be made in both systems.
+    - Small impact when something goes wrong, 4: Every record is checked, and the old data stays as it was.
+    - Learning along the way, 4: People see each strange record while they move it.
+    - Few temporary interfaces, 5: Nothing is built between old and new.
+    - Short total duration, 3: A few days for little data, and not possible for much.
+    - Works for data that cannot be split, 4: Everything moves in the same few days, so nothing has to be split.
+
+Only in some situations:
+
+- **[[Small Job by Hand]]** takes part only when: Is it so little data that people can move it with their own hands and check every record within a few days? → yes
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->

@@ -23,7 +23,7 @@ import sys
 import dakb
 import reviews
 from decision_engine import (UNKNOWN, ask, candidates, combine, condition_text, conditions_on, describe, expected, explore, facts_vocabulary,
-                             find_object, first_place, first_place_text, option_label, option_record, parse_pairs, question, read_facts, ref_record, rule_applies, score, scored_option, targets, weak_on)
+                             find_object, first_place, fitting, first_place_text, option_label, option_record, parse_pairs, question, read_facts, ref_record, rule_applies, score, scored_option, targets, weak_on)
 
 LOGIC_TYPES = ("decision-tree", "recommendation-rule", "scoring-model")
 APPROVED = {"approved", "published", "implemented"}
@@ -246,7 +246,7 @@ def advise(g, key: str, facts: dict | None = None, weights: dict | None = None) 
 
     comparison = []
     for m in logic["scoring-model"] if advice else []:  # without advice, a ranking would be read as the advice
-        model = m.meta["scoring_model"]
+        model = fitting(m.meta["scoring_model"], facts)
         w = {c["id"]: weights.get(c["id"], c["weight"]) for c in model["criteria"]}
         ranking = score(model, w)
         comparison.append({"model": ref_record(g, m.stem), "weights": w, "first_place": first_place(model, w),

@@ -10,9 +10,9 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.0
+version: 0.4.0
 created: 2026-12-23
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/231", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The reviewer was shown the new scores and two totals."}
@@ -129,12 +129,33 @@ scoring_model:
       source_change: "Needs read access only."
       effort: "Quick to set up; there are no copies to manage."
       independence: "Without the source there is no answer."
+  - option: '[[Small Job by Hand]]'
+    only_when:
+    - fact: integration.rare_and_small
+      equals: true
+    scores:
+      freshness: 1
+      source_load: 5
+      history: 2
+      meaning: 3
+      source_change: 5
+      effort: 4
+      independence: 4
+    because:
+      freshness: "As old as the last time that somebody did it."
+      source_load: "One small export, a few times a year."
+      history: "Only if each export is kept, with its date."
+      meaning: "The person can explain the figures and add a note."
+      source_change: "Uses the screens and exports that are already there."
+      effort: "Nothing to build or run, but the same work again each time."
+      independence: "The receiver has its own copy, as old as the last time."
 assesses:
 - '[[Batch Extract-Transform-Load]]'
 - '[[Micro-Batch Processing]]'
 - '[[Change Data Capture]]'
 - '[[Event-Driven Integration]]'
 - '[[Data Virtualization]]'
+- '[[Small Job by Hand]]'
 supports:
 - '[[Select Data Integration Style]]'
 part-of:
@@ -157,6 +178,7 @@ Make the trade-offs between integration styles explicit. The [[Data Integration 
 | [[Change Data Capture]] | 5 | 4 | 4 | 1 | 4 | 2 | 4 | 68.6% |
 | [[Event-Driven Integration]] | 5 | 4 | 3 | 5 | 2 | 2 | 4 | 71.4% |
 | [[Data Virtualization]] | 5 | 1 | 1 | 3 | 4 | 4 | 1 | 54.3% |
+| [[Small Job by Hand]] | 1 | 5 | 2 | 3 | 5 | 4 | 4 | 68.6% |
 
 Why these scores:
 
@@ -200,6 +222,18 @@ Why these scores:
     - No change to the source application, 4: Needs read access only.
     - Low effort to build and run, 4: Quick to set up; there are no copies to manage.
     - Works when the source is down, 1: Without the source there is no answer.
+- **[[Small Job by Hand]]**
+    - Fresh data, 1: As old as the last time that somebody did it.
+    - Low load on the source, 5: One small export, a few times a year.
+    - Keeps history, 2: Only if each export is kept, with its date.
+    - Carries business meaning, 3: The person can explain the figures and add a note.
+    - No change to the source application, 5: Uses the screens and exports that are already there.
+    - Low effort to build and run, 4: Nothing to build or run, but the same work again each time.
+    - Works when the source is down, 4: The receiver has its own copy, as old as the last time.
+
+Only in some situations:
+
+- **[[Small Job by Hand]]** takes part only when: Is the data needed only a few times a year, and is it so little that one person can copy and check it within an hour or two? → yes
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->

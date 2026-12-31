@@ -39,7 +39,7 @@ An architect has to be able to defend or reject an advice. The result has four p
 | `advice` | The outcomes that fit the answers. See below |
 | `reasons` | `path`: questions and answers in order. `rules`: rules that applied. `undetermined_rules`: rules that need a fact which is not known. `principles`: the principles behind it |
 | `would_change` | For every answer that matters: the other answer, and the advice or question that then follows |
-| `comparison` | Per scoring model: the weights, the ranking, and how firm the first place is. Empty while there is no advice |
+| `comparison` | Per scoring model: the weights, the ranking, and how firm the first place is. An option that only fits some situations takes part when the answers allow it. Empty while there is no advice |
 | `conflicts` | Where the tree, the rules and the scores with the user's own weights disagree |
 | `missing_facts` | Questions without an answer. Ask those with `required: true` first |
 | `unknown_facts` | Facts that the user does not know. `changes_advice` is the share of the situations still possible in which the answer matters: 0 means never, 1 means always |

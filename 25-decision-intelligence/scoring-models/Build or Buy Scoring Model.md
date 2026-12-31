@@ -10,9 +10,9 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
@@ -90,11 +90,28 @@ scoring_model:
       freedom: "You decide about every change."
       effort: "All maintenance and knowledge is yours."
       exit: "No supplier holds you, but the knowledge is with a few people."
+  - option: '[[One Shared Spreadsheet]]'
+    only_when:
+    - fact: sourcing.office_programs_enough
+      equals: true
+    scores:
+      speed: 5
+      fit: 2
+      freedom: 4
+      effort: 4
+      exit: 5
+    because:
+      speed: "The programs are already there."
+      fit: "You can make any list, but it guards few rules."
+      freedom: "You change it yourself, within what the program can do."
+      effort: "Nothing to maintain, but somebody has to keep the list clean."
+      exit: "A list is easy to move to something else."
 assesses:
 - '[[Reuse of Existing Software]]'
 - '[[Ready-Made Software]]'
 - '[[Custom Part Beside a Product]]'
 - '[[Custom Software]]'
+- '[[One Shared Spreadsheet]]'
 supports:
 - '[[Select Build or Buy]]'
 part-of:
@@ -116,6 +133,7 @@ Make the trade-offs between ways to get software explicit. The [[Build or Buy De
 | [[Ready-Made Software]] | 4 | 1 | 2 | 4 | 2 | 52.0% |
 | [[Custom Part Beside a Product]] | 3 | 4 | 4 | 2 | 3 | 64.0% |
 | [[Custom Software]] | 1 | 5 | 5 | 1 | 4 | 64.0% |
+| [[One Shared Spreadsheet]] | 5 | 2 | 4 | 4 | 5 | 80.0% |
 
 Why these scores:
 
@@ -143,6 +161,16 @@ Why these scores:
     - Free to change it, 5: You decide about every change.
     - Little work and knowledge of your own, 1: All maintenance and knowledge is yours.
     - Easy to leave or replace, 4: No supplier holds you, but the knowledge is with a few people.
+- **[[One Shared Spreadsheet]]**
+    - Soon in use, 5: The programs are already there.
+    - Fits a special task, 2: You can make any list, but it guards few rules.
+    - Free to change it, 4: You change it yourself, within what the program can do.
+    - Little work and knowledge of your own, 4: Nothing to maintain, but somebody has to keep the list clean.
+    - Easy to leave or replace, 5: A list is easy to move to something else.
+
+Only in some situations:
+
+- **[[One Shared Spreadsheet]]** takes part only when: Can you do it well enough with the office programs that you have, such as a shared list, a form and a calendar? → yes
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->

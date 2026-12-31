@@ -10,9 +10,9 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.1
+version: 0.2.2
 created: 2026-12-23
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/231", note: "Prepared by an AI assistant. Verdict: good, without changes. All scores were shown to the reviewer, without the reasons."}
@@ -140,4 +140,4 @@ Use the reasons in the discussion rather than the totals, and record the chosen 
 
 ## Limitations
 
-Scores are not measurements. An option with a high total can still fail a requirement that the tree asks about.
+Scores are not measurements. An option with a high total can still fail a requirement that the tree asks about. Working without a data team is not in this table, because there is nothing to compare: the decision tree asks about it.

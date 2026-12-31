@@ -10,9 +10,9 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/187", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
@@ -129,6 +129,22 @@ scoring_model:
       speed: "Fast for large files, slow for many small ones."
       growth: "Practically without limit."
       effort: "Little to run, but access rules need care."
+  - option: '[[One Shared Spreadsheet]]'
+    only_when:
+    - fact: datastore.one_simple_list
+      equals: true
+    scores:
+      questions: 2
+      rules: 1
+      speed: 3
+      growth: 1
+      effort: 5
+    because:
+      questions: "Filtering and adding up are easy, but combining several lists is not."
+      rules: "At best it refuses a wrong value in a cell."
+      speed: "Fast enough while the list is short."
+      growth: "One file, for a few people."
+      effort: "Nothing to build, and everybody knows it."
 assesses:
 - '[[Relational Database]]'
 - '[[Document Database]]'
@@ -137,6 +153,7 @@ assesses:
 - '[[Column-Oriented Database]]'
 - '[[Search Index]]'
 - '[[Object Storage]]'
+- '[[One Shared Spreadsheet]]'
 supports:
 - '[[Select Data Store]]'
 part-of:
@@ -161,6 +178,7 @@ Make the trade-offs between kinds of data stores explicit. The [[Data Store Deci
 | [[Column-Oriented Database]] | 4 | 2 | 5 | 4 | 3 | 72.0% |
 | [[Search Index]] | 3 | 1 | 5 | 4 | 2 | 60.0% |
 | [[Object Storage]] | 1 | 1 | 3 | 5 | 4 | 56.0% |
+| [[One Shared Spreadsheet]] | 2 | 1 | 3 | 1 | 5 | 48.0% |
 
 Why these scores:
 
@@ -206,6 +224,16 @@ Why these scores:
     - Fast for its main task, 3: Fast for large files, slow for many small ones.
     - Grows over many servers, 5: Practically without limit.
     - Little extra work and knowledge, 4: Little to run, but access rules need care.
+- **[[One Shared Spreadsheet]]**
+    - New questions later need no new design, 2: Filtering and adding up are easy, but combining several lists is not.
+    - The database guards the rules, 1: At best it refuses a wrong value in a cell.
+    - Fast for its main task, 3: Fast enough while the list is short.
+    - Grows over many servers, 1: One file, for a few people.
+    - Little extra work and knowledge, 5: Nothing to build, and everybody knows it.
+
+Only in some situations:
+
+- **[[One Shared Spreadsheet]]** takes part only when: Is it one simple list of at most a few thousand lines, which a few people change and no other system needs? → yes
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->

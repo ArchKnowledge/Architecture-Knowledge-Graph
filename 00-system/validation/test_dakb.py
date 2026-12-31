@@ -161,6 +161,7 @@ CASES = {
     "only anti-patterns can be avoided": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required").replace("recommends: []", 'recommends: [], avoid: ["[[B]]"]')), obj("B", "DA-CON-9002")],
     "E102-scoring-model": [obj("S", "DA-SCM-9001", type="scoring-model", extra='scoring_model: {scale: {min: 1, max: 5}, criteria: [{id: c, name: C, weight: 1}], options: [{option: "[[B]]", scores: {}}]}\nassesses: ["[[B]]"]'), obj("B", "DA-CON-9002")],
     "needs a reason in `because`": [obj("S", "DA-SCM-9001", type="scoring-model", extra='scoring_model: {scale: {min: 1, max: 5}, criteria: [{id: c, name: C, weight: 1}], options: [{option: "[[B]]", scores: {c: 3}}]}\nassesses: ["[[B]]"]'), obj("B", "DA-CON-9002")],
+    "`only_when` fact": [obj("S", "DA-SCM-9001", type="scoring-model", extra='scoring_model: {scale: {min: 1, max: 5}, criteria: [{id: c, name: C, weight: 1}], options: [{option: "[[B]]", scores: {c: 1}, because: {c: Why}, only_when: [{fact: no.such_fact, equals: true}]}]}\nassesses: ["[[B]]"]'), obj("B", "DA-CON-9002")],
     "need a different `label` each": [obj("S", "DA-SCM-9001", type="scoring-model", extra='scoring_model: {scale: {min: 1, max: 5}, criteria: [{id: c, name: C, weight: 1}], options: [{option: "[[B]]", scores: {c: 3}, because: {c: x}}, {option: "[[B]]", scores: {c: 2}, because: {c: y}}]}\nassesses: ["[[B]]"]'), obj("B", "DA-CON-9002")],
     "E103-recommendation-rule": [obj("R", "DA-RRL-9001", type="recommendation-rule", extra='rule: {when: [{fact: nope, equals: true}], recommend: ["[[B]]"]}\nrecommends: ["[[B]]"]'), obj("B", "DA-CON-9002")],
     "must have exactly the answers": [obj("T", "DA-DTR-9001", type="decision-tree", extra=TREE.format(fact="history.required").replace(', "no": {outcome: b}', "")), obj("B", "DA-CON-9002")],
@@ -284,6 +285,15 @@ def engine_tests() -> list:
     firm = [de.first_place(small, w) for w in (even, no_b)]
     results.append((weak == [["Safe"], [], []] and firm[0] == {"options": ["X"], "changes_if_doubled": [{"criterion": "Safe", "options": ["Y"]}]}
                     and firm[1] == {"options": ["X"], "changes_if_doubled": []}, "score: names the weak points and what would change the first place", f"{weak} {firm}"))
+    few = {**small, "options": [*small["options"], {"option": "[[Z]]", "scores": {"a": 5, "b": 5}, "only_when": [{"fact": "migration.few_records", "equals": True}]}]}
+    fit = [[de.option_label(o) for o in de.fitting(few, f)["options"]] for f in ({}, {"migration.few_records": False}, {"migration.few_records": True}, {"migration.few_records": "unknown"})]
+    results.append((fit == [["X", "Y"], ["X", "Y"], ["X", "Y", "Z"], ["X", "Y", "Z"]] and de.only_when_text(few["options"][2]).endswith("→ yes") and de.only_when_text(small["options"][0]) == "",
+                    "score: an option for some situations only takes part when the answers allow it", f"{fit}"))
+    found = {x: [o["title"] for c in advisor.advise(g, "DA-ADR-0009", {"migration.few_records": x, **({} if x else {
+        "migration.data_profiled": True, "migration.downtime_tolerated": True, "migration.partitionable": False})})["comparison"] for o in c["ranking"]] for x in (True, False)}
+    r = run_tool("score", "Migration Approach Scoring Model")
+    results.append(("Small Job by Hand" in found[True] and found[False] and "Small Job by Hand" not in found[False]
+                    and "only when: " in r.stdout and "First: Small Job by Hand" not in r.stdout, "score: work by hand is not compared for a large migration", f"{found}\n{r.stdout}"))
     r = run_tool("score", "History Strategy Scoring Model", "--weight", "retroactive=5")
     first = next((l for l in r.stdout.splitlines() if "%" in l), "")
     results.append(("Bitemporal Data Model" in first, "scoring model re-ranks with weights", r.stdout + r.stderr))

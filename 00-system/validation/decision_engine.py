@@ -15,8 +15,9 @@ decision tree (`decision_logic`)
 scoring model (`scoring_model`)
     scale: {min: 1, max: 5}
     criteria: [{id, name, weight}]
-    options:  [{option: "[[X]]", scores: {criterion-id: n}, because: {criterion-id: "one line"}, label: ...?, outcome: ...?}]
+    options:  [{option: "[[X]]", scores: {criterion-id: n}, because: {criterion-id: "one line"}, label: ...?, outcome: ...?, only_when: ...?}]
     `label` names a variant of an object, for example a style; `outcome` is the outcome of the tree that chooses it
+    `only_when` holds conditions, as in a rule: without them the option would win a comparison that it has no place in
 
 recommendation rule (`rule`)
     when:      [{fact: history.retroactive_corrections, equals: true}, ...]
@@ -186,7 +187,7 @@ def check(v, objs) -> None:
         if d.otype == "decision-tree" and m.get("decision_logic") is not None:
             check_tree(v, d, m["decision_logic"], facts)
         if d.otype == "scoring-model":
-            check_scoring(v, d, m.get("scoring_model"))
+            check_scoring(v, d, m.get("scoring_model"), facts)
         if d.otype == "recommendation-rule":
             check_rule(v, d, m.get("rule"), facts)
         if d.otype == "framework" and m.get("stages") is not None:
@@ -291,7 +292,7 @@ def option_label(o: dict) -> str:
     return o.get("label") or next(iter(targets([o.get("option")])), "")
 
 
-def check_scoring(v, d, model) -> None:
+def check_scoring(v, d, model, facts) -> None:
     def bad(msg):
         v.err("E102-scoring-model", d, msg)
     if not isinstance(model, dict):
@@ -325,6 +326,11 @@ def check_scoring(v, d, model) -> None:
         for k, val in sc.items():
             if not isinstance(val, (int, float)) or (isinstance(lo, (int, float)) and not lo <= val <= hi):
                 bad(f"option {o.get('option')} score {k}={val} outside scale")
+        for c in o.get("only_when") or []:
+            if c.get("fact") not in facts:
+                bad(f"option {o.get('option')}: `only_when` fact '{c.get('fact')}' not in decision-facts.yaml")
+            elif wrong := check_condition(c, facts[c["fact"]]):
+                bad(f"option {o.get('option')}: `only_when` {c!r}: {wrong}")
 
 
 def check_rule(v, d, rule, facts) -> None:
@@ -574,6 +580,20 @@ def score(model: dict, weights: dict | None = None) -> list[tuple[dict, float]]:
     return sorted(res, key=lambda x: -x[1])
 
 
+def fitting(model: dict, facts: dict | None = None) -> dict:
+    """The model without the options that have no place in this situation: a condition is not met, or nobody asked about it."""
+    facts = facts or {}
+    return {**model, "options": [o for o in model["options"] if all(facts.get(c["fact"]) == UNKNOWN or holds(c, facts.get(c["fact"]))
+                                                                   for c in o.get("only_when") or [])]}
+
+
+def only_when_text(o: dict) -> str:
+    """'<question> → yes' for an option that takes part under a condition, otherwise nothing."""
+    vocab = facts_vocabulary()
+    return " and ".join(f"{vocab[c['fact']]['question']} → {({True: 'yes', False: 'no'}.get(c[op], c[op]))}"
+                        for c in o.get("only_when") or [] for op in sorted(OPERATORS & set(c)))
+
+
 def weak_on(model: dict, o: dict, weights: dict) -> list[str]:
     """Criteria that count and on which the option has the lowest score there is. A total hides these."""
     return [c["name"] for c in model["criteria"] if o["scores"][c["id"]] == model["scale"]["min"] and weights[c["id"]] > 0]
@@ -597,7 +617,7 @@ def first_place_text(f: dict) -> str:
 def scored_option(g, o: dict) -> dict:
     """What a consumer needs to know about a scored option, including why it got its scores."""
     return {**ref_record(g, targets([o["option"]])[0]), **({"label": o["label"]} if o.get("label") else {}),
-            "scores": o["scores"], "because": o["because"]}
+            "scores": o["scores"], "because": o["because"], **({"only_when": only_when_text(o)} if o.get("only_when") else {})}
 
 
 def cmd_score(args) -> int:
@@ -612,7 +632,7 @@ def cmd_score(args) -> int:
         print(json.dumps({"model": ref_record(g, d.stem), "epistemic_status": d.meta.get("epistemic_status"),
                           "weights": {c["id"]: weights.get(c["id"], c["weight"]) for c in model["criteria"]},
                           "ranking": [{**scored_option(g, o), "score": pct, "weak_on": weak_on(model, o, used)} for o, pct in score(model, weights)],
-                          "first_place": first_place(model, used)},
+                          "first_place": first_place(fitting(model), used)},
                          indent=2, ensure_ascii=False, default=str))
         return 0
     print(f"SCORING MODEL  {d.meta['title']} [{d.meta['id']}]  (confidence: {d.meta.get('confidence')}, {d.meta.get('epistemic_status')})")
@@ -620,8 +640,10 @@ def cmd_score(args) -> int:
     names = {c["id"]: c["name"] for c in model["criteria"]}
     for o, pct in score(model, weights):
         print(f"  {pct:5.1f}%  {o['label'] + ': ' if o.get('label') else ''}{describe(g, targets([o['option']])[0])}")
+        if o.get("only_when"):
+            print(f"            only when: {only_when_text(o)}")
         print("\n".join(f"            {o['scores'][c]} {names[c]}: {o['because'][c]}" for c in names))
-    print(first_place_text(first_place(model, used)))
+    print(first_place_text(first_place(fitting(model), used)))
     print("Scores are expert judgement; adjust weights with --weight CRITERION=W to reflect your context.")
     return 0
 
@@ -702,6 +724,8 @@ def render_markdown(d) -> str | None:
         rows = [f"| {name[option_label(o)]} | " + " | ".join(str(o["scores"][c["id"]]) for c in crit) + f" | {ranking[option_label(o)]}% |" for o in model["options"]]
         why = ["", "Why these scores:", ""] + [x for o in model["options"] for x in
                [f"- **{name[option_label(o)]}**", *(f"    - {c['name']}, {o['scores'][c['id']]}: {o['because'][c['id']]}" for c in crit)]]
+        if special := [o for o in model["options"] if o.get("only_when")]:
+            why += ["", "Only in some situations:", ""] + [f"- **{name[option_label(o)]}** takes part only when: {only_when_text(o)}" for o in special]
         return "\n".join([head, sep] + rows + why) + f"\n\nScale {model['scale']['min']}–{model['scale']['max']}. Weighted score = Σ(weight × score) / (Σ weights × max).\n"
     if d.otype == "recommendation-rule" and m.get("rule"):
         rule = m["rule"]
