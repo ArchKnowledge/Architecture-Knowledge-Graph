@@ -24,6 +24,7 @@ evidence:
   - {type: source-check, ref: "UK Government 2026, Managing legacy technology", date: 2026-12-31, note: "Grade B. Supports: improving all the time and retiring technology gradually is generally cheaper and simpler than one large project; and the reasons to move away, such as costs, support that ends and risk. Checked by an AI assistant."}
   - {type: source-check, ref: "Budzier and Flyvbjerg 2013, abstract", date: 2026-12-31, note: "Grade B, 1,355 projects of governments, on average large ones. Supports: most projects stay within budget, but 18 percent go far over it, and with standard software 24 percent. It does not compare replacing with improving. Checked by an AI assistant."}
   - {type: source-check, ref: "Polites and Karahanna 2012, abstract", date: 2026-12-31, note: "Grade B. Supports: habit and what was already spent make people hold on to the system they have. It is about users, and not about the decision to buy. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/275", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Keep the software that you have, and solve what is missing with settings, a small change or a small part beside it.
 aliases:
 - Improve What You Have
