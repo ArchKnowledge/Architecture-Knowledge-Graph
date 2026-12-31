@@ -17,6 +17,7 @@ Objects are listed if their `domain` is **Templates & Artifacts** or they live i
 <!-- BEGIN GENERATED -->
 ### Templates
 
+- [[Critical Data Element Register]] `DA-TPL-0005` · proposed — What to write down about each critical data element - why it is critical, who owns it, where it is, when it is good enough and which chec...
 - [[Data Model Review Checklist]] `DA-TPL-0003` · proposed — Checklist for reviewing a data model at its layer, derived from the principles, patterns and anti-patterns in this knowledge base.
 - [[Data Quality Rule Specification]] `DA-TPL-0001` · proposed — Specification template for a single data quality rule, including dimension, owner, severity, gate and remediation route.
 - [[Governance RACI Matrix]] `DA-TPL-0002` · proposed — RACI template mapping governance decisions per layer to the roles defined in this knowledge base.

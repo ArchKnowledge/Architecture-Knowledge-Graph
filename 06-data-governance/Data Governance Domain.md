@@ -17,6 +17,7 @@ Objects are listed if their `domain` is **Data Governance** or they live in `06-
 <!-- BEGIN GENERATED -->
 ### Concepts
 
+- [[Critical Data Element]] `DA-CON-0053` · proposed — A piece of data on which an important decision, a duty or the work itself depends, and which does serious harm there when it is wrong, mi...
 - [[Data Governance]] `DA-CON-0018` · proposed — The exercise of authority, control and shared decision-making over the management of data assets — who may decide what about data, on whi...
 - [[Data Ownership]] `DA-CON-0019` · proposed — The assignment of accountability for a defined set of data — its meaning, quality, access and lifecycle — to a business role with the aut...
 - [[Data Product]] `DA-CON-0032` · proposed — A set of data that a team offers to others and keeps working for them, with an owner, a description, agreed quality and everything needed...
@@ -29,23 +30,32 @@ Objects are listed if their `domain` is **Data Governance** or they live in `06-
 
 ### Patterns
 
+- [[Basic Rules for All Data]] `DA-PAT-0153` · proposed — Give all data the same few simple rules, and keep extra care for the data that can do harm.
 - [[Central Data Governance]] `DA-PAT-0145` · proposed — One central group makes the rules for definitions, names and quality, and every domain must follow them.
 - [[Central Data Team]] `DA-PAT-0034` · proposed — One team collects, prepares and delivers data for the whole organisation, while business owners stay accountable for its meaning.
 - [[Central Team with Embedded Specialists]] `DA-PAT-0124` · proposed — One central team builds and maintains the shared data, while some of its people work in the departments and learn to know the data there.
+- [[Check Where the Data Is Used]] `DA-PAT-0152` · proposed — Let the people or the program that use the data check it just before the use, and report what is wrong to the source.
 - [[Federated Data Governance]] `DA-PAT-0146` · proposed — The domains decide about their own data, and together they set a short list of rules that all must follow.
 - [[Federated Data Ownership]] `DA-PAT-0035` · proposed — Business teams own and deliver their own data products, while a central group sets the few rules that all must follow and offers a shared...
+- [[Full Care for Critical Data]] `DA-PAT-0151` · proposed — Give a critical data element an owner, a limit, a known origin and checks from the source to its use.
 - [[Local Data Governance]] `DA-PAT-0147` · proposed — Each domain makes its own rules, and domains only agree on standards for the data that they really exchange.
 
 ### Anti-Patterns
 
 - [[Data Sent Without an Agreement]] `DA-APT-0020` · proposed — Somebody sends data to another organisation because it was asked for, without agreeing what it may be used for.
 - [[Data Silos by Design]] `DA-APT-0009` · proposed — Every team builds its own data in its own way, without shared rules, so the data of two teams can no longer be combined.
+- [[Everything Is Critical]] `DA-APT-0029` · proposed — The list of critical data grows until it holds nearly everything, so that nothing gets extra care any more.
 - [[Ownership in Name Only]] `DA-APT-0008` · proposed — Teams are declared owners of their data, but get no time, people or authority for it, so nothing changes except the words.
 
 ### Decisions
 
 - [[Select Data Governance Model]] `DA-ADR-0047` · proposed — Reusable decision record for choosing who makes the rules for data - one central group, the domains together with a short list for all, o...
 - [[Select Data Ownership Model]] `DA-ADR-0017` · proposed — Reusable decision record for choosing between one central data team, a central team with people in the departments, and business teams th...
+- [[Select Level of Care for a Data Element]] `DA-ADR-0049` · proposed — Reusable decision record for finding out whether a piece of data is critical, and how much care it needs - full care, a check where it is...
+
+### Reference Architectures
+
+- [[Critical Data Element Reference Architecture]] `DA-RAR-0005` · proposed — Reference architecture for detecting, recognising, registering and managing the few data elements that may not be wrong.
 
 ### Governance Models & Processes
 
@@ -87,4 +97,8 @@ Objects are listed if their `domain` is **Data Governance** or they live in `06-
 ### Assessment Criteria
 
 - [[Data Ownership Is Assigned]] `DA-ACR-0001` · proposed — Do all governed data sets and key concepts have an accountable owner with real decision authority?
+
+### Templates
+
+- [[Critical Data Element Register]] `DA-TPL-0005` · proposed — What to write down about each critical data element - why it is critical, who owns it, where it is, when it is good enough and which chec...
 <!-- END GENERATED -->

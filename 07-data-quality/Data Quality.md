@@ -13,7 +13,7 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.0
+version: 0.3.1
 created: 2026-09-29
 updated: 2026-12-31
 sources:
@@ -45,6 +45,8 @@ supported-by:
 Data Quality is the degree to which data is fit for its intended uses, assessed against explicit requirements along defined [[Data Quality Dimension|quality dimensions]].
 
 ## Explanation
+
+Not all data needs the same care. [[Select Level of Care for a Data Element]] helps to find the few pieces that do.
 
 Quality is **relative to use**: the same data can be adequate for trend reporting and inadequate for invoicing. Therefore quality requirements must be explicit, owned and measurable. Architecture contributes by: placing controls near the source ([[Quality Is Managed at the Source]]), building [[Data Quality Gate|quality gates]] into flows, providing lineage for root-cause analysis, and designing models that prevent invalid states.
 

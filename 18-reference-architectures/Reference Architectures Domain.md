@@ -17,6 +17,7 @@ Objects are listed if their `domain` is **Reference Architectures** or they live
 <!-- BEGIN GENERATED -->
 ### Reference Architectures
 
+- [[Critical Data Element Reference Architecture]] `DA-RAR-0005` · proposed — Reference architecture for detecting, recognising, registering and managing the few data elements that may not be wrong.
 - [[Data Migration Reference Architecture]] `DA-RAR-0004` · proposed — Reference architecture for moving data to a new system, with a repeatable run, checks between the steps, a comparison with the source and...
 - [[Governed Analytical Data Platform]] `DA-RAR-0001` · proposed — Reference architecture for an analytical data platform with layered refinement, embedded quality gates, metadata and lineage, and governa...
 - [[Master Data Management Reference Architecture]] `DA-RAR-0002` · proposed — Reference architecture for managing shared master data with a hub, stewardship workflow, reference data management and distribution.

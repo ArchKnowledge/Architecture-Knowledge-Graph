@@ -35,6 +35,7 @@ decisions:
 - {decision: Select Data Processing Style, often: often, hard_to_reverse: medium, general_advice: "yes", guides: [azure, aws], after: [Select Data Integration Style]}
 - {decision: Select Data Modeling Method, often: often, hard_to_reverse: easy, general_advice: "yes"}
 - {decision: Select Data Modeling Paradigm, often: often, hard_to_reverse: hard, general_advice: "yes", guides: [azure], after: [Select Data Platform Architecture]}
+- {decision: Select Level of Care for a Data Element, often: often, hard_to_reverse: easy, general_advice: "yes"}
 - {decision: Select Data Governance Model, often: sometimes, hard_to_reverse: hard, general_advice: partly}
 - {decision: Select Data Ownership Model, often: rarely, hard_to_reverse: hard, general_advice: partly, issue: 28}
 - {decision: Select Data Store, often: often, hard_to_reverse: hard, general_advice: "yes", guides: [azure, aws], after: [Select Data Modeling Paradigm]}

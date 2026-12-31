@@ -60,6 +60,8 @@ groups:
   - {question: "How do we settle a disagreement about shared data?", answer: Settling a Disagreement about Shared Data, also: ["Who decides when data owners cannot agree?", "The discussion about a definition never ends."]}
   - {question: "Do we need a glossary, a data dictionary or a data catalogue?", answer: "Select Glossary, Dictionary or Catalogue", also: ["Where do we write down what our words and columns mean?", "What is the difference between a list of terms and an overview of tables?"]}
   - {question: "How do people find out which data we have?", answer: Select Metadata Catalogue Approach, also: ["Which data catalogue tool do we need?", "Nobody knows what is in our tables or who to ask."]}
+  - {question: "Which of our data may really not be wrong?", answer: Select Level of Care for a Data Element, also: ["Is this field critical?", "Which data must we guard best?"]}
+  - {question: "How do we keep our most important data right?", answer: Critical Data Element Reference Architecture, also: ["Who guards the data that our reports and payments depend on?"]}
   - {question: "Where do we check the quality of our data?", answer: Select Where Data Quality Is Checked, also: ["How do we keep errors out?", "Do we stop wrong data at the door, or only report it?", "Our data is full of mistakes."]}
   - {question: "How do we record meaning so that computers understand it too?", answer: Select Semantic Modeling Formalism, also: ["Do we need an ontology, a taxonomy or a simple list?", "Which semantic web standard fits?"]}
 - name: Privacy, security and keeping data

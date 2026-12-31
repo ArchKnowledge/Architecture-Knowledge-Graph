@@ -1692,3 +1692,40 @@ scenarios:
   facts: {}
   expect: {options: [], asks: modernisation.urgent_part}
   because: "First find out whether something cannot wait."
+# ---------------------------------------------------------------- level of care for a data element (DA-ADR-0049)
+- id: care-fax
+  decision: DA-ADR-0049
+  situation: "A department wants the fax number of customers on the list of critical data. Nothing important is done with it."
+  facts: {element.important_use: false}
+  expect: {options: [Basic Rules for All Data], outcomes: [basic], avoid: [Everything Is Critical]}
+  because: "Without an important use, nothing is critical."
+- id: care-small-harm
+  decision: DA-ADR-0049
+  situation: "The preferred colour of a customer goes into the design of a yearly present, which the board finds important. When it is wrong, hardly anybody minds."
+  facts: {element.important_use: true, element.serious_harm: false}
+  expect: {options: [Basic Rules for All Data], outcomes: [basic], avoid: [Everything Is Critical]}
+  because: "Important for somebody, but a fault does little harm."
+- id: care-address
+  decision: DA-ADR-0049
+  situation: "A moving company needs the right address, or a truck drives for nothing. No rule asks for proof. The planner always calls the customer the day before and corrects the address."
+  facts: {element.important_use: true, element.serious_harm: true, element.demanded_by_law: false, element.noticed_in_time: true}
+  expect: {options: [Check Where the Data Is Used], outcomes: [check_at_use]}
+  because: "The call finds the fault in time."
+- id: care-weight
+  decision: DA-ADR-0049
+  situation: "The dose of a medicine for a child depends on the weight in the file. The law demands that the hospital can show it. The weight is measured, not calculated."
+  facts: {element.important_use: true, element.serious_harm: true, element.demanded_by_law: true, element.is_calculated: false}
+  expect: {options: [Full Care for Critical Data], outcomes: [critical], avoid: [Everything Is Critical]}
+  because: "Serious harm, and a duty to show it."
+- id: care-dyke
+  decision: DA-ADR-0049
+  situation: "A water authority decides about closing a flood gate on the expected water level. That is calculated from ten measuring points. Nobody would see in time that it is wrong."
+  facts: {element.important_use: true, element.serious_harm: true, element.demanded_by_law: false, element.noticed_in_time: false, element.is_calculated: true}
+  expect: {options: [Full Care for Critical Data], outcomes: [critical_with_sources], avoid: [Everything Is Critical]}
+  because: "The level is only as good as the measurements behind it."
+- id: care-start
+  decision: DA-ADR-0049
+  situation: "An organisation has thousands of fields, and wants to know for one of them whether it is a critical data element."
+  facts: {}
+  expect: {options: [], asks: element.important_use}
+  because: "It starts with the use, not with the field."

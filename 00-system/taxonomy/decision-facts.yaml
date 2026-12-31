@@ -177,6 +177,11 @@ facts:
   modeling.many_rules:              {type: boolean, question: "Are there many rules that people from the business must check one by one, and is a mistake costly?"}
   modeling.existing_lists:          {type: boolean, question: "Is it mainly about putting existing data in order, such as a spreadsheet or an old list?"}
   modeling.uses_uml:                {type: boolean, question: "Does the team already draw its software in UML?"}
+  element.important_use:            {type: boolean, question: "Does an important decision, a duty, a payment or the safety of people depend on this piece of data?"}
+  element.serious_harm:             {type: boolean, question: "Would it do serious harm if it were wrong, missing or late?"}
+  element.demanded_by_law:          {type: boolean, question: "Does a law, a supervisor or a contract demand that you guard this data or can show where it comes from?"}
+  element.noticed_in_time:          {type: boolean, question: "Would somebody always notice a fault before it does harm, and be able to put it right?"}
+  element.is_calculated:            {type: boolean, question: "Is it calculated from other data?"}
   governance.many_share:            {type: boolean, question: "Do many domains need each other's data, or must figures add up across the organisation?"}
   governance.same_rules_needed:     {type: boolean, question: "Must all domains follow the same rules in detail, because a law or supervisor demands it or because they do nearly the same work?"}
   governance.domains_have_people:   {type: boolean, question: "Does each domain have somebody with the time and the right to decide about its data?"}

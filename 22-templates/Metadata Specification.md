@@ -10,7 +10,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-31
 sources: []
@@ -46,5 +46,7 @@ Define, per asset type (data set, data element, report, pipeline), which metadat
 | Lineage | upstream sources | yes | harvested | [[Data Architect]] | resolves |
 
 ## Usage Guidance
+
+For critical data, more is needed; see [[Critical Data Element Register]].
 
 Keep mandatory metadata minimal and automatable; see [[Metadata Is Captured by Design]].
