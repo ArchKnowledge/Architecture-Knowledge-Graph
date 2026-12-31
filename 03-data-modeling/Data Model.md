@@ -18,11 +18,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
-updated: 2026-12-26
+updated: 2026-12-31
 sources:
   - "NIST, FIPS 184, Integration Definition for Information Modeling (IDEF1X), 1993, https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub184.pdf"
 evidence:
   - {type: source-check, ref: "FIPS 184, definitions 2.17 and 2.59", date: 2026-12-26, note: "Grade B. Supports: a representation of the data an organisation needs, with entities, attributes and relationships; and separate conceptual, external and internal descriptions of data. Its definition does not name constraints, and covers the conceptual view only. The standard was withdrawn in 2008 (73 FR 51276). Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/254", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 definition: A structured representation of data — its entities, attributes, relationships and constraints — at a stated level of abstraction and for a stated purpose.
 part-of:
 - '[[Data Architecture]]'

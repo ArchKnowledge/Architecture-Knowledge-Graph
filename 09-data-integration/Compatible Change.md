@@ -13,15 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "Google, AIP-180 Backwards compatibility, https://google.aip.dev/180"
   - "Confluent, Schema evolution and compatibility, https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html"
 evidence:
   - {type: source-check, ref: "Google, AIP-180", date: 2026-12-24, note: "Grade C, a company about its own rules. Supports: existing programs must keep working, and that covers the form, the exchange and the meaning; adding is usually safe, removing and renaming is not. Checked by an AI assistant."}
   - {type: source-check, ref: "Confluent, Schema evolution and compatibility", date: 2026-12-24, note: "Grade A for Confluent Schema Registry, grade C in general. Supports: the difference between new readers of old data and old readers of new data. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/254", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 aliases:
 - Backward Compatibility
 - Non-Breaking Change
@@ -50,6 +51,8 @@ A Compatible Change is a change to shared data after which everyone who already 
 | Keep the field, but change what it means | breaking, and no tool notices |
 
 There are two directions. New programs must be able to read old data, for example messages that were kept. And old programs must be able to read new data, as long as they are not updated.
+
+Does a change break something after all? [[Select Schema Change Policy]] helps to choose how to bring it in.
 
 ## Distinctions
 

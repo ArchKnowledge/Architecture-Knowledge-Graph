@@ -13,15 +13,16 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "UK Government, Define your purchasing strategy (Technology Code of Practice, point 11), page updated 2026-09-03, https://www.gov.uk/guidance/define-your-purchasing-strategy"
   - "18F, De-risking Government Technology, Understanding and choosing a software solution, archived 2025-01-20, https://guides.18f.org/derisking-government-tech/software-solutions/"
 evidence:
   - {type: source-check, ref: "UK Government 2026, purchasing strategy", date: 2026-12-24, note: "Grade B. Supports: an organisation can build, buy or combine the two, and has to look at the full costs over the whole life. Checked by an AI assistant."}
   - {type: source-check, ref: "18F, Understanding and choosing a software solution", date: 2026-12-24, note: "Grade B, a guide that is no longer maintained. Supports: a system is almost always a mix of bought and custom parts, so the question is asked for each part. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/254", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 aliases:
 - Make or Buy
 - Software Acquisition
@@ -38,6 +39,8 @@ related-to:
 Software Sourcing is the way in which an organisation gets the software for a task: use what is there, take a ready-made product, have it made, or combine these.
 
 ## Explanation
+
+Ask first whether you need new software at all. For a short list or a simple form, the office programs that you have can be enough; see [[One Shared Spreadsheet]]. [[Select Build or Buy]] begins with this question.
 
 The choice is made for each part of a system, not once for the whole. A web shop can have its own search page, a bought payment service and a customer database that another department already runs.
 
