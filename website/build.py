@@ -134,6 +134,8 @@ class Site:
             trees = advisor.linked_logic(self.graph, d)["decision-tree"]
             if len(trees) > 1:
                 raise SystemExit(f"{d.stem} has {len(trees)} decision trees; decide.js runs one per page")
+            if len(advisor.linked_logic(self.graph, d)["scoring-model"]) > 1:
+                raise SystemExit(f"{d.stem} has more than one scoring model; decide.js compares with one per page")
             if trees and self.is_pub(d) and self.is_pub(trees[0]):
                 self.decisions.append((d, trees[0]))
         self.questions = catalogue.common_questions()
@@ -637,7 +639,24 @@ def decision_data(site: Site, d, tree) -> dict:
                                   "avoid": [record(n) for n in decision_engine.targets(out.get("avoid"))]}
     roles = " or ".join(f"the {n}" for n in decision_engine.targets(d.meta.get("decided-by"))) or "a person"
     return {"decision": {"id": d.meta["id"], "title": d.stem}, "tree": {"id": tree.meta["id"], "title": tree.stem, "version": str(tree.meta["version"])},
-            "draft": not all(x.meta["status"] in advisor.APPROVED for x in (d, tree)), "decided_by": roles[0].upper() + roles[1:], **data}
+            "draft": not all(x.meta["status"] in advisor.APPROVED for x in (d, tree)), "decided_by": roles[0].upper() + roles[1:], **data, "comparison": comparison_data(site, d)}
+
+
+def comparison_data(site: Site, d) -> dict | None:
+    """The scores of the options in general, for decide.js: the browser adds the visitor's own weights."""
+    models = advisor.linked_logic(site.graph, d)["scoring-model"]
+    if not models:
+        return None
+    m, model = models[0], models[0].meta["scoring_model"]
+
+    def entry(o: dict) -> dict:
+        title = decision_engine.targets([o["option"]])[0]
+        me = site.by_title[title]
+        return {"title": title, "label": decision_engine.option_label(o), "scores": o["scores"], "because": {c: review_sheet.plain(t) for c, t in o["because"].items()},
+                **({"href": site.obj_href(me, "")} if site.is_pub(me) else {}), **({"outcome": o["outcome"]} if "outcome" in o else {}),
+                **({"only_when": o["only_when"], "only_when_text": decision_engine.only_when_text(o)} if o.get("only_when") else {})}
+    return {"model": {"id": m.meta["id"], "title": m.stem, "version": str(m.meta["version"]), "href": site.obj_href(m, "")}, "scale": model["scale"],
+            "criteria": [{k: c[k] for k in ("id", "name", "weight")} for c in model["criteria"]], "options": [entry(o) for o in model["options"]]}
 
 
 def decide_page(site: Site, d, tree) -> str:

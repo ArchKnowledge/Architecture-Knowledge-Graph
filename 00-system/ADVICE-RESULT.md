@@ -15,7 +15,7 @@ A percentage would mix things that have nothing to do with each other: a missing
 
 `trust` is as strong as the weakest object that the option rests on. An average would hide a weak part.
 
-Scores are percentages in `comparison` only. They compare options in general and do not know the situation, so they never set the rank. `first_place` says whether the same option stays first when one criterion counts double. The reasons are in the decision "Rank Options With a Weighted Sum and Show What It Hides".
+Scores are percentages in `comparison` only. The website shows them as an order with bars, because a percentage looks more exact than our judgement is. They compare options in general and do not know the situation, so they never set the rank. `first_place` says whether the same option stays first when one criterion counts double. The reasons are in the decision "Rank Options With a Weighted Sum and Show What It Hides".
 
 ## Four parts that explain an advice
 

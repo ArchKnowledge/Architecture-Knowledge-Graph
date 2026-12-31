@@ -45,6 +45,8 @@ repository (Markdown + YAML)          website/src/
 
 `decide/<id>.html` asks the questions of one decision tree and shows the options with their downsides and trust. `assets/decide.js` runs the tree in the browser from JSON that the build takes from the decision engine. A test runs the script (with Node) for every combination of answers and compares the result with `decision_engine.py`; if you change `explore` or `combine` in one, change the other too. The answers are in the address after `#`, so a result can be shared as a link and is never sent to the server. Without JavaScript the page shows the whole tree as text. The pages follow the tree only; rules and scoring models are applied by `dakb.py advise` and the MCP server.
 
+After the advice, the page compares the options with the scoring model of the decision. The visitor says per criterion whether it counts double, normally or not at all. The tree keeps the last word: when another option scores higher, the page says so, and the advice stays the same. The choices are in the address after `#`, as `weight.<criterion>=0` or `2`, so a link keeps them. A second test compares `compare` and `disagreements` with the Python engine.
+
 The Decide page and the home page start with questions in plain words, from `25-decision-intelligence/common-questions.yaml`. Search uses the same list. Every decision with a tree needs a question there; the checks say so when one is missing.
 
 ## Search and feedback

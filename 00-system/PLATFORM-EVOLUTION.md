@@ -28,10 +28,10 @@ The language model turns a question into facts and an answer into prose. The dec
 | Component | Implemented by | Gap to the target |
 |---|---|---|
 | Knowledge engine | `validation/dakb.py`: load, validate, index, export (JSON, CSV, RDF, per-object JSON) | search by meaning is optional and runs on your own computer; the command line parses the files on every call |
-| Decision engine | `advisor.py`: `advise` combines trees, rules and scores into one explained answer; `decision_engine.py`: `decide`, `score`, `recommend` | almost all facts are yes/no questions, although numbers and choices are supported; 31 decisions are covered, and people have reviewed 4 of them |
+| Decision engine | `advisor.py`: `advise` combines trees, rules and scores into one explained answer; `decision_engine.py`: `decide`, `score`, `recommend` | almost all facts are yes/no questions, although numbers and choices are supported; 36 decisions are covered; one person has given each a first review, and none is approved |
 | Rules engine | `rules_engine.py`: architecture rules as data | evaluates this graph; `conformance.py` checks a described architecture against four rules, and `change_impact.py` says which systems a change to shared data affects; neither has been tried on a real architecture yet |
 | Governance engine | `governance_engine.py`: records, decision rights, pull request gateway | not yet exercised by real reviewers |
-| Read-only API | website: `api/graph.json`, `api/objects/<id>.json`, `api/decisions/<id>.json`, `llms.txt` | static; the decision pages run the trees in the browser, without rules and scores |
+| Read-only API | website: `api/graph.json`, `api/objects/<id>.json`, `api/decisions/<id>.json`, `llms.txt` | static; the decision pages run the trees and compare the scores in the browser, without the recommendation rules |
 | MCP server | `mcp_server.py`: search, objects, advice and an architecture check over stdio, read-only | runs locally from a clone, see the decision "Run the MCP Server Locally" and `MCP-THREAT-MODEL.md`; no numbered releases yet |
 
 ## MCP server
