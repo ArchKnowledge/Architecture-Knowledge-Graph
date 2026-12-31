@@ -25,7 +25,7 @@ evidence:
   - {type: source-check, ref: "Profisee with Microsoft Purview, dataflow", date: 2026-12-26, note: "Grade C, about another product. Supports the same flow, and sends records that fail a check to data stewards. Neither covers a reference data hub, the four styles or approval of survivorship rules by owners. Checked by an AI assistant."}
   - {type: source-check, ref: "Vaughan and Stedman, What is master data management (MDM)?", date: 2026-12-30, note: "Grade C, a trade magazine, not tied to one product. Supports the four styles: registry, consolidation, coexistence and centralized; with consolidation, the operational systems keep using their own data. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/229", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
-  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/0", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/273", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Reference architecture for managing shared master data with a hub, stewardship workflow, reference data management and distribution.
 realizes:
 - '[[Master Data]]'

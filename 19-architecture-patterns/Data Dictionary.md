@@ -25,7 +25,7 @@ evidence:
   - {type: source-check, ref: "OSF, How to Make a Data Dictionary", date: 2026-12-30, note: "Grade C, a support page for researchers. Supports: name as in the data, readable name, unit, allowed values, definition, synonyms and description. Checked by an AI assistant."}
   - {type: source-check, ref: "IBM, What is a data catalog?, data catalog vs. data dictionary", date: 2026-12-30, note: "Grade C, a supplier. Supports the difference: a catalogue gives an overview of all data, and a dictionary defines the structure and content of one data set. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/239", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
-  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/0", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/273", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: A description of every field or column in one data set, with its meaning, unit, codes and allowed values.
 realizes:
 - '[[Metadata]]'

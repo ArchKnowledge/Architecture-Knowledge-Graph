@@ -16,7 +16,6 @@ updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/183", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked. The scores for being up to date were added after the verdict."}
-  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.2, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/0", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Comparison of ways to ground AI answers on figures, connections, traceability, being up to date, effort and growth.
 scoring_model:
   scale:

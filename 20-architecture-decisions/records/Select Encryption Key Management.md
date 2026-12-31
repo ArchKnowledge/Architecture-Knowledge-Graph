@@ -23,7 +23,7 @@ evidence:
   - {type: source-check, ref: "NIST, news of 13 August 2024", date: 2026-12-30, note: "Grade A for the standards. Supports: three methods that withstand quantum computers are final, and the change should start as soon as possible. To begin with data that stays secret longest is our own advice. Checked by an AI assistant."}
   - {type: source-check, ref: "EDPB, Recommendations 01/2020, paragraph 84 and paragraphs 93 to 97", date: 2026-12-30, note: "Grade A for the view of the regulators. Supports: encryption before sending with keys held by the sender is effective for storage. For a supplier that needs readable data they cannot think of an effective technical measure. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
-  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/0", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/273", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Reusable decision record for choosing who looks after the keys with which stored data is encrypted.
 aliases:
 - Encryption Key Strategy
