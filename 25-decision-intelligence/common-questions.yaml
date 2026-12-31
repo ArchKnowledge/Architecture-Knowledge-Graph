@@ -1,0 +1,74 @@
+# Common questions: what people ask, in their own words, and where the graph answers it.
+#
+# The Decide page of the website shows the questions per group. Search also uses them, so that somebody finds the
+# answer without knowing what the graph calls it.
+#
+# question  as somebody would ask it, in plain words. Shown on the website.
+# home      (at the top) answers whose question also stands on the home page
+# answer    title of the decision or other topic that answers it
+# also      other ways to ask the same. Only for search.
+#
+# Every decision with a decision tree has at least one question here (checked by `dakb.py check`). Add a question when
+# somebody asks one that is not here yet. Keep it general: no names of organisations or people. Do not copy questions
+# from 00-system/validation/question-set.yaml: that set measures search, and copying them would make the score worthless.
+# The questions were drafted with AI assistance.
+home:
+- Select Build or Buy
+- Small Start with a Data Model
+- Select Data Governance Model
+- Select Master Data Hub Style
+- Select Retention and Archiving Approach
+- Select How AI Answers Are Grounded
+groups:
+- name: Starting something new
+  questions:
+  - {question: "How do we begin with the data model of a new project?", answer: Small Start with a Data Model, also: ["Is making the database first a good idea?", "What do we do before we make tables?"]}
+  - {question: "How do we draw or describe our data?", answer: Select Data Modeling Method, also: ["Which diagram or modelling technique suits us?", "How do we make a data model together with the business?"]}
+  - {question: "In what form should we store our data: tables, documents or a graph?", answer: Select Data Modeling Paradigm, also: ["Which structure or shape should the data have?", "Do we normalise, or make a star schema?"]}
+  - {question: "Which kind of database do we need?", answer: Select Data Store, also: ["Is an ordinary relational database enough?", "What type of database fits our application?"]}
+  - {question: "How do we number customers, products and orders?", answer: Select Identifier Strategy, also: ["Which key or ID should each record get?", "Can we use an existing number as the key?"]}
+  - {question: "One application, or several small ones?", answer: Select One Application or Separate Services, also: ["Should we split the system into microservices?", "Is a monolith bad?"]}
+- name: Buying, replacing and moving
+  questions:
+  - {question: "Should we buy new software, build it, or improve what we have?", answer: Select Build or Buy, also: ["Is it time to replace our current platform or tool?", "Do we need a new package or can we adjust the old one?", "Is ready-made software better than making our own?"]}
+  - {question: "How do we replace a system that everything depends on?", answer: Replacement in Steps, also: ["How do we get rid of an old system gradually, without stopping the work?"]}
+  - {question: "How do we get our data into a new system?", answer: Select Data Migration Approach, also: ["Do we change over in one weekend or in steps?", "How do we leave the old system and take the data along?"]}
+  - {question: "Cloud, or our own servers?", answer: Select Cloud or Own Data Centre, also: ["Should we run this ourselves or let a cloud provider host it?", "Can we leave our own server room?"]}
+  - {question: "Which kind of data platform fits us?", answer: Select Data Platform Architecture, also: ["Do we need a data warehouse, a data lake or a lakehouse?", "Where do we bring data together for analysis?"]}
+- name: Connecting systems and sharing data
+  questions:
+  - {question: "How do we get data from one system to another?", answer: Select Data Integration Style, also: ["Do we load copies every night, pass on each change, or read directly from the source?", "How do we link our applications to each other?"]}
+  - {question: "Should a system wait for an answer, or send a message and go on?", answer: Select Interaction Style Between Systems, also: ["Do we use an API call or a queue?", "What if the other system is down?"]}
+  - {question: "How fresh must the data be: at once, or once a day?", answer: Select Data Processing Style, also: ["Do we need real-time or streaming?", "Is a batch each night good enough for the figures?"]}
+  - {question: "What starts our daily data jobs, and in which order?", answer: Select Pipeline Orchestration, also: ["How do we schedule jobs that wait for each other?", "What happens when one step of the load fails?"]}
+  - {question: "Do we need one shared format for all our systems?", answer: Select Canonical Model or Direct Mappings, also: ["Do we translate between every two systems, or agree on one common message?", "How do we stop making a conversion for each pair of applications?"]}
+  - {question: "How do we change a table that others use?", answer: Select Schema Change Policy, also: ["How do we rename or remove a field without breaking programs?", "May we just change the structure of our data?"]}
+  - {question: "How do we share data with another organisation?", answer: Select Data Sharing Between Organisations, also: ["How do we deliver data to a partner, customer or public body?", "How do several companies use each other's data?"]}
+  - {question: "What do we agree on when a team delivers data to another team?", answer: Data Contract, also: ["How do we know what we may expect of the data we receive?"]}
+- name: One truth about customers, products and codes
+  questions:
+  - {question: "Our customers are in several systems. How do we get one list?", answer: Select Master Data Hub Style, also: ["Which system leads for customers or products?", "Every department has another version of the same customer.", "Do we need master data management?"]}
+  - {question: "How do we find out that two records are the same person or company?", answer: Select Record Matching Approach, also: ["How do we find duplicates?", "How do we recognise somebody who is registered twice?"]}
+  - {question: "Who looks after our lists of codes, such as countries and statuses?", answer: Select Reference Data Management Style, also: ["Every system has its own code list.", "Where do we keep the values of a drop-down list?"]}
+  - {question: "Must we be able to look back at how our data was?", answer: Select Historical Data Strategy, also: ["Do we overwrite old values or keep them?", "How do we show the situation on a date in the past?", "How do we keep earlier versions of a record?"]}
+- name: Rules, people and quality
+  questions:
+  - {question: "Who makes the rules for our data?", answer: Select Data Governance Model, also: ["How do we organise data governance?", "Do we set standards for everybody, or does each department decide?"]}
+  - {question: "Who builds and maintains the data: one team, or each department?", answer: Select Data Ownership Model, also: ["Is a central data team or a data mesh better?", "Everybody waits for the data team."]}
+  - {question: "How do we settle a disagreement about shared data?", answer: Settling a Disagreement about Shared Data, also: ["Who decides when data owners cannot agree?", "The discussion about a definition never ends."]}
+  - {question: "Do we need a glossary, a data dictionary or a data catalogue?", answer: "Select Glossary, Dictionary or Catalogue", also: ["Where do we write down what our words and columns mean?", "What is the difference between a list of terms and an overview of tables?"]}
+  - {question: "How do people find out which data we have?", answer: Select Metadata Catalogue Approach, also: ["Which data catalogue tool do we need?", "Nobody knows what is in our tables or who to ask."]}
+  - {question: "Where do we check the quality of our data?", answer: Select Where Data Quality Is Checked, also: ["How do we keep errors out?", "Do we stop wrong data at the door, or only report it?", "Our data is full of mistakes."]}
+  - {question: "How do we record meaning so that computers understand it too?", answer: Select Semantic Modeling Formalism, also: ["Do we need an ontology, a taxonomy or a simple list?", "Which semantic web standard fits?"]}
+- name: Privacy, security and keeping data
+  questions:
+  - {question: "How do we use personal data without showing who it is about?", answer: Select Personal Data Protection Technique, also: ["May we use real customers in a test system?", "Do we anonymise, mask or pseudonymise?"]}
+  - {question: "Who may see which data?", answer: Select Data Access Model, also: ["How do we arrange rights and permissions?", "How do we make sure that people only see what they need?"]}
+  - {question: "Who holds the keys of our encrypted data?", answer: Select Encryption Key Management, also: ["Do we manage encryption keys ourselves or does the cloud provider?"]}
+  - {question: "How long do we keep data, and what do we throw away?", answer: Select Retention and Archiving Approach, also: ["When must we delete old files?", "Do we archive data that nobody uses any more?"]}
+  - {question: "How do we get our data back after a disaster?", answer: Select Backup and Recovery Approach, also: ["What if everything is lost through fire, a hacker or a mistake?", "How often do we make a backup?"]}
+- name: Reports and AI
+  questions:
+  - {question: "Two reports show different figures. Where do we define them?", answer: Select Where Metrics Are Defined, also: ["Everybody calculates turnover in another way.", "Where do we put the formula of a KPI?"]}
+  - {question: "How does an AI assistant give right answers about our own data?", answer: Select How AI Answers Are Grounded, also: ["How do we stop a chatbot from making things up?", "Can AI answer questions from our own documents?"]}
+  - {question: "Do we need a special database for AI search?", answer: Select Vector Search Placement, also: ["Where do vectors or embeddings go?", "Is a vector database necessary?"]}

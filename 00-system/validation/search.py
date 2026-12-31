@@ -2,7 +2,8 @@
 with the same weights (website/src/assets/search.js).
 
 Search uses keywords. A decision is also found by the words of its options and of its example situations, and
-everyday words also find what the graph calls it (everyday-words.yaml). With the optional model of
+everyday words also find what the graph calls it (everyday-words.yaml). Topics are also found by the common questions that
+they answer (common-questions.yaml). With the optional model of
 embeddings.py it also finds objects that say the same in other words. Why that is optional: see the
 decision "Search by Keyword Before Adding Embeddings" (DA-ADR-0011).
 """
@@ -17,6 +18,7 @@ import unicodedata
 import dakb
 import embeddings
 from advisor import advisable, linked_logic
+from catalogue import common_questions
 from decision_engine import targets
 
 SUFFIXES = ("ations", "ation", "ating", "ities", "ated", "ates", "ings", "ions", "ate", "ing", "ion", "ies", "ity", "ed", "es", "s", "e", "y")
@@ -26,10 +28,12 @@ REPEAT_LIMIT = 1.2  # how soon it stops counting that a word is repeated in a te
 EVERYDAY = 0.5  # how much a word counts that was found through everyday-words.yaml
 BORROWED = 0.7  # how much the words of its options and situations count for a decision when nobody asked for a decision: more leaves less room for other topics
 REPEATS = ("decision-tree", "scoring-model")  # repeat the words of their decision and options: shown only when asked for
+MOST_DECISIONS = 2  # how many decisions may stand among the first results when nobody asked for a decision
+FIRST = 5  # how many results count as the first ones
 LEAST_SIMILAR = 0.2  # below this, an object is about something else: questions about bread or football stay under it
 RANK_OFFSET = 60  # how little the exact place in a ranking counts when two are combined; the usual value
 BEST_OF_EACH = 60  # how many objects of each ranking take part
-FIELD_WEIGHTS = {"title": 10, "aliases": 8, "summary": 3, "logic": 3, "situations": 1.5, "body": 1}
+FIELD_WEIGHTS = {"title": 10, "aliases": 8, "summary": 3, "asked": 4, "logic": 3, "situations": 1.5, "body": 1}
 STOPWORDS = set("a an and are as at be between by can could do does for from has have how i if in is it its me my need of on or our "
                 "should tell than that the their there this to us use vs was we what when where which who why will with would you your".split())
 
@@ -72,12 +76,16 @@ def graph():
     index, decisions, situations = [], {d.meta["id"] for d in advisable(g)}, collections.defaultdict(list)
     for s in dakb.load_yaml(dakb.SYSTEM / "validation" / "decision-scenarios.yaml")["scenarios"]:
         situations[s["decision"]].append(s["situation"])
+    asked = collections.defaultdict(list)
+    for q in (q for group in common_questions()["groups"] for q in group["questions"]):
+        asked[q["answer"]] += [q["question"], *q.get("also", [])]
     for d in g.docs:
         if d.is_object:
             m = d.meta
             text = {"title": d.stem, "aliases": " ".join(m.get("aliases") or []),
                     "summary": f"{m.get('summary') or ''} {m.get('definition') or ''}", "body": GENERATED.sub("", d.body),
-                    "logic": logic_text(g, d) if m["id"] in decisions else "", "situations": " ".join(situations[m["id"]])}
+                    "logic": logic_text(g, d) if m["id"] in decisions else "", "situations": " ".join(situations[m["id"]]),
+                    "asked": " ".join(asked[d.stem])}
             index.append((d, {field: collections.Counter(stem(w) for w in words(t)) for field, t in text.items()}))
     return cfg, g, index
 
@@ -107,6 +115,13 @@ def combined(first: list[int], *rankings: list[int]) -> list[int]:
             total[i] = total.get(i, 0) + 1 / (RANK_OFFSET + place)
     rest = [i for ranking in rankings for i in ranking[BEST_OF_EACH:]]
     return list(dict.fromkeys([*first, *sorted(total, key=lambda i: -total[i]), *rest]))
+
+
+def roomy(shown: list[int], index: list, points: dict) -> list[int]:
+    """Not more than MOST_DECISIONS decisions among the first FIRST results, so that other topics are seen too."""
+    late = [i for i in shown if index[i][0].otype == "decision" and points[i] != math.inf][MOST_DECISIONS:]
+    rest = [i for i in shown if i not in set(late)]
+    return [*rest[:FIRST], *sorted([*rest[FIRST:], *late], key=shown.index)]
 
 
 def search(query: str, type: str | None = None, by_meaning: bool = False) -> tuple[list, list[str]]:
@@ -140,7 +155,7 @@ def search(query: str, type: str | None = None, by_meaning: bool = False) -> tup
     def wanted(i) -> bool:
         return type == index[i][0].otype or (type is None and (index[i][0].otype not in REPEATS or points.get(i) == math.inf))
 
-    shown = [i for i in ranked if wanted(i)]
+    shown = roomy([i for i in ranked if wanted(i)], index, points) if type is None else [i for i in ranked if wanted(i)]
     if by_meaning:
         close = embeddings.similarities(query)
         similar = [i for i in sorted(range(len(index)), key=lambda i: -close[i]) if close[i] >= LEAST_SIMILAR and wanted(i)]

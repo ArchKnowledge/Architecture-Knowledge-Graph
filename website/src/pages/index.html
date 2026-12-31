@@ -31,6 +31,22 @@ description: A structured and governed knowledge graph for data, information and
 <section class="section">
   <div class="wrap">
     <div class="section-head">
+      <p class="eyebrow">Start with your question</p>
+      <h2>What do you have to decide?</h2>
+    </div>
+    <ul class="asked-list">{{ home_questions }}</ul>
+    <form class="search-form" role="search" action="search.html" method="get">
+      <label for="ask" class="visually-hidden">Ask in your own words</label>
+      <input id="ask" name="q" type="search" placeholder="Or ask it in your own words" autocomplete="off">
+      <button type="submit" class="btn btn-secondary">Search</button>
+    </form>
+    <p><a href="decide.html">See all {{ n_questions }} questions</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
       <p class="eyebrow">In five questions</p>
       <h2>An architecture knowledge graph for understanding, designing, governing — and eventually automating — architecture.</h2>
     </div>
