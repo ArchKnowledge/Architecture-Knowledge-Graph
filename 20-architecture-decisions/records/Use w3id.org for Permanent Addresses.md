@@ -12,15 +12,16 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-26
-updated: 2026-12-29
+updated: 2026-12-31
 sources:
   - "W3C Permanent Identifier Community Group, w3id.org documentation, https://docs.w3id.org/"
   - "W3C, Cool URIs for the Semantic Web, Interest Group Note, 2008, https://www.w3.org/TR/cooluris/"
 evidence:
   - {type: source-check, ref: "w3id.org documentation, creating an identifier, content negotiation and FAQ", date: 2026-12-26, note: "Grade A for the service. Supports: a name is requested with a pull request that names a GitHub account; the service only redirects and hosts no files; the target must exist first; names are meant to last for decades and are not deleted once in use. Checked by an AI assistant."}
   - {type: source-check, ref: "Cool URIs for the Semantic Web, section 4", date: 2026-12-26, note: "Grade B. Supports: a thing that is not a document can get an address with a hash, or an address that sends the reader on with status 303 to a document about it. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Register the name archknowledge at w3id.org, so that the addresses of the ontology and of every object keep working when the website moves.
 decision_status: proposed
 governed-by:
@@ -70,13 +71,13 @@ Proposed: option 1. The redirects are ready in `00-system/ontology/w3id.htaccess
 | `/archknowledge/object/DA-PAT-0001` | the page of the object | the object as JSON, when it asks for JSON |
 | `/archknowledge/context.jsonld`, `/archknowledge/schema/…` | the file | the file |
 
-The owner has to request the name, because the request makes a person responsible for it for a long time.
+The owner requested the name on 30 December 2026: https://github.com/perma-id/w3id.org/pull/7706. A person had to do this, because the request makes that person responsible for the name for a long time.
 
 ## Consequences
 
 - The website publishes the ontology, the context and the schemas under `api/`. When one of these files moves, the redirects at w3id.org have to change too.
 - Object IDs were already permanent. Now their addresses are as well.
-- Until the name is registered, the addresses still give "not found".
+- Until the community group accepts the request, the addresses still give "not found". That was the case on 31 December 2026.
 
 ## Assumptions
 

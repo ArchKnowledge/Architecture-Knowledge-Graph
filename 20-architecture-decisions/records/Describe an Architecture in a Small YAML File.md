@@ -14,11 +14,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
 - The Open Group, ArchiMate Model Exchange File Format, https://www.opengroup.org/open-group-archimate-model-exchange-file-format
 evidence:
   - {type: source-check, ref: "The Open Group, ArchiMate Model Exchange File Format, questions and answers", date: 2026-12-24, note: "Grade A for the format. Supports: the format is meant to carry a model from one tool to another, and to be read by a tool that knows ArchiMate. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Let people describe the architecture they want to check in a small YAML file with systems, data and flows, which stays on their own computer.
 decision_status: proposed
 depends-on:

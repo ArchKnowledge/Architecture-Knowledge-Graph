@@ -12,11 +12,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Defines the governance decision hierarchy — semantic, information model, data architecture, technical/formal governance — and the decision rights, approvers and evidence per level.
 part-of:
 - '[[Architecture Governance Model]]'
@@ -60,6 +61,8 @@ Machine-readable in `00-system/governance/decision-rights.yaml`: the levels an o
 | Information model | information | classes/entities, attributes, cardinalities, information-level history and quality requirements | [[Information Architect]] | [[Information Architect]] (lead) with [[Data Owner]] sign-off for governed concepts | [[Semantic Architect]], [[Data Steward]] | [[Concept-to-Model Traceability]] links, validation report |
 | Data architecture | logical, cross-system | paradigms, authoritative sources, integration style, history mechanism, MDM style | [[Data Architect]] | [[Architecture Board]] (above threshold) or [[Data Architect]] (below) | [[Solution Architect]], [[Security Architect]], [[Privacy Specialist]] | ADR, option analysis, principle compliance |
 | Technical / formal | physical, technical | data types, partitioning, products, pipelines, naming conformance | [[Solution Architect]], [[Platform Architect]] | [[Platform Architect]] / technical design authority | [[Data Custodian]], [[Security Architect]] | design review, automated checks ([[Model Validation Control]], [[Naming Standard Control]]) |
+
+Nobody approves their own proposal ([[Separation of Duties in Approval]]). When the same role proposes and approves, these are two different people.
 
 "Threshold" (e.g. cross-domain impact, regulatory impact, cost) is organisation-specific and must be set by the [[Enterprise Architect]].
 

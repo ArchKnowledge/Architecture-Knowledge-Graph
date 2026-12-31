@@ -14,9 +14,10 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: An approval contains one decision for each governance level the object's layers require - semantic, information model, data architecture, technical - never a single combined approval.
 rule_ref: AR-002
 applies-to:

@@ -682,7 +682,8 @@ def review_lists(site: Site, prefix: str) -> tuple[str, str, str]:
         else:
             done.append((when, f'<li><h3>{name}</h3><p>Reviewed by {E(last["by"])} on {last["date"]}. {"Due again since" if state == "due" else "Due again on"} {when}.</p></li>'))
     n = len(governance_engine.role_members(site.kcfg, "reviewer"))
-    return ("".join(todo) or "<li><p>Every decision has been reviewed. The options that they recommend come next.</p></li>",
+    options = " The options that they recommend come next." if any(o["state"] != "done" for o in site.work.get("options", [])) else ""
+    return ("".join(todo) or f"<li><p>Every decision has been reviewed.{options}</p></li>",
             "".join(x for _, x in sorted(done)) or "<li><p>Nothing yet. The first review of every decision is still to come.</p></li>",
             f'{n} {"person is" if n == 1 else "people are"} listed today.' if n else "Nobody is listed yet.")
 

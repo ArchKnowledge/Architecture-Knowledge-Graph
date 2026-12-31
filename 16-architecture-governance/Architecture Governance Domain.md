@@ -30,7 +30,7 @@ Objects are listed if their `domain` is **Architecture Governance** or they live
 
 ### Decisions
 
-- [[Separate Lifecycle Status from Knowledge Quality]] `DA-ADR-0004` · proposed — Track governance lifecycle (`status`) and knowledge quality (`quality`) as two separate fields, reconcile the spec's Draft/Proposed ambig...
+- [[Separate Lifecycle Status from Knowledge Quality]] `DA-ADR-0004` · proposed — Track governance lifecycle (`status`) and knowledge quality (`quality`) as two separate fields, start at `draft` or `proposed`, and deriv...
 
 ### Governance Models & Processes
 
@@ -60,7 +60,7 @@ Objects are listed if their `domain` is **Architecture Governance** or they live
 
 ### Processes
 
-- [[Knowledge Change Review Process]] `DA-PRC-0001` · proposed — The pull-request based process by which a proposed change to the knowledge graph is validated, reviewed, decided per governance level, re...
+- [[Knowledge Change Review Process]] `DA-PRC-0001` · proposed — The process by which a proposed change to the knowledge graph is checked, merged and shown on the website, and by which it can later be r...
 
 ### Assessment Criteria
 

@@ -12,11 +12,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.5.0
+version: 0.6.0
 created: 2026-12-23
-updated: 2026-12-24
+updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.6.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Let assistants search the knowledge graph by keyword, with a decision also findable by its options and example situations and with a list of everyday words, and offer a small embedding model as an optional extra now that a measurement shows that it is worth its cost.
 decision_status: proposed
 governed-by:
@@ -105,6 +106,15 @@ With 307 objects and 22 decisions, keyword search had become worse again: decisi
 | 3. With embeddings, after | 143 of 163 | not measured | 47 of 58 |
 
 On the new questions the gain is only one, so most of it comes from questions that were already known. The 60 questions from Stack Exchange stayed at 41 with option 2. A stronger reason is what happens while the graph grows. With only the first 8 decisions in the graph, 128 of the 163 questions were right before the change; with all 22 it was 118. After the change this is 129 and 125.
+
+On 31 December 2026, with 461 topics and 298 questions, both options were measured again:
+
+| Option | To explain something | To decide something | Right |
+|---|---|---|---|
+| 2. Keyword | 159 of 217 | 67 of 81 | 226 of 298 |
+| 3. With embeddings | 181 of 217 | 62 of 81 | 243 of 298 |
+
+Searching by meaning helps most when somebody wants an explanation. For questions about a decision, keyword search does better.
 
 Putting roles first when somebody asks "who" gave three more right answers. It was left out, because that is too few to justify an extra rule.
 

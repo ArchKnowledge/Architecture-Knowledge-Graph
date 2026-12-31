@@ -12,12 +12,13 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-09-29
 updated: 2026-12-31
 sources: []
-evidence: []
-summary: Track governance lifecycle (`status`) and knowledge quality (`quality`) as two separate fields, reconcile the spec's Draft/Proposed ambiguity with two initial states, and treat the spec's `approval_status` as derived from `status`.
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.2, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+summary: Track governance lifecycle (`status`) and knowledge quality (`quality`) as two separate fields, start at `draft` or `proposed`, and derive the approval status from `status`.
 decision_status: proposed
 ---
 
@@ -25,7 +26,7 @@ decision_status: proposed
 
 ## Context
 
-The spec defines a governance lifecycle (§13: Proposed … Retired), a quality status (§17: Draft … Superseded), and an `approval_status` field (§16). The §13 transition example starts at "Draft → Review" while the lifecycle list starts at "Proposed".
+The first design had three fields: a governance lifecycle (Proposed … Retired), a quality status (Draft … Superseded) and an `approval_status`. It was not clear whether the lifecycle starts at "Draft" or at "Proposed".
 
 ## Problem
 
@@ -35,11 +36,11 @@ How to represent these without redundant, contradictory fields?
 
 1. One combined status field.
 2. Two fields: `status` (governance lifecycle) and `quality` (content trust); `approval_status` derived.
-3. Three fields as listed in the spec.
+3. Three fields, as in the first design.
 
 ## Evaluation Criteria
 
-Non-redundancy, expressiveness, validator enforceability, fidelity to spec.
+Non-redundancy, expressiveness, validator enforceability, closeness to the first design.
 
 ## Trade-offs
 

@@ -27,7 +27,7 @@ import conformance
 import dakb
 import embeddings
 import reviews
-from advisor import advisable, advise, linked_logic, logic_facts
+from advisor import APPROVED, advisable, advise, linked_logic, logic_facts
 from decision_engine import ask, find_object, first_place, fitting, ref_record, score, scored_option, weak_on
 from search import graph, search
 
@@ -118,7 +118,7 @@ def search_knowledge(
 
     `words_not_in_graph` lists the words that no object mentions: the graph may not cover that subject, also when
     there are results. If it does not, tell the user so before you answer from your own knowledge. `tell_the_user` says which
-    results no person has reviewed: pass that on for the ones you use. `searched_by` says whether objects were found by their words only, or also by their meaning.
+    results no person has reviewed or approved: pass that on for the ones you use. `searched_by` says whether objects were found by their words only, or also by their meaning.
     """
     cfg, _, _ = graph()
     if type is not None and type not in cfg.types:
@@ -132,7 +132,8 @@ def search_knowledge(
         except Exception as e:  # the model is an extra: a broken installation must not stop search
             searched_by = f"words; the model for meaning failed ({e.__class__.__name__}: {e})"
     drafts = [d.stem for d in hits[:limit] if not reviews.is_reviewed(d)]
-    told = ([] if not drafts else ["No person has reviewed these texts yet: they are drafts."] if len(drafts) == len(hits[:limit])
+    unapproved = any(d.meta["status"] not in APPROVED for d in hits[:limit])
+    told = ((["A person has reviewed these texts, but nobody has approved all of them."] if unapproved else []) if not drafts else ["No person has reviewed these texts yet: they are drafts."] if len(drafts) == len(hits[:limit])
             else [f"No person has reviewed these texts yet, so they are drafts: {'; '.join(drafts)}."])
     return versioned({"found": len(hits), "searched_by": searched_by, "words_not_in_graph": unknown, "tell_the_user": told,
                       "results": [{**object_ref(d), "domain": d.meta["domain"], "summary": d.meta.get("summary") or d.meta.get("definition")} for d in hits[:limit]]})
@@ -144,7 +145,8 @@ def about(d) -> list[str]:
     seen = ("No person has reviewed this text yet: it is a draft." if not last
             else f"A person ({last['by']}) reviewed this text on {last['date']}." if reviews.is_reviewed(d)
             else f"A person ({last['by']}) reviewed an earlier version on {last['date']}; the content has changed since.")
-    return [seen] + ([] if d.meta.get("sources") else ["No outside source is listed for it."])
+    approved = [] if not last or d.meta["status"] in APPROVED else ["Nobody has approved it yet."]
+    return [seen] + approved + ([] if d.meta.get("sources") else ["No outside source is listed for it."])
 
 
 def object_ref(d) -> dict:
@@ -156,7 +158,7 @@ def object_ref(d) -> dict:
 def get_object(id_or_title: Annotated[str, Field(min_length=1, max_length=200, description="For example DA-PAT-0001 or Bitemporal Data Model")]) -> dict[str, Any]:
     """The full text of one object, with its status, sources, evidence and relationships to other objects.
 
-    `tell_the_user` says whether a person has reviewed it, and whether a source supports it: pass that on.
+    `tell_the_user` says whether a person has reviewed and approved it, and whether a source supports it: pass that on.
     """
     cfg, g, index = graph()
     key = id_or_title.strip().lower()

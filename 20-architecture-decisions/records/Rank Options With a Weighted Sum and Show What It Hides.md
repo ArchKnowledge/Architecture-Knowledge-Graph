@@ -12,13 +12,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-31
 sources:
   - "Department for Communities and Local Government (UK), Multi-criteria analysis: a manual, 2009, https://eprints.lse.ac.uk/12761/1/Multi-criteria_Analysis.pdf"
 evidence:
   - {type: source-check, ref: "DCLG 2009", date: 2026-12-23, note: "Grade B, sections 4.3.3, 4.7, 4.8 and 6.2.14. Supports: the weighted sum fits when criteria are independent; good scores can make up for bad ones; the Analytic Hierarchy Process can reverse a ranking when an option is added; test whether other weights change the order. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Keep the weighted sum for scoring models, and always show the lowest scores of an option and which criteria would change the first place.
 aliases:
 - Scoring Method
@@ -80,7 +81,7 @@ Proposed: option 2. The other methods hide less, but few people can recalculate 
 
 ## Constraints
 
-- The scores are expert judgement that no architect has reviewed.
+- The scores are a judgement, not a measurement. One person accepted them in December 2026, on a description of the scores. Nobody else has checked them.
 
 ## Related Architecture
 

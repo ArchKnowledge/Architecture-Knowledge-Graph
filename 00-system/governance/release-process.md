@@ -23,4 +23,4 @@ Object versions: PATCH = wording, MINOR = content or relationships added, MAJOR 
 
 ## Branches
 
-`main` is the validated/published knowledge base. Work happens on short-lived branches (`feature/<id>-<name>`, `fix/<id>-<name>`, `schema/…`, `taxonomy/…`, `governance/…`). See `00-system/governance/branching-strategy.md`.
+`main` contains everything that passed the checks, approved or not; the `status` of an object says which. Work happens on short-lived branches (`feature/<id>-<name>`, `fix/<id>-<name>`, `schema/…`, `taxonomy/…`, `governance/…`). See `00-system/governance/branching-strategy.md`.

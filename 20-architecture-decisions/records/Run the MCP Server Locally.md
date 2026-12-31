@@ -14,13 +14,14 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
 - Model Context Protocol, Security best practices, https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices
 - Model Context Protocol, The MCP Registry, https://modelcontextprotocol.io/registry/about
 evidence:
   - {type: source-check, ref: "Model Context Protocol, Security best practices, local servers", date: 2026-12-24, note: "Grade A for the protocol. Supports: a server on your own computer has your rights, and standard input and output limits access to the assistant that started it. Checked by an AI assistant."}
   - {type: source-check, ref: "Model Context Protocol, The MCP Registry, trust and security", date: 2026-12-24, note: "Grade A for the registry. Supports: a server is listed under a proven GitHub account or web address, and checking the code is left to the package registries. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Let people run the read-only MCP server from their own copy of the repository, and offer a package or an online server only when people ask for it and somebody can maintain it.
 decision_status: proposed
 governed-by:

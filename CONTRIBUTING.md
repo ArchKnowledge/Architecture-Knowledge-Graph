@@ -43,7 +43,7 @@ branch → change → automated validation → review → governance decisions p
 
 - Contributors may move their objects between `draft` and `proposed`. Reviewers move objects to `under-review` and `validated` (evidence required from `validated`).
 - **Approval is never a field edit.** Moving an object to `approved`, `published`, `implemented`, `deprecated` or `retired` requires a governance record in `00-system/governance/records/` added in the same pull request, with one decision per governance level required by the object's layers, by members of approver roles (`roles.yaml`, `decision-rights.yaml`) who are neither the proposer nor the owner. Records are append-only.
-- Code owners review every pull request (`.github/CODEOWNERS`).
+- GitHub asks the code owners for a review (`.github/CODEOWNERS`), but does not require it for now; see *Repository setup decisions*.
 
 ## Reviews
 

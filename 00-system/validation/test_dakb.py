@@ -521,11 +521,13 @@ def review_words_tests(dist: Path) -> list:
     chosen = "reviewed 1 of these 4 options" in some and "&lt;One&gt; (1)" in some and "Two (2)" in some and some.count("<li>") == 3 and "A &amp; 3" not in some \
         and "template=review.yml&amp;object=P0%20A%20%26%200" in some and some.count("Changed since its last review") == 1 and some.count("Due for a new review") == 1 \
         and " open" not in "".join(re.findall(r"<details[^>]*>", some)) and "reviewed 2 of these 2 options" in all_done and "<details" not in all_done
+    nothing_left = lambda *states: build.review_lists(SimpleNamespace(by_title={}, kcfg=build.dakb.Config(), work={"decisions": [], "options": [{"state": s} for s in states]}), "")[0]  # noqa: E731
     order = [page.find(x) for x in ("Decisions that need a first review</h2>", '<section id="options"', "Reviewed decisions</h2>", '<section id="check"', "Whose review counts</h2>")]
     return [(states, "website: the review page says what each state of a review means", str([first, changed, due, done])),
             (words and links, "website: what to check is safe text with the right words and a link to report it", all_three + one),
             ("“To verify: the edition.”" in bold and "version 0.1.0 was reviewed, and it is now 0.2.0" in history
              and 'href="https://code.example/commits/HEAD/a%20b/T.md"' in history and none == "", "website: a review shows what changed since the last one", bold + history + none),
+            ("come next" in nothing_left("first", "done") and "come next" not in nothing_left("done"), "website: the review page only announces the options while some are left", nothing_left("done")),
             (chosen, "website: the review page lists the options without a present review, once each, with a link to the form", some + all_done),
             (-1 not in order and order == sorted(order), "website: what to check comes after the decisions to review", str(order))]
 
@@ -1149,6 +1151,14 @@ flows:
         (Path(tmp) / "x.yaml").write_text("systems: [", encoding="utf-8")
         codes = [run_tool("conformance", str(Path(tmp) / n)) for n in ("x.yaml", "none.yaml")]
     res.append((all(x.returncode == 2 and "cannot read" in x.stderr and "Traceback" not in x.stderr for x in codes), "conformance: a file that cannot be read is told apart", codes[0].stderr))
+    import reviews
+    from unittest import mock
+    kept, every, one = reviews.last_review, c.rules(g), {}
+    for name, unread in (("none", set()), ("one", {every[0].stem}), ("all", {d.stem for d in every})):
+        with mock.patch.object(reviews, "last_review", lambda d: None if d.stem in unread else kept(d)):
+            one[name] = c.tell_the_user(g, r2 | {"rules": [d.meta["id"] for d in every]})[-1]
+    res.append((one["none"].startswith("A person has reviewed these rules, but nobody has approved") and one["one"] == f"No person has reviewed these rules: {every[0].stem} yet: they are drafts."
+                and one["all"] == "No person has reviewed these rules yet: they are drafts.", "conformance: says how far the rules can be trusted", str(one)))
     return res
 
 
@@ -1174,7 +1184,7 @@ def pipeline_tests() -> list:
         wrong, repaired = examples / "web-shop.yaml", examples / "web-shop-repaired.yaml"
         r, note = step(wrong)
         res.append((r.returncode == 0 and r.stdout.count("::warning ") == 4 and r.stdout.count("::notice ") == 1 and "::error" not in r.stdout
-                    and "break a rule: 4" in note and "drafts" in note, "pipeline: by default a broken rule is a warning, and the summary says what was not checked", r.stdout + r.stderr + note))
+                    and "break a rule: 4" in note and "nobody has approved" in note, "pipeline: by default a broken rule is a warning, and the summary says what was not checked", r.stdout + r.stderr + note))
         r, _ = step(wrong, "true")
         res.append((r.returncode == 1 and r.stdout.count("::error ") == 4, "pipeline: stops the pull request when the organisation chooses that", r.stdout + r.stderr))
         r, _ = step(repaired, "true")
@@ -1633,10 +1643,14 @@ def mcp_tests() -> list:
                         "mcp: goes on when the user does not know an answer", str(u)))
             _, o, _ = await ask("get_object", id_or_title="da-pat-0001")
             targets = {(r["type"], r["target"]) for r in o["relationships"]}
-            todo = next(d.meta["id"] for d in dakb.load_docs().docs if d.is_object and not any(e.get("type") == "review" for e in d.meta.get("evidence") or []))
+            # pretend that one object has no review, so that the test keeps working when a person has reviewed everything
+            last_review = reviews.last_review
+            one_unread = lambda: mock.patch.object(reviews, "last_review", lambda d: None if d.stem == "Golden Record" else last_review(d))  # noqa: E731
             done = next(d for d in dakb.load_docs().docs if d.is_object and d.otype == "decision" and reviews.is_reviewed(d))
-            (_, unread, _), (_, reviewed, _) = await ask("get_object", id_or_title=todo), await ask("get_object", id_or_title=done.meta["id"])
-            res.append(("No person has reviewed" in unread["tell_the_user"][0] and "reviewed this text on" in reviewed["tell_the_user"][0],
+            with one_unread():
+                (_, unread, _), (_, reviewed, _) = await ask("get_object", id_or_title="Golden Record"), await ask("get_object", id_or_title=done.meta["id"])
+            res.append(("No person has reviewed" in unread["tell_the_user"][0] and "reviewed this text on" in reviewed["tell_the_user"][0]
+                        and "Nobody has approved it yet." in reviewed["tell_the_user"] and "Nobody has approved it yet." not in unread["tell_the_user"],
                         "mcp: an object says whether a person has reviewed it", str((unread["tell_the_user"], reviewed["tell_the_user"]))))
             res.append((graph_keys <= set(o) and o["sources"] and "## Disadvantages" in o["body_markdown"] and ("alternative-to", "DA-PAT-0002") in targets,
                         "mcp: reads an object with sources and relationships", str(o)))
@@ -1649,12 +1663,13 @@ def mcp_tests() -> list:
                 _, broken, _ = await ask("search_knowledge", query="golden record")
             res.append((broken["results"][0]["title"] == "Golden Record" and "broken" in broken["searched_by"],
                         "mcp: a broken model does not stop search, and the answer says so", str(broken)[:400]))
-            _, concept, _ = await ask("search_knowledge", query="golden record", limit=25)
+            with one_unread():
+                _, concept, _ = await ask("search_knowledge", query="golden record", limit=25)
             res.append((concept["results"][0]["title"] == "Golden Record" and all(x["summary"] for x in concept["results"]),
                         "mcp: every search result says what it is about, a concept too", str([x["title"] for x in concept["results"] if not x["summary"]])))
             _, reviewed_texts, _ = await ask("search_knowledge", query=done.stem, limit=5)
-            res.append((concept["tell_the_user"] and "golden record" in concept["results"][0]["title"].lower() and all(done.stem not in s for s in reviewed_texts["tell_the_user"])
-                        and done.stem in [x["title"] for x in reviewed_texts["results"]],
+            res.append((any(s.endswith("drafts: Golden Record.") for s in concept["tell_the_user"]) and all(done.stem not in s for s in reviewed_texts["tell_the_user"])
+                        and done.stem in [x["title"] for x in reviewed_texts["results"]] and "nobody has approved" in reviewed_texts["tell_the_user"][0],
                         "mcp: search says which results no person has reviewed", f"{concept['tell_the_user']} | {reviewed_texts['tell_the_user']}"))
             shop = dakb.load_yaml(dakb.ROOT / "23-examples/architecture-check/web-shop.yaml")
             aslist = lambda d: {k: [v] if k in ("owner", "source") and isinstance(v, str) else v for k, v in d.items()}  # noqa: E731
@@ -1664,7 +1679,7 @@ def mcp_tests() -> list:
             by_file = json.loads(by_command)["findings"]
             _, checked, text = await ask("check_architecture", **{**shop, "data": {**shop["data"], "Stock": {**shop["data"]["Stock"], "owner": []}}})
             res.append((seen(checked) == seen({"findings": by_file}) and "break a rule: 4" in checked["tell_the_user"][0] and "says nothing about the rest" in checked["tell_the_user"][1]
-                        and "drafts" in checked["tell_the_user"][2] and all(graph_keys <= set(x) and x["summary"] for x in checked["rules"]),
+                        and "nobody has approved" in checked["tell_the_user"][2] and all(graph_keys <= set(x) and x["summary"] for x in checked["rules"]),
                         "mcp: an architecture check gives the findings of the command line, and says what was not checked", text[:900]))
             _, silent, text = await ask("check_architecture", systems={"Shop": {}}, data={"Customer": {}})
             res.append(({f["state"] for f in silent["findings"]} == {"unknown"} and silent["found"] == 4,

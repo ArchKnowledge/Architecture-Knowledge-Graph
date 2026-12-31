@@ -12,11 +12,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Implement the knowledge graph initially as Markdown files with YAML front matter in a Git repository, navigable in Obsidian, validated by a script.
 decision_status: proposed
 governed-by:
@@ -60,7 +61,8 @@ Proposed: option 1. Typed relationships live in front matter so the files can be
 ## Consequences
 
 - Validation is implemented as a script and CI workflow.
-- Query capability is limited until export targets are used.
+- The tooling answers questions about decisions (`dakb.py advise`), searches by words, and serves AI assistants through an MCP server.
+- For free queries over all relationships, the export to a graph database is still needed.
 
 ## Assumptions
 
