@@ -14,7 +14,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-31
 updated: 2026-12-31
 sources:
@@ -88,6 +88,7 @@ Federated governance only works under two conditions: each domain has somebody w
 
 - Each shared data set gets one owner; see [[Data Has an Accountable Owner]].
 - Keep the split in a [[Decision Rights Model]].
+- Agree in advance how a disagreement is settled, and by when; see [[Settling a Disagreement about Shared Data]].
 - Look at the split again after a year. Rules that nobody missed can go.
 
 ## Assumptions

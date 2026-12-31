@@ -14,7 +14,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-31
 updated: 2026-12-31
 sources:
@@ -64,7 +64,7 @@ Agree which rules are the same for all domains, and which a domain can decide it
 | Access and privacy | The rules and classes | Who gets access, within those rules |
 | Description | What must be known about shared data | How the domain works that out |
 
-The domains decide on the short list together, in a group with one representative for each domain. Somebody with a mandate, such as a board member, decides when they do not agree.
+The domains decide on the short list together, in a group with one representative for each domain. Somebody with a mandate, such as a board member, decides when they do not agree; see [[Settling a Disagreement about Shared Data]].
 
 **Start small:**
 

@@ -80,6 +80,10 @@ Objects are listed if their `domain` is **Data Governance** or they live in `06-
 - [[Security Classification Control]] `DA-CTL-0008` · proposed — Every governed data set carries a security classification that drives access, storage and sharing controls.
 - [[Traceability Control]] `DA-CTL-0006` · proposed — Important knowledge and decisions are linked along Source → Knowledge → Decision → Architecture → Implementation.
 
+### Processes
+
+- [[Settling a Disagreement about Shared Data]] `DA-PRC-0002` · proposed — How two domains settle a disagreement about shared data, such as a definition - who decides, by when, and what holds when nobody decides.
+
 ### Assessment Criteria
 
 - [[Data Ownership Is Assigned]] `DA-ACR-0001` · proposed — Do all governed data sets and key concepts have an accountable owner with real decision authority?
