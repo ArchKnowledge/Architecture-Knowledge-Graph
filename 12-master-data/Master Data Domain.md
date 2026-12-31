@@ -28,6 +28,7 @@ Objects are listed if their `domain` is **Master Data** or they live in `12-mast
 - [[Matching by Score]] `DA-PAT-0079` · proposed — Give each pair of records points for what agrees and what differs, and link them above a limit that you choose.
 - [[Matching on a Shared Identifier]] `DA-PAT-0077` · proposed — Link records that carry the same number from a recognised body, such as a company registration number.
 - [[Matching with Fixed Rules]] `DA-PAT-0078` · proposed — Link records when they meet one of a few written rules, such as the same date of birth, postcode and last name.
+- [[One Existing System Leads]] `DA-PAT-0137` · proposed — Let one of the systems that you already have be the only place where the data is changed, and let all others take a copy.
 
 ### Anti-Patterns
 
@@ -35,7 +36,7 @@ Objects are listed if their `domain` is **Master Data** or they live in `12-mast
 
 ### Decisions
 
-- [[Select Master Data Hub Style]] `DA-ADR-0008` · proposed — Reusable decision record for choosing a master data implementation style — registry, consolidation, coexistence or centralized.
+- [[Select Master Data Hub Style]] `DA-ADR-0008` · proposed — Reusable decision record for choosing whether one existing system leads, or a master data hub in registry, consolidation, coexistence or...
 - [[Select Record Matching Approach]] `DA-ADR-0029` · proposed — Reusable decision record for choosing how to find out which records are about the same person, organisation or thing — by a shared number...
 
 ### Reference Architectures

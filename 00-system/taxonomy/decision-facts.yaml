@@ -24,6 +24,7 @@ facts:
   integration.cross_team:           {type: boolean, question: "Is the interface cross-team or used by several consumers?"}
   mdm.shared_entity:                {type: boolean, question: "Is the entity shared by more than one system or process with material cost of inconsistency?"}
   mdm.is_code_list:                 {type: boolean, question: "Is it a code list or classification rather than a business entity?"}
+  mdm.existing_can_lead:            {type: boolean, question: "Can one of the systems or files that you have now be the only place where this data is changed, while the others take a copy?"}
   mdm.operational_consistency:      {type: boolean, question: "Is consistency needed operationally, not only for analytics?"}
   mdm.single_authoring_point:       {type: boolean, question: "Can authoring be moved to one place?"}
   mdm.sources_accept_updates:       {type: boolean, question: "Can source systems accept updates back from the hub?"}
@@ -133,6 +134,7 @@ facts:
   pipeline.arrival_unpredictable:   {type: boolean, question: "Does the data arrive at changing moments, or when another team is ready?"}
   pipeline.steps_depend:            {type: boolean, question: "Do steps need the result of other steps?"}
   pipeline.several_tools:           {type: boolean, question: "Do the steps run in several tools or systems?"}
+  pipeline.few_jobs:                {type: boolean, question: "Is it only a handful of jobs, that one person or team can keep an eye on?"}
   sourcing.exists_already:          {type: boolean, question: "Do you already have software that does most of what is needed, or can you share that of another organisation?"}
   sourcing.existing_has_future:     {type: boolean, question: "Will that software be maintained for years, and can it take the extra users?"}
   sourcing.product_fits:            {type: boolean, question: "Is there a product that does most of what is needed with settings alone, without changes to its program?"}

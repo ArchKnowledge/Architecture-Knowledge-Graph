@@ -13,12 +13,13 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/241", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The change was accepted as one sentence."}
 summary: Reusable decision record for choosing how the steps of a data pipeline are started, ordered and repeated.
 aliases:
 - Pipeline Scheduling
@@ -48,6 +49,7 @@ Who or what starts each step, and what happens when a step fails or is late?
 2. [[Workflow Inside the Platform]]
 3. [[Separate Orchestrator]]
 4. [[Start When Data Arrives]]
+5. [[One Script for All Steps]], for a handful of jobs
 
 In every case: add [[Repeatable Load Step]], so that a failed step can simply run again.
 
@@ -57,7 +59,7 @@ Order between steps; overview; repair after a failure; early results; little to 
 
 ## Trade-offs
 
-The more tools and dependencies, the more a separate orchestrator helps. It is also one more system that everything depends on. Begin with what your platform already offers.
+The more tools and dependencies, the more a separate orchestrator helps. It is also one more system that everything depends on. Begin with what your platform already offers. For a handful of jobs in several tools, one script is enough.
 
 ## Decision
 

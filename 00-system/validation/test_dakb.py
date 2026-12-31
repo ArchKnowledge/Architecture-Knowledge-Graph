@@ -1437,7 +1437,7 @@ def advisor_tests() -> list:
     r = run_tool("advise", hist, *[x for f in known for x in ("--fact", f)], "--weight", "effort=9", "--json")
     c = json.loads(r.stdout)["conflicts"]
     res.append((len(c) == 1 and c[0]["between"] == ["DA-DTR-0001", "DA-SCM-0001"], "advise: reports that the user's weights and the tree disagree", str(c)))
-    mdm = [x for f in ("shared_entity=yes", "is_code_list=no", "operational_consistency=yes", "single_authoring_point=no", "sources_accept_updates=no") for x in ("--fact", f"mdm.{f}")]
+    mdm = [x for f in ("shared_entity=yes", "is_code_list=no", "existing_can_lead=no", "operational_consistency=yes", "single_authoring_point=no", "sources_accept_updates=no") for x in ("--fact", f"mdm.{f}")]
     r = run_tool("advise", "Select Master Data Hub Style", *mdm, "--weight", "control=9", "--json")
     c = json.loads(r.stdout)["conflicts"]
     res.append((len(c) == 1 and "puts Registry style first" in c[0]["text"] and "Centralized style" in c[0]["text"],

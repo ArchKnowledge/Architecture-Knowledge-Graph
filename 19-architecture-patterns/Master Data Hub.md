@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.0
+version: 0.3.1
 created: 2026-09-29
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "Vaughan & Stedman, What is master data management (MDM)?, TechTarget, 2024-07-05, https://www.techtarget.com/searchdatamanagement/definition/master-data-management"
   - "Wolter, Choosing MDM Hub styles, Microsoft Learn archive, 2008-05-27, https://learn.microsoft.com/en-us/archive/blogs/rogerwolterblog/choosing-mdm-hub-styles"
@@ -87,6 +87,7 @@ Sources ⇄ match/merge + survivorship + cross-reference ⇄ Hub ⇄ distributio
 ## When Not to Use
 
 - Entities used by one system only.
+- One existing system can lead, and the others can take a copy → [[One Existing System Leads]].
 
 ## Alternatives
 

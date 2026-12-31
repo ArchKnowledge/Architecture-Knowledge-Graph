@@ -13,13 +13,16 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.2
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-12-24
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-28, version: 0.1.2, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/137"}
-summary: Reusable decision record for choosing a master data implementation style — registry, consolidation, coexistence or centralized.
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/241", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The change was accepted as one sentence."}
+summary: Reusable decision record for choosing whether one existing system leads, or a master data hub in registry, consolidation, coexistence or centralized style.
+aliases:
+- Which System Leads
 decision_status: proposed
 decided-by:
 - '[[Enterprise Architect]]'
@@ -37,11 +40,14 @@ Shared business entities are inconsistent across systems. Decision archetype.
 
 ## Problem
 
-Which [[Master Data Hub]] style fits the organisation's authoring model and ambition?
+Can one of the existing systems lead? If not, which [[Master Data Hub]] style fits the organisation's authoring model and ambition?
 
 ## Options
 
-Registry, consolidation, coexistence, centralized — see [[Master Data Hub]]. For code lists: [[Reference Data Hub]] or something simpler, see [[Select Reference Data Management Style]].
+1. [[One Existing System Leads]]: the others take a copy, and no hub is needed.
+2. A hub in registry, consolidation, coexistence or centralized style; see [[Master Data Hub]].
+
+For code lists: [[Reference Data Hub]] or something simpler, see [[Select Reference Data Management Style]].
 
 ## Evaluation Criteria
 
@@ -49,7 +55,7 @@ Where authoring must happen; need for operational (vs analytical) consistency; t
 
 ## Trade-offs
 
-Invasiveness and cost increase from registry to centralized; so do consistency and control.
+A leading system costs least, but the others have to stop editing. Within the hub styles, invasiveness and cost increase from registry to centralized; so do consistency and control.
 
 ## Decision
 

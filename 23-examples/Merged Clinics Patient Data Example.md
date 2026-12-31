@@ -10,9 +10,9 @@ epistemic_status: hypothesis
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence: []
 summary: Fictitious worked example of three merged clinics that bring their patient data together with care for safety and privacy, in six decisions.
@@ -30,7 +30,7 @@ steps:
   advice: [Matching by Score]
 - decision: '[[Select Master Data Hub Style]]'
   situation: "All systems need the same patient details during care. The clinics keep their own systems for now, and these can take over changes."
-  facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.operational_consistency: true, mdm.single_authoring_point: false, mdm.sources_accept_updates: true}
+  facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.existing_can_lead: false, mdm.operational_consistency: true, mdm.single_authoring_point: false, mdm.sources_accept_updates: true}
   advice: [Master Data Hub]
 - decision: '[[Select Data Access Model]]'
   situation: "A doctor may only see patients whom they treat. Who treats whom is recorded well. In an emergency, another doctor must be able to open the file at once."
@@ -69,6 +69,7 @@ Each step takes one decision. The answers come from the situation, and the advic
 2. **[[Select Master Data Hub Style]]**. All systems need the same patient details during care. The clinics keep their own systems for now, and these can take over changes.
     - Is the entity shared by more than one system or process with material cost of inconsistency? **Yes**
     - Is it a code list or classification rather than a business entity? **No**
+    - Can one of the systems or files that you have now be the only place where this data is changed, while the others take a copy? **No**
     - Is consistency needed operationally, not only for analytics? **Yes**
     - Can authoring be moved to one place? **No**
     - Can source systems accept updates back from the hub? **Yes**

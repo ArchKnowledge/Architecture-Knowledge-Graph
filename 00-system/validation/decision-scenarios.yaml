@@ -141,26 +141,26 @@ scenarios:
   because: This is a shared code list, not a business entity. Another decision is about those.
 - id: master-data-reporting-only
   decision: DA-ADR-0008
-  situation: Customers exist in four systems. Only the management report needs one consistent view.
-  facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.operational_consistency: false}
+  situation: "Customers are entered in four systems, and none of these can take over from the others. Only the management report needs one consistent view."
+  facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.existing_can_lead: false, mdm.operational_consistency: false}
   expect: {options: [Master Data Hub], outcomes: [consolidation]}
   because: Consolidation gives the view without touching the sources.
 - id: master-data-one-place
   decision: DA-ADR-0008
-  situation: "All departments agree to create and change suppliers in one application. Every system must use the same data in daily work, because differences cost money."
-  facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.operational_consistency: true, mdm.single_authoring_point: true}
+  situation: "None of the present systems can hold all supplier data. All departments agree to create and change suppliers in one new application. Every system must use the same data in daily work, because differences cost money."
+  facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.existing_can_lead: false, mdm.operational_consistency: true, mdm.single_authoring_point: true}
   expect: {options: [Master Data Hub], outcomes: [centralized]}
   because: Authoring can move to one place, which gives the most control.
 - id: master-data-two-way
   decision: DA-ADR-0008
   situation: "Branches keep entering customers in their own systems, and will not move that to one place. In daily work they must all see the same data, because differences cost money. Their systems can accept corrections from a hub."
-  facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.operational_consistency: true, mdm.single_authoring_point: false, mdm.sources_accept_updates: true}
+  facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.existing_can_lead: false, mdm.operational_consistency: true, mdm.single_authoring_point: false, mdm.sources_accept_updates: true}
   expect: {options: [Master Data Hub], outcomes: [coexistence]}
   because: Authoring stays spread out and the hub writes back.
 - id: master-data-closed-packages
   decision: DA-ADR-0008
   situation: "Branches keep entering customers in their own systems, and will not move that to one place. In daily work they must all see the same data, because differences cost money. Their systems are packages that cannot take updates from outside."
-  facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.operational_consistency: true, mdm.single_authoring_point: false, mdm.sources_accept_updates: false}
+  facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.existing_can_lead: false, mdm.operational_consistency: true, mdm.single_authoring_point: false, mdm.sources_accept_updates: false}
   expect: {options: [Master Data Hub], outcomes: [registry]}
   because: A registry links the records without changing the sources.
 
@@ -1108,8 +1108,8 @@ scenarios:
 # ---------------------------------------------------------------- pipeline orchestration (DA-ADR-0033)
 - id: orchestration-half-load
   decision: DA-ADR-0033
-  situation: "Every load adds new records. After a failure, somebody removes the double ones by hand. Files arrive at a fixed time, and are fetched, loaded and reported in three tools, one after the other."
-  facts: {pipeline.steps_repeatable: false, pipeline.arrival_unpredictable: false, pipeline.steps_depend: true, pipeline.several_tools: true}
+  situation: "Three teams run dozens of loads. Every load adds new records. After a failure, somebody removes the double ones by hand. Files arrive at a fixed time, and are fetched, loaded and reported in three tools, one after the other."
+  facts: {pipeline.steps_repeatable: false, pipeline.arrival_unpredictable: false, pipeline.steps_depend: true, pipeline.several_tools: true, pipeline.few_jobs: false}
   expect: {options: [Repeatable Load Step, Separate Orchestrator], avoid: [Guessing When the Previous Step Is Done]}
   because: "First steps that can run again, and then one place that knows the order."
 - id: orchestration-cleanup
@@ -1126,8 +1126,8 @@ scenarios:
   because: "One platform can keep the order itself."
 - id: orchestration-many-tools
   decision: DA-ADR-0033
-  situation: "Every night at a fixed time, files from partners go to storage, then a cloud service trains a model on them, and then a report tool shows the result. Each step can simply run again."
-  facts: {pipeline.steps_repeatable: true, pipeline.arrival_unpredictable: false, pipeline.steps_depend: true, pipeline.several_tools: true}
+  situation: "Every night at a fixed time, files from partners go to storage, then a cloud service trains a model on them, and then a report tool shows the result. There are sixty of such chains, from several teams. Each step can simply run again."
+  facts: {pipeline.steps_repeatable: true, pipeline.arrival_unpredictable: false, pipeline.steps_depend: true, pipeline.several_tools: true, pipeline.few_jobs: false}
   expect: {options: [Separate Orchestrator], avoid: [Guessing When the Previous Step Is Done]}
   because: "No single tool sees all the steps."
 - id: orchestration-hospital
@@ -1438,3 +1438,23 @@ scenarios:
   facts: {}
   expect: {options: [], asks: metadata.main_question}
   because: "First which question people have."
+
+# ---------------------------------------------------------------- one system leads, or one script (DA-ADR-0008 and DA-ADR-0033)
+- id: master-data-sales-leads
+  decision: DA-ADR-0008
+  situation: "Sales and invoicing both keep the addresses of customers, and wrong ones cost money. Sales can hold all of them. Invoicing is happy to stop editing and take a copy."
+  facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.existing_can_lead: true}
+  expect: {options: [One Existing System Leads]}
+  because: "One of the two can lead, so nothing new is needed."
+- id: master-data-member-list
+  decision: DA-ADR-0008
+  situation: "A club keeps its member list in two files. Both get corrected, and some members are asked to pay twice. The secretary's file could lead, and the treasurer needs only a copy."
+  facts: {mdm.shared_entity: true, mdm.is_code_list: false, mdm.existing_can_lead: true}
+  expect: {options: [One Existing System Leads]}
+  because: "A hub would be far too much for two files."
+- id: orchestration-one-person
+  decision: DA-ADR-0033
+  situation: "One person collects public figures every Monday, then checks them, and then publishes a page, in three tools. It is the only job. Each step can simply run again."
+  facts: {pipeline.steps_repeatable: true, pipeline.arrival_unpredictable: false, pipeline.steps_depend: true, pipeline.several_tools: true, pipeline.few_jobs: true}
+  expect: {options: [One Script for All Steps], avoid: [Guessing When the Previous Step Is Done]}
+  because: "An extra system would be more work than the job."

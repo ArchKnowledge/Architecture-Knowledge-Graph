@@ -45,7 +45,7 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 - [[Hosting Decision Tree]] `DA-DTR-0030` · proposed — Guides the choice between a public cloud, a hosting partner, an own data centre and a combination.
 - [[Identifier Decision Tree]] `DA-DTR-0014` · proposed — Guides the choice between an existing code, a sequence number, a UUID and a separate public identifier.
 - [[Interaction Style Decision Tree]] `DA-DTR-0016` · proposed — Guides the choice between waiting for an answer, asking for it later, a queue, events and a webhook.
-- [[Master Data Architecture Decision Tree]] `DA-DTR-0003` · proposed — Guides the choice between no MDM, reference data hub and the four master data hub styles.
+- [[Master Data Architecture Decision Tree]] `DA-DTR-0003` · proposed — Guides the choice between one authoritative source, one leading system and the four master data hub styles.
 - [[Metadata Catalogue Decision Tree]] `DA-DTR-0026` · proposed — Guides the choice between descriptions beside the data, a shared list, a catalogue product and connected catalogues.
 - [[Metric Placement Decision Tree]] `DA-DTR-0012` · proposed — Guides the choice between metrics in the reporting tool, in a shared semantic layer or in prepared tables.
 - [[Personal Data Protection Decision Tree]] `DA-DTR-0008` · proposed — Guides the choice between anonymisation, pseudonymisation, masking, identifiable data and made-up data, and how data can be deleted.
