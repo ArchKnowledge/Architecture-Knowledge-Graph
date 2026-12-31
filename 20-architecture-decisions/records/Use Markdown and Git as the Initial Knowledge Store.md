@@ -12,9 +12,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
 evidence: []
 summary: Implement the knowledge graph initially as Markdown files with YAML front matter in a Git repository, navigable in Obsidian, validated by a script.
@@ -29,7 +29,7 @@ supports:
 
 ## Context
 
-The knowledge base must be personally usable now, governed, and transformable later into another knowledge-store technology (spec §19, §38).
+The knowledge base must be personally usable now, governed, and transformable later into another knowledge-store technology.
 
 ## Problem
 
@@ -68,7 +68,7 @@ Proposed: option 1. Typed relationships live in front matter so the files can be
 
 ## Constraints
 
-- Must open in Obsidian (spec §38).
+- Must open in Obsidian.
 
 ## Related Architecture
 

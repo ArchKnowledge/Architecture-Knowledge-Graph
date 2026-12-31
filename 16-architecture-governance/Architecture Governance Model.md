@@ -12,9 +12,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
 evidence: []
 summary: The overall model of how data and architecture decisions are governed — layered decision rights, roles, lifecycle, controls and change process — treated as a first-class architectural layer.
@@ -27,7 +27,7 @@ realizes:
 
 ## Purpose
 
-Define how governance works as an architectural layer: who decides what, at which layer, on which basis, with which evidence, and how decisions are recorded, published and changed.
+Define how governance works across the architecture layers: who decides what, at which layer, on which basis, with which evidence, and how decisions are recorded, published and changed.
 
 ## Scope
 
@@ -53,7 +53,7 @@ Principles  └─────────────────────�
 | Quality | How trustworthy is the knowledge? | [[Knowledge Quality Model]] |
 | Terminology | How are terms and meanings governed? | [[Terminology Governance]] |
 
-## The governance questions (spec §10)
+## The governance questions
 
 | Question | Answered by |
 |---|---|

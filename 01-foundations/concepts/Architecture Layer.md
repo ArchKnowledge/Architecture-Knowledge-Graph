@@ -13,13 +13,14 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
-updated: 2026-12-26
+updated: 2026-12-31
 sources:
   - "Fong & Goldfine (eds.), Information Management Directions: The Integration Challenge, NIST Special Publication 500-167, 1989, https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-167.pdf"
 evidence:
   - {type: source-check, ref: "NIST SP 500-167, section 7.2", date: 2026-12-26, note: "Grade B. Supports: architecture has separate, related levels, and each level sets requirements for the one below. It has five levels: business unit, information, information system, data and delivery system. Not covered: our seven levels, a separate semantic level, decision rights per level. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/252", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 definition: A level of abstraction in the architecture stack (business, conceptual, semantic, information, logical, physical, technical) with its own questions, artifacts and decision rights.
 aliases:
 - Architecture Layers
@@ -63,6 +64,8 @@ Business Meaning → Governed Concept → Semantic Model → Information Model �
 ```
 
 Each step `realizes` the step above and is governed by the corresponding level of the [[Decision Rights Model]].
+
+You do not need seven documents. In a small project, one person can answer the questions of several layers in one model or on one page. What counts is that each question gets an answer, and that the choice of a product does not decide what something means.
 
 ## Distinctions
 

@@ -12,9 +12,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-09-29
-updated: 2026-12-24
+updated: 2026-12-31
 sources: []
 evidence: []
 summary: How this knowledge base itself is governed — repository roles, Git workflow, automated validation, human-in-the-loop approval and rules for LLM contributions.
@@ -29,7 +29,7 @@ validated-by:
 
 ## Purpose
 
-Govern the knowledge base as an architecture repository (spec §16, §21, §33).
+Govern the knowledge base as an architecture repository.
 
 ## Scope
 
@@ -74,6 +74,6 @@ Human architect: review · decide · approve
 
 Generation is not approval. LLM-created objects enter at status `proposed` with quality `draft`, owner `unassigned`, and `sources: []` unless a verified source exists.
 
-## LLM Build Workflow (spec §32)
+## LLM Build Workflow
 
 Inspect taxonomy → inspect existing concepts → identify gaps → propose objects → check duplicates (validator label-collision warnings) → create objects → create relationships → validate metadata → validate governance → identify conflicts → propose changes (pull request) → human approval → publish.

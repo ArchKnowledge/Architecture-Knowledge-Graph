@@ -12,9 +12,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
 evidence: []
 summary: Track governance lifecycle (`status`) and knowledge quality (`quality`) as two separate fields, reconcile the spec's Draft/Proposed ambiguity with two initial states, and treat the spec's `approval_status` as derived from `status`.
@@ -53,7 +53,7 @@ Proposed: option 2.
 - `quality`: `draft | reviewed | validated | authoritative | deprecated | superseded`, with constraints on the compatible `status`.
 - `approval_status` is **not stored**; it is derived (`approved: true` for approved/published/implemented/deprecated in `00-system/governance/lifecycle.yaml`).
 
-**Flagged deviation from spec §16** (which lists `approval_status` as a field) — requires human approval.
+**Flagged deviation from the first design** (which lists `approval_status` as a field) — requires human approval.
 
 ## Consequences
 

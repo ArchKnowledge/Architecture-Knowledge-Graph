@@ -12,9 +12,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
 evidence: []
 summary: Represent typed relationships as top-level front-matter keys named after controlled relationship types, each holding a list of wikilinks; store each edge once and derive inverses on export.
@@ -27,7 +27,7 @@ depends-on:
 
 ## Context
 
-Relationships must be explicit and typed (spec §6), machine-readable, validated, and visible in Obsidian's graph.
+Relationships must be explicit and typed, machine-readable, validated, and visible in Obsidian's graph.
 
 ## Problem
 

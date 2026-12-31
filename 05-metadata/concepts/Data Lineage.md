@@ -13,15 +13,18 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-31
 sources:
   - "OpenLineage, About OpenLineage, https://openlineage.io/docs/"
   - "W3C, PROV-Overview, 2013, https://www.w3.org/TR/prov-overview/"
+  - "IBM, What is data lineage?, https://www.ibm.com/think/topics/data-lineage"
 evidence:
   - {type: source-check, ref: "OpenLineage, Design", date: 2026-12-23, note: "Grade B. Supports runtime lineage only: metadata about jobs, their runs and the data sets they use, recorded during execution. Checked by an AI assistant."}
   - {type: source-check, ref: "W3C, PROV-Overview, abstract", date: 2026-12-23, note: "Grade A for provenance. Supports the distinction: provenance is about the entities, activities and people that produced a piece of data. Neither source gives the definition of lineage used here. Checked by an AI assistant."}
+  - {type: source-check, ref: "IBM, What is data lineage?", date: 2026-12-31, note: "Grade C, a vendor on a wide subject. Supports the definition: where data came from, how it changed and where it went. It describes lineage as the work of tracking this, not as metadata. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/252", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 definition: Metadata describing the origin of data and the path, transformations and dependencies through which it flows from source to consumption.
 aliases:
 - Lineage
