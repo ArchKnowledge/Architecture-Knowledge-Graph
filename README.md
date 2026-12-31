@@ -79,7 +79,7 @@ Because the questions and scores are data too, a program can follow them and sho
 | framework | 1 |
 | requirement | 1 |
 
-**507 knowledge objects · 1278 typed relationships · 59 relationship types · 25 domains · 76 validation rules.** Lifecycle: 507 proposed.
+**507 knowledge objects · 1278 typed relationships · 59 relationship types · 25 domains · 76 validation rules.** Lifecycle: 506 proposed, 1 validated.
 <!-- END GENERATED -->
 
 </details>
