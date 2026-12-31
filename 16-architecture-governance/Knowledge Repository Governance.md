@@ -18,6 +18,7 @@ updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/298", note: "Prepared by an AI assistant. Verdict: good, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: How this knowledge base itself is governed — repository roles, Git workflow, automated validation, human-in-the-loop approval and rules for LLM contributions.
 part-of:
 - '[[Architecture Governance Model]]'
