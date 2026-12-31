@@ -15,7 +15,7 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.2
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "Kiran Prakash, Governing data products using fitness functions, martinfowler.com, 2024, https://martinfowler.com/articles/fitness-functions-data-products.html"
   - "Paul and Wang, Fitness function-driven development, Thoughtworks, 2019, https://www.thoughtworks.com/insights/articles/fitness-function-driven-development"
@@ -24,6 +24,7 @@ evidence:
   - {type: source-check, ref: "Prakash, Governing data products using fitness functions", date: 2026-12-24, note: "Grade C, named author on an expert's site. Supports: small tests on the metadata of data products, run automatically, so that teams find problems themselves before an inspection. Most of these tests need only what a catalogue already knows. Checked by an AI assistant."}
   - {type: source-check, ref: "Paul and Wang, Fitness function-driven development", date: 2026-12-24, note: "Grade C, a consultancy. Supports: a test can measure how close a system is to an architectural goal, and give feedback during the work instead of afterwards. Checked by an AI assistant."}
   - {type: source-check, ref: "Li et al. 2022, abstract", date: 2026-12-24, note: "Grade B, peer-reviewed; only the abstract was read. Supports: an architecture that drifts from its design also has causes that are not technical, and more research in companies is needed. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.2, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/262", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Test a few architecture rules automatically at the moment that somebody changes something, and leave the rest to a conversation.
 realizes:
 - '[[Governance Is Embedded in Delivery]]'

@@ -69,7 +69,7 @@ Objects are listed if their `domain` is **Data Governance** or they live in `06-
 
 - [[Architecture Review Control]] `DA-CTL-0004` · proposed — Changes above the agreed threshold are reviewed for architectural validity against principles, layers and patterns.
 - [[Decision Approval Control]] `DA-CTL-0005` · proposed — Architecture decisions are approved by the role holding decision rights for their layer and recorded before implementation.
-- [[Mandatory Metadata Control]] `DA-CTL-0001` · proposed — Every governed artifact carries the mandatory metadata defined by its schema before it may leave draft/proposed.
+- [[Mandatory Metadata Control]] `DA-CTL-0001` · proposed — Every governed artifact carries the mandatory metadata defined by its schema before it may be published. In this repository, that already...
 - [[Model Validation Control]] `DA-CTL-0003` · proposed — Data and semantic models pass formal validation (well-formedness, constraints, consistency) before approval.
 - [[Naming Standard Control]] `DA-CTL-0002` · proposed — Names of concepts, model elements and objects conform to the naming standard and controlled terminology.
 - [[Ownership Control]] `DA-CTL-0007` · proposed — Governed objects and data sets have an assigned owner and reviewer before entering review.
