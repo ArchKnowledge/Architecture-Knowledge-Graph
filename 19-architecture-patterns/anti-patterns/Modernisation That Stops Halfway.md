@@ -25,6 +25,7 @@ evidence:
 summary: Renewal starts with energy and then loses its people and money, so that old and new both stay for good.
 aliases:
 - Half-Finished Modernisation
+- Old and New Systems Both Keep Running
 mitigated-by:
 - '[[Modernisation Alongside New Features]]'
 ---

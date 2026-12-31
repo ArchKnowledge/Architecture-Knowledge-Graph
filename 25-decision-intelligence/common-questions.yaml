@@ -32,6 +32,7 @@ groups:
   questions:
   - {question: "Should we buy new software, build it, or improve what we have?", answer: Select Build or Buy, also: ["Is it time to replace our current platform or tool?", "Do we need a new package or can we adjust the old one?", "Is ready-made software better than making our own?"]}
   - {question: "Do we renew our old systems first, or build new things?", answer: Select Modernisation Strategy, also: ["How much time goes to old systems and how much to new features?", "Our old software slows everything down. Where do we begin?"]}
+  - {question: "Our systems, data and documents are behind. How do we catch up?", answer: Small Plan to Reduce Debt, also: ["How do we get rid of technical debt, data debt or knowledge debt?", "What can a small company do about overdue maintenance?"]}
   - {question: "How do we replace a system that everything depends on?", answer: Replacement in Steps, also: ["How do we get rid of an old system gradually, without stopping the work?"]}
   - {question: "How do we get our data into a new system?", answer: Select Data Migration Approach, also: ["Do we change over in one weekend or in steps?", "How do we leave the old system and take the data along?"]}
   - {question: "Cloud, or our own servers?", answer: Select Cloud or Own Data Centre, also: ["Should we run this ourselves or let a cloud provider host it?", "Can we leave our own server room?"]}

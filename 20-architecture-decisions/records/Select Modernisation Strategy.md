@@ -14,7 +14,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-31
 updated: 2026-12-31
 sources:
@@ -115,6 +115,7 @@ Check these first, because the outcome turns on them:
 
 ## Related Architecture
 
+- [[Small Plan to Reduce Debt]]: a start that fits a few hours a month, before there is a strategy.
 - [[Select One Application or Separate Services]]: how large the new parts should be.
 - [[Select Data Migration Approach]]: how the data moves.
 - [[Select Data Integration Style]]: how old and new parts share data.

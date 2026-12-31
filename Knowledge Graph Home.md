@@ -45,7 +45,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | # | Domain | Objects | Map |
 |---|---|---|---|
 | 01 | Foundations | 8 | [[Foundations Domain]] |
-| 02 | Architecture ★ | 37 | [[Architecture Domain]] |
+| 02 | Architecture ★ | 42 | [[Architecture Domain]] |
 | 03 | Data Modeling ★ | 38 | [[Data Modeling Domain]] |
 | 04 | Semantic Architecture ★ | 14 | [[Semantic Architecture Domain]] |
 | 05 | Metadata Management ★ | 17 | [[Metadata Management Domain]] |
@@ -72,7 +72,7 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 
 | Type | Count |
 |---|---|
-| Concepts | 48 |
+| Concepts | 52 |
 | Principles | 10 |
 | Patterns | 150 |
 | Anti-Patterns | 28 |
@@ -90,5 +90,5 @@ Other entry chains: [[Master Data]] → [[Master Data Hub]] → [[Master Data Ar
 | Templates | 4 |
 | Requirements | 1 |
 | Examples | 6 |
-| **Total knowledge objects** | **491** |
+| **Total knowledge objects** | **496** |
 <!-- END GENERATED -->
