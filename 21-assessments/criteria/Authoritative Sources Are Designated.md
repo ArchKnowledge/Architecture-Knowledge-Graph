@@ -10,11 +10,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/264", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Is exactly one authoritative source designated for each shared data element?
 scoring: ordinal-1-5
 maturity_level: 4
@@ -48,7 +49,7 @@ Low scores coincide with [[Point-to-Point Integration Sprawl]] and conflicting r
 
 ## Recommended Actions
 
-Apply [[Each Data Element Has an Authoritative Source]]; evaluate [[Master Data Hub]] / [[Reference Data Hub]].
+Apply [[Each Data Element Has an Authoritative Source]]; look first whether [[One Existing System Leads]] is enough; otherwise evaluate [[Master Data Hub]] / [[Reference Data Hub]].
 
 ## Related Maturity Level
 

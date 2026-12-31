@@ -10,11 +10,12 @@ epistemic_status: hypothesis
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
-updated: 2026-12-24
+updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/264", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: 'Fictitious worked example: taking a history-strategy decision for policy data from requirement to recommendation, using the decision tree, a recommendation rule and a scoring model.'
 depends-on:
 - '[[Policy State Is Reproducible As Known At Any Past Date]]'
@@ -48,7 +49,7 @@ steps:
 Two questions are enough. Three things support the answer or put it in doubt:
 
 - **The rule.** [[Retroactive Corrections Call for Bitemporal History]] gives the same advice when the past must also be reproducible, as it must here.
-- **The scores.** In the [[History Strategy Scoring Model]] with its normal weights, the bitemporal model is not first: [[System-Versioned History Table]] is, because it takes less effort. When late corrections count for 5 instead of 3, the bitemporal model is first. Scores compare, but do not check whether an option meets the requirement. The tree does.
+- **The scores.** In the [[History Strategy Scoring Model]] with its normal weights, the bitemporal model comes last. Three options that take less effort share the first place: [[System-Versioned History Table]], [[Slowly Changing Dimension Type 2]] and [[Dated Copy]]. When late corrections count for 5 instead of 3, the bitemporal model is first. Scores compare, but do not check whether an option meets the requirement. The tree does.
 - **The downsides.** Writing and asking questions become harder, and more has to be stored. The insurer therefore uses it for policies only, and not for every table.
 
 The whole answer:

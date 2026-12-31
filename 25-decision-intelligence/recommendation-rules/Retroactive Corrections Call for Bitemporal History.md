@@ -10,11 +10,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
-updated: 2026-12-23
-sources: []
-evidence: []
+updated: 2026-12-31
+sources:
+  - "Fowler, Bitemporal History, 2021, https://martinfowler.com/articles/bitemporal-history.html"
+evidence:
+  - {type: source-check, ref: "Fowler 2021, Bitemporal History", date: 2026-12-31, note: "Grade C, a known author on his own site. Supports: two time dimensions are useful when history itself is corrected later, and are better avoided otherwise. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/264", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: If backdated corrections must be reconstructable and past states must be reproducible, recommend a bitemporal data model.
 rule:
   when:
@@ -50,11 +53,11 @@ part-of:
 
 ## Rationale
 
-Only a model with both valid time and transaction time can answer "what did we believe at time T′ about time T?" after backdated corrections ([[Bitemporal Data Model]]).
+Only a model with both valid time and transaction time can answer "what did we think on one date about another date?" after backdated corrections ([[Bitemporal Data Model]]).
 
 ## Evidence
 
-Common practice in regulated domains; no verified source attached yet.
+Martin Fowler advises two timelines when changes count from an earlier date, and advises against them otherwise, because they make a system more complicated. That regulated organisations often work this way is common practice, without a checked source.
 
 ## Limitations
 

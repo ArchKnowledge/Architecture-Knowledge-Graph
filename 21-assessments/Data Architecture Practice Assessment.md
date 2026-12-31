@@ -10,11 +10,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-09-29
 updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/264", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Assessment of an organisation's data architecture practice, with criteria derived from the principles, patterns and controls in this knowledge base.
 assesses:
 - '[[Data Architecture]]'
@@ -45,7 +46,7 @@ One organisation or one domain.
 | [[Authoritative Sources Are Designated]] | Architecture | [[Each Data Element Has an Authoritative Source]] | ordinal |
 | [[Migration Is Reconciled]] | Data Migration | [[Data Migration]] | binary |
 
-Maturity levels used by ordinal criteria: 1 Initial · 2 Documented · 3 Structured · 4 Governed · 5 Executable (aligned with [[Knowledge Base Maturity Model]]).
+Maturity levels used by ordinal criteria: 1 Fragmented · 2 Documented · 3 Structured · 4 Governed · 5 Executable (aligned with [[Knowledge Base Maturity Model]]).
 
 ## Scoring Mechanism
 
@@ -54,6 +55,8 @@ Each criterion uses the simplest adequate scoring (binary, qualitative or ordina
 ## Interpretation
 
 A criterion below level 3 (or "no" for binary) is a gap. Gaps on ownership and authoritative sources are prioritised because other capabilities depend on them.
+
+A higher level is not always better. Choose for each criterion the level that fits the organisation: a small one seldom needs level 5.
 
 ## Recommended Actions
 

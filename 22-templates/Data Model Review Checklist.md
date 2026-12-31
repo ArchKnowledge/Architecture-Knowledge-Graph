@@ -10,11 +10,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
-sources: []
-evidence: []
+updated: 2026-12-31
+sources:
+  - "Regulation (EU) 2016/679, article 5, https://gdpr-info.eu/art-5-gdpr/"
+evidence:
+  - {type: source-check, ref: "Regulation (EU) 2016/679, article 5, read at gdpr-info.eu", date: 2026-12-31, note: "Grade A for the text of the law, on a site that is not of the EU. Supports check 9: personal data is limited to what is necessary for the purpose. The other checks are our own. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/264", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Checklist for reviewing a data model at its layer, derived from the principles, patterns and anti-patterns in this knowledge base.
 schema_ref: assessment-criterion.schema.yaml
 supports:
@@ -44,8 +47,9 @@ Structured review of a [[Data Model]] submission.
 | 6 | Reference data uses governed code lists. | [[Reference Data]] | | |
 | 7 | Quality rules are specified for critical attributes. | [[Data Quality Rule Specification]] | | |
 | 8 | Classification is set for sensitive data. | [[Security Classification Control]] | | |
-| 9 | Decisions taken are recorded as ADRs. | [[Architecture Decisions Are Traceable]] | | |
-| 10 | No decisions belonging to another layer are made implicitly. | [[Decisions Belong to Their Layer]] | | |
+| 9 | All personal data in the model is needed for its purpose. | [[Data Protection by Design]] | | |
+| 10 | Decisions taken are recorded as ADRs. | [[Architecture Decisions Are Traceable]] | | |
+| 11 | No decisions belonging to another layer are made implicitly. | [[Decisions Belong to Their Layer]] | | |
 
 ## Usage Guidance
 

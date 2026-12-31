@@ -12,11 +12,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/264", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: A structured, machine-readable sequence for taking architecture decisions - question, criteria, conditions, alternatives, consequences, decision, evidence - that links each stage to knowledge objects.
 stages:
 - id: question
@@ -82,6 +83,8 @@ Make architecture decisions reproducible and machine-supported: every stage has 
 4. Compare alternatives with a scoring model where one exists (`dakb.py score`, e.g. [[History Strategy Scoring Model]]), adjusting weights to the context.
 5. Record the decision as an architecture decision (template: `00-system/templates/ADR Template.md`) linking the options, criteria and principles.
 6. Attach evidence and take the decision through governance ([[Separate Decision per Governance Level]]).
+
+`dakb.py advise` combines steps 2 to 4 for one decision, such as [[Select Historical Data Strategy]]: it uses the questions of the tree, the rules and the scores together.
 
 ## Limitations
 

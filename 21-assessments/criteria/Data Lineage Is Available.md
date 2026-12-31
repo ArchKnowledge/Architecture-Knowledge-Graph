@@ -14,7 +14,8 @@ version: 0.1.1
 created: 2026-09-29
 updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/264", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Can the figures in important reports be followed back to their source, with every step in between?
 aliases:
 - Figures Can Be Followed Back
