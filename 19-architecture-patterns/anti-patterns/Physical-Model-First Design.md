@@ -12,7 +12,7 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-31
 sources:
@@ -63,6 +63,7 @@ Somebody starts with tables in the database. What the data means, and which hist
 - For data that others will use too, first write down what one row stands for, what it means, who owns it, and whether you need its history.
 - For tables that already exist, begin with the data that is shared most, and describe it in a [[Data Dictionary]].
 - Link the fields to the words of the business; see [[Concept-to-Model Traceability]].
+- For a new project, see [[Small Start with a Data Model]].
 - Do not design everything beforehand. The design can grow with the software, as long as the description grows with it.
 
 ## Alternative Patterns

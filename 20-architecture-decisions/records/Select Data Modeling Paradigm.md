@@ -12,9 +12,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-23
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/185", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
@@ -41,6 +41,8 @@ A logical model is needed for a system or for one layer of a data platform. Deci
 ## Problem
 
 Which structure fits the questions that are asked and the way the data changes?
+
+This is about the form in which the data is stored. An ER diagram is not in the list, because it is a way to find out and draw what the data is, before you choose a form; see [[Entity-Relationship Modeling]] and [[Select Data Modeling Method]].
 
 ## Options
 

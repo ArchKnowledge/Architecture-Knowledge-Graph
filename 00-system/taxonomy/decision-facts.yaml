@@ -165,6 +165,12 @@ facts:
   modeling.many_changing_sources:   {type: boolean, question: "Does it combine many changing sources, and must you show later what each source delivered?"}
   modeling.can_maintain_vault:      {type: boolean, question: "Does the team have the people and tools to build and maintain a Data Vault?"}
   modeling.read_as_whole:           {type: boolean, question: "Is the data always read and saved as one whole, with a structure that differs per item?"}
+  modeling.plan_searches_first:     {type: boolean, question: "Will the data go into a database that is only fast for searches you plan beforehand, such as a key-value store?"}
+  modeling.meaning_for_computers:   {type: boolean, question: "Must computers derive new facts from the meaning, or must several organisations mean exactly the same by each term?"}
+  modeling.work_unclear:            {type: boolean, question: "Do people describe the work itself in different ways, so that nobody can say yet what happens in which order?"}
+  modeling.many_rules:              {type: boolean, question: "Are there many rules that people from the business must check one by one, and is a mistake costly?"}
+  modeling.existing_lists:          {type: boolean, question: "Is it mainly about putting existing data in order, such as a spreadsheet or an old list?"}
+  modeling.uses_uml:                {type: boolean, question: "Does the team already draw its software in UML?"}
   ownership.central_bottleneck:     {type: boolean, question: "Do people wait too long because one central team does all data work?"}
   ownership.little_work:            {type: boolean, question: "Is there so little data work that one or two people can do it beside their other work?"}
   ownership.central_knows_data:     {type: boolean, question: "Does the central team know the data of the departments well enough to deliver it right?"}
