@@ -20,7 +20,9 @@ Objects are listed if their `domain` is **Architecture** or they live in `02-arc
 - [[Architecture Decision]] `DA-CON-0004` · proposed — A justified choice between alternatives that affects the structure, qualities or constraints of an architecture, recorded independently o...
 - [[Data Architecture]] `DA-CON-0001` · proposed — The discipline and resulting structures that define how an organisation's data is described, organised, integrated, governed and realized...
 - [[Information Architecture]] `DA-CON-0002` · proposed — The structuring of information — its meaning, organisation, classification and relationships — so that people and processes can find, und...
+- [[Modernisation]] `DA-CON-0048` · proposed — The renewal of software that an organisation already has, so that it can be kept safe and changed again.
 - [[Software Sourcing]] `DA-CON-0040` · proposed — The way in which an organisation gets the software for a task — use what is there, improve it, take a ready-made product, have it made, o...
+- [[Technical Debt]] `DA-CON-0047` · proposed — The state of software that makes every later change take more work than needed.
 
 ### Principles
 
@@ -33,6 +35,9 @@ Objects are listed if their `domain` is **Architecture** or they live in `02-arc
 - [[Custom Part Beside a Product]] `DA-PAT-0072` · proposed — Buy a product for the common part, leave it unchanged, and build only what sets you apart next to it.
 - [[Custom Software]] `DA-PAT-0071` · proposed — Have software made for your own need, by your own people or by a supplier, and look after it for as long as it is used.
 - [[Existing Software Improved]] `DA-PAT-0143` · proposed — Keep the software that you have, and solve what is missing with settings, a small change or a small part beside it.
+- [[Modernisation Alongside New Features]] `DA-PAT-0150` · proposed — Give a fixed part of the time and money to renewal, start with the parts that new features need, and keep delivering.
+- [[Modernisation Before New Features]] `DA-PAT-0149` · proposed — Replace the whole landscape first, and hold back new features until that is finished.
+- [[New Features on the Existing Landscape]] `DA-PAT-0148` · proposed — Keep the systems that you have, and spend nearly all time and money on new features.
 - [[One Application with Modules]] `DA-PAT-0112` · proposed — Build and release one application, with firm borders between the parts inside it.
 - [[One Part as a Separate Service]] `DA-PAT-0113` · proposed — Keep one application, and move only the part that has very different needs to a service of its own.
 - [[Ready-Made Software]] `DA-PAT-0070` · proposed — Take a product that many others use, adjust only its settings, and adapt your way of working to it.
@@ -42,12 +47,14 @@ Objects are listed if their `domain` is **Architecture** or they live in `02-arc
 
 ### Anti-Patterns
 
+- [[Modernisation That Stops Halfway]] `DA-APT-0028` · proposed — Renewal starts with energy and then loses its people and money, so that old and new both stay for good.
 - [[Product Rebuilt to Fit]] `DA-APT-0015` · proposed — A ready-made product is changed so much that it can no longer be updated, and has the disadvantages of buying and of building.
 - [[Services That Must Be Released Together]] `DA-APT-0025` · proposed — The application has been divided into services, but one change still touches many of them, so they are released on the same evening.
 
 ### Decisions
 
 - [[Select Build or Buy]] `DA-ADR-0027` · proposed — Reusable decision record for choosing between reusing software, improving it, taking a ready-made product, building your own, and a combi...
+- [[Select Modernisation Strategy]] `DA-ADR-0048` · proposed — Reusable decision record for dividing time and money between renewing old systems and building new features - extend what is there, renew...
 - [[Select One Application or Separate Services]] `DA-ADR-0038` · proposed — Reusable decision record for choosing between one application, one part split off, and separate services per domain.
 
 ### Roles

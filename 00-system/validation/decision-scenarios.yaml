@@ -1643,3 +1643,52 @@ scenarios:
   facts: {}
   expect: {options: [], asks: governance.many_share}
   because: "First find out how much the domains need each other's data."
+# ---------------------------------------------------------------- modernisation strategy (DA-ADR-0048)
+- id: renew-unsafe
+  decision: DA-ADR-0048
+  situation: "The server program under the booking system of a ferry company gets no security updates any more, and attackers already use a known hole in it. Management wants to discuss a plan for the coming years."
+  facts: {modernisation.urgent_part: true}
+  expect: {options: [Modernisation Alongside New Features], outcomes: [urgent_first]}
+  because: "The hole does not wait for a plan."
+- id: renew-sold
+  decision: DA-ADR-0048
+  situation: "A chain of shops will move to the systems of its new parent company in two years. Its own systems are old, but safe."
+  facts: {modernisation.urgent_part: false, modernisation.long_future: false}
+  expect: {options: [New Features on the Existing Landscape], outcomes: [extend_until_end]}
+  because: "Renewal would not pay itself back in two years."
+- id: renew-not-needed
+  decision: DA-ADR-0048
+  situation: "A museum runs a fifteen-year-old program for its collection. It is safe, changes are quick, and the museum will use it for years. Somebody proposes to modernise because it looks old."
+  facts: {modernisation.urgent_part: false, modernisation.long_future: true, modernisation.slows_new_work: false}
+  expect: {options: [New Features on the Existing Landscape], outcomes: [extend]}
+  because: "Old is not the same as slow or unsafe."
+- id: renew-small-whole
+  decision: DA-ADR-0048
+  situation: "A small foundation has three programs that are one tangle. Each change breaks something. A supplier can replace all three in four months, the money is there, and nothing new is planned this year."
+  facts: {modernisation.urgent_part: false, modernisation.long_future: true, modernisation.slows_new_work: true, modernisation.parts_can_be_split: false, modernisation.business_can_wait: true}
+  expect: {options: [Modernisation Before New Features], outcomes: [renew_first]}
+  because: "It is small, paid for, and nobody has to wait for anything."
+- id: renew-insurer
+  decision: DA-ADR-0048
+  situation: "At an insurer, repairs take more time than new features. The parts already talk through interfaces, so one can be replaced at a time. The board has set apart a fixed part of the budget, and the head of IT guards it."
+  facts: {modernisation.urgent_part: false, modernisation.long_future: true, modernisation.slows_new_work: true, modernisation.parts_can_be_split: true, modernisation.time_is_guarded: true}
+  expect: {options: [Modernisation Alongside New Features], outcomes: [side_by_side], avoid: [Modernisation That Stops Halfway]}
+  because: "All conditions are met."
+- id: renew-tangle
+  decision: DA-ADR-0048
+  situation: "The systems of a logistics company are tightly connected, and nothing can be replaced alone. Customers keep asking for new services, so stopping is no option. A fixed part of the time is guarded for renewal."
+  facts: {modernisation.urgent_part: false, modernisation.long_future: true, modernisation.slows_new_work: true, modernisation.parts_can_be_split: false, modernisation.business_can_wait: false, modernisation.time_is_guarded: true}
+  expect: {options: [Modernisation Alongside New Features], outcomes: [loosen_first], avoid: [Modernisation That Stops Halfway]}
+  because: "First make it possible to replace one part, then do it."
+- id: renew-no-time
+  decision: DA-ADR-0048
+  situation: "Everybody at a publisher agrees that the old systems must be renewed step by step, and that this can be done per part. But each month, urgent features take all the time."
+  facts: {modernisation.urgent_part: false, modernisation.long_future: true, modernisation.slows_new_work: true, modernisation.parts_can_be_split: true, modernisation.time_is_guarded: false}
+  expect: {options: [New Features on the Existing Landscape], outcomes: [guard_first], avoid: [Modernisation That Stops Halfway]}
+  because: "Without guarded time, the renewal would stop halfway."
+- id: renew-start
+  decision: DA-ADR-0048
+  situation: "Systems of ten years old are tightly connected and cost more every year. Developers repair more than they build. The business wants new digital services soon, and cannot pay for replacing everything at once."
+  facts: {}
+  expect: {options: [], asks: modernisation.urgent_part}
+  because: "First find out whether something cannot wait."

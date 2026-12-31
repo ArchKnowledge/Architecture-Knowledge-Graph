@@ -50,6 +50,7 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 - [[Master Data Architecture Decision Tree]] `DA-DTR-0003` · proposed — Guides the choice between one authoritative source, one leading system and the four master data hub styles.
 - [[Metadata Catalogue Decision Tree]] `DA-DTR-0026` · proposed — Guides the choice between descriptions beside the data, a shared list, a catalogue product and connected catalogues.
 - [[Metric Placement Decision Tree]] `DA-DTR-0012` · proposed — Guides the choice between metrics in the reporting tool, in a shared semantic layer or in prepared tables.
+- [[Modernisation Strategy Decision Tree]] `DA-DTR-0035` · proposed — Guides the choice between extending old systems, renewing them first, and doing both side by side, and warns when the conditions for side...
 - [[Personal Data Protection Decision Tree]] `DA-DTR-0008` · proposed — Guides the choice between anonymisation, pseudonymisation, masking, identifiable data and made-up data, and how data can be deleted.
 - [[Pipeline Orchestration Decision Tree]] `DA-DTR-0025` · proposed — Guides the choice of how pipeline steps are started and ordered, after checking that each step can safely run again.
 - [[Record Matching Decision Tree]] `DA-DTR-0021` · proposed — Guides the choice between matching on a shared number, with fixed rules or by score, and whether people check the doubtful pairs.

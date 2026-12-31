@@ -145,6 +145,12 @@ facts:
   pipeline.steps_depend:            {type: boolean, question: "Do steps need the result of other steps?"}
   pipeline.several_tools:           {type: boolean, question: "Do the steps run in several tools or systems?"}
   pipeline.few_jobs:                {type: boolean, question: "Is it only a handful of jobs, that one person or team can keep an eye on?"}
+  modernisation.urgent_part:        {type: boolean, question: "Is there a part that can no longer be kept secure or running, and that cannot wait?"}
+  modernisation.long_future:        {type: boolean, question: "Will the organisation still need these systems in five years?"}
+  modernisation.slows_new_work:     {type: boolean, question: "Does the state of the old systems clearly slow down new work, for example because repairs take more time than new features?"}
+  modernisation.parts_can_be_split: {type: boolean, question: "Can parts be replaced one by one, while the rest keeps working?"}
+  modernisation.business_can_wait:  {type: boolean, question: "Can everything be replaced within months, with money that is certain, while the business waits for new features?"}
+  modernisation.time_is_guarded:    {type: boolean, question: "Is a fixed part of the time and money set apart for renewal, with somebody who may refuse to give it away?"}
   sourcing.exists_already:          {type: boolean, question: "Do you already have software that does most of what is needed, or can you share that of another organisation?"}
   sourcing.existing_has_future:     {type: boolean, question: "Will that software be maintained and kept secure for years, and can it take the use that you expect?"}
   sourcing.existing_falls_short:    {type: boolean, question: "Does it fall short on something that really matters, such as much work by hand or a missing connection?"}
