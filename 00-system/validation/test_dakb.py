@@ -1374,7 +1374,7 @@ def revisit_tests() -> list:
         tries.append(url)
         if "arxiv" in url:
             raise OSError("down")
-        return b"<html>" if "w3.org" in url or len(tries) % 2 else b"{}"
+        return b"<html>" if "/versions/latest" in url or len(tries) % 2 else b"{}"
     none, all_silent = rv.ask(where, broken, 0)
     log = "\n".join(["@@@2026-12-30", "+++ b/a b/N.md\t", "+version: 0.1.0", "+++ b/a b/P.md\t", "+version: 0.1.0", "+++ b/a b/M.md\t", "+version: 0.1.0", "@@@2027-01-05", "+++ b/a b/N.md\t", "+version: 0.2.0",
                      "+++ b/a b/P.md\t", "+version: 0.1.1", "+++ b/a b/M.md\t", "+version: '1.0.0'", "@@@2027-01-09", "+++ b/a b/N.md\t", "+version: 0.2.1"])
