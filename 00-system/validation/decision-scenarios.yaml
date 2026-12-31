@@ -1558,3 +1558,51 @@ scenarios:
   facts: {hosting.cloud_not_possible: false, hosting.supplier_runs_it: true}
   expect: {options: [], outcomes: [supplier]}
   because: "There is nothing to host."
+- id: method-sales-reports
+  decision: DA-ADR-0046
+  situation: "A chain of shops wants to see its sales per product and day. The model is only for these reports."
+  facts: {modeling.for_analysis: true}
+  expect: {options: [Four-Step Dimensional Design], outcomes: [dimensional]}
+  because: "Reports start with what one row stands for."
+- id: method-game-scores
+  decision: DA-ADR-0046
+  situation: "A game stores the scores of millions of players in a key-value store. The model is for the game itself, not for reports."
+  facts: {modeling.for_analysis: false, modeling.plan_searches_first: true}
+  expect: {options: [Query-First Modeling], outcomes: [queries]}
+  because: "This store is only fast for searches that were planned."
+- id: method-museum-terms
+  decision: DA-ADR-0046
+  situation: "Forty museums link their collections, so that one search finds related works in all of them. Every museum must mean the same by each term. It is not for reports, and the kind of database is still open."
+  facts: {modeling.for_analysis: false, modeling.plan_searches_first: false, modeling.meaning_for_computers: true}
+  expect: {options: [Ontology Modeling with Questions], outcomes: [ontology]}
+  because: "Computers have to use the meaning across organisations."
+- id: method-home-care
+  decision: DA-ADR-0046
+  situation: "An organisation for nursing at home wants a new system to plan its visits. Planners and nurses tell a different story of how a visit is arranged. An ordinary relational database will do, and only the organisation itself uses the terms."
+  facts: {modeling.for_analysis: false, modeling.plan_searches_first: false, modeling.meaning_for_computers: false, modeling.work_unclear: true}
+  expect: {options: [Event Storming], outcomes: [events]}
+  because: "First find out how the work goes."
+- id: method-benefits
+  decision: DA-ADR-0046
+  situation: "A municipality builds a system that decides on benefits every day, in an ordinary relational database. Everybody agrees on how the work goes. There are two hundred rules, and lawyers who read no drawings must approve each one. Only the municipality itself uses the terms."
+  facts: {modeling.for_analysis: false, modeling.plan_searches_first: false, modeling.meaning_for_computers: false, modeling.work_unclear: false, modeling.many_rules: true}
+  expect: {options: [Fact-Based Modeling], outcomes: [facts]}
+  because: "Lawyers can check sentences and examples."
+- id: method-club-spreadsheet
+  decision: DA-ADR-0046
+  situation: "A sports club replaces the spreadsheet with its members and teams by a small relational database. The work is clear, there are few rules, and nobody else uses the terms."
+  facts: {modeling.for_analysis: false, modeling.plan_searches_first: false, modeling.meaning_for_computers: false, modeling.work_unclear: false, modeling.many_rules: false, modeling.existing_lists: true}
+  expect: {options: [Normalisation of Existing Data], outcomes: [normalise]}
+  because: "The data is there already, but stored several times."
+- id: method-developers-uml
+  decision: DA-ADR-0046
+  situation: "A team builds a new planning program for its own company, with a relational database. The work is clear, there are few rules and there is no old data. All its drawings are in UML."
+  facts: {modeling.for_analysis: false, modeling.plan_searches_first: false, modeling.meaning_for_computers: false, modeling.work_unclear: false, modeling.many_rules: false, modeling.existing_lists: false, modeling.uses_uml: true}
+  expect: {options: [UML Class Modeling], outcomes: [uml]}
+  because: "One drawing language for the software and the data."
+- id: method-repair-shop
+  decision: DA-ADR-0046
+  situation: "A repair shop starts a new system for its repairs, with a relational database. The work is clear, there are few rules and there is no old data. Only the shop uses the terms, and nobody there knows UML."
+  facts: {modeling.for_analysis: false, modeling.plan_searches_first: false, modeling.meaning_for_computers: false, modeling.work_unclear: false, modeling.many_rules: false, modeling.existing_lists: false, modeling.uses_uml: false}
+  expect: {options: [Entity-Relationship Modeling], outcomes: [er]}
+  because: "Nothing special is the case, so the best known method will do."

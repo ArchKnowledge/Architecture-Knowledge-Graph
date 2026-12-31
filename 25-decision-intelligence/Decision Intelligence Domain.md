@@ -31,6 +31,7 @@ Subfolders: `decision-trees/`, `decision-frameworks/`, `scoring-models/`, `asses
 - [[Data Access Model Decision Tree]] `DA-DTR-0007` · proposed — Guides the choice between access by role, by attributes and by relationship, and the need for emergency access.
 - [[Data Integration Pattern Decision Tree]] `DA-DTR-0002` · proposed — Guides the choice of an integration style based on copy permission, the need for business events and how old the data may be.
 - [[Data Migration Approach Decision Tree]] `DA-DTR-0004` · proposed — Guides the choice between big-bang and phased migration and the history scope to migrate.
+- [[Data Modeling Method Decision Tree]] `DA-DTR-0033` · proposed — Guides the choice of a way to make a data model, with an ER diagram as the answer when nothing special is the case.
 - [[Data Modeling Paradigm Decision Tree]] `DA-DTR-0010` · proposed — Guides the choice between normalised, dimensional, Data Vault, document and graph models, and one wide table.
 - [[Data Ownership Model Decision Tree]] `DA-DTR-0011` · proposed — Guides the choice between a central data team, a central team with people in the departments, and federated ownership, and warns against...
 - [[Data Platform Architecture Decision Tree]] `DA-DTR-0006` · proposed — Guides the choice between a reporting database, a warehouse, a lakehouse, a lake, a lake with a warehouse, and leaving the data in the so...

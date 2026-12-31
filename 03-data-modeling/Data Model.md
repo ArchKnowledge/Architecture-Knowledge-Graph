@@ -16,7 +16,7 @@ maturity: 3
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-09-29
 updated: 2026-12-31
 sources:
@@ -48,6 +48,8 @@ A Data Model is a structured representation of data — its entities, attributes
 | [[Logical Data Model]] | Logical | How is it structured in a paradigm (relational, dimensional, graph)? |
 | [[Physical Data Model]] | Physical | How is it realized in a specific store? |
 
+How to make one is a separate choice: [[Select Data Modeling Method]]. For a new project, begin with a [[Small Start with a Data Model]].
+
 Meaning itself is defined in the [[Semantic Model]], not in the data model ([[Meaning Before Representation]]).
 
 ## Distinctions
@@ -57,7 +59,7 @@ Meaning itself is defined in the [[Semantic Model]], not in the data model ([[Me
 
 ## Examples
 
-- An ER diagram of Party, Agreement and Product (conceptual).
+- An ER diagram of Party, Agreement and Product (conceptual); see [[Entity-Relationship Modeling]].
 - A star schema with a Sales fact and Customer dimension (logical, dimensional paradigm).
 
 ## Open Questions
