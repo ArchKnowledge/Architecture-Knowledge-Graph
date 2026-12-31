@@ -10,13 +10,14 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/187", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
-summary: Comparison of four places to check data on how early mistakes are found, protection of users, going on with the work, kinds of mistakes and effort.
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.2, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/0", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+summary: Comparison of places to check data on how early mistakes are found, protection of users, going on with the work, kinds of mistakes and effort.
 scoring_model:
   scale:
     min: 1

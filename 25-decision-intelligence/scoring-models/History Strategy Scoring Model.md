@@ -173,6 +173,8 @@ Only in some situations:
 
 - **[[Dated Copy]]** takes part only when: Is it enough to know how the data was at a few fixed moments, such as the end of each year? → yes
 
+Named by the decision tree, without a score here: [[Change Data Capture]].
+
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->
 

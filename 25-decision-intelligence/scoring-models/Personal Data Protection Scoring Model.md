@@ -123,6 +123,8 @@ Why these scores:
     - Fewer duties for personal data, 1: All duties for personal data stay.
     - Low effort to build and run, 4: Rules per field; existing screens keep working.
 
+Named by the decision tree, without a score here: [[Crypto-Shredding]], [[Synthetic Data]].
+
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->
 

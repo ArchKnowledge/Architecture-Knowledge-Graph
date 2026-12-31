@@ -184,6 +184,8 @@ Why these scores:
     - Not tied to one product, 3: No copy to move, but the views belong to one product.
     - Low effort to build and run, 4: No storage or loads to manage.
 
+Named by the decision tree, without a score here: [[Layered Data Refinement]], [[Metadata Harvesting]], [[Reporting Database]].
+
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->
 

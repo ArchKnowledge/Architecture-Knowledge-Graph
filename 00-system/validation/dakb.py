@@ -785,8 +785,9 @@ def cmd_index(args) -> int:
             updated += 1
     # objects whose body renders machine-readable logic (decision trees, scoring models, rules, frameworks)
     import decision_engine
+    by_title = {d.stem: d for d in objs}
     for d in objs:
-        md = decision_engine.render_markdown(d)
+        md = decision_engine.render_markdown(d, by_title)
         if md and replace_generated(d.path, md):
             updated += 1
     # home page: domain table + counts

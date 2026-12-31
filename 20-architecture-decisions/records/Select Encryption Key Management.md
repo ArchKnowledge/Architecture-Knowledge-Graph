@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "NIST, NIST Releases First 3 Finalized Post-Quantum Encryption Standards, 2024, https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards"
   - "European Data Protection Board, Recommendations 01/2020 on supplementary measures, version 2.0, 2021, https://www.edpb.europa.eu/system/files/2021-06/edpb_recommendations_202001vo.2.0_supplementarymeasurestransferstools_en.pdf"
@@ -23,6 +23,7 @@ evidence:
   - {type: source-check, ref: "NIST, news of 13 August 2024", date: 2026-12-30, note: "Grade A for the standards. Supports: three methods that withstand quantum computers are final, and the change should start as soon as possible. To begin with data that stays secret longest is our own advice. Checked by an AI assistant."}
   - {type: source-check, ref: "EDPB, Recommendations 01/2020, paragraph 84 and paragraphs 93 to 97", date: 2026-12-30, note: "Grade A for the view of the regulators. Supports: encryption before sending with keys held by the sender is effective for storage. For a supplier that needs readable data they cannot think of an effective technical measure. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/0", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Reusable decision record for choosing who looks after the keys with which stored data is encrypted.
 aliases:
 - Encryption Key Strategy
@@ -61,7 +62,7 @@ The supplier cannot read the data; you can block access; small chance of losing 
 
 ## Trade-offs
 
-More control means more ways to lock yourself out. In options 1 to 3 the platform handles readable data while it works. Only option 4 prevents that, and then the store can no longer search the field.
+More control means more ways to lock yourself out. In options 1 to 3 the platform handles readable data while it works. Only option 4 prevents that, and then most stores can no longer search the field.
 
 ## Decision
 

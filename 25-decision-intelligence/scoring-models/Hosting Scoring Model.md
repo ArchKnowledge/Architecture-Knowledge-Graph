@@ -10,13 +10,14 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.2
+version: 0.1.3
 created: 2026-12-24
 updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/193", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
-summary: Comparison of four places to run an application on growth, work, costs, control and leaving.
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.3, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/0", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+summary: Comparison of places to run an application on growth, work, costs, control and leaving.
 scoring_model:
   scale:
     min: 1
@@ -105,7 +106,7 @@ part-of:
 
 ## Purpose
 
-Make the trade-offs between four places to run an application explicit. The [[Hosting Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
+Make the trade-offs between places to run an application explicit. The [[Hosting Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
 
 ## Criteria
 

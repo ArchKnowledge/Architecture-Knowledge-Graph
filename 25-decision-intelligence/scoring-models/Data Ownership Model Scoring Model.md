@@ -123,6 +123,8 @@ Why these scores:
     - Needs few specialists, 1: Every team needs its own.
     - Easy to start, 1: Changes tasks and budgets across the organisation.
 
+Named by the decision tree, without a score here: [[Data Contract]].
+
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->
 

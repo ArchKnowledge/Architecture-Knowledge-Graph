@@ -10,13 +10,14 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
-summary: Comparison of four ways to look after encryption keys on secrecy, control, loss, functions and work.
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.2, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/0", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+summary: Comparison of ways to look after encryption keys on secrecy, control, loss, functions and work.
 scoring_model:
   scale:
     min: 1
@@ -88,7 +89,7 @@ scoring_model:
       secrecy: "The store only gets unreadable data."
       control: "Without your key nobody reads it."
       loss: "Nobody else can recover it."
-      functions: "No searching or adding up on the field."
+      functions: "Most stores cannot search or add up the field."
       effort: "Changes in every application that uses the field."
 assesses:
 - '[[Keys Managed by the Platform]]'
@@ -105,7 +106,7 @@ part-of:
 
 ## Purpose
 
-Make the trade-offs between four ways to look after keys explicit. The [[Encryption Key Management Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
+Make the trade-offs between ways to look after keys explicit. The [[Encryption Key Management Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
 
 ## Criteria
 
@@ -141,7 +142,7 @@ Why these scores:
     - The supplier cannot read the data, 5: The store only gets unreadable data.
     - You can block access and see the use, 4: Without your key nobody reads it.
     - Small chance of losing the key, 2: Nobody else can recover it.
-    - Functions of the store keep working, 1: No searching or adding up on the field.
+    - Functions of the store keep working, 1: Most stores cannot search or add up the field.
     - Little work, 2: Changes in every application that uses the field.
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).

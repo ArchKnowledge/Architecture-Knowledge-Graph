@@ -10,14 +10,15 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
 updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
   - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/251", note: "Prepared by an AI assistant. Verdict: good, given on a description. The highest and lowest scores of the new option were shown to the reviewer, without the reasons."}
-summary: Comparison of three ways to match records on false matches, missed matches, explanation, dirty data and work.
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/0", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+summary: Comparison of ways to match records on false matches, missed matches, explanation, dirty data and work.
 scoring_model:
   scale:
     min: 1
@@ -109,7 +110,7 @@ part-of:
 
 ## Purpose
 
-Make the trade-offs between three ways to find records that belong together explicit. The [[Record Matching Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
+Make the trade-offs between ways to find records that belong together explicit. The [[Record Matching Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
 
 ## Criteria
 
@@ -151,6 +152,8 @@ Why these scores:
 Only in some situations:
 
 - **[[Small Job by Hand]]** takes part only when: Are the records that you still have to match so few that people can compare them all within a few days, and is it needed only once? → yes
+
+Named by the decision tree, without a score here: [[Human Review of Doubtful Matches]].
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->

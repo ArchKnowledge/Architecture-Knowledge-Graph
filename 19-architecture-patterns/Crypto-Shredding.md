@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-23
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "EDPB, Guidelines 02/2025 on processing of personal data through blockchain technologies, version 2.0, adopted on 7 July 2026, https://www.edpb.europa.eu/system/files/2026-07/edpb_guidelines_202502_blockchain_v2_en.pdf"
   - "NIST, Computer Security Resource Center Glossary, Cryptographic Erase (from SP 800-88 Rev. 2), https://csrc.nist.gov/glossary/term/cryptographic_erase"
@@ -25,7 +25,8 @@ evidence:
   - {type: source-check, ref: "NIST glossary, Cryptographic Erase", date: 2026-12-23, note: "Grade B. Supports: destroying the keys as a technique to make encrypted data unrecoverable. Defined for cleaning storage media, not for single persons in an event store. Checked by an AI assistant."}
   - {type: source-check, ref: "NIST SP 800-88 Rev. 2, on keys", date: 2026-12-30, note: "Grade B. Supports: it must be possible to remove all copies of the key, as an ISO standard also asks. Written for storage media, not for single persons in an event store. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/209", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
-summary: Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/0", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+summary: Encrypt the data of each person with their own key, so that the data becomes unreadable everywhere once every copy of the key is destroyed.
 aliases:
 - Cryptographic Erasure
 constrained-by:
@@ -60,7 +61,7 @@ Encrypt personal fields with a key per person before storing them. Keep the keys
 
 ```text
 Event → personal fields encrypted with the key of this person → append-only store
-Key store (keys can be deleted) → delete the key → fields unreadable, also in copies and backups
+Key store (keys can be deleted) → delete the key and its backups → fields unreadable, also in copies of the data
 ```
 
 ## Advantages

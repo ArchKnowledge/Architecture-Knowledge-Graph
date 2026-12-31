@@ -686,7 +686,15 @@ def cmd_recommend(args) -> int:
     return 0
 
 
-def render_markdown(d) -> str | None:
+def without_score(d, by_title: dict) -> list[str]:
+    """What the decision tree of the same decision names, but this scoring model does not compare. So a new option is never left out unnoticed."""
+    trees = {t for a in targets(d.meta.get("supports")) if a in by_title for t in targets(by_title[a].meta.get("supported-by"))
+             if t in by_title and by_title[t].otype == "decision-tree"}
+    scored = {n for o in d.meta["scoring_model"]["options"] for n in targets([o.get("option")])}
+    return sorted({n for t in trees for n in targets(by_title[t].meta.get("recommends")) if n in by_title and by_title[n].otype == "pattern"} - scored)
+
+
+def render_markdown(d, by_title: dict | None = None) -> str | None:
     """Human-readable rendering of machine-readable logic (inserted by `dakb.py index`)."""
     m = d.meta
     if d.otype == "decision-tree" and m.get("decision_logic"):
@@ -726,6 +734,8 @@ def render_markdown(d) -> str | None:
                [f"- **{name[option_label(o)]}**", *(f"    - {c['name']}, {o['scores'][c['id']]}: {o['because'][c['id']]}" for c in crit)]]
         if special := [o for o in model["options"] if o.get("only_when")]:
             why += ["", "Only in some situations:", ""] + [f"- **{name[option_label(o)]}** takes part only when: {only_when_text(o)}" for o in special]
+        if more := without_score(d, by_title or {}):
+            why += ["", "Named by the decision tree, without a score here: " + ", ".join(f"[[{n}]]" for n in more) + "."]
         return "\n".join([head, sep] + rows + why) + f"\n\nScale {model['scale']['min']}–{model['scale']['max']}. Weighted score = Σ(weight × score) / (Σ weights × max).\n"
     if d.otype == "recommendation-rule" and m.get("rule"):
         rule = m["rule"]

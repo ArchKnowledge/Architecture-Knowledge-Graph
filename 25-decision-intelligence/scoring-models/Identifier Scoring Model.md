@@ -10,13 +10,14 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-23
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/187", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
-summary: Comparison of four kinds of identifiers on stability, independence, speed, discretion and readability.
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.2, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/0", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+summary: Comparison of kinds of identifiers on stability, independence, speed, discretion and readability.
 scoring_model:
   scale:
     min: 1
@@ -143,6 +144,8 @@ Why these scores:
     - Small and fast, 3: One more field, index and translation.
     - Shows outsiders nothing, 5: Random, so it shows nothing.
     - People can read it, 2: Random, but it can be made shorter than a UUID.
+
+Named by the decision tree, without a score here: [[Check Digit]].
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->

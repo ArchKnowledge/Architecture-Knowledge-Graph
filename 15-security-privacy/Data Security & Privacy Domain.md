@@ -24,7 +24,7 @@ Objects are listed if their `domain` is **Data Security & Privacy** or they live
 
 - [[Anonymisation]] `DA-PAT-0023` · proposed — Change or combine data so that nobody can be identified any more, not even with other data.
 - [[Attribute-Based Access Control]] `DA-PAT-0021` · proposed — Decide on access with rules that compare properties of the user, the data and the situation.
-- [[Crypto-Shredding]] `DA-PAT-0025` · proposed — Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.
+- [[Crypto-Shredding]] `DA-PAT-0025` · proposed — Encrypt the data of each person with their own key, so that the data becomes unreadable everywhere once every copy of the key is destroyed.
 - [[Data Masking]] `DA-PAT-0024` · proposed — Show users only a part of a sensitive value, or none of it, while the stored data stays complete.
 - [[Emergency Access]] `DA-PAT-0128` · proposed — Let people open data in an emergency that they normally may not see, record it, and check it afterwards.
 - [[Encryption Before Storing]] `DA-PAT-0107` · proposed — Let the application encrypt sensitive fields before it sends them to the store, so that the store never sees them.

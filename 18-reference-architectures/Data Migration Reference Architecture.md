@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "Prudential Regulation Authority and Financial Conduct Authority, Final Notice to TSB Bank plc, 20 December 2022, https://www.fca.org.uk/publication/final-notices/tsb-bank-plc-2022.pdf"
   - "Microsoft, Cloud Adoption Framework, Migration execution, https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/migrate/execute-migration"
@@ -27,6 +27,7 @@ evidence:
   - {type: source-check, ref: "Patterns of Legacy Displacement", date: 2026-12-24, note: "Grade C, named authors. Supports: agree on the goal first, break the move into parts, and use temporary building blocks that are removed afterwards. Checked by an AI assistant."}
   - {type: source-check, ref: "PostgreSQL documentation, Logical Replication, Restrictions", date: 2026-12-30, note: "Grade A for this product. Supports: changes of number counters are not passed on, so they have to be set before the switch. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/229", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/0", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Reference architecture for moving data to a new system, with a repeatable run, checks between the steps, a comparison with the source and a way back.
 aliases:
 - Data Migration Factory
@@ -123,6 +124,8 @@ Repeat 1 to 5 in every rehearsal, with the real amount of data. When the move go
 
 - All at once: [[Big Bang Data Migration]].
 - In parts: [[Phased Data Migration]].
+- All at once, after the new system has kept up with the old one for a while: [[Migration with a Running Copy]].
+- For very little data, none of this is needed: a [[Small Job by Hand]] is enough.
 - Old data not moved, but kept in a [[Separate Archive]].
 
 The choice is made in [[Select Data Migration Approach]].

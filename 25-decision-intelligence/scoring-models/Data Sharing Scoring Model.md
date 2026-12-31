@@ -10,13 +10,14 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
-summary: Comparison of five ways to share data with other organisations on control, freshness, ease for the partner, how little is shown and work.
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.2, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/0", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+summary: Comparison of ways to share data with other organisations on control, freshness, ease for the partner, how little is shown and work.
 scoring_model:
   scale:
     min: 1
@@ -72,8 +73,8 @@ scoring_model:
       little: 3
       effort: 4
     because:
-      control: "Access can end, but what was saved is gone."
-      fresh: "The partner reads the present data."
+      control: "Access can end, but you cannot take back what the partner saved."
+      fresh: "The partner reads the present data, unless they get a copy in another region or cloud."
       easy: "Only with technology that fits."
       little: "All records in the chosen part."
       effort: "A view and a right to read."
@@ -119,7 +120,7 @@ part-of:
 
 ## Purpose
 
-Make the trade-offs between five ways to give another organisation data explicit. The [[Data Sharing Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
+Make the trade-offs between ways to give another organisation data explicit. The [[Data Sharing Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
 
 ## Criteria
 
@@ -147,8 +148,8 @@ Why these scores:
     - Shows as little as possible, 4: One item per question.
     - Little work, 2: A service that must always be available.
 - **[[Live Data Share]]**
-    - Control after delivery, 3: Access can end, but what was saved is gone.
-    - Up-to-date data, 5: The partner reads the present data.
+    - Control after delivery, 3: Access can end, but you cannot take back what the partner saved.
+    - Up-to-date data, 5: The partner reads the present data, unless they get a copy in another region or cloud.
     - Easy for a new partner, 2: Only with technology that fits.
     - Shows as little as possible, 3: All records in the chosen part.
     - Little work, 4: A view and a right to read.

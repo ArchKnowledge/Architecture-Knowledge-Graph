@@ -123,6 +123,8 @@ Why these scores:
     - Can be exchanged in a standard form, 4: OWL 2 is a W3C standard, but reuse takes expertise.
     - Low effort to build and run, 1: Building, testing and explaining it takes much work.
 
+Named by the decision tree, without a score here: [[Concept-to-Model Traceability]].
+
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->
 

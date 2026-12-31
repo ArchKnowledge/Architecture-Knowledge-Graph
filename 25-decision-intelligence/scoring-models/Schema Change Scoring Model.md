@@ -10,13 +10,14 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/187", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
-summary: Comparison of four ways to change shared data on disturbance, unknown users, work for the owner, a clean structure and what they can repair.
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.2, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/0", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+summary: Comparison of ways to change shared data on disturbance, unknown users, work for the owner, a clean structure and what they can repair.
 scoring_model:
   scale:
     min: 1
@@ -46,8 +47,8 @@ scoring_model:
       clean: 2
       repair: 1
     because:
-      calm: "Users notice nothing."
-      unknown: "Nobody has to be asked."
+      calm: "Users notice nothing, if they can handle a new field or a new value in a list."
+      unknown: "Nobody has to be asked, but tell the users you know that values can be added."
       effort: "A tool does most of the checking."
       clean: "Old fields stay for ever."
       repair: "Can only add."
@@ -120,8 +121,8 @@ Make the trade-offs between ways of changing shared data explicit. The [[Schema 
 Why these scores:
 
 - **[[Compatible Changes Only]]**
-    - Users do not have to do anything soon, 5: Users notice nothing.
-    - Works when you do not know all users, 5: Nobody has to be asked.
+    - Users do not have to do anything soon, 5: Users notice nothing, if they can handle a new field or a new value in a list.
+    - Works when you do not know all users, 5: Nobody has to be asked, but tell the users you know that values can be added.
     - Little work for the owner, 4: A tool does most of the checking.
     - Old forms do not stay behind, 2: Old fields stay for ever.
     - Can repair a wrong structure, 1: Can only add.
@@ -143,6 +144,8 @@ Why these scores:
     - Little work for the owner, 1: Every version needs maintenance.
     - Old forms do not stay behind, 2: Old versions stay for years.
     - Can repair a wrong structure, 5: Anything can change in a new version.
+
+Named by the decision tree, without a score here: [[Tolerant Reader]].
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->
