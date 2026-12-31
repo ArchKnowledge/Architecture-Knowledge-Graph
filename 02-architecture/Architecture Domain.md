@@ -19,10 +19,14 @@ Objects are listed if their `domain` is **Architecture** or they live in `02-arc
 
 - [[Architecture Decision]] `DA-CON-0004` · proposed — A justified choice between alternatives that affects the structure, qualities or constraints of an architecture, recorded independently o...
 - [[Data Architecture]] `DA-CON-0001` · proposed — The discipline and resulting structures that define how an organisation's data is described, organised, integrated, governed and realized...
+- [[Data Debt]] `DA-CON-0051` · proposed — Data that was not kept right, unique or described, so that everybody who uses it has to repair or check it again.
+- [[Debt in Systems and Data]] `DA-CON-0049` · proposed — Work on systems, data or knowledge that was left undone, and that makes later work harder until somebody does it.
 - [[Information Architecture]] `DA-CON-0002` · proposed — The structuring of information — its meaning, organisation, classification and relationships — so that people and processes can find, und...
+- [[Knowledge Debt]] `DA-CON-0052` · proposed — Knowledge that an organisation needs but that was never shared or written down, so that work stops or goes wrong when one person is away.
 - [[Modernisation]] `DA-CON-0048` · proposed — The renewal of software that an organisation already has, so that it can be kept safe and changed again.
+- [[Software Debt]] `DA-CON-0050` · proposed — The part of technical debt that is in the program itself, such as untidy code, a wrong design or missing tests.
 - [[Software Sourcing]] `DA-CON-0040` · proposed — The way in which an organisation gets the software for a task — use what is there, improve it, take a ready-made product, have it made, o...
-- [[Technical Debt]] `DA-CON-0047` · proposed — The state of software that makes every later change take more work than needed.
+- [[Technical Debt]] `DA-CON-0047` · proposed — The state of the technology that an organisation uses, when that state makes every later change take more work than needed.
 
 ### Principles
 

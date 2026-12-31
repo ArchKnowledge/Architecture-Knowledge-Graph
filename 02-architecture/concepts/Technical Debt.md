@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-31
 updated: 2026-12-31
 sources:
@@ -26,8 +26,10 @@ aliases:
 - Tech Debt
 - Legacy Debt
 - Architectural Debt
-definition: The state of software that makes every later change take more work than needed.
+definition: The state of the technology that an organisation uses, when that state makes every later change take more work than needed.
 maturity: 1
+specializes:
+- '[[Debt in Systems and Data]]'
 related-to:
 - '[[Architecture Decision]]'
 ---
@@ -36,11 +38,20 @@ related-to:
 
 ## Definition
 
-Technical Debt is the state of software that makes every later change take more work than needed.
+Technical Debt is the state of the technology that an organisation uses, when that state makes every later change take more work than needed.
 
 ## Explanation
 
-The word compares software with a loan. The extra work for each change is the interest. Cleaning up is paying back.
+The word compares technology with a loan. The extra work for each change is the interest. Cleaning up is paying back; see [[Debt in Systems and Data]].
+
+It can sit in different places:
+
+- **in the program**: see [[Software Debt]];
+- **between programs**: connections that nobody dares to touch; see [[Point-to-Point Integration Sprawl]];
+- **under the programs**: old versions of databases and servers;
+- **around them**: installing by hand, or no place to test.
+
+These are examples. There are other ways to divide it.
 
 That gives a simple rule: debt costs money only where you change something. An untidy part that nobody touches, and that is safe, hardly costs anything. An untidy part that changes every week is expensive.
 
