@@ -29,6 +29,7 @@ evidence:
   - {type: source-check, ref: "Agilar et al. 2016, abstract", date: 2026-12-31, note: "Grade B, a review of the literature, now ten years old. Supports: there is a lack of studies that measure what modernisation brings. Checked by an AI assistant."}
   - {type: source-check, ref: "Budzier and Flyvbjerg 2013, abstract", date: 2026-12-31, note: "Grade B, 1,355 projects of governments. Supports: 18 percent go more than a quarter over budget, and a longer project adds risk. It does not compare ways to modernise. Checked by an AI assistant."}
   - {type: source-check, ref: "Lenarduzzi et al. 2020, abstract", date: 2026-12-31, note: "Grade B, a review of 44 studies. Supports: research on what to repay first is at an early stage, and there are no proven tools. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/291", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Reusable decision record for dividing time and money between renewing old systems and building new features - extend what is there, renew everything first, or do both side by side.
 aliases:
 - Technical Debt Versus Innovation

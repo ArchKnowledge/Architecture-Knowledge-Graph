@@ -24,6 +24,7 @@ evidence:
   - {type: source-check, ref: "UK Government 2026, principle 1", date: 2026-12-31, note: "Grade B. Supports: retiring technology gradually is generally cheaper and simpler than one large project, and needs extra time and budget with each change. It gives no figures. Checked by an AI assistant."}
   - {type: source-check, ref: "Fowler, Strangler Fig", date: 2026-12-31, note: "Grade C, experience of a consultancy. Supports: gradual work gives value earlier and lowers the risk, old systems seldom have clean places to split them, and without a change in the way of working the new systems end up in the same state. Checked by an AI assistant."}
   - {type: source-check, ref: "DORA, Loosely coupled teams", date: 2026-12-31, note: "Grade C, a yearly survey by a supplier. Supports: teams deliver better when they can change and release their part without waiting for others, also on old technology. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/291", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Give a fixed part of the time and money to renewal, start with the parts that new features need, and keep delivering.
 aliases:
 - Incremental Modernisation

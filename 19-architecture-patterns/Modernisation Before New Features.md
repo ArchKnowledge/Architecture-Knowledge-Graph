@@ -22,6 +22,7 @@ sources:
 evidence:
   - {type: source-check, ref: "Spolsky 2000", date: 2026-12-31, note: "Grade C, the opinion of one author with examples of companies. Supports: rewriting everything from scratch can stop new releases for years, and throws away knowledge that is in the old code. Checked by an AI assistant."}
   - {type: source-check, ref: "Budzier and Flyvbjerg 2013, abstract", date: 2026-12-31, note: "Grade B, 1,355 projects of governments. Supports: 18 percent go more than a quarter over budget, and a longer project adds risk. It does not compare ways to modernise. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/291", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Replace the whole landscape first, and hold back new features until that is finished.
 aliases:
 - Full Modernisation

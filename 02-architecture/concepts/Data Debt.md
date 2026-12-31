@@ -20,6 +20,7 @@ sources:
   - "Foidl, Felderer and Biffl, Technical Debt in Data-Intensive Software Systems, 2019, https://arxiv.org/abs/1905.13455"
 evidence:
   - {type: source-check, ref: "Foidl et al. 2019, abstract", date: 2026-12-31, note: "Grade C, a position paper. Supports: debt can arise in three parts, the software, the storage of data and the data itself. It does not use the term data debt. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/291", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 aliases:
 - Data Quality Debt
 - Information Debt

@@ -22,6 +22,7 @@ sources:
 evidence:
   - {type: source-check, ref: "Avelino et al. 2016, abstract", date: 2026-12-31, note: "Grade B, 133 popular open source projects. Supports: 65 percent of them would be in trouble when one or two people left. It does not use the term knowledge debt. Checked by an AI assistant."}
   - {type: source-check, ref: "Ahmad and Gustavsson 2022, abstract", date: 2026-12-31, note: "Grade B, a review of 17 studies. Supports: debt is also described for people, processes and working together, and most of those studies describe rather than measure. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/291", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 aliases:
 - Documentation Debt
 - Key Person Dependency
