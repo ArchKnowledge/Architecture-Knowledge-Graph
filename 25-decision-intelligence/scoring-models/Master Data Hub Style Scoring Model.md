@@ -16,6 +16,7 @@ updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-28, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/137"}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/243", note: "Prepared by an AI assistant. Verdict: good, given on a description. The reviewer saw the scores of the new option, without the reasons."}
 summary: Comparison of one leading system and four master data hub styles on consistency, data quality, changes to source systems, central control and effort.
 scoring_model:
   scale:

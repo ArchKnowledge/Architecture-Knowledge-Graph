@@ -22,6 +22,7 @@ sources:
 evidence:
   - {type: source-check, ref: "Digitale Overheid, 12 eisen, requirements 2 and 3", date: 2026-12-31, note: "Grade A for Dutch base registers, in Dutch. Supports: everybody uses the register, may not collect the same data again, and reports mistakes to it. About registers of the government, not about systems within one organisation. Checked by an AI assistant."}
   - {type: source-check, ref: "Microsoft, Master Data Management in Dynamics AX 2012, single-master", date: 2026-12-31, note: "Grade C, the documentation of an old product. Supports: one system may change the data, and all others can only read it. In this product, the changes still travel through a hub. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/243", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Let one of the systems that you already have be the only place where the data is changed, and let all others take a copy.
 realizes:
 - '[[Master Data]]'
