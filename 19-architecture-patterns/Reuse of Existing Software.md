@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "UK Government, Share, reuse and collaborate (Technology Code of Practice, point 8), page updated 2026-10-29, https://www.gov.uk/guidance/share-and-reuse-technology"
   - "UK Government, Service Manual, Choosing technology: an introduction, https://www.gov.uk/service-manual/technology/choosing-technology-an-introduction"
@@ -86,7 +86,7 @@ Department C ─┘
 
 ## Alternatives
 
-[[Ready-Made Software]], when nothing in reach fits.
+[[Existing Software Improved]], when it falls short on something; [[Ready-Made Software]], when nothing in reach fits.
 
 ## Examples
 
