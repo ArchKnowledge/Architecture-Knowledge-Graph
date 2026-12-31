@@ -86,13 +86,13 @@ scenarios:
 - id: integration-nightly-ledger
   decision: DA-ADR-0007
   situation: "One finance team loads its own ledger into its own reporting database every night. It needs the figures, not the reason for each change."
-  facts: {integration.copy_allowed: true, processing.max_delay_minutes: 1440, integration.business_events_needed: false, integration.cross_team: false}
+  facts: {integration.copy_allowed: true, processing.max_delay_minutes: 1440, integration.business_events_needed: false, integration.rare_and_small: false, integration.cross_team: false}
   expect: {options: [Batch Extract-Transform-Load]}
   because: A delay of hours is fine, and one team needs no contract with itself.
 - id: integration-nightly-shared
   decision: DA-ADR-0007
   situation: "Every night, a finance team loads its ledger into a reporting database, and five departments build reports on it. They need the figures, not the reason for each change."
-  facts: {integration.copy_allowed: true, processing.max_delay_minutes: 1440, integration.business_events_needed: false, integration.cross_team: true}
+  facts: {integration.copy_allowed: true, processing.max_delay_minutes: 1440, integration.business_events_needed: false, integration.rare_and_small: false, integration.cross_team: true}
   expect: {options: [Batch Extract-Transform-Load, Data Contract]}
   because: Several consumers depend on structure and meaning, whatever the transport.
 - id: integration-stock-levels
@@ -167,44 +167,44 @@ scenarios:
 # ---------------------------------------------------------------- Select Data Migration Approach
 - id: migration-unprofiled
   decision: DA-ADR-0009
-  situation: The project wants to pick a cut-over date. Nobody has looked at the quality of the old data.
-  facts: {migration.data_profiled: false}
+  situation: The project wants to pick a cut-over date. Nobody has looked at the quality of the old data, which has two million records.
+  facts: {migration.few_records: false, migration.data_profiled: false}
   expect: {options: [], avoid: [Migration Without Data Profiling]}
   because: The approach depends on what is in the data.
 - id: migration-always-on-shop
   decision: DA-ADR-0009
   situation: "A web shop that may not close, day or night, moves to a new platform. Its old data has been examined, and can be moved per country. Customers look up all their old orders in the shop itself."
-  facts: {migration.data_profiled: true, migration.downtime_tolerated: false, migration.partitionable: true, migration.single_event_risk_acceptable: false, migration.old_history_needed: true, migration.history_in_new_system: true}
+  facts: {migration.few_records: false, migration.data_profiled: true, migration.downtime_tolerated: false, migration.partitionable: true, migration.single_event_risk_acceptable: false, migration.old_history_needed: true, migration.history_in_new_system: true}
   expect: {options: [Phased Data Migration], outcomes: [phased, full]}
   because: Limited downtime and separable data.
 - id: migration-payroll
   decision: DA-ADR-0009
   situation: "A payroll system is replaced between two pay runs, when it may stand still. The old data has been examined and all belongs together. There are three rehearsals. The law says that old pay slips must be kept. A few times a year somebody asks for one, and that does not have to be in the new system."
-  facts: {migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: false, migration.single_event_risk_acceptable: true, migration.old_history_needed: true, migration.history_in_new_system: false}
+  facts: {migration.few_records: false, migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: false, migration.single_event_risk_acceptable: true, migration.old_history_needed: true, migration.history_in_new_system: false}
   expect: {options: [Big Bang Data Migration, Separate Archive]}
   because: The data cannot be split, downtime is available and rehearsals are possible.
 - id: migration-risk-averse
   decision: DA-ADR-0009
   situation: "A pension administrator could stop for a weekend and could move per fund, but does not accept that everything goes over at one moment. The old data has been examined. The new system calculates each pension from all past years."
-  facts: {migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: true, migration.single_event_risk_acceptable: false, migration.old_history_needed: true, migration.history_in_new_system: true}
+  facts: {migration.few_records: false, migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: true, migration.single_event_risk_acceptable: false, migration.old_history_needed: true, migration.history_in_new_system: true}
   expect: {options: [Phased Data Migration], outcomes: [phased, full]}
   because: High risk and separable data.
 - id: migration-small-archive
   decision: DA-ADR-0009
-  situation: "A small archive has been examined and could move in parts, but one quiet weekend with a rehearsal is acceptable to everyone. Visitors search in everything, also in the oldest records, and do that in the new system."
-  facts: {migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: true, migration.single_event_risk_acceptable: true, migration.old_history_needed: true, migration.history_in_new_system: true}
+  situation: "An archive of eighty thousand records has been examined and could move in parts, but one quiet weekend with a rehearsal is acceptable to everyone. Visitors search in everything, also in the oldest records, and do that in the new system."
+  facts: {migration.few_records: false, migration.data_profiled: true, migration.downtime_tolerated: true, migration.partitionable: true, migration.single_event_risk_acceptable: true, migration.old_history_needed: true, migration.history_in_new_system: true}
   expect: {options: [Big Bang Data Migration], outcomes: [big-bang, full]}
   because: Coexistence costs effort and brings no benefit for a small volume.
 - id: migration-hospital-planning
   decision: DA-ADR-0009
   situation: "The planning system of a hospital is replaced. Its data has been examined and all belongs together. Nobody can do without it for hours. One switch of a few minutes on a Sunday night is fine, when everything has been copied beforehand. Nobody needs the old appointments, and no rule asks for them."
-  facts: {migration.data_profiled: true, migration.downtime_tolerated: false, migration.partitionable: false, migration.brief_switch_acceptable: true, migration.old_history_needed: false}
+  facts: {migration.few_records: false, migration.data_profiled: true, migration.downtime_tolerated: false, migration.partitionable: false, migration.brief_switch_acceptable: true, migration.old_history_needed: false}
   expect: {options: [Migration with a Running Copy], outcomes: [running-copy, current]}
   because: "Copy while people work on, and switch briefly. Old appointments can stay behind."
 - id: migration-always-on-inseparable
   decision: DA-ADR-0009
   situation: "The data of a payment system has been examined and cannot be split into independent parts. The system may not stop, not even for a few minutes, and nobody accepts the risk of one big switch."
-  facts: {migration.data_profiled: true, migration.downtime_tolerated: false, migration.partitionable: false, migration.single_event_risk_acceptable: false, migration.brief_switch_acceptable: false}
+  facts: {migration.few_records: false, migration.data_profiled: true, migration.downtime_tolerated: false, migration.partitionable: false, migration.single_event_risk_acceptable: false, migration.brief_switch_acceptable: false}
   expect: {options: [], outcomes: [conflict]}
   because: Phased Data Migration says not to use it for data that cannot be partitioned, and Big Bang Data Migration not without tolerance for downtime. The advice should say that the requirements conflict.
 
@@ -594,39 +594,39 @@ scenarios:
 # ---------------------------------------------------------------- how AI answers are grounded (DA-ADR-0019)
 - id: ai-sales-figures
   decision: DA-ADR-0019
-  situation: "Sales managers ask an assistant for revenue and open orders, and for nothing else."
-  facts: {ai.figures_and_texts: false, ai.asks_for_figures: true}
+  situation: "Sales managers ask an assistant for revenue and open orders, and for nothing else. They want it differently each time, so fixed reports do not help."
+  facts: {ai.page_or_report_enough: false, ai.figures_and_texts: false, ai.asks_for_figures: true}
   expect: {options: [Questions Turned into Queries]}
   because: "Only a database counts reliably."
 - id: ai-one-manual
   decision: DA-ADR-0019
-  situation: "An assistant explains how to use one product, from a manual of forty pages that everyone may read."
-  facts: {ai.figures_and_texts: false, ai.asks_for_figures: false, ai.sources_fit_at_once: true}
+  situation: "An assistant explains how to use one product, from a manual of forty pages that everyone may read. Users want an answer to their own problem, and do not find it by searching."
+  facts: {ai.page_or_report_enough: false, ai.figures_and_texts: false, ai.asks_for_figures: false, ai.sources_fit_at_once: true}
   expect: {options: [All Sources in the Prompt]}
   because: "A search step would only add work."
 - id: ai-policies
   decision: DA-ADR-0019
-  situation: "Employees ask what is allowed according to thousands of policies, letters and contracts. One or two passages hold the answer. Not everyone may see all documents."
-  facts: {ai.figures_and_texts: false, ai.asks_for_figures: false, ai.sources_fit_at_once: false, ai.connected_questions: false}
+  situation: "Employees already have a search page, but want an answer in one sentence. They ask what is allowed according to thousands of policies, letters and contracts. One or two passages hold the answer. Not everyone may see all documents."
+  facts: {ai.page_or_report_enough: false, ai.figures_and_texts: false, ai.asks_for_figures: false, ai.sources_fit_at_once: false, ai.connected_questions: false}
   expect: {options: [Retrieval from Documents]}
   because: "The answer is in one or a few passages."
 - id: ai-impact
   decision: DA-ADR-0019
   situation: "Architects ask which systems are affected when a supplier stops. The answer follows links between thousands of contracts, systems and suppliers."
-  facts: {ai.figures_and_texts: false, ai.asks_for_figures: false, ai.sources_fit_at_once: false, ai.connected_questions: true}
+  facts: {ai.page_or_report_enough: false, ai.figures_and_texts: false, ai.asks_for_figures: false, ai.sources_fit_at_once: false, ai.connected_questions: true}
   expect: {options: [Retrieval over a Knowledge Graph]}
   because: "The answer follows from connections."
 - id: ai-figures-and-rules
   decision: DA-ADR-0019
-  situation: "Account managers ask an assistant for the open orders of a customer, and also what thousands of contracts say about late delivery. One or two passages hold that answer. Not everyone may see all contracts."
-  facts: {ai.figures_and_texts: true, ai.sources_fit_at_once: false, ai.connected_questions: false}
+  situation: "Account managers get a different question from every customer. They ask an assistant for the open orders of a customer, and also what thousands of contracts say about late delivery. One or two passages hold that answer. Not everyone may see all contracts."
+  facts: {ai.page_or_report_enough: false, ai.figures_and_texts: true, ai.sources_fit_at_once: false, ai.connected_questions: false}
   expect: {options: [Questions Turned into Queries, Retrieval from Documents]}
   because: "The orders come from the database, and the rules from the texts."
 - id: ai-start
   decision: DA-ADR-0019
   situation: "The board wants an AI assistant, but nobody knows for which questions."
   facts: {}
-  expect: {options: [], asks: ai.figures_and_texts}
+  expect: {options: [], asks: ai.page_or_report_enough}
   because: "First find out what people will ask."
 
 # ---------------------------------------------------------------- data store (DA-ADR-0023)
@@ -668,8 +668,8 @@ scenarios:
   because: "Reports are no reason for another product when there are few rows."
 - id: store-new-app
   decision: DA-ADR-0023
-  situation: "A small team starts a new application for appointments and thinks about a document database. Nobody has tested whether a relational database falls short."
-  facts: {datastore.large_files: false, datastore.measurements: false, modeling.for_analysis: false, datastore.proven_shortfall: false}
+  situation: "A small team starts a new application for appointments, with patients, doctors and rooms, and thinks about a document database. Nobody has tested whether a relational database falls short."
+  facts: {datastore.large_files: false, datastore.measurements: false, modeling.for_analysis: false, datastore.proven_shortfall: false, datastore.one_simple_list: false}
   expect: {options: [Relational Database]}
   because: "There is no proof that a relational database is not enough."
 - id: store-fraud
@@ -932,32 +932,32 @@ scenarios:
   because: "A recognised number stands for one company only."
 - id: matching-patients
   decision: DA-ADR-0029
-  situation: "Two hospitals merge, and their patients have no number in common. Names and dates of birth are well recorded, and rules find nearly all patients in a test. A wrong link can be dangerous."
-  facts: {matching.shared_identifier: false, matching.rules_are_enough: true, matching.false_match_harmful: true}
+  situation: "Two hospitals merge, and their half a million patients have no number in common. Names and dates of birth are well recorded, and rules find nearly all patients in a test. A wrong link can be dangerous."
+  facts: {matching.shared_identifier: false, matching.few_records: false, matching.rules_are_enough: true, matching.false_match_harmful: true}
   expect: {options: [Matching with Fixed Rules], outcomes: [rulesreview], avoid: [Merging Without a Way Back]}
   because: "Rules are enough, but a person has to look at doubtful pairs."
 - id: matching-newsletter
   decision: DA-ADR-0029
-  situation: "A shop wants to send its catalogue only once to each address. The lists have no number in common. In a test, rules on name and address find enough, and a mistake costs one catalogue."
-  facts: {matching.shared_identifier: false, matching.rules_are_enough: true, matching.false_match_harmful: false}
+  situation: "A shop wants to send its catalogue only once to each address. The lists hold forty thousand addresses and have no number in common. In a test, rules on name and address find enough, and a mistake costs one catalogue."
+  facts: {matching.shared_identifier: false, matching.few_records: false, matching.rules_are_enough: true, matching.false_match_harmful: false}
   expect: {options: [Matching with Fixed Rules], avoid: [Merging Without a Way Back]}
   because: "A mistake costs one catalogue."
 - id: matching-claims
   decision: DA-ADR-0029
-  situation: "An insurer looks for the same person in old claims, which have no customer number and many typing mistakes. In a test, written rules missed too many. Data must never be shown to the wrong customer."
-  facts: {matching.shared_identifier: false, matching.rules_are_enough: false, matching.false_match_harmful: true}
+  situation: "An insurer looks for the same person in a hundred thousand old claims, which have no customer number and many typing mistakes. In a test, written rules missed too many. Data must never be shown to the wrong customer."
+  facts: {matching.shared_identifier: false, matching.few_records: false, matching.rules_are_enough: false, matching.false_match_harmful: true}
   expect: {options: [Matching by Score], outcomes: [scorereview], avoid: [Merging Without a Way Back]}
   because: "Rules miss too much, and a false match does harm."
 - id: matching-visitors
   decision: DA-ADR-0029
-  situation: "A museum wants to estimate how many different people bought a ticket, from lists with many mistakes and no number in common. In a test, written rules missed too many. A wrong match does no harm in an estimate."
-  facts: {matching.shared_identifier: false, matching.rules_are_enough: false, matching.false_match_harmful: false}
+  situation: "A museum wants to estimate how many different people bought a ticket, from lists of all visitors in a year with many mistakes and no number in common. In a test, written rules missed too many. A wrong match does no harm in an estimate."
+  facts: {matching.shared_identifier: false, matching.few_records: false, matching.rules_are_enough: false, matching.false_match_harmful: false}
   expect: {options: [Matching by Score], avoid: [Merging Without a Way Back]}
   because: "An estimate survives a few mistakes."
 - id: matching-schools
   decision: DA-ADR-0029
-  situation: "A city matches the pupils of its schools. Nearly every pupil has a national number, and it is nearly always right. New arrivals have none, and must be matched too. In a test, rules on name and date of birth find enough of them. A wrong link shows the file of one child to the parents of another."
-  facts: {matching.shared_identifier: true, matching.some_without_number: true, matching.rules_are_enough: true, matching.false_match_harmful: true}
+  situation: "A city matches the pupils of its schools. Nearly every pupil has a national number, and it is nearly always right. New arrivals have none. There are hundreds of them every month, and they must be matched too. In a test, rules on name and date of birth find enough of them. A wrong link shows the file of one child to the parents of another."
+  facts: {matching.shared_identifier: true, matching.some_without_number: true, matching.few_records: false, matching.rules_are_enough: true, matching.false_match_harmful: true}
   expect: {options: [Matching on a Shared Identifier, Matching with Fixed Rules], outcomes: [number, rulesreview], avoid: [Merging Without a Way Back]}
   because: "The number does most of the work, and the rest gets rules and a person."
 - id: matching-start
@@ -1458,3 +1458,35 @@ scenarios:
   facts: {pipeline.steps_repeatable: true, pipeline.arrival_unpredictable: false, pipeline.steps_depend: true, pipeline.several_tools: true, pipeline.few_jobs: true}
   expect: {options: [One Script for All Steps], avoid: [Guessing When the Previous Step Is Done]}
   because: "An extra system would be more work than the job."
+
+# ---------------------------------------------------------------- small situations, which need little or nothing built (issue 245)
+- id: store-borrowed-tools
+  decision: DA-ADR-0023
+  situation: "Volunteers keep a list of three hundred tools, with who has borrowed which. Two of them change it, and no other program needs it. They wonder which database to take."
+  facts: {datastore.large_files: false, datastore.measurements: false, modeling.for_analysis: false, datastore.proven_shortfall: false, datastore.one_simple_list: true}
+  expect: {options: [One Shared Spreadsheet]}
+  because: "One simple list needs no database."
+- id: matching-two-choirs
+  decision: DA-ADR-0029
+  situation: "Two choirs merge. Each has a list of about a hundred members, without a common number, and some people sing in both. It is needed once."
+  facts: {matching.shared_identifier: false, matching.few_records: true}
+  expect: {options: [Small Job by Hand], avoid: [Merging Without a Way Back]}
+  because: "Two people compare the lists in one evening."
+- id: integration-yearly-figures
+  decision: DA-ADR-0007
+  situation: "Twice a year, the board wants the number of members and the balance from two programs in one overview. Somebody copies ten figures for that."
+  facts: {integration.copy_allowed: true, integration.business_events_needed: false, processing.max_delay_minutes: 1440, integration.rare_and_small: true}
+  expect: {options: [Small Job by Hand]}
+  because: "Building a connection costs more than copying ten figures."
+- id: migration-sports-club
+  decision: DA-ADR-0009
+  situation: "A sports club takes a new program for its hundred and fifty members. The secretary can type them over in a day, and somebody else can check each one. Nobody needs the old lists."
+  facts: {migration.few_records: true, migration.old_history_needed: false}
+  expect: {options: [Small Job by Hand], outcomes: [byhand, current]}
+  because: "Rehearsals would take longer than the work."
+- id: ai-house-rules
+  decision: DA-ADR-0019
+  situation: "Employees of a small company cannot find the house rules and the forms. Once they have the right page, they know enough. The director thinks of an AI assistant."
+  facts: {ai.page_or_report_enough: true}
+  expect: {options: [], outcomes: [no-assistant]}
+  because: "They want to find a page, not to get an answer."

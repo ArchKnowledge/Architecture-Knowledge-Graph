@@ -26,7 +26,7 @@ Objects are listed if their `domain` is **Assessments & Maturity** or they live 
 - [[Architecture Layers Are Separated]] `DA-ACR-0003` · proposed — Are semantic, information, logical and physical decisions taken and documented at their own layer by the right roles?
 - [[Authoritative Sources Are Designated]] `DA-ACR-0009` · proposed — Is exactly one authoritative source designated for each shared data element?
 - [[Business Concepts Are Governed]] `DA-ACR-0002` · proposed — Are key business concepts defined, owned and approved independently of data models?
-- [[Data Lineage Is Available]] `DA-ACR-0008` · proposed — Can the origin and transformations of key reported figures be traced to their sources?
+- [[Data Lineage Is Available]] `DA-ACR-0008` · proposed — Can the figures in important reports be followed back to their source, with every step in between?
 - [[Data Ownership Is Assigned]] `DA-ACR-0001` · proposed — Do all governed data sets and key concepts have an accountable owner with real decision authority?
 - [[Data Quality Rules Are Defined and Measured]] `DA-ACR-0006` · proposed — Are data quality requirements defined as owned, measurable rules and measured continuously?
 - [[History Requirements Are Specified]] `DA-ACR-0005` · proposed — For data with history needs, are the required time dimensions and reconstruction questions specified before choosing a mechanism?

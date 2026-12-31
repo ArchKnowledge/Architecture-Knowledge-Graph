@@ -51,13 +51,14 @@ Objects are listed if their `domain` is **Data Integration** or they live in `09
 - [[Separate Orchestrator]] `DA-PAT-0097` · proposed — Let one separate tool start the steps in all other tools, in the right order.
 - [[Separate Timers]] `DA-PAT-0095` · proposed — Start each job at its own fixed time, independent of all others.
 - [[Shared Exchange Model]] `DA-PAT-0087` · proposed — Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.
+- [[Small Job by Hand]] `DA-PAT-0139` · proposed — Do a small job that comes up once or rarely with your own hands, with a written list of steps and a second person who checks.
 - [[Start When Data Arrives]] `DA-PAT-0098` · proposed — Start processing as soon as the data is there, instead of at a fixed time.
 - [[Stream Processing]] `DA-PAT-0027` · proposed — Process each record as it arrives, without waiting for a complete set of data.
 - [[Tolerant Reader]] `DA-PAT-0065` · proposed — The reader uses only the fields that it needs, and ignores everything that it does not know.
 - [[Transactional Outbox]] `DA-PAT-0132` · proposed — Save the message together with the data, and send it afterwards, so that the two never disagree.
 - [[Translation Layer at the Border]] `DA-PAT-0089` · proposed — Put one separate part between your system and a system with a strange structure, and translate only there.
 - [[Versions Side by Side]] `DA-PAT-0063` · proposed — Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.
-- [[Webhook]] `DA-PAT-0059` · proposed — A system calls an address that the receiver gave it, as soon as something happens.
+- [[Webhook]] `DA-PAT-0059` · proposed — Tell a partner over the internet that something has happened, by calling an address that the partner gave you.
 - [[Workflow Inside the Platform]] `DA-PAT-0096` · proposed — Use the workflow function of the data platform or tool that you already have, for steps that all run there.
 
 ### Anti-Patterns

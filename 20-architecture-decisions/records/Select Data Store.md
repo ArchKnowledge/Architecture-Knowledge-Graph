@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/187", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
@@ -54,6 +54,7 @@ Which kind of data store fits the way the data is used, without more products th
 7. [[Object Storage]], for files
 8. [[Time-Series Database]], for very many measurements
 9. [[Reporting Database]], a copy for reports
+10. [[One Shared Spreadsheet]], for one simple list
 
 ## Evaluation Criteria
 
@@ -61,7 +62,7 @@ New questions later; rules that the database guards; speed for the main question
 
 ## Trade-offs
 
-A relational database can do most things reasonably well. The others do one thing much better and give something up for it: freedom to ask, rules or knowledge in the team.
+A relational database can do most things reasonably well. The others do one thing much better and give something up for it: freedom to ask, rules or knowledge in the team. For one simple list, a spreadsheet costs least, but it guards almost nothing.
 
 ## Decision
 

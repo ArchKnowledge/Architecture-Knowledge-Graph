@@ -21,6 +21,7 @@ facts:
   history.reproducibility_required: {type: boolean, question: "Must past decisions or reports be reproducible exactly (e.g. for regulators)?"}
   integration.copy_allowed:         {type: boolean, question: "May the data be physically copied to the consumer's environment?"}
   integration.business_events_needed: {type: boolean, question: "Do consumers need business events (intent) rather than row changes?"}
+  integration.rare_and_small:       {type: boolean, question: "Is the data needed only a few times a year, and is it so little that one person can copy and check it within an hour or two?"}
   integration.cross_team:           {type: boolean, question: "Is the interface cross-team or used by several consumers?"}
   mdm.shared_entity:                {type: boolean, question: "Is the entity shared by more than one system or process with material cost of inconsistency?"}
   mdm.is_code_list:                 {type: boolean, question: "Is it a code list or classification rather than a business entity?"}
@@ -31,8 +32,10 @@ facts:
   matching.shared_identifier:       {type: boolean, question: "Do nearly all records carry the same recognised number, such as a company registration number, and is it nearly always right?"}
   matching.some_without_number:     {type: boolean, question: "Are there also records without that number, which you have to match as well?"}
   matching.rules_are_enough:        {type: boolean, question: "Does a test with real records show that a few written rules find enough of the matches?"}
+  matching.few_records:             {type: boolean, question: "Are the records that you still have to match so few that people can compare them all within a few days, and is it needed only once?"}
   matching.false_match_harmful:     {type: boolean, question: "Does a false match do real harm, such as showing the data of one person to another?"}
   migration.data_profiled:          {type: boolean, question: "Has the source data been profiled?"}
+  migration.few_records:            {type: boolean, question: "Is it so little data that people can move it with their own hands and check every record within a few days?"}
   migration.downtime_tolerated:     {type: boolean, question: "Can the business tolerate the downtime of a single cut-over, including rollback margin?"}
   migration.partitionable:          {type: boolean, question: "Can the data be partitioned into independent waves?"}
   migration.single_event_risk_acceptable: {type: boolean, question: "Is the risk of one cut-over event acceptable after rehearsals?"}
@@ -59,6 +62,7 @@ facts:
   processing.acts_within_delay:     {type: boolean, question: "Does a person or system really act on the result within that time?"}
   processing.several_consumers:     {type: boolean, question: "Must several systems read the same events, or read them again later?"}
   ai.figures_and_texts:             {type: boolean, question: "Will people ask the AI assistant both for figures or records and for things that are written in texts, such as rules or explanations?"}
+  ai.page_or_report_enough:         {type: boolean, question: "Do people mostly want to find a text or see a known figure, so that a good search page or a fixed report is enough?"}
   ai.asks_for_figures:              {type: boolean, question: "Do most questions to the AI assistant ask for figures or single records, such as revenue per region or the status of an order?"}
   ai.sources_fit_at_once:           {type: boolean, question: "Are the sources so few that all of them fit in one question to the AI model, and may every user see all of them?"}
   ai.connected_questions:           {type: boolean, question: "Must answers combine many connected facts, or give an overview of the whole collection?"}
@@ -73,6 +77,7 @@ facts:
   datastore.measurements:           {type: boolean, question: "Is this about a steady stream of measurements with a time, such as from sensors?"}
   datastore.heavy_reports:          {type: boolean, question: "Do the reports add up very many rows, or do they slow down daily work?"}
   datastore.proven_shortfall:       {type: boolean, question: "Is there proof, such as a test with realistic data, that a relational database is not enough for this?"}
+  datastore.one_simple_list:        {type: boolean, question: "Is it one simple list of at most a few thousand lines, which a few people change and no other system needs?"}
   datastore.only_by_key:            {type: boolean, question: "Does the application always know the exact key, and never search on anything else?"}
   datastore.text_search:            {type: boolean, question: "Must people search in text, with the best result first and tolerance for typing errors?"}
   interaction.result_needed:        {type: boolean, question: "Does the sender need the result before the process can go on?"}

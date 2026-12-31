@@ -36,6 +36,7 @@ Objects are listed if their `domain` is **Data Platforms** or they live in `08-d
 - [[Key-Value Store]] `DA-PAT-0051` · proposed — Keep every value under one key, and get it back very fast with that key.
 - [[Layered Data Refinement]] `DA-PAT-0009` · proposed — Organise an analytical platform in successive layers — raw, conformed, consumption-ready — each with explicit quality, modeling and gover...
 - [[Object Storage]] `DA-PAT-0055` · proposed — Keep files as whole objects in cheap, almost unlimited storage, and keep what you know about them in a database.
+- [[One Shared Spreadsheet]] `DA-PAT-0140` · proposed — Keep one simple list in one shared spreadsheet, instead of a database with an application around it.
 - [[Own Data Centre]] `DA-PAT-0117` · proposed — Run the application on your own equipment, in your own building or a rented room, with your own people.
 - [[Public Cloud with Managed Services]] `DA-PAT-0115` · proposed — Run the application at a large cloud supplier, and let that supplier manage as much as possible.
 - [[Questions Turned into Queries]] `DA-PAT-0042` · proposed — Let the model turn the question into a query on governed data, run it, and show the result together with the query.

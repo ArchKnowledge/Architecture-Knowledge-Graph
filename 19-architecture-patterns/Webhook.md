@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "Standard Webhooks specification, version 1.0.0, https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md"
   - "GitHub documentation, Best practices for using webhooks, https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks"
@@ -24,7 +24,7 @@ evidence:
   - {type: source-check, ref: "GitHub, Best practices for using webhooks", date: 2026-12-24, note: "Grade A for GitHub, grade C in general. Supports: use a secret and HTTPS, answer within ten seconds, do the work afterwards, and use the number of the delivery to recognise repeats. Checked by an AI assistant."}
   - {type: source-check, ref: "Standard Webhooks specification, on replay and on server side request forgery", date: 2026-12-30, note: "Grade C, a specification by a group of suppliers. Supports: the time of the attempt protects against sending a message again, and calls to internal networks must be blocked. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/205", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
-summary: A system calls an address that the receiver gave it, as soon as something happens.
+summary: Tell a partner over the internet that something has happened, by calling an address that the partner gave you.
 realizes:
 - '[[Interaction Style]]'
 aliases:

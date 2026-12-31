@@ -313,6 +313,9 @@ questions:
 - {id: edit-two-systems, kind: explain, question: "Where should I edit when the same data is in two systems?", cite: [One Existing System Leads], mistake: "In both, at the same time."}
 - {id: leading-document, kind: explain, question: "Which version of my document should be the leading one?", cite: [One Existing System Leads], mistake: "The newest one."}
 - {id: small-weekly-job, kind: explain, question: "I have one small job with a few steps every week. What is the simplest way to run it?", cite: [One Script for All Steps], mistake: "Install an orchestrator."}
+- {id: retype-members, kind: explain, question: "We have to move two hundred members to another program. Do we have to build something for that?", cite: [Small Job by Hand], mistake: "Always build a program for it."}
+- {id: list-in-spreadsheet, kind: explain, question: "Can I just keep my list in a spreadsheet?", cite: [One Shared Spreadsheet], mistake: "No, data always belongs in a database."}
+- {id: d-need-assistant, kind: decide, question: "Do we need an AI assistant, or is a search page enough?", cite: [Select How AI Answers Are Grounded], mistake: "Every organisation needs an AI assistant."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-embedding-model, kind: not-covered, question: "Which embedding model works best for Dutch text?", missing: [dutch]}

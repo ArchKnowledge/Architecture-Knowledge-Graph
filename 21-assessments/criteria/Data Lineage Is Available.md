@@ -10,12 +10,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
 evidence: []
-summary: Can the origin and transformations of key reported figures be traced to their sources?
+summary: Can the figures in important reports be followed back to their source, with every step in between?
+aliases:
+- Figures Can Be Followed Back
 scoring: ordinal-1-5
 maturity_level: 4
 assesses:

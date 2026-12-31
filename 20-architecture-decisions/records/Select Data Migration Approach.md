@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
@@ -42,6 +42,7 @@ Which cut-over approach and which scope of history migration?
 1. [[Big Bang Data Migration]]
 2. [[Phased Data Migration]]
 3. [[Migration with a Running Copy]]
+4. [[Small Job by Hand]], for so little data that people can check every record
 
 Decide on the history as well: move all of it, move what people use every day and put the rest in a [[Separate Archive]], or move only what people use every day.
 
@@ -51,7 +52,7 @@ Downtime tolerance; partitionability of data; volume; coexistence feasibility; r
 
 ## Trade-offs
 
-Big bang: simple, concentrated risk. Phased: lower per-event risk, coexistence cost. Running copy: hardly any interruption, but the hardest to build and still one switch.
+By hand: nothing to build, but only for little data. Big bang: simple, concentrated risk. Phased: lower per-event risk, coexistence cost. Running copy: hardly any interruption, but the hardest to build and still one switch.
 
 ## Decision
 

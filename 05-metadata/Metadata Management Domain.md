@@ -49,7 +49,7 @@ Objects are listed if their `domain` is **Metadata Management** or they live in 
 
 ### Assessment Criteria
 
-- [[Data Lineage Is Available]] `DA-ACR-0008` · proposed — Can the origin and transformations of key reported figures be traced to their sources?
+- [[Data Lineage Is Available]] `DA-ACR-0008` · proposed — Can the figures in important reports be followed back to their source, with every step in between?
 - [[Metadata Is Captured and Maintained]] `DA-ACR-0007` · proposed — Is mandatory metadata captured as part of delivery and kept current?
 
 ### Templates

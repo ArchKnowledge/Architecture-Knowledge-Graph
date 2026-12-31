@@ -102,6 +102,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[One Existing System Leads]] `DA-PAT-0137` · proposed — Let one of the systems that you already have be the only place where the data is changed, and let all others take a copy.
 - [[One Part as a Separate Service]] `DA-PAT-0113` · proposed — Keep one application, and move only the part that has very different needs to a service of its own.
 - [[One Script for All Steps]] `DA-PAT-0138` · proposed — Put all steps of a small pipeline in one script that runs them in order, stops at the first mistake, and is started by one timer.
+- [[One Shared Spreadsheet]] `DA-PAT-0140` · proposed — Keep one simple list in one shared spreadsheet, instead of a database with an application around it.
 - [[Own Data Centre]] `DA-PAT-0117` · proposed — Run the application on your own equipment, in your own building or a rented room, with your own people.
 - [[Own Keys in the Key Service]] `DA-PAT-0105` · proposed — Make your own keys in the key service of the platform, and decide yourself who may use them and when they stop.
 - [[Parallel Change]] `DA-PAT-0062` · proposed — Offer the old and the new form together for a while, let users move, and then remove the old form.
@@ -139,6 +140,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Shared Exchange Model]] `DA-PAT-0087` · proposed — Agree on one format per subject for data that many systems exchange, and let each system translate to and from it.
 - [[Shared List of Data Sets]] `DA-PAT-0101` · proposed — Keep one simple list with a few facts about each important data set, and a person who answers questions.
 - [[Slowly Changing Dimension Type 2]] `DA-PAT-0003` · proposed — In a dimensional model, preserve history of dimension attributes by inserting a new dimension row with its own surrogate key and effectiv...
+- [[Small Job by Hand]] `DA-PAT-0139` · proposed — Do a small job that comes up once or rarely with your own hands, with a written list of steps and a second person who checks.
 - [[Standby Copy That Takes Over]] `DA-PAT-0122` · proposed — Keep a second, running copy up to date in another place, so that it can take over within minutes.
 - [[Start When Data Arrives]] `DA-PAT-0098` · proposed — Start processing as soon as the data is there, instead of at a fixed time.
 - [[Stream Processing]] `DA-PAT-0027` · proposed — Process each record as it arrives, without waiting for a complete set of data.
@@ -152,7 +154,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Vectors in the Existing Database]] `DA-PAT-0109` · proposed — Store the vector in the same database as the record, and search it there.
 - [[Vectors in the Search Index]] `DA-PAT-0110` · proposed — Store the vectors in the search engine, and combine search by words with search by meaning in one result.
 - [[Versions Side by Side]] `DA-PAT-0063` · proposed — Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.
-- [[Webhook]] `DA-PAT-0059` · proposed — A system calls an address that the receiver gave it, as soon as something happens.
+- [[Webhook]] `DA-PAT-0059` · proposed — Tell a partner over the internet that something has happened, by calling an address that the partner gave you.
 - [[Wide Table]] `DA-PAT-0129` · proposed — Put everything that one report or analysis needs in one table, with a column for each property.
 - [[Workflow Inside the Platform]] `DA-PAT-0096` · proposed — Use the workflow function of the data platform or tool that you already have, for steps that all run there.
 
