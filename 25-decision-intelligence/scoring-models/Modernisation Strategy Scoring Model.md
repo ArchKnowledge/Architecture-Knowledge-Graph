@@ -14,7 +14,8 @@ version: 0.1.0
 created: 2026-12-31
 updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/291", note: "Prepared by an AI assistant. Verdict: good, given on a description. The scores were shown. Whether the reviewer read the whole page was not asked."}
 summary: Comparison of extending old systems, renewing them first, and doing both side by side, on value, costs, durability, risk, speed, growth and what it asks of the organisation.
 scoring_model:
   scale:

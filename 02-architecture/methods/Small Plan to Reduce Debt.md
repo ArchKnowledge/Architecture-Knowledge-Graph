@@ -25,6 +25,7 @@ evidence:
   - {type: source-check, ref: "European Commission, SME definition", date: 2026-12-31, note: "Grade A for the limits. Supports: small is fewer than 50 staff, and medium-sized fewer than 250. There are also limits for turnover, which this page leaves out. Checked by an AI assistant."}
   - {type: source-check, ref: "Fowler 2019, Technical Debt", date: 2026-12-31, note: "Grade C, experience. Supports: the extra work for each new feature is the interest, and cleaning up only pays where more changes will follow. Checked by an AI assistant."}
   - {type: source-check, ref: "UK Government 2026, principle 1", date: 2026-12-31, note: "Grade B. Supports: retiring technology gradually is generally cheaper and simpler than one large project, and needs extra time and budget with each change. It gives no figures. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/291", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Reduce debt in technology, software, data and knowledge with a few hours a month and a short list, in a version for a small, a medium and a large organisation.
 aliases:
 - Debt Reduction Plan

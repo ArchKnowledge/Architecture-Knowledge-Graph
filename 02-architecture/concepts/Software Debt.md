@@ -22,6 +22,7 @@ sources:
 evidence:
   - {type: source-check, ref: "Tornhill and Borg 2022, abstract", date: 2026-12-31, note: "Grade B, 39 codebases, measured with a tool that one of the authors helped to make. Supports: solving an issue in code of low quality takes 124 percent more time on average, and such code has 15 times more defects. Checked by an AI assistant."}
   - {type: source-check, ref: "Sterling 2010, description by the publisher", date: 2026-12-31, note: "Grade C, one author. Supports: software debt has five forms: technical, quality, configuration management, design and platform experience. The book itself was not read. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/291", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 aliases:
 - Code Debt
 definition: The part of technical debt that is in the program itself, such as untidy code, a wrong design or missing tests.

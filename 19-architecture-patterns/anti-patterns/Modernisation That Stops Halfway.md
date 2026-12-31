@@ -22,6 +22,7 @@ sources:
 evidence:
   - {type: source-check, ref: "Cartwright, Horn and Lewis, Patterns of Legacy Displacement", date: 2026-12-31, note: "Grade C, experience of a consultancy. Supports: replacements often stay half done, and it helps to decide what you want to reach, split the work and deliver part by part. Checked by an AI assistant."}
   - {type: source-check, ref: "Fowler, Strangler Fig", date: 2026-12-31, note: "Grade C, experience of a consultancy. Supports: gradual work gives value earlier and lowers the risk, old systems seldom have clean places to split them, and without a change in the way of working the new systems end up in the same state. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/291", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Renewal starts with energy and then loses its people and money, so that old and new both stay for good.
 aliases:
 - Half-Finished Modernisation

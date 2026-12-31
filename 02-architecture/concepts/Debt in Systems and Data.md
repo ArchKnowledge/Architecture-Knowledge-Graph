@@ -22,6 +22,7 @@ sources:
 evidence:
   - {type: source-check, ref: "Fowler 2019, Technical Debt", date: 2026-12-31, note: "Grade C, experience. Supports: the extra work for each new feature is the interest, and cleaning up only pays where more changes will follow. Checked by an AI assistant."}
   - {type: source-check, ref: "Ahmad and Gustavsson 2022, abstract", date: 2026-12-31, note: "Grade B, a review of 17 studies. Supports: debt is also described for people, processes and working together, and most of those studies describe rather than measure. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/291", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 aliases:
 - Kinds of Debt
 - Digital Debt
