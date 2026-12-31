@@ -1,7 +1,7 @@
 """Source links: does every web address in the graph still lead somewhere?
 
     dakb.py links                 # needs the internet, about a minute
-    dakb.py links --markdown FILE # also write the report for the weekly issue (source-links.yml)
+    dakb.py links --markdown FILE # also write the report for the weekly issue (weekly-check.yml)
 
 An address is reported when the site answers that the page is gone, when it only leads to the home page, or when the
 site cannot be found. A site that refuses scripts or is briefly down proves nothing, so those are only counted.

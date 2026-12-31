@@ -27,7 +27,8 @@ The knowledge base's own architecture. Governed by the **maintainer** role (CODE
 | `dakb.py` | Knowledge engine | `check`, `validate`, `index`, `export` |
 | `coverage.py` | Trust overview: sources, checks and reviews per domain and type. `work_list`: what a person can review or check, for the website | `stats` (with `--json`) |
 | `reviews.py` | Reviews by a person: who counts, which version, and when the next one is due, also for a decision and its tree together | used by `validate`, `stats`, `advise`, the export and the website |
-| `links.py` | Visits every source on the web and reports the addresses that no longer work; every Monday in one issue (`source-links.yml`). Needs the internet, so it is not part of `check` | `links` (with `--json`) |
+| `links.py` | Visits every source on the web and reports the addresses that no longer work; every Monday in one issue (`weekly-check.yml`). Needs the internet, so it is not part of `check` | `links` (with `--json`) |
+| `revisit.py` | What changed since a topic was last checked: a newer edition of a source, or a topic that it rests on. Every Monday in one issue (`weekly-check.yml`). Needs the internet and the Git history, so it is not part of `check` | `revisit` (with `--json`) |
 | `suspects.py` | What may be outdated or contradictory: provisional sources and texts, alternatives named one way only. A person has to look | `suspects` (with `--json`) |
 | `governance_engine.py` | Governance engine | `governance-check`; record checks in `validate` |
 | `advisor.py` | Advisor: one explained answer per decision, from its trees, rules and scoring models | `advise` (with `--json`) |
