@@ -405,6 +405,7 @@ def website_tests() -> list:
         results += site_search_tests(dist) + common_question_tests(dist)
         results += decide_page_tests(dist)
         results += comparison_page_tests(dist)
+        results += take_away_tests(dist)
         results += review_page_tests(dist)
         results += review_words_tests(dist)
     except ImportError:
@@ -682,6 +683,36 @@ def comparison_page_tests(dist: Path) -> list:
     wrong = [(want, have) for want, have in zip(expected, got) if want[1:] != have]
     return [(len(got) == len(expected) > 1000 and not wrong and not lost, "website: comparisons agree with the engine", r.stderr[-500:] + str(wrong[:2]) + str(lost)),
             (not any(f.startswith("weight.") for f in de.facts_vocabulary()), "website: no fact is called weight.*, because the address uses that for criteria", "")]
+
+
+def take_away_tests(dist: Path) -> list:
+    """The draft decision record from the browser holds the answers and the advice of the engine, and leaves the decision open."""
+    import random
+    import advisor
+    import dakb
+    node = shutil.which("node")
+    if not node:
+        return [] if not os.environ.get("CI") else [(False, "website: the draft record holds the advice", "node is not installed")]
+    g, pick, jobs, expected = dakb.load_docs(), random.Random(0), [], []
+    for page in sorted((dist / "api" / "decisions").glob("*.json")):
+        p = json.loads(page.read_text(encoding="utf-8"))
+        for i in range(6):
+            facts = {f: "unknown" if pick.random() < i / 10 else pick.choice(spec["candidates"]) for f, spec in p["facts"].items()}
+            a = advisor.advise(g, p["decision"]["id"], facts)
+            advice = [x for x in a["advice"] if "outcome" in x["from"]]
+            chosen = {c["id"]: pick.choice([0, 1, 2]) for c in (p["comparison"] or {"criteria": []})["criteria"]}
+            jobs.append([p, list(facts.items()), chosen])
+            expected.append([*(spec["question"] for spec in p["facts"].values()), *("### " + x["label"] for x in advice),
+                             *(o["title"] for x in advice for o in [*x["options"], *x["avoid"]]), *(t for x in advice for o in x["options"] for t in [*(o.get("disadvantages") or []), *(o.get("risks") or [])]),
+                             *(t["question"] for t in a["would_change"] if not p["nodes"][t["node"]]["test"]),
+                             "**Status:** open", "**Open.** ", p["tree"]["version"], "https://example.org/decide/x.html#a"])
+    script = ("const d = require(process.argv[1]), jobs = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
+              "console.log(JSON.stringify(jobs.map(([p, given, chosen]) => d.record(p, given, chosen, {date: '2027-01-15', address: 'https://example.org/decide/x.html#a', root: 'https://example.org/'}))));")
+    r = subprocess.run([node, "-e", script, str(dist / "assets" / "decide.js")], input=json.dumps(jobs, default=str), capture_output=True, text=True)
+    got = json.loads(r.stdout) if r.returncode == 0 else []
+    wrong = [(want, text[:300]) for wants, text in zip(expected, got) for want in wants if want not in text]
+    odd = [text[:200] for text in got if re.search(r"undefined|\bnull\b|NaN|\[object", text)]
+    return [(len(got) == len(jobs) > 200 and not wrong and not odd, "website: the draft record holds the advice and leaves the decision open", r.stderr[-500:] + str(wrong[:3]) + str(odd[:2]))]
 
 
 def main():

@@ -47,6 +47,8 @@ repository (Markdown + YAML)          website/src/
 
 After the advice, the page compares the options with the scoring model of the decision. The visitor says per criterion whether it counts double, normally or not at all. The tree keeps the last word: when another option scores higher, the page says so, and the advice stays the same. The choices are in the address after `#`, as `weight.<criterion>=0` or `2`, so a link keeps them. A second test compares `compare` and `disagreements` with the Python engine.
 
+At the end, *Take it with you* gives the answers, the advice and the comparison as a draft decision record in Markdown, to copy or download. `record` in `decide.js` makes it in the browser, so nothing is sent. The decision itself stays open. It is a shorter version of what `dakb.py advise --adr` writes, with links to the website instead of links inside the graph.
+
 The Decide page and the home page start with questions in plain words, from `25-decision-intelligence/common-questions.yaml`. Search uses the same list. Every decision with a tree needs a question there; the checks say so when one is missing.
 
 ## Search and feedback
