@@ -12,11 +12,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "XTDB documentation, What is XTDB, https://docs.xtdb.com/intro/what-is-xtdb.html"
 evidence:
   - {type: source-check, ref: "XTDB, What is XTDB", date: 2026-12-24, note: "Grade A for the product itself. Supports: an open-source database that keeps for each row when it was stored and when it was valid. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/258", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Open-source database that keeps two timelines for all data.
 vendor: XTDB project (open source)
 technology_version: not pinned

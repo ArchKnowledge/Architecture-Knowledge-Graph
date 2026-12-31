@@ -10,15 +10,19 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "Neo4j, What is a graph database, https://neo4j.com/docs/getting-started/graph-database/"
   - "Neo4j documentation, GraphRAG for Python, https://neo4j.com/docs/neo4j-graphrag-python/current/"
+  - "Neo4j, Operations Manual, Introduction, https://neo4j.com/docs/operations-manual/current/introduction/"
+  - "Neo4j, Licensing FAQ, https://neo4j.com/open-core-and-neo4j/"
 evidence:
   - {type: source-check, ref: "Neo4j, What is a graph database", date: 2026-12-24, note: "Grade A for the product itself. Supports: nodes and relationships with properties, every relationship has a direction and one type, and no joins are needed to follow them. Checked by an AI assistant."}
   - {type: source-check, ref: "Neo4j, GraphRAG for Python", date: 2026-12-24, note: "Grade A for the product itself. Supports: a package of the supplier for giving a language model information from a graph. Checked by an AI assistant."}
+  - {type: source-check, ref: "Neo4j Operations Manual, Introduction, editions, and Licensing FAQ", date: 2026-12-31, note: "Grade A for the product itself. Supports: what the two editions contain, and the commercial licence of the Enterprise Edition. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/258", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Graph database that stores things and the connections between them, and searches along those connections.
 vendor: Neo4j
 technology_version: not pinned
@@ -43,6 +47,7 @@ Answer questions about long chains of connections.
 
 ## Limitations
 
+- The free Community Edition runs on one server. Backups while it runs, several servers and rights per role need the Enterprise Edition, which has a commercial licence.
 - The comparison with relational databases on the page comes from the supplier; test it with your own questions.
 - Totals over the whole set are not what it is made for.*
 

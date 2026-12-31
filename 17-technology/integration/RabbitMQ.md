@@ -12,13 +12,14 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "RabbitMQ, Queues, https://www.rabbitmq.com/docs/queues"
   - "RabbitMQ, Release Information, https://www.rabbitmq.com/release-information"
 evidence:
   - {type: source-check, ref: "RabbitMQ, Queues", date: 2026-12-24, note: "Grade A for the product itself. Supports: messages in order, confirmation by the receiver, limits on length and age, and copies of a queue. Repeated delivery can change the order. Checked by an AI assistant."}
   - {type: source-check, ref: "RabbitMQ, Release Information", date: 2026-12-24, note: "Grade A. Supports: the end dates per version. The page calls the dates of paid support indicative. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/258", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Open-source message broker that keeps messages in queues until a receiver has handled them.
 vendor: Broadcom and community (open source)
 technology_version: RabbitMQ 4.4 (October 2026)

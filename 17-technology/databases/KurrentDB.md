@@ -12,11 +12,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "Kurrent documentation, Introduction, https://docs.kurrent.io/getting-started/introduction.html"
 evidence:
   - {type: source-check, ref: "Kurrent, Introduction", date: 2026-12-24, note: "Grade A for the product itself. Supports: a database made to store changes as events, in a log to which can only be added. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/258", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Database made for storing every change as an event.
 vendor: Kurrent
 technology_version: not pinned

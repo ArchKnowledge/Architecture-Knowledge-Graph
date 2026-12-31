@@ -12,13 +12,14 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "Apache Flink, Architecture, https://flink.apache.org/what-is-flink/flink-architecture/"
   - "Apache Flink, Downloads, https://flink.apache.org/downloads/"
 evidence:
   - {type: source-check, ref: "Apache Flink, Architecture", date: 2026-12-24, note: "Grade A for the product itself. Supports: calculations that keep state over streams with and without an end, on many servers. Checked by an AI assistant."}
   - {type: source-check, ref: "Apache Flink, Downloads", date: 2026-12-24, note: "Grade A. Supports: 2.4.0 is the latest version; the present and the previous minor version get fixes. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/258", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Open-source engine that processes events one by one as they arrive, and remembers intermediate results.
 vendor: Apache Software Foundation (open source)
 technology_version: Flink 2.4 is the latest

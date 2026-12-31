@@ -10,15 +10,15 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "ClickHouse, What is ClickHouse?, https://clickhouse.com/docs/intro"
-  - "ClickHouse documentation, What is ClickHouse, https://clickhouse.com/docs/intro"
 evidence:
   - {type: source-check, ref: "ClickHouse, What is ClickHouse?", date: 2026-12-24, note: "Grade A for the product itself. Supports: storage by column, SQL, meant for analysis; getting single rows is harder in this layout. Checked by an AI assistant."}
   - {type: source-check, ref: "ClickHouse, What is ClickHouse", date: 2026-12-24, note: "Grade A for the product itself. Supports: a database made for analysis, as open-source software and as a cloud service. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/258", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Database that stores tables by column, for adding up very many rows quickly.
 vendor: ClickHouse (open source, and a cloud service)
 technology_version: not pinned
