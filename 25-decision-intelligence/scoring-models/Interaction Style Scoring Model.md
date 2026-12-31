@@ -10,12 +10,13 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/187", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/251", note: "Prepared by an AI assistant. Verdict: good, given on a description. The highest and lowest scores of the new option were shown to the reviewer, without the reasons."}
 summary: Comparison of five interaction styles on knowing the result, going on without the receiver, adding receivers, and ease of building and following.
 scoring_model:
   scale:
@@ -103,12 +104,29 @@ scoring_model:
       receivers: "One more address, one more call."
       ease: "Ordinary web techniques, but signatures and new attempts are needed."
       overview: "The sender sees which calls failed, the receiver does not see what it missed."
+  - option: '[[Work List in the Database]]'
+    only_when:
+    - fact: interaction.table_is_enough
+      equals: true
+    scores:
+      certainty: 1
+      independence: 4
+      receivers: 1
+      ease: 4
+      overview: 4
+    because:
+      certainty: "The sender only knows that the work was saved."
+      independence: "The work waits until the program is back, but without the database both stop."
+      receivers: "Made for one receiver that uses the same database."
+      ease: "One table and a small program."
+      overview: "One question shows what is waiting and what failed."
 assesses:
 - '[[Request and Response]]'
 - '[[Asynchronous Request and Reply]]'
 - '[[Message Queue]]'
 - '[[Event-Driven Integration]]'
 - '[[Webhook]]'
+- '[[Work List in the Database]]'
 supports:
 - '[[Select Interaction Style Between Systems]]'
 part-of:
@@ -131,6 +149,7 @@ Make the trade-offs between ways in which systems interact explicit. The [[Inter
 | [[Message Queue]] | 1 | 5 | 2 | 3 | 3 | 56.0% |
 | [[Event-Driven Integration]] | 1 | 5 | 5 | 2 | 2 | 60.0% |
 | [[Webhook]] | 2 | 4 | 3 | 3 | 3 | 60.0% |
+| [[Work List in the Database]] | 1 | 4 | 1 | 4 | 4 | 56.0% |
 
 Why these scores:
 
@@ -164,6 +183,16 @@ Why these scores:
     - Easy to add receivers, 3: One more address, one more call.
     - Easy to build, 3: Ordinary web techniques, but signatures and new attempts are needed.
     - Easy to follow and to find errors, 3: The sender sees which calls failed, the receiver does not see what it missed.
+- **[[Work List in the Database]]**
+    - The sender soon knows the result, 1: The sender only knows that the work was saved.
+    - The sender goes on when the receiver is down, 4: The work waits until the program is back, but without the database both stop.
+    - Easy to add receivers, 1: Made for one receiver that uses the same database.
+    - Easy to build, 4: One table and a small program.
+    - Easy to follow and to find errors, 4: One question shows what is waiting and what failed.
+
+Only in some situations:
+
+- **[[Work List in the Database]]** takes part only when: Do the sender and the receiver use the same database, and is it at most a few messages per second? → yes
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->

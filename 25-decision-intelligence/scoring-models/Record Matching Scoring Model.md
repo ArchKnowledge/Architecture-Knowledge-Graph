@@ -10,12 +10,13 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/251", note: "Prepared by an AI assistant. Verdict: good, given on a description. The highest and lowest scores of the new option were shown to the reviewer, without the reasons."}
 summary: Comparison of three ways to match records on false matches, missed matches, explanation, dirty data and work.
 scoring_model:
   scale:
@@ -77,10 +78,27 @@ scoring_model:
       explain: "A sum of points, hard to put into one sentence."
       dirty: "Made for data with mistakes and gaps."
       effort: "Needs knowledge, examples and regular tests."
+  - option: '[[Small Job by Hand]]'
+    only_when:
+    - fact: matching.few_records
+      equals: true
+    scores:
+      precision: 4
+      recall: 4
+      explain: 3
+      dirty: 4
+      effort: 1
+    because:
+      precision: "People look at the whole record, but they get tired."
+      recall: "People recognise a name that is spelled in another way."
+      explain: "Only if somebody writes down why."
+      dirty: "People understand most mistakes and gaps."
+      effort: "Every record takes time, so it only works for a short list."
 assesses:
 - '[[Matching on a Shared Identifier]]'
 - '[[Matching with Fixed Rules]]'
 - '[[Matching by Score]]'
+- '[[Small Job by Hand]]'
 supports:
 - '[[Select Record Matching Approach]]'
 part-of:
@@ -101,6 +119,7 @@ Make the trade-offs between three ways to find records that belong together expl
 | [[Matching on a Shared Identifier]] | 5 | 2 | 5 | 1 | 5 | 72.0% |
 | [[Matching with Fixed Rules]] | 4 | 2 | 4 | 2 | 4 | 64.0% |
 | [[Matching by Score]] | 3 | 4 | 2 | 5 | 2 | 64.0% |
+| [[Small Job by Hand]] | 4 | 4 | 3 | 4 | 1 | 64.0% |
 
 Why these scores:
 
@@ -122,6 +141,16 @@ Why these scores:
     - Easy to explain, 2: A sum of points, hard to put into one sentence.
     - Copes with mistakes and empty fields, 5: Made for data with mistakes and gaps.
     - Little work, 2: Needs knowledge, examples and regular tests.
+- **[[Small Job by Hand]]**
+    - Few false matches, 4: People look at the whole record, but they get tired.
+    - Few missed matches, 4: People recognise a name that is spelled in another way.
+    - Easy to explain, 3: Only if somebody writes down why.
+    - Copes with mistakes and empty fields, 4: People understand most mistakes and gaps.
+    - Little work, 1: Every record takes time, so it only works for a short list.
+
+Only in some situations:
+
+- **[[Small Job by Hand]]** takes part only when: Are the records that you still have to match so few that people can compare them all within a few days, and is it needed only once? → yes
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->

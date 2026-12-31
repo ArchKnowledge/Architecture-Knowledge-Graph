@@ -10,12 +10,13 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.0
+version: 0.4.0
 created: 2026-09-29
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/231", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The reviewer was shown the totals and the changed scores."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.4.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/251", note: "Prepared by an AI assistant. Verdict: good, given on a description. The highest and lowest scores of the new option were shown to the reviewer, without the reasons."}
 summary: Weighted comparison of history patterns against criteria such as retroactive corrections, query simplicity, change intent, effort and tool support.
 scoring_model:
   scale:
@@ -90,11 +91,28 @@ scoring_model:
       intent: "Every event says what happened and why."
       effort: "The application has to be designed around events and their versions."
       tooling: "Needs an event store and its own projections."
+  - option: '[[Dated Copy]]'
+    only_when:
+    - fact: history.fixed_moments_enough
+      equals: true
+    scores:
+      retroactive: 1
+      query: 5
+      intent: 1
+      effort: 5
+      tooling: 5
+    because:
+      retroactive: "A copy stays as it was, so a later correction is not in it."
+      query: "One date is one list."
+      intent: "Does not even show when a value changed."
+      effort: "One copy at each fixed moment, and the daily system does not change."
+      tooling: "Every database and spreadsheet can copy a table."
 assesses:
 - '[[Bitemporal Data Model]]'
 - '[[System-Versioned History Table]]'
 - '[[Slowly Changing Dimension Type 2]]'
 - '[[Event Sourcing]]'
+- '[[Dated Copy]]'
 supports:
 - '[[Select Historical Data Strategy]]'
 part-of:
@@ -116,6 +134,7 @@ Compare history patterns once the [[Database History Pattern Decision Tree]] has
 | [[System-Versioned History Table]] | 2 | 4 | 2 | 5 | 4 | 68.0% |
 | [[Slowly Changing Dimension Type 2]] | 2 | 4 | 2 | 4 | 5 | 68.0% |
 | [[Event Sourcing]] | 4 | 2 | 5 | 1 | 2 | 56.0% |
+| [[Dated Copy]] | 1 | 5 | 1 | 5 | 5 | 68.0% |
 
 Why these scores:
 
@@ -143,6 +162,16 @@ Why these scores:
     - Change intent captured, 5: Every event says what happened and why.
     - Low implementation effort, 1: The application has to be designed around events and their versions.
     - Tool and platform support, 2: Needs an event store and its own projections.
+- **[[Dated Copy]]**
+    - Retroactive corrections, 1: A copy stays as it was, so a later correction is not in it.
+    - Query simplicity, 5: One date is one list.
+    - Change intent captured, 1: Does not even show when a value changed.
+    - Low implementation effort, 5: One copy at each fixed moment, and the daily system does not change.
+    - Tool and platform support, 5: Every database and spreadsheet can copy a table.
+
+Only in some situations:
+
+- **[[Dated Copy]]** takes part only when: Is it enough to know how the data was at a few fixed moments, such as the end of each year? → yes
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->

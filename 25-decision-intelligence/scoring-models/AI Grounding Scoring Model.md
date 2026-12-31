@@ -10,9 +10,9 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-23
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/183", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked. The scores for being up to date were added after the verdict."}
@@ -176,4 +176,4 @@ Use the reasons in the discussion rather than the totals, and record the chosen 
 
 ## Limitations
 
-Scores are not measurements. An option with a high total can still fail a requirement that the tree asks about.
+Scores are not measurements. An option with a high total can still fail a requirement that the tree asks about. A search page or a fixed report without an AI assistant is not in this table, because there is nothing to compare: the decision tree asks about it.

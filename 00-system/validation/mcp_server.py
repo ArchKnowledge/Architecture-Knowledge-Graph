@@ -28,7 +28,7 @@ import dakb
 import embeddings
 import reviews
 from advisor import advisable, advise, linked_logic, logic_facts
-from decision_engine import ask, find_object, first_place, ref_record, score, scored_option, weak_on
+from decision_engine import ask, find_object, first_place, fitting, ref_record, score, scored_option, weak_on
 from search import graph, search
 
 INSTRUCTIONS = """\
@@ -219,7 +219,8 @@ def compare_options(
 
     `because` gives the reason for each score: use the reasons rather than the totals. Always tell the user the
     criteria in `weak_on`, on which an option has the lowest score, because its total hides them. `first_place` says
-    which option comes first, and which criteria would change that if they counted twice as much.
+    which option comes first, and which criteria would change that if they counted twice as much. An option with
+    `only_when` is no choice unless that holds, however high it scores: `first_place` leaves it out.
     """
     _, g, _ = graph()
     d = engine(find_object, g, decision.strip())
@@ -238,7 +239,7 @@ def compare_options(
             raise ToolError("at least one criterion needs a weight above 0")
         comparisons.append({"model": object_ref(m), "scale": model["scale"],
                             "criteria": [{**c, "weight": used[c["id"]]} for c in model["criteria"]],
-                            "first_place": first_place(model, used),
+                            "first_place": first_place(fitting(model), used),
                             "ranking": [{**scored_option(g, o), "score_percent": s, "weak_on": weak_on(model, o, used)} for o, s in score(model, used)]})
     return versioned({"decision": object_ref(d), "note": SCORES_NOTE, "comparisons": comparisons})
 
