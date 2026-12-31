@@ -20,6 +20,7 @@ sources:
   - "Kimball Group, Periodic Snapshot Fact Tables, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/periodic-snapshot-fact-table/"
 evidence:
   - {type: source-check, ref: "Kimball Group, Periodic Snapshot Fact Tables", date: 2026-12-31, note: "Grade B, recognised authors. Supports: a table with one row for each period is a recognised form. It is about figures per period, and not about copies of a whole list. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/249", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Keep a copy of the data as it was at a few fixed moments, such as the last day of each year.
 realizes:
 - '[[Temporal Data Management]]'

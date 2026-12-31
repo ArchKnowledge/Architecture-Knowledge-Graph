@@ -21,6 +21,7 @@ sources:
 evidence:
   - {type: source-check, ref: "Data Act, article 25(1) and (2)", date: 2026-12-30, note: "Grade A for the text of the law, read on a site that copies it. Supports: a written contract with the rights to switch, help from the supplier, in principle at most 30 days after a notice period of at most two months, and a list of the data that can be moved. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/249", note: "Prepared by an AI assistant. Verdict: good, given on a description. The reviewer saw one small situation with the advice before and after, not the wording of the new question."}
 summary: Reusable decision record for choosing between reusing software, taking a ready-made product, building your own, and a combination.
 aliases:
 - Make or Buy Decision

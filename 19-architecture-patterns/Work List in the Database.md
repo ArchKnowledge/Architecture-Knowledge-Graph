@@ -20,6 +20,7 @@ sources:
   - "PostgreSQL documentation, SELECT, The Locking Clause, https://www.postgresql.org/docs/current/sql-select.html"
 evidence:
   - {type: source-check, ref: "PostgreSQL, SELECT, on SKIP LOCKED", date: 2026-12-31, note: "Grade A for PostgreSQL. Supports: skipping locked rows can be used when several programs take work from a table that is used like a queue. It also warns that this is not suitable for general work. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/249", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Put work for later in a table of the database that you already have, instead of a separate queue.
 realizes:
 - '[[Interaction Style]]'

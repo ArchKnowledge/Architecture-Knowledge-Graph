@@ -22,6 +22,7 @@ sources:
 evidence:
   - {type: source-check, ref: "GDPR, recital 39 and article 5(1)(c)", date: 2026-12-31, note: "Grade A for the text of the law, read on a site that copies it. Supports: process personal data only if the purpose cannot reasonably be reached in another way, and no more than is necessary. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/183", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.4.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/249", note: "Prepared by an AI assistant. Verdict: good, given on a description. The reviewer saw one small situation with the advice before and after, not the wording of the new question."}
 summary: Reusable decision record for choosing between anonymisation, pseudonymisation, masking, identifiable data and made-up data, and for planning deletion.
 decision_status: proposed
 decided-by:

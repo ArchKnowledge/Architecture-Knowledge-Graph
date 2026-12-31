@@ -23,6 +23,7 @@ evidence:
   - {type: source-check, ref: "NIST Glossary, Software as a Service", date: 2026-12-31, note: "Grade A for the definition. Supports: the customer uses the program of the supplier and does not manage the servers, networks or storage below it. Checked by an AI assistant."}
   - {type: source-check, ref: "United States Code, title 18, section 2713", date: 2026-12-30, note: "Grade A for the text of the law, read on a site of Cornell Law School. Supports: a supplier under this law has to hand over data in its possession or control, whether that is stored inside or outside the United States. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/193", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/249", note: "Prepared by an AI assistant. Verdict: good, given on a description. The reviewer saw one small situation with the advice before and after, not the wording of the new question."}
 summary: Reusable decision record for choosing where one application runs, in a public cloud, at a hosting partner, in an own data centre, or divided.
 aliases:
 - Cloud or On-Premises
