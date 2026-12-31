@@ -23,6 +23,7 @@ evidence:
   - {type: source-check, ref: "Google, People + AI Guidebook, on unique value", date: 2026-12-31, note: "Grade C, a supplier of AI, here advising against its use. Supports: a solution with rules often works as well as AI, and is easier to build, explain and maintain. Checked by an AI assistant."}
   - {type: source-check, ref: "Google, Rules of Machine Learning, rule 1", date: 2026-12-31, note: "Grade C. Supports: do not be afraid to start without machine learning. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/183", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/247", note: "Prepared by an AI assistant. Verdict: good, given on a description. The reviewer saw one small situation with the advice before and after, not the wording of the new question."}
 summary: Reusable decision record for choosing how an AI assistant gets its facts, from documents, a knowledge graph, queries on data, or all sources in the prompt.
 aliases:
 - RAG or Knowledge Graph

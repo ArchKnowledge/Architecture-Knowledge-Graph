@@ -24,6 +24,7 @@ evidence:
   - {type: source-check, ref: "Google, Site Reliability Engineering, chapter 5, definition of toil", date: 2026-12-31, note: "Grade C, the experience of one large company. Supports: work that you do for the first or second time is not the repeated work that is worth automating. Checked by an AI assistant."}
   - {type: source-check, ref: "Paulsen et al. 2012, abstract", date: 2026-12-31, note: "Grade B; only the abstract was read. Supports: single entry gave 0.37 wrong fields per 1,000, and entry by two people 0.046. About forms of patients. Checked by an AI assistant."}
   - {type: source-check, ref: "Gibson et al. 1994, abstract", date: 2026-12-31, note: "Grade B; only the abstract was read. Contradicts in part: a second entry found hardly more mistakes, 15 against 14 per 10,000 fields. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/247", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Do a small job that comes up once or rarely with your own hands, with a written list of steps and a second person who checks.
 realizes:
 - '[[Data Integration]]'

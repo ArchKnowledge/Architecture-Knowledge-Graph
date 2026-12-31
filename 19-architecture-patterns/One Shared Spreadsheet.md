@@ -24,6 +24,7 @@ evidence:
   - {type: source-check, ref: "Microsoft, Using Access or Excel, flat versus relational data", date: 2026-12-31, note: "Grade C, a supplier about its own products. Supports: a simple list with one line per customer suits a spreadsheet, and data that needs several tables suits a database. Checked by an AI assistant."}
   - {type: source-check, ref: "Panko 2008, abstract", date: 2026-12-31, note: "Grade B; only the abstract was read. Supports: research agrees that mistakes in spreadsheets are common and not trivial. Checked by an AI assistant."}
   - {type: source-check, ref: "Broman and Woo, Data Organization in Spreadsheets", date: 2026-12-31, note: "Grade B, recognised authors. Supports: one thing in a cell, dates as YYYY-MM-DD, no calculations in the raw data, and backups. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/247", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Keep one simple list in one shared spreadsheet, instead of a database with an application around it.
 realizes:
 - '[[Data Store]]'
