@@ -1,6 +1,6 @@
 name: Check an architecture
 description: Checks a described architecture (systems, data and flows) against the rules of the Architecture Knowledge Graph.
-# For use in any repository; see "Check it on every pull request" in the README. It only reads the file: it sends nothing,
+# For use in any repository; see docs/CHECK-YOUR-ARCHITECTURE.md. It only reads the file: it sends nothing,
 # changes nothing and needs no secret. Text from the file goes to the script as a file, and never into the script itself.
 inputs:
   architecture:

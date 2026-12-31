@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.2
+version: 0.1.3
 created: 2026-12-24
 updated: 2026-12-31
 sources:
@@ -64,7 +64,7 @@ A sensible order to start with, from what gives most for the least work. This is
 | 6 | Code follows the agreed layers | the code | each pull request |
 | 7 | A decision is written down for each large change | a template in the pull request | by a person, in the design review |
 
-Checks 1, 3 and 4 can be tried with `dakb.py conformance`; see [[Architecture Check Example]]. Check 2 can be tried with `dakb.py impact`; see [[Shared Data Change Example]]. The README shows how to run checks 1, 3 and 4 on each pull request on GitHub.
+Checks 1, 3 and 4 can be tried with `dakb.py conformance`; see [[Architecture Check Example]]. Check 2 can be tried with `dakb.py impact`; see [[Shared Data Change Example]]. The manual `docs/CHECK-YOUR-ARCHITECTURE.md` shows how to run checks 1, 3 and 4 on each pull request on GitHub.
 
 ## Architecture
 

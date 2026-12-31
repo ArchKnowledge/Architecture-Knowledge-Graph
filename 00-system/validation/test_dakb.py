@@ -635,7 +635,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, conformance_tests, pipeline_tests, impact_tests, suspect_tests, link_tests, revisit_tests, review_sheet_tests, vocabulary_tests, question_tests, honesty_tests, assistant_tests, meaning_tests, advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, conformance_tests, manual_tests, pipeline_tests, impact_tests, suspect_tests, link_tests, revisit_tests, review_sheet_tests, vocabulary_tests, question_tests, honesty_tests, assistant_tests, meaning_tests, advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -1084,6 +1084,21 @@ def catalogue_tests() -> list:
     return res
 
 
+def manual_tests() -> list:
+    """The README and the manuals point to each other: every file and heading that they link to must exist."""
+    import dakb
+    anchor = lambda h: re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-")
+    headings = lambda f: {anchor(h.strip()) for h in re.findall(r"^#+ (.+)$", re.sub(r"```.*?```", "", f.read_text(encoding="utf-8"), flags=re.S), re.M)}
+    pages, broken, seen = [dakb.ROOT / "README.md", *sorted((dakb.ROOT / "docs").glob("*.md"))], [], 0
+    for page in pages:
+        for link in re.findall(r"\]\((?!https?:|mailto:)([^)\s]+)\)", page.read_text(encoding="utf-8")):
+            path, _, heading = link.partition("#")
+            target, seen = (page.parent / path).resolve() if path else page, seen + 1
+            if not target.exists() or (heading and heading not in headings(target)):
+                broken.append(f"{page.name}: {link}")
+    return [(seen > 20 and not broken, "manuals: every file and heading that the README and the manuals link to exists", str(broken or seen))]
+
+
 def conformance_tests() -> list:
     """The example gives the answer that its page shows, exceptions end, and a file with mistakes is refused."""
     import copy
@@ -1290,11 +1305,11 @@ def pipeline_tests() -> list:
     used = [s["uses"] for s in steps if "uses" in s]
     res.append((all(re.search(r"@[0-9a-f]{40}$", u) for u in used) and not any("${{" in s.get("run", "") for s in steps),
                 "pipeline: uses fixed versions, and puts no input in a script", str(used)))
-    readme = (dakb.ROOT / "README.md").read_text(encoding="utf-8")
-    shown = yaml.safe_load(readme.split("`.github/workflows/architecture.yml`:")[1].split("```yaml")[1].split("```")[0])
+    manual = (dakb.ROOT / "docs" / "CHECK-YOUR-ARCHITECTURE.md").read_text(encoding="utf-8")
+    shown = yaml.safe_load(manual.split("`.github/workflows/architecture.yml`:")[1].split("```yaml")[1].split("```")[0])
     use = shown["jobs"]["check"]["steps"][-1]
     res.append((use["uses"].split("@")[0].endswith("/" + folder.relative_to(dakb.ROOT).as_posix()) and set(use["with"]) == set(action["inputs"]) and shown["permissions"] == {"contents": "read"},
-                "pipeline: the README shows the action with its real place and inputs", str(use)))
+                "pipeline: the manual shows the action with its real place and inputs", str(use)))
     return res
 
 
