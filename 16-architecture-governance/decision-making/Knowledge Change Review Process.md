@@ -18,6 +18,7 @@ updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/266", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/298", note: "Prepared by an AI assistant. Verdict: good, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
 summary: The process by which a proposed change to the knowledge graph is checked, merged and shown on the website, and by which it can later be reviewed and approved in separate steps.
 part-of:
 - '[[Knowledge Repository Governance]]'
