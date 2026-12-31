@@ -13,11 +13,14 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
-sources: []
-evidence: []
+updated: 2026-12-31
+sources:
+  - "UK Government, Data ownership model, https://www.gov.uk/government/publications/data-ownership-in-government/data-ownership-model"
+evidence:
+  - {type: source-check, ref: "UK Government, Data ownership model, data stewards", date: 2026-12-31, note: "Grade B. Supports: daily work for the owner, on quality, access requests, standards and a glossary, together with custodians. It does not mention reference data. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/256", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: 'Operational role caring for data on behalf of the owner: definitions, metadata, quality rules and issue resolution.'
 realizes:
 - '[[Data Stewardship]]'
@@ -30,6 +33,8 @@ part-of:
 ## Purpose
 
 Turn owner decisions into maintained definitions, metadata and quality rules ([[Data Stewardship]]).
+
+This is a role, not a job. One person can have several; see [[Governance Roles]].
 
 ## Responsibilities
 

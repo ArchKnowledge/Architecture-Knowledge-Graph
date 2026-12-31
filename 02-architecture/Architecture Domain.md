@@ -53,7 +53,7 @@ Objects are listed if their `domain` is **Architecture** or they live in `02-arc
 - [[Data Architect]] `DA-ROL-0008` · proposed — Architect responsible for the realization of information in data structures, flows, history mechanisms and authoritative sources.
 - [[Domain Architect]] `DA-ROL-0009` · proposed — Architect accountable for coherent architecture within one business domain, aligned with enterprise principles.
 - [[Enterprise Architect]] `DA-ROL-0010` · proposed — Architect accountable for enterprise-wide principles, standards and cross-domain coherence.
-- [[Information Architect]] `DA-ROL-0007` · proposed — Architect responsible for information models that represent governed meaning as paradigm-independent structures.
+- [[Information Architect]] `DA-ROL-0007` · proposed — Architect responsible for information models that represent meaning as paradigm-independent structures.
 - [[Solution Architect]] `DA-ROL-0011` · proposed — Architect responsible for the design of a specific solution within enterprise and data architecture constraints.
 
 ### Assessment Criteria

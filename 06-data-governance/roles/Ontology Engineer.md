@@ -12,11 +12,12 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/256", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown. No source supports the division of tasks."}
 summary: Specialist who formalises semantic models as ontologies and ensures their logical consistency.
 part-of:
 - '[[Governance Roles]]'
@@ -27,6 +28,8 @@ part-of:
 ## Purpose
 
 Provide formal rigor where machine reasoning is required.
+
+This is a role, not a job. One person can have several; see [[Governance Roles]].
 
 ## Responsibilities
 

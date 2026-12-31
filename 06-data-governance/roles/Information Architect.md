@@ -12,12 +12,13 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
-evidence: []
-summary: Architect responsible for information models that represent governed meaning as paradigm-independent structures.
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/256", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown. No source supports the division of tasks."}
+summary: Architect responsible for information models that represent meaning as paradigm-independent structures.
 owns:
 - '[[Information Model]]'
 part-of:
@@ -29,6 +30,8 @@ part-of:
 ## Purpose
 
 Bridge meaning and data structures.
+
+This is a role, not a job. One person can have several; see [[Governance Roles]].
 
 ## Responsibilities
 

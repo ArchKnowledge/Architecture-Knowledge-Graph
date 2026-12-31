@@ -57,7 +57,7 @@ Objects are listed if their `domain` is **Data Governance** or they live in `06-
 - [[Domain Architect]] `DA-ROL-0009` · proposed — Architect accountable for coherent architecture within one business domain, aligned with enterprise principles.
 - [[Domain Expert]] `DA-ROL-0004` · proposed — Subject-matter authority whose knowledge of the business domain informs definitions and models.
 - [[Enterprise Architect]] `DA-ROL-0010` · proposed — Architect accountable for enterprise-wide principles, standards and cross-domain coherence.
-- [[Information Architect]] `DA-ROL-0007` · proposed — Architect responsible for information models that represent governed meaning as paradigm-independent structures.
+- [[Information Architect]] `DA-ROL-0007` · proposed — Architect responsible for information models that represent meaning as paradigm-independent structures.
 - [[Ontology Engineer]] `DA-ROL-0006` · proposed — Specialist who formalises semantic models as ontologies and ensures their logical consistency.
 - [[Platform Architect]] `DA-ROL-0012` · proposed — Architect responsible for data platform capabilities, technical standards and technology lifecycle.
 - [[Privacy Specialist]] `DA-ROL-0014` · proposed — Specialist who assesses personal data processing for privacy compliance and advises on privacy by design.
