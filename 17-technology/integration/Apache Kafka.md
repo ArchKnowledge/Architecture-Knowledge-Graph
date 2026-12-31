@@ -12,11 +12,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "Apache Kafka, Introduction, https://kafka.apache.org/intro"
 evidence:
   - {type: source-check, ref: "Apache Kafka, Introduction", date: 2026-12-24, note: "Grade A for the product itself. Supports: publishing, saving and processing of events; events stay after reading for a set time; order is kept per partition; copies on several servers. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/258", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Open-source platform on which systems publish events, and others read them at their own pace.
 vendor: Apache Software Foundation (open source)
 technology_version: not pinned

@@ -12,11 +12,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "Ceph documentation, Ceph Object Gateway, https://docs.ceph.com/en/latest/radosgw/"
 evidence:
   - {type: source-check, ref: "Ceph, Object Gateway", date: 2026-12-24, note: "Grade A for the product itself. Supports: storage of objects on your own servers, with an interface that works like a large part of Amazon S3. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/258", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Open-source storage system that offers object storage on your own servers.
 vendor: Ceph project (open source)
 technology_version: not pinned

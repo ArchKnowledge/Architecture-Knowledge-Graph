@@ -12,11 +12,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "pgvector, README, https://github.com/pgvector/pgvector"
 evidence:
   - {type: source-check, ref: "pgvector, README", date: 2026-12-24, note: "Grade A for the product itself. Supports: vectors in PostgreSQL beside the other data, exact search by default, and faster approximate search with an index that can miss results. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/258", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Open-source extension that stores and searches vectors in PostgreSQL.
 vendor: pgvector project (open source)
 technology_version: not pinned

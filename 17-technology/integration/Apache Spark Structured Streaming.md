@@ -10,15 +10,17 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "Apache Spark, Structured Streaming Programming Guide, version 4.3.0, https://spark.apache.org/docs/latest/streaming/index.html"
   - "Apache Spark, Versioning Policy, https://spark.apache.org/versioning-policy.html"
 evidence:
   - {type: source-check, ref: "Apache Spark, Structured Streaming guide", date: 2026-12-24, note: "Grade A for the product itself. Supports: small batches by default, the same code as for a normal batch, and delays from about 100 milliseconds. Checked by an AI assistant."}
   - {type: source-check, ref: "Apache Spark, Versioning Policy", date: 2026-12-24, note: "Grade A. Supports: six months of fixes for most versions, and security fixes for 3.5 until November 2027. Checked by an AI assistant."}
+  - {type: source-check, ref: "Apache Spark, Versioning Policy, read again", date: 2026-12-31, note: "Grade A. Supports: six months for most versions, 18 months for the last version of a main line, and 4.5 as that version for line 4. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/258", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Part of Apache Spark that processes a stream as a series of small batches.
 vendor: Apache Software Foundation (open source)
 technology_version: Spark 4.3
@@ -40,7 +42,7 @@ Keep data fresh to the minute, with the same way of working as in batches.
 
 ## Limitations
 
-- Most versions get fixes for only six months.
+- Most versions get fixes for only six months. The last version of each main line gets 18 months; for line 4, that will be 4.5.
 - Its mode without small batches promises less: a record may be processed twice.
 
 ## Architecture Role
@@ -61,4 +63,4 @@ Writes to tables such as [[Apache Iceberg]].*
 
 ## Verification Notes
 
-An example of the pattern, not a recommendation. The limitations marked with * come from general knowledge and were not checked.
+An example of the pattern, not a recommendation.
