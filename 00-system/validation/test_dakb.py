@@ -609,7 +609,7 @@ def decide_page_tests(dist: Path) -> list:
 
 def main():
     # every group is independent: run them side by side, report in this order
-    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, conformance_tests, pipeline_tests, impact_tests, suspect_tests, link_tests, review_sheet_tests, vocabulary_tests, question_tests, honesty_tests, assistant_tests, meaning_tests, advisor_tests, mcp_tests, website_tests]
+    groups = [validator_tests, engine_tests, scenario_tests, decision_record_tests, fact_type_tests, review_tests, coverage_tests, catalogue_tests, conformance_tests, pipeline_tests, impact_tests, suspect_tests, link_tests, revisit_tests, review_sheet_tests, vocabulary_tests, question_tests, honesty_tests, assistant_tests, meaning_tests, advisor_tests, mcp_tests, website_tests]
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
         results = [t for r in [pool.submit(run_group, f.__name__) for f in groups] for t in r.result()]
 
@@ -1339,6 +1339,62 @@ def link_tests() -> list:
             ([v[0] for v in got.values()].count("broken") == 1 and got["https://a.example/later"][0] == "ok" and visits.count("https://a.example/ok") == 1,
              "links: a page that fails gets a second try", f"{got} {visits}"),
             ("DA-X-1 A, DA-X-2 B" in text and "9 web addresses" in text and "1 no longer work" in text, "links: the report names the objects", text)]
+
+
+def revisit_tests() -> list:
+    """Which news about a source and which change of a neighbour is reported. No internet needed: the answers are made up."""
+    import datetime as dt
+    from types import SimpleNamespace
+    import revisit as rv
+    relationships = {r: {"inverse": f"not-{r}"} for r in rv.RESTS_ON} | {"supported-by": {"inverse": "supports"}}
+
+    def doc(title, checked=None, sources=(), kind="source-check", otype="pattern", **links):
+        evidence = [{"type": kind, "date": dt.date.fromisoformat(checked)}] if checked else []
+        return SimpleNamespace(is_object=True, stem=title, otype=otype, rel=f"a b/{title}.md",
+                               meta={"id": f"DA-X-{title}", "created": "2026-01-01", "sources": list(sources), "evidence": evidence, **{k.replace("_", "-"): [f"[[{x}]]" for x in v] for k, v in links.items()}})
+    text = ["Old (https://www.w3.org/TR/shacl/), pinned https://www.w3.org/TR/2009/REC-x-20091027/", "RFC, https://www.rfc-editor.org/rfc/rfc4122.html",
+            "Paper, https://arxiv.org/abs/1706.03762", "Study, https://doi.org/10.1016/S0140-6736(97)11096-0", "Text (https://doi.org/10.1136/bmj.i1)."]
+    g = SimpleNamespace(docs=[doc("A", "2026-06-01", text), doc("B", "2026-12-01", text[:1]), doc("C", "2026-12-01", text[:1], kind="review")])
+    where = rv.cited(g)
+    keys = list(where) == [("arxiv", "1706.03762"), ("doi", "10.1016/S0140-6736(97)11096-0"), ("doi", "10.1136/bmj.i1"), ("rfc", "4122"), ("w3c", "shacl")]
+    answers = {"specifications/shacl": {"date": "2026-11-16"}, "rfc4122": {"obsoleted_by": ["RFC9562 ", "<b>x</b>"]},
+               "11096-0": {"message": {"updated-by": [{"type": "retraction", "updated": {"date-time": "2010-02-06T00:00:00Z"}}, {"type": "correction", "updated": {"date-time": "2004-03-06T00:00:00Z"}}]}},
+               "bmj.i1": {"message": {"updated-by": [{"type": "correction", "updated": {"date-time": "2026-07-01T00:00:00Z"}}, {"type": "<i>new</i>", "updated": {"date-time": "2026-07-01"}}]}}}
+    atom = b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>http://arxiv.org/abs/1706.03762v7</id><updated>2023-08-02T00:41:18Z</updated></entry></feed>'
+
+    def get(url):
+        return atom if "arxiv" in url else json.dumps(next(v for k, v in answers.items() if k in url)).encode()
+    news, silent = rv.ask(where, get, 0)
+    found = {(x["source"].rsplit("/", 1)[-1] or "shacl", x["what"], "".join(o["title"] for o in x["objects"])) for x in rv.newer_editions(where, news)}
+    # B was checked after the new edition, and a review by a person does not say that the edition was checked
+    right = {("shacl", "has a newer edition", "AC"), ("rfc4122", "was replaced by RFC9562", "A"), ("S0140-6736(97)11096-0", "was withdrawn", "A"), ("bmj.i1", "was corrected", "A")}
+    tries = []
+
+    def broken(url):
+        tries.append(url)
+        if "arxiv" in url:
+            raise OSError("down")
+        return b"<html>" if "w3.org" in url or len(tries) % 2 else b"{}"
+    none, all_silent = rv.ask(where, broken, 0)
+    log = "\n".join(["@@@2026-12-30", "+++ b/a b/N.md\t", "+version: 0.1.0", "+++ b/a b/P.md\t", "+version: 0.1.0", "+++ b/a b/M.md\t", "+version: 0.1.0", "@@@2027-01-05", "+++ b/a b/N.md\t", "+version: 0.2.0",
+                     "+++ b/a b/P.md\t", "+version: 0.1.1", "+++ b/a b/M.md\t", "+version: '1.0.0'", "@@@2027-01-09", "+++ b/a b/N.md\t", "+version: 0.2.1"])
+    changes = rv.content_changes(log)
+    near = SimpleNamespace(docs=[doc("N", supports=["S"], part_of=["Z"]), doc("P"), doc("M", otype="role"), doc("R", "2027-01-04", realizes=["N"], requires=["P"], decided_by=["M"]),
+                                 doc("S"), doc("L", "2027-01-05", realizes=["N"]), doc("Z", part_of=["N"], related_to=["N"])])
+    look = lambda since: [(x["title"], x["date"], x["from"], x["to"], "".join(o["title"] for o in x["objects"])) for x in rv.changed_neighbours(near, relationships, changes, dt.date.fromisoformat(since))]  # noqa: E731
+    report = rv.markdown({"editions": rv.newer_editions(where, news), "neighbours": rv.changed_neighbours(near, relationships, changes, dt.date(2026, 12, 31)), "silent": ["w3c x"]})
+    import dakb
+    real = set(dakb.Config().relationships)
+    return [(keys, "revisit: every source that a publisher can be asked about, and no edition that was named on purpose", str(list(where))),
+            (found == right and not silent, "revisit: news after the last check, and a withdrawn or replaced source whenever that was", f"{found} {silent}"),
+            ("<" not in report and "RFC9562" in report, "revisit: only dates and numbers of a publisher get into the report", report),
+            (("w3c", "shacl") in all_silent and ("arxiv", "1706.03762") in all_silent and not set(none) & set(all_silent) and len(tries) > len(where),
+             "revisit: a publisher that is down or answers something else is no news, after a second try", f"{none} {all_silent}"),
+            (changes == {"a b/N.md": (dt.date(2027, 1, 5), "0.1", "0.2"), "a b/M.md": (dt.date(2027, 1, 5), "0.1", "1.0")}, "revisit: other wording is no change of content", str(changes)),
+            (look("2026-12-31") == [("N", "2027-01-05", "0.1", "0.2", "RS")] and look("2027-01-05") == [] and set(rv.RESTS_ON) <= real,
+             "revisit: a changed topic names what rests on it, from both sides, until that was checked", str(look("2026-12-31"))),
+            ("DA-X-R R, DA-X-S S" in report and "1 sources could not be judged" in report and rv.markdown({"editions": [], "neighbours": [], "silent": ["w3c x"]}) == "",
+             "revisit: the report is empty when there is nothing to look at", report)]
 
 
 def suspect_tests() -> list:

@@ -49,6 +49,7 @@ evidence:
 
 - **Paid standards.** Give number, year and clause, and link the publisher's catalogue page. Describe in your own words; never copy text, tables or figures. Someone who read only the catalogue page can verify title, edition and scope, not the requirements.
 - **Links that disappear.** Prefer a DOI or a permanent address. For any other web page, save a copy in a public web archive and put that address in the note. A weekly check reports addresses that no longer work (`dakb.py links`). If a link breaks, use the archived copy. If there is none, the source is no longer verified: find another or remove it.
+- **Newer editions.** A weekly check reports a newer edition, a replacement or a withdrawal (`dakb.py revisit`), only for W3C, RFCs, arXiv and articles with a DOI. Read what changed, and record that as a new `source-check` with its date, also when the topic stays as it is. For laws, ISO standards, guidelines and product pages, somebody has to look.
 - **Disagreement.** If two reviewers differ, the lower grade counts until they agree. If two sources differ, name both under *Open Questions*.
 
 ## Why it works this way
