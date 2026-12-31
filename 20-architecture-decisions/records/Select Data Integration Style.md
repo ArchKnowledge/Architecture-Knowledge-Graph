@@ -13,12 +13,13 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
-updated: 2026-12-28
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-28, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/149", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Not all situations were asked; the scores were not judged."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/247", note: "Prepared by an AI assistant. Verdict: good, given on a description. The reviewer saw one small situation with the advice before and after, not the wording of the new question."}
 summary: Reusable decision record for choosing between batch ETL/ELT, small batches, change data capture, event-based integration and data virtualization for a data flow.
 decision_status: proposed
 decided-by:
@@ -46,6 +47,7 @@ Which integration style meets latency, coupling, history and governance needs?
 3. [[Change Data Capture]]
 4. [[Event-Driven Integration]]. This does not require [[Event Sourcing]]; that is a choice of the publisher about its own records.
 5. [[Data Virtualization]]
+6. [[Small Job by Hand]], for a little data a few times a year
 
 Cross-cutting: govern the interface with a [[Data Contract]].
 
@@ -55,7 +57,7 @@ Latency; volume; need for deletes; need for business intent; source load; coupli
 
 ## Trade-offs
 
-See the comparison in [[Data Integration]].
+See the comparison in [[Data Integration]]. Everything that you build has to be maintained as well. For a few times a year, that costs more than it saves.
 
 ## Decision
 

@@ -251,11 +251,11 @@ def engine_tests() -> list:
     r = run_tool("decide", "DA-DTR-0002", "--answer", "q1=yes", "--json")
     q = json.loads(r.stdout)
     results.append((r.returncode == 2 and not q["complete"] and q["next_question"]["question"], "decision engine: JSON next question", r.stdout + r.stderr))
-    r = run_tool("decide", "DA-DTR-0004", "--fact", "migration.data_profiled=false", "--json")
+    r = run_tool("decide", "DA-DTR-0004", "--fact", "migration.few_records=false", "--fact", "migration.data_profiled=false", "--json")
     out = json.loads(r.stdout)["outcomes"][0]
     results.append((not out["evaluate"] and out["avoid"][0]["id"] == "DA-APT-0005" and out["avoid"][0]["remediation"] and out["avoid"][0]["mitigated_by"],
                     "decision engine: warns against the anti-pattern instead of recommending it", r.stdout + r.stderr))
-    r = run_tool("decide", "DA-DTR-0004", "--fact", "migration.data_profiled=true", "--fact", "migration.downtime_tolerated=false",
+    r = run_tool("decide", "DA-DTR-0004", "--fact", "migration.few_records=false", "--fact", "migration.data_profiled=true", "--fact", "migration.downtime_tolerated=false",
                  "--fact", "migration.partitionable=true", "--json")
     opts = json.loads(r.stdout)["outcomes"][0]["evaluate"]
     results.append((opts and all(o["disadvantages"] and o["risks"] for o in opts), "decision engine: options carry disadvantages and risks", r.stdout + r.stderr))
@@ -669,7 +669,7 @@ def decision_record_tests() -> list:
     cases = [("DA-ADR-0006", "Keep Claims History", ["history.required=yes", "history.retroactive_corrections=yes"]),
              ("DA-ADR-0007", "Connect Stock Levels", ["integration.copy_allowed=yes", "integration.business_events_needed=no", "processing.max_delay_minutes=unknown", "integration.cross_team=yes"]),
              ("DA-ADR-0008", "Manage Supplier Data", []),
-             ("DA-ADR-0009", "Move the Pension Records", ["migration.data_profiled=no"]),
+             ("DA-ADR-0009", "Move the Pension Records", ["migration.few_records=no", "migration.data_profiled=no"]),
              ("DA-ADR-0010", "Describe Our Terms", ["semantic.check_data=no", "semantic.reasoning_required=no", "semantic.hierarchy_or_mappings=no", "semantic.represented_in_data_models=yes"])]
     with tempfile.TemporaryDirectory() as tmp:
         repo = Path(tmp) / "repo"
@@ -1425,8 +1425,8 @@ def advisor_tests() -> list:
                 and top["disadvantages"] and not top["trust"]["reviewed"], "advise: history decision from start to finish", r.stdout + r.stderr))
     graph = dakb.load_docs()
     warned = lambda **facts: [[x["title"] for x in o["avoid"]] for o in advisor.advise(graph, "DA-ADR-0029", {f"matching.{k}": v for k, v in facts.items()})["advice"]]
-    sure = warned(shared_identifier=True, some_without_number=True, rules_are_enough=True, false_match_harmful=True)
-    unsure = warned(shared_identifier=advisor.UNKNOWN, some_without_number=False, rules_are_enough=True, false_match_harmful=True)
+    sure = warned(shared_identifier=True, some_without_number=True, few_records=False, rules_are_enough=True, false_match_harmful=True)
+    unsure = warned(shared_identifier=advisor.UNKNOWN, some_without_number=False, few_records=False, rules_are_enough=True, false_match_harmful=True)
     res.append((sure == [["Merging Without a Way Back"], []] and sum(map(len, unsure)) == 2, "advise: gives a warning once, and again only when the first was under a condition", f"{sure} {unsure}"))
     products = lambda name: [p["title"] for p in de.option_record(graph, name)["example_products"]]
     graph.by_stem["valkey"][0].meta["lifecycle_status"] = "end-of-support"

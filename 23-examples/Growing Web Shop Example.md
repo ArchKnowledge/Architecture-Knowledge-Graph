@@ -10,9 +10,9 @@ epistemic_status: hypothesis
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence: []
 summary: Fictitious worked example of a web shop with one team that keeps its architecture simple while it grows, in five decisions.
@@ -29,7 +29,7 @@ steps:
   advice: [One Application with Modules]
 - decision: '[[Select Data Store]]'
   situation: "Orders, customers and products are records. Nobody has tested whether a normal database is too slow."
-  facts: {datastore.large_files: false, datastore.measurements: false, modeling.for_analysis: false, datastore.proven_shortfall: false}
+  facts: {datastore.large_files: false, datastore.measurements: false, modeling.for_analysis: false, datastore.proven_shortfall: false, datastore.one_simple_list: false}
   advice: [Relational Database]
 - decision: '[[Select Identifier Strategy]]'
   situation: "Orders are also made at a market without a connection. Customers see the order number in a web address, and read it out on the phone."
@@ -65,6 +65,7 @@ Each step takes one decision. The answers come from the situation, and the advic
     - Is this about a steady stream of measurements with a time, such as from sensors? **No**
     - Is the model mainly for reports and analysis? **No**
     - Is there proof, such as a test with realistic data, that a relational database is not enough for this? **No**
+    - Is it one simple list of at most a few thousand lines, which a few people change and no other system needs? **No**
     - Advice: [[Relational Database]]
 3. **[[Select Identifier Strategy]]**. Orders are also made at a market without a connection. Customers see the order number in a web address, and read it out on the phone.
     - Does a recognised body already give every item a code that never changes and is never reused, such as a country code? **No**

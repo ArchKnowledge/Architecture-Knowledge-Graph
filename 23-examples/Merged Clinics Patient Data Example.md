@@ -10,7 +10,7 @@ epistemic_status: hypothesis
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.1
+version: 0.2.2
 created: 2026-12-24
 updated: 2026-12-31
 sources: []
@@ -26,7 +26,7 @@ consumes:
 steps:
 - decision: '[[Select Record Matching Approach]]'
   situation: "The clinics have no common number that is always filled in. Simple rules miss too many patients. Showing a doctor the data of the wrong patient is dangerous."
-  facts: {matching.shared_identifier: false, matching.rules_are_enough: false, matching.false_match_harmful: true}
+  facts: {matching.shared_identifier: false, matching.few_records: false, matching.rules_are_enough: false, matching.false_match_harmful: true}
   advice: [Matching by Score]
 - decision: '[[Select Master Data Hub Style]]'
   situation: "All systems need the same patient details during care. The clinics keep their own systems for now, and these can take over changes."
@@ -63,6 +63,7 @@ Each step takes one decision. The answers come from the situation, and the advic
 <!-- BEGIN GENERATED -->
 1. **[[Select Record Matching Approach]]**. The clinics have no common number that is always filled in. Simple rules miss too many patients. Showing a doctor the data of the wrong patient is dangerous.
     - Do nearly all records carry the same recognised number, such as a company registration number, and is it nearly always right? **No**
+    - Are the records that you still have to match so few that people can compare them all within a few days, and is it needed only once? **No**
     - Does a test with real records show that a few written rules find enough of the matches? **No**
     - Does a false match do real harm, such as showing the data of one person to another? **Yes**
     - Advice: [[Matching by Score]]
