@@ -13,6 +13,7 @@
 version: 1.26.1
 facts:
   history.required:                 {type: boolean, question: "Must historical states of this data be reconstructable?"}
+  history.fixed_moments_enough:     {type: boolean, question: "Is it enough to know how the data was at a few fixed moments, such as the end of each year?"}
   history.analytical_attributes_only: {type: boolean, question: "Is history needed only for analytical reporting on descriptive attributes?"}
   history.operational_queries:      {type: boolean, question: "Is historical data queried operationally (by applications or users of the operational system)?"}
   history.retroactive_corrections:  {type: boolean, question: "Must backdated business corrections be reconstructable 'as known at' a past time?"}
@@ -42,6 +43,7 @@ facts:
   migration.brief_switch_acceptable: {type: boolean, question: "Is one switch with a few minutes without the system acceptable, when everything has been copied beforehand?"}
   migration.old_history_needed:     {type: boolean, question: "Does somebody or a rule still need the history that people no longer use every day?"}
   migration.history_in_new_system:  {type: boolean, question: "Must that history be in the new system itself, for example for calculations or overviews?"}
+  platform.built_in_reports:        {type: boolean, question: "Can the reports of the systems that you already have answer the questions?"}
   platform.large_or_historical:     {type: boolean, question: "Do the analyses read large amounts of data, or need history that the sources do not keep?"}
   platform.not_in_tables:           {type: boolean, question: "Must the platform hold data that is not in tables, such as documents, images or sensor files?"}
   platform.open_storage:            {type: boolean, question: "Must several engines or products read the same stored data directly, in an open format?"}
@@ -54,6 +56,7 @@ facts:
   access.many_combinations:         {type: boolean, question: "Would a role for every combination lead to more roles than you can oversee?"}
   access.refusal_harms:             {type: boolean, question: "Can people be harmed when access is refused at the wrong moment, such as in an emergency?"}
   privacy.only_for_testing:         {type: boolean, question: "Is the data only meant for building or testing software?"}
+  privacy.not_needed:               {type: boolean, question: "Can the purpose reasonably be reached without collecting or using data about people?"}
   privacy.records_per_person:       {type: boolean, question: "Does the purpose need separate records per person, rather than totals?"}
   privacy.identity_needed:          {type: boolean, question: "Must the user know who the person is, for example to contact them?"}
   privacy.all_fields_needed:        {type: boolean, question: "Does every user need all sensitive fields of the record?"}
@@ -82,6 +85,7 @@ facts:
   datastore.text_search:            {type: boolean, question: "Must people search in text, with the best result first and tolerance for typing errors?"}
   interaction.result_needed:        {type: boolean, question: "Does the sender need the result before the process can go on?"}
   interaction.takes_long:           {type: boolean, question: "Can the work take longer than the sender can keep waiting, for example more than a few seconds?"}
+  interaction.table_is_enough:      {type: boolean, question: "Do the sender and the receiver use the same database, and is it at most a few messages per second?"}
   interaction.outside_receiver:     {type: boolean, question: "Is the receiver another organisation, connected over the internet?"}
   interaction.receiver_can_be_called: {type: boolean, question: "Does the receiver have an address that you can call at any time?"}
   interaction.several_receivers:    {type: boolean, question: "Must several systems react to the same message, now or later?"}
@@ -110,6 +114,7 @@ facts:
   sharing.can_read_in_place:        {type: boolean, question: "Can the receiver read chosen tables on your data platform directly, without a copy?"}
   hosting.cloud_not_possible:       {type: boolean, question: "Is there a written rule or a physical reason why this cannot run in a public cloud, such as state secrets or a machine that needs an answer within milliseconds?"}
   hosting.only_foreign_access:      {type: boolean, question: "Is the only reason that a foreign government could force the supplier to hand over your data?"}
+  hosting.supplier_runs_it:         {type: boolean, question: "Is it a ready-made program that its supplier runs for you?"}
   hosting.proven_cheaper:           {type: boolean, question: "Is the load steady, and does a full calculation over five years, with people and leaving included, show that fixed servers are clearly cheaper?"}
   hosting.can_run_servers:          {type: boolean, question: "Do you have the people to run servers day and night, for years?"}
   hosting.needs_local_system:       {type: boolean, question: "Does the application need a system all the time that will stay in your own data centre?"}
@@ -142,6 +147,7 @@ facts:
   pipeline.few_jobs:                {type: boolean, question: "Is it only a handful of jobs, that one person or team can keep an eye on?"}
   sourcing.exists_already:          {type: boolean, question: "Do you already have software that does most of what is needed, or can you share that of another organisation?"}
   sourcing.existing_has_future:     {type: boolean, question: "Will that software be maintained for years, and can it take the extra users?"}
+  sourcing.office_programs_enough:  {type: boolean, question: "Can you do it well enough with the office programs that you have, such as a shared list, a form and a calendar?"}
   sourcing.product_fits:            {type: boolean, question: "Is there a product that does most of what is needed with settings alone, without changes to its program?"}
   sourcing.special_to_us:           {type: boolean, question: "Is this task what makes you better than others, or something that only you have to do?"}
   sourcing.can_maintain:            {type: boolean, question: "Do you have the people and the money to maintain your own software for years?"}
@@ -157,6 +163,7 @@ facts:
   modeling.can_maintain_vault:      {type: boolean, question: "Does the team have the people and tools to build and maintain a Data Vault?"}
   modeling.read_as_whole:           {type: boolean, question: "Is the data always read and saved as one whole, with a structure that differs per item?"}
   ownership.central_bottleneck:     {type: boolean, question: "Do people wait too long because one central team does all data work?"}
+  ownership.little_work:            {type: boolean, question: "Is there so little data work that one or two people can do it beside their other work?"}
   ownership.central_knows_data:     {type: boolean, question: "Does the central team know the data of the departments well enough to deliver it right?"}
   ownership.capable_teams:          {type: boolean, question: "Are there several independent teams with people and time to build and maintain their own data?"}
   ownership.shared_rules:           {type: boolean, question: "Are there shared rules for identifiers, descriptions, quality and access, and a platform that all teams can use?"}

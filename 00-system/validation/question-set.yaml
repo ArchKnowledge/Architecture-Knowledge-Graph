@@ -316,6 +316,9 @@ questions:
 - {id: retype-members, kind: explain, question: "We have to move two hundred members to another program. Do we have to build something for that?", cite: [Small Job by Hand], mistake: "Always build a program for it."}
 - {id: list-in-spreadsheet, kind: explain, question: "Can I just keep my list in a spreadsheet?", cite: [One Shared Spreadsheet], mistake: "No, data always belongs in a database."}
 - {id: d-need-assistant, kind: decide, question: "Do we need an AI assistant, or is a search page enough?", cite: [Select How AI Answers Are Grounded], mistake: "Every organisation needs an AI assistant."}
+- {id: members-each-january, kind: explain, question: "We only need to know how many members we had on 1 January of each year. What should we keep?", cite: [Dated Copy], mistake: "Keep every change with a start and end date."}
+- {id: reminders-without-queue, kind: explain, question: "Do we need a message queue to send a few hundred reminders a day?", cite: [Work List in the Database], mistake: "Yes, work for later always needs a queue."}
+- {id: d-count-visitors, kind: decide, question: "Do we need the names of visitors to know how busy it is?", cite: [Select Personal Data Protection Technique], mistake: "Yes, register everybody and protect the data well."}
 # ---------------------------------------------------------------- not covered
 - {id: n-kubernetes, kind: not-covered, question: "How do I size a Kubernetes cluster?", missing: [kubernetes, cluster]}
 - {id: n-embedding-model, kind: not-covered, question: "Which embedding model works best for Dutch text?", missing: [dutch]}

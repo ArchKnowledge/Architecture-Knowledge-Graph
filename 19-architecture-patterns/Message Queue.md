@@ -13,9 +13,9 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "Hohpe & Woolf, Enterprise Integration Patterns, Point-to-Point Channel, https://www.enterpriseintegrationpatterns.com/patterns/messaging/PointToPointChannel.html"
   - "Microsoft, Queue-Based Load Leveling pattern, Azure Architecture Center, page dated 2026-06-09, https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling"
@@ -89,7 +89,7 @@ Sender → [ message | message | message ] → Receiver
 
 ## Alternatives
 
-A table with work to do in a shared database, for one application with little work.
+[[Work List in the Database]], for one application with little work.
 
 ## Examples
 

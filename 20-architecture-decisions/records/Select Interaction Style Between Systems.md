@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.1
+version: 0.3.0
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/187", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
@@ -50,6 +50,7 @@ How should the two systems interact, so that the sender gets what it needs and a
 4. [[Event-Driven Integration]]
 5. [[Webhook]]
 6. [[Polling for Changes]], when the receiver cannot be called
+7. [[Work List in the Database]], for little work inside one application
 
 Goes with most of them: [[Idempotent Receiver]], and [[Transactional Outbox]] when the sender also saves something.
 
@@ -59,7 +60,7 @@ How soon the sender knows the result; whether it can go on without the receiver;
 
 ## Trade-offs
 
-Waiting is simple and gives certainty, but it ties the systems together. Not waiting keeps failures small, but the result comes later, and errors are harder to find.
+A table with work is the least to run, but only when both sides share a database. Waiting is simple and gives certainty, but it ties the systems together. Not waiting keeps failures small, but the result comes later, and errors are harder to find.
 
 ## Decision
 

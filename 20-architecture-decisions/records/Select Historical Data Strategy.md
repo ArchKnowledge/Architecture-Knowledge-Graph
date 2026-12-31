@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
-updated: 2026-12-28
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-28, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/149", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Not all situations were asked; the scores were not judged."}
@@ -50,6 +50,7 @@ Which history mechanism satisfies the stated reconstruction requirements at acce
 3. [[Slowly Changing Dimension Type 2]] (analytical attribute history).
 4. [[Bitemporal Data Model]] (valid + transaction time).
 5. [[Event Sourcing]] (history with business intent, when the events themselves must be replayed).
+6. [[Dated Copy]] (the state at a few fixed moments, for reports).
 
 ## Evaluation Criteria
 
@@ -65,6 +66,7 @@ Which history mechanism satisfies the stated reconstruction requirements at acce
 | Option | Reconstructs | Cost |
 |---|---|---|
 | None | — | lowest |
+| Dated copy | as was, at fixed moments only | very low |
 | System-versioned | as recorded; the reason only from a field that the application fills in | low (DBMS) |
 | SCD2 | as was (analytical) | low–medium |
 | Bitemporal | as was, as known | high |

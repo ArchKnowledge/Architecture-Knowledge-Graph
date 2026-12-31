@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-23
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "Google, Introduction to AI and ML in BigQuery, https://cloud.google.com/bigquery/docs/bqml-introduction"
 evidence:
@@ -49,6 +49,7 @@ Which kind of platform fits the data and its uses, without building more than ne
 4. [[Data Lakehouse]]
 5. [[Data Lake]]
 6. [[Data Lake]] in front of a [[Data Warehouse]]
+7. No platform: the reports that your systems already have
 
 ## Evaluation Criteria
 
@@ -56,7 +57,7 @@ Size and history of the analyses; kinds of data; reports or machine learning; op
 
 ## Trade-offs
 
-One ordinary database is the least to look after, until the data grows too large for it. A warehouse is simple and strong for reports, but weak for other kinds of data. A lakehouse serves both from one copy, but has more parts to run. A lake with a warehouse keeps an existing warehouse, but copies data twice. Machine learning alone is no reason to leave out a warehouse: when all data is in tables, a warehouse can be enough.
+The reports inside a system cost nothing extra, but each shows only its own data. One ordinary database is the least to look after, until the data grows too large for it. A warehouse is simple and strong for reports, but weak for other kinds of data. A lakehouse serves both from one copy, but has more parts to run. A lake with a warehouse keeps an existing warehouse, but copies data twice. Machine learning alone is no reason to leave out a warehouse: when all data is in tables, a warehouse can be enough.
 
 ## Decision
 

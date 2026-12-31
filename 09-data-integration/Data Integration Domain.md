@@ -59,6 +59,7 @@ Objects are listed if their `domain` is **Data Integration** or they live in `09
 - [[Translation Layer at the Border]] `DA-PAT-0089` · proposed — Put one separate part between your system and a system with a strange structure, and translate only there.
 - [[Versions Side by Side]] `DA-PAT-0063` · proposed — Publish a breaking change as a new version with its own number, and keep the old version working until an announced date.
 - [[Webhook]] `DA-PAT-0059` · proposed — Tell a partner over the internet that something has happened, by calling an address that the partner gave you.
+- [[Work List in the Database]] `DA-PAT-0142` · proposed — Put work for later in a table of the database that you already have, instead of a separate queue.
 - [[Workflow Inside the Platform]] `DA-PAT-0096` · proposed — Use the workflow function of the data platform or tool that you already have, for steps that all run there.
 
 ### Anti-Patterns

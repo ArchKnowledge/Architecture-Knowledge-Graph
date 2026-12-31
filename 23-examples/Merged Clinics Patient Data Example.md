@@ -10,7 +10,7 @@ epistemic_status: hypothesis
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.2
+version: 0.2.3
 created: 2026-12-24
 updated: 2026-12-31
 sources: []
@@ -38,7 +38,7 @@ steps:
   advice: [Relationship-Based Access Control, Emergency Access]
 - decision: '[[Select Personal Data Protection Technique]]'
   situation: "Researchers follow the course of an illness per patient, but do not need to know who it is."
-  facts: {privacy.only_for_testing: false, privacy.records_per_person: true, privacy.identity_needed: false, privacy.cannot_delete_records: false}
+  facts: {privacy.only_for_testing: false, privacy.not_needed: false, privacy.records_per_person: true, privacy.identity_needed: false, privacy.cannot_delete_records: false}
   advice: [Pseudonymisation]
 - decision: '[[Select Encryption Key Management]]'
   situation: "The clinics want to show who used the keys, and to block them after an incident. There is a security team."
@@ -83,6 +83,7 @@ Each step takes one decision. The answers come from the situation, and the advic
     - Advice: [[Relationship-Based Access Control]], [[Emergency Access]]
 4. **[[Select Personal Data Protection Technique]]**. Researchers follow the course of an illness per patient, but do not need to know who it is.
     - Is the data only meant for building or testing software? **No**
+    - Can the purpose reasonably be reached without collecting or using data about people? **No**
     - Does the purpose need separate records per person, rather than totals? **Yes**
     - Must the user know who the person is, for example to contact them? **No**
     - Will the data be stored where single records cannot be deleted, such as an event store? **No**

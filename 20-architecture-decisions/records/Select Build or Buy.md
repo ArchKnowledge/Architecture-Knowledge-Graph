@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "Regulation (EU) 2023/2854 (Data Act), article 25 Contractual terms concerning switching, https://www.eu-data-act.com/Data_Act_Article_25.html"
 evidence:
@@ -51,6 +51,7 @@ Do we use what is there, take a product, have our own software made, or combine 
 2. [[Ready-Made Software]]
 3. [[Custom Part Beside a Product]]
 4. [[Custom Software]]
+5. Nothing new: the office programs that you have, for example with [[One Shared Spreadsheet]]
 
 ## Evaluation Criteria
 
@@ -58,7 +59,7 @@ How soon it can be used; how well it fits; freedom to change it; work and knowle
 
 ## Trade-offs
 
-A product is quick and maintained by others, but you work the way it wants. Your own software does exactly what you want, but all the work is yours. Combining gives a part of both, and a connection to look after.
+A shared list and a form cost nothing extra and show what you really need, but they guard almost no rules. A product is quick and maintained by others, but you work the way it wants. Your own software does exactly what you want, but all the work is yours. Combining gives a part of both, and a connection to look after.
 
 ## Decision
 
