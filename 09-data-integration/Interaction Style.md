@@ -13,7 +13,7 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
 updated: 2026-12-31
 sources:
@@ -21,6 +21,7 @@ sources:
 evidence:
   - {type: source-check, ref: "Microsoft, Interservice communication", date: 2026-12-24, note: "Grade C, a supplier. Supports: a caller either waits for the answer, or sends a message without waiting; both have advantages and costs. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/254", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/273", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 aliases:
 - Communication Style
 - Synchronous or Asynchronous
@@ -40,7 +41,7 @@ An Interaction Style is the way in which one system asks or tells another someth
 
 If the sender waits, it knows the result at once, but it stops working when the other system is down. If the sender does not wait, both can work at their own pace. The price is that the result comes later, and that messages can arrive twice.
 
-Not waiting does not always need a separate product. If both programs use the same database, a [[Work List in the Database]] can be enough. [[Select Interaction Style Between Systems]] helps to choose.
+Not waiting does not always need a separate product. If both programs use the same database and belong to the same team, a [[Work List in the Database]] can be enough. [[Select Interaction Style Between Systems]] helps to choose.
 
 ## Distinctions
 

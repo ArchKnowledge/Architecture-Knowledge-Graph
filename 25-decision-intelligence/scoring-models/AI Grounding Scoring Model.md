@@ -10,13 +10,13 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.1
+version: 0.2.2
 created: 2026-12-23
 updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/183", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked. The scores for being up to date were added after the verdict."}
-summary: Comparison of four ways to ground AI answers on figures, connections, traceability, being up to date, effort and growth.
+summary: Comparison of ways to ground AI answers on figures, connections, traceability, being up to date, effort and growth.
 scoring_model:
   scale:
     min: 1
@@ -158,6 +158,8 @@ Why these scores:
     - Up to date, 4: As new as the files that are sent along.
     - Little to build and maintain, 5: Nothing to build.
     - Room to grow, 1: Stops when the sources no longer fit.
+
+Named by the decision tree, without a score here: [[Answers Within User Rights]].
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->

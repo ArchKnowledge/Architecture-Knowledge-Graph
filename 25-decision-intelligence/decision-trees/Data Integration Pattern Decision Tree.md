@@ -13,13 +13,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.5.0
+version: 0.5.1
 created: 2026-09-29
 updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-28, version: 0.4.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/149", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Not all situations were asked; the scores were not judged."}
   - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.5.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/247", note: "Prepared by an AI assistant. Verdict: good, given on a description. The reviewer saw one small situation with the advice before and after, not the wording of the new question."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.5.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/273", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Guides the choice of an integration style based on copy permission, the need for business events and how old the data may be.
 recommends:
 - '[[Batch Extract-Transform-Load]]'
@@ -181,4 +182,4 @@ Each leaf above names the knowledge objects to evaluate. The tree recommends opt
 
 - When consumers need business events, the tree does not ask how fresh the data must be: events can also be processed once a day.
 - Publishing events does not require [[Event Sourcing]]. Evaluate it when the publisher itself must keep all events as its own record.
-- Does not address API-based request/response integration (candidate for a next batch).
+- Does not cover calls between systems that wait for an answer; see [[Select Interaction Style Between Systems]].

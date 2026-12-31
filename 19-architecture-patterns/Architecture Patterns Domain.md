@@ -45,7 +45,7 @@ Objects are listed if their `domain` is **Architecture Patterns** or they live i
 - [[Concept-to-Model Traceability]] `DA-PAT-0014` · proposed — Link every model element at each layer to the governed concept it represents and to the model element it realizes, so meaning and impact...
 - [[Connected Catalogues]] `DA-PAT-0103` · proposed — Let each organisation or part keep its own catalogue, and make them searchable together with one common description.
 - [[Coordinated Change]] `DA-PAT-0064` · proposed — Change the data and everything that uses it together, in one release.
-- [[Crypto-Shredding]] `DA-PAT-0025` · proposed — Encrypt the data of each person with their own key, so that destroying the key makes the data unreadable everywhere.
+- [[Crypto-Shredding]] `DA-PAT-0025` · proposed — Encrypt the data of each person with their own key, so that the data becomes unreadable everywhere once every copy of the key is destroyed.
 - [[Custom Part Beside a Product]] `DA-PAT-0072` · proposed — Buy a product for the common part, leave it unchanged, and build only what sets you apart next to it.
 - [[Custom Software]] `DA-PAT-0071` · proposed — Have software made for your own need, by your own people or by a supplier, and look after it for as long as it is used.
 - [[Data Catalogue]] `DA-PAT-0102` · proposed — Use a product that collects technical facts from all systems by itself, and lets people add the meaning.

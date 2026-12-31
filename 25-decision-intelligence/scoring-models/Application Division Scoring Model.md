@@ -10,13 +10,13 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
-summary: Comparison of three ways to divide an application on teams, growth, running, borders and data.
+summary: Comparison of ways to divide an application on teams, growth, running, borders and data.
 scoring_model:
   scale:
     min: 1
@@ -91,7 +91,7 @@ part-of:
 
 ## Purpose
 
-Make the trade-offs between three ways to divide an application explicit. The [[Application Division Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
+Make the trade-offs between ways to divide an application explicit. The [[Application Division Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
 
 ## Criteria
 

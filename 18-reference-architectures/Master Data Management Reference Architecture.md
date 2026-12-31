@@ -13,9 +13,9 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
-updated: 2026-12-30
+updated: 2026-12-31
 sources:
   - "Microsoft, Data governance with Semarchy, https://learn.microsoft.com/en-us/purview/data-governance-master-data-management-semarchy"
   - "Microsoft, Data governance with Profisee, https://learn.microsoft.com/en-us/purview/data-governance-master-data-management-profisee"
@@ -25,6 +25,7 @@ evidence:
   - {type: source-check, ref: "Profisee with Microsoft Purview, dataflow", date: 2026-12-26, note: "Grade C, about another product. Supports the same flow, and sends records that fail a check to data stewards. Neither covers a reference data hub, the four styles or approval of survivorship rules by owners. Checked by an AI assistant."}
   - {type: source-check, ref: "Vaughan and Stedman, What is master data management (MDM)?", date: 2026-12-30, note: "Grade C, a trade magazine, not tied to one product. Supports the four styles: registry, consolidation, coexistence and centralized; with consolidation, the operational systems keep using their own data. Checked by an AI assistant."}
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/229", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the whole page was not asked."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/273", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Reference architecture for managing shared master data with a hub, stewardship workflow, reference data management and distribution.
 realizes:
 - '[[Master Data]]'
@@ -84,7 +85,7 @@ Match tuning and the backlog of steward tasks. When the hub is down, other syste
 
 ## Variants
 
-Registry, consolidation, coexistence, centralized (see [[Master Data Architecture Decision Tree]]).
+Without a hub: [[One Existing System Leads]], and the others take a copy. With a hub: registry, consolidation, coexistence or centralized. [[Master Data Architecture Decision Tree]] helps to choose.
 
 ## Trade-offs
 

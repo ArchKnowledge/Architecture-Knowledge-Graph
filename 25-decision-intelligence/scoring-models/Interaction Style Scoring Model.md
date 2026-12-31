@@ -10,14 +10,14 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
 updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/187", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
   - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/251", note: "Prepared by an AI assistant. Verdict: good, given on a description. The highest and lowest scores of the new option were shown to the reviewer, without the reasons."}
-summary: Comparison of five interaction styles on knowing the result, going on without the receiver, adding receivers, and ease of building and following.
+summary: Comparison of interaction styles on knowing the result, going on without the receiver, adding receivers, and ease of building and following.
 scoring_model:
   scale:
     min: 1
@@ -193,6 +193,8 @@ Why these scores:
 Only in some situations:
 
 - **[[Work List in the Database]]** takes part only when: Do the sender and the receiver use the same database, and is it at most a few messages per second? → yes
+
+Named by the decision tree, without a score here: [[Idempotent Receiver]], [[Polling for Changes]], [[Transactional Outbox]].
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->

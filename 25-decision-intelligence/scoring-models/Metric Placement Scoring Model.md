@@ -10,13 +10,13 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-23
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/183", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
-summary: Comparison of three places to define metrics on consistency, freedom, reach, effort and independence.
+summary: Comparison of places to define metrics on consistency, freedom, reach, effort and independence.
 scoring_model:
   scale:
     min: 1
@@ -122,6 +122,8 @@ Why these scores:
     - Works with every tool, 5: Every tool reads tables.
     - Little to run, 3: Part of loading, with more tables to look after.
     - Independent of one product, 5: Tables can be moved anywhere.
+
+Named by the decision tree, without a score here: [[Governed Metric Definition]].
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->

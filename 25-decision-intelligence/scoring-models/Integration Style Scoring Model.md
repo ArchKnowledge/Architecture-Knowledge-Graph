@@ -10,13 +10,14 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.4.0
+version: 0.4.1
 created: 2026-12-23
 updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/231", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The reviewer was shown the new scores and two totals."}
   - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.4.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/251", note: "Prepared by an AI assistant. Verdict: good, given on a description. The highest and lowest scores of the new option were shown to the reviewer, without the reasons."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.4.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/273", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application, effort, and whether it works when the source is down.
 scoring_model:
   scale:
@@ -128,7 +129,7 @@ scoring_model:
       history: "Shows only what the source still has."
       meaning: "The view can add shared names and definitions."
       source_change: "Needs read access only."
-      effort: "Quick to set up; there are no copies to manage."
+      effort: "Quick to set up; there are no copies to manage, unless you use a cache."
       independence: "Without the source there is no answer."
   - option: '[[Small Job by Hand]]'
     only_when:
@@ -221,7 +222,7 @@ Why these scores:
     - Keeps history, 1: Shows only what the source still has.
     - Carries business meaning, 3: The view can add shared names and definitions.
     - No change to the source application, 4: Needs read access only.
-    - Low effort to build and run, 4: Quick to set up; there are no copies to manage.
+    - Low effort to build and run, 4: Quick to set up; there are no copies to manage, unless you use a cache.
     - Works when the source is down, 1: Without the source there is no answer.
 - **[[Small Job by Hand]]**
     - Fresh data, 1: As old as the last time that somebody did it.
@@ -235,6 +236,8 @@ Why these scores:
 Only in some situations:
 
 - **[[Small Job by Hand]]** takes part only when: Is the data needed only a few times a year, and is it so little that one person can copy and check it within an hour or two? → yes
+
+Named by the decision tree, without a score here: [[Data Contract]].
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->

@@ -10,13 +10,13 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/183", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
-summary: Comparison of four places for vectors on exact words, being up to date, growth, extra systems and start.
+summary: Comparison of places for vectors on exact words, being up to date, growth, extra systems and start.
 scoring_model:
   scale:
     min: 1
@@ -105,7 +105,7 @@ part-of:
 
 ## Purpose
 
-Make the trade-offs between four places for vectors explicit. The [[Vector Search Placement Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
+Make the trade-offs between places for vectors explicit. The [[Vector Search Placement Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
 
 ## Criteria
 
@@ -143,6 +143,8 @@ Why these scores:
     - Room to grow, 5: Made for very large numbers.
     - Few extra systems, 1: A new system to run and secure.
     - Quick to start, 2: Set up, fill and connect.
+
+Named by the decision tree, without a score here: [[Search Index]].
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->

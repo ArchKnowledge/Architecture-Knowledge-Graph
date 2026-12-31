@@ -102,6 +102,8 @@ Why these scores:
     - Needs little other data, 1: Needs correct properties of all users and data.
     - Low effort to build and run, 2: Rules have to be written, tested and enforced in every tool.
 
+Named by the decision tree, without a score here: [[Emergency Access]], [[Relationship-Based Access Control]].
+
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->
 

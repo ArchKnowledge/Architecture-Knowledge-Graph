@@ -13,13 +13,14 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.3.0
+version: 0.3.1
 created: 2026-09-29
 updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/191", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes."}
   - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/247", note: "Prepared by an AI assistant. Verdict: good, given on a description. The reviewer saw one small situation with the advice before and after, not the wording of the new question."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.3.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/273", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Reusable decision record for choosing between big-bang and phased migration, including history migration and reconciliation strategy.
 decision_status: proposed
 decided-by:
@@ -61,7 +62,7 @@ Pending — per context; [[Data Architect]] proposes, business owner accepts the
 
 ## Consequences
 
-Reconciliation and [[Data Quality Gate|quality gates]] are mandatory in both approaches.
+Reconciliation and [[Data Quality Gate|quality gates]] are mandatory in every approach. With a [[Small Job by Hand]], people check each record instead.
 
 ## Assumptions
 

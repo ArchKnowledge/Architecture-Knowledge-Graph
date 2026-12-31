@@ -10,13 +10,13 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.1
+version: 0.1.2
 created: 2026-12-24
-updated: 2026-12-30
+updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/193", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
-summary: Comparison of four ways to get data back on protection, loss, speed, costs and practice.
+summary: Comparison of ways to get data back on protection, loss, speed, costs and practice.
 scoring_model:
   scale:
     min: 1
@@ -105,7 +105,7 @@ part-of:
 
 ## Purpose
 
-Make the trade-offs between four ways to get data back explicit. The [[Backup and Recovery Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
+Make the trade-offs between ways to get data back explicit. The [[Backup and Recovery Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
 
 ## Criteria
 

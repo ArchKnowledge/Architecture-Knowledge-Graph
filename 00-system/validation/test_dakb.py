@@ -266,6 +266,7 @@ def engine_tests() -> list:
     results.append((bool(recs) and recs[0]["recommend"][0]["status"], "recommendations as JSON carry the object's status", r.stdout + r.stderr))
     import advisor
     import dakb
+    import decision_engine
     g, gaps = dakb.load_docs(), []
     for d in advisor.advisable(g):
         logic = advisor.linked_logic(g, d)
@@ -273,6 +274,14 @@ def engine_tests() -> list:
         gaps += [d.stem] if not logic["scoring-model"] else [f"{m.stem}: {o['label']}" for m in logic["scoring-model"]
                                                              for o in m.meta["scoring_model"]["options"] if "label" in o and o.get("outcome") not in outcomes]
     results.append((not gaps, "every decision with a tree has a scoring model, and labelled options belong to an outcome", str(gaps)))
+    # options are added later: a number in the text is then wrong, and a missing score has to be visible
+    models = [d for d in g.docs if d.is_object and d.otype == "scoring-model"]
+    counted = [d.stem for d in models if re.search(r"(Comparison of|trade-offs between) (two|three|four|five|six|seven|eight|nine|ten|\d+) ", f"{d.meta.get('summary')} {d.body}")]
+    results.append((not counted, "no scoring model says how many options it has", str(counted)))
+    titles = {d.stem: d for d in g.docs if d.is_object}
+    hidden = [f"{d.stem}: {n}" for d in models for n in decision_engine.without_score(d, titles) if f"[[{n}]]" not in d.body]
+    wide = decision_engine.without_score(titles["Data Modeling Paradigm Scoring Model"], titles)
+    results.append((not hidden and "Wide Table" in wide and "Normalised Model" not in wide, "a scoring model names what its decision tree recommends without a score", f"{hidden} {wide}"))
     r = run_tool("score", "DA-SCM-0001", "--json")
     ranking = [o["score"] for o in json.loads(r.stdout)["ranking"]]
     results.append((ranking and ranking == sorted(ranking, reverse=True), "scoring model as JSON", r.stdout + r.stderr))

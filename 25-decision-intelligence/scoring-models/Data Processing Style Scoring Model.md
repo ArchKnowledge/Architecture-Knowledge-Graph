@@ -123,6 +123,8 @@ Why these scores:
     - Fits common skills, 2: Few teams have experience with it.
     - Low effort to run, 1: Always on, so it needs support at any hour.
 
+Named by the decision tree, without a score here: [[Data Contract]], [[Event-Driven Integration]].
+
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->
 

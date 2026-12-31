@@ -10,14 +10,14 @@ epistemic_status: expert-interpretation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.2.1
 created: 2026-12-24
 updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/189", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. Whether the reviewer read the scores was not asked."}
   - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/243", note: "Prepared by an AI assistant. Verdict: good, given on a description. The reviewer saw the scores of the new option, without the reasons."}
-summary: Comparison of five ways to start pipeline steps on order, overview, repair, early results and maintenance.
+summary: Comparison of ways to start pipeline steps on order, overview, repair, early results and maintenance.
 scoring_model:
   scale:
     min: 1
@@ -120,7 +120,7 @@ part-of:
 
 ## Purpose
 
-Make the trade-offs between five ways to start the steps of a pipeline explicit. The [[Pipeline Orchestration Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
+Make the trade-offs between ways to start the steps of a pipeline explicit. The [[Pipeline Orchestration Decision Tree]] chooses for a situation; this model shows what each option costs and gains in general.
 
 ## Criteria
 
@@ -165,6 +165,8 @@ Why these scores:
     - Easy to repair after a failure, 3: Run the whole script again.
     - Results are early, 3: Each step follows at once; the first waits for its time.
     - Little to maintain, 4: One script, one timer and one message.
+
+Named by the decision tree, without a score here: [[Repeatable Load Step]].
 
 Scale 1–5. Weighted score = Σ(weight × score) / (Σ weights × max).
 <!-- END GENERATED -->
