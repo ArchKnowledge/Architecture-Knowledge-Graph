@@ -21,6 +21,7 @@ sources:
   - "Weber, Data Governance-Referenzmodell, dissertation, Universität St. Gallen, 2009, https://www.alexandria.unisg.ch/server/api/core/bitstreams/bb40bcd8-357f-492c-9499-58bf56ff2ffd/content"
 evidence:
   - {type: source-check, ref: "Weber 2009, table 3-1", date: 2026-12-31, note: "Grade B, a dissertation in German with case studies. Supports: strong regulation, similar products, harmonised processes and a small organisation point to central decisions; a large organisation with different products and local processes points the other way. Most conditions come from research on the management of IT. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/281", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Each domain makes its own rules, and domains only agree on standards for the data that they really exchange.
 aliases:
 - Decentralised Data Governance

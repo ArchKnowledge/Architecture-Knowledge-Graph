@@ -14,7 +14,8 @@ version: 0.1.0
 created: 2026-12-31
 updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/281", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Comparison of central, federated and local rules for data on freedom, data that fits together, introduction, governance work, growth and compliance.
 scoring_model:
   scale:
