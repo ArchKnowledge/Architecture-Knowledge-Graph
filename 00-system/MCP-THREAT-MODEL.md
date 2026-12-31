@@ -23,7 +23,7 @@ What is worth protecting: your computer, what you tell the assistant about your 
 | 4 | **Your information leaks.** | The server sends nothing and keeps no log of questions. The optional model for search by meaning also runs on your computer. An architecture that you let it check is not stored. | Your assistant sends the conversation to its own supplier, and with `check_architecture` that includes the names of your systems and data. That is outside this project; read their terms. For a confidential architecture, use made-up names, or run `dakb.py conformance` on a file, without an assistant. |
 | 5 | **Input that breaks or blocks the server.** | Types and lengths of all input are checked: at most 500 characters for a question, 100 facts of 200 characters, and for an architecture 200 systems, 200 sets of data and 500 flows. At most 100 findings come back. A title is looked up in the list of objects, never used as a file name. | Only your own assistant can reach the server, so it can only block itself. |
 | 6 | **Old advice.** Your copy is behind, or the graph changes after you decided. | Each answer names the `graph_version`. The website shows the published one in `api/graph.json`. | You have to compare and update yourself. |
-| 7 | **A false server with the same name.** | The README gives the exact command, which points to your own copy. | There is no signed release. |
+| 7 | **A false server with the same name.** | The [manual](../docs/AI-ASSISTANT.md) gives the exact command, which points to your own copy. | There is no signed release. |
 
 ## When this changes
 
