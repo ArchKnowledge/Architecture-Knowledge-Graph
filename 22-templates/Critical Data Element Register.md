@@ -17,6 +17,7 @@ sources:
   - "European Central Bank, Guide on effective risk data aggregation and risk reporting, 2024, https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides240503_riskreporting.en.pdf"
 evidence:
   - {type: source-check, ref: "ECB 2024, sections 3.3 to 3.5", date: 2026-12-31, note: "Grade A for what this supervisor expects of large banks. Supports: owners for critical data elements from beginning to end, uniform definitions, the origin of data down to the field, checks from the first system to the report, tolerances, and control over work by hand. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/294", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: What to write down about each critical data element - why it is critical, who owns it, where it is, when it is good enough and which check guards it.
 aliases:
 - CDE Register
