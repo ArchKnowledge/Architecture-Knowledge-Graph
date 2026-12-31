@@ -20,6 +20,7 @@ sources:
   - "Halpin, Augmenting UML with Fact-orientation, 2001, https://www.xml.coverpages.org/halpin-HICSS.pdf"
 evidence:
   - {type: source-check, ref: "Halpin 2001, abstract and sections 1 to 3", date: 2026-12-31, note: "Grade C, written by a developer of this method. Supports: facts in sentences with examples let people from the business check a model, facts are used in place of attributes, and drawings without attributes often take more space. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/278", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Write the facts and rules of the business as short sentences with examples, let people check those, and derive the model from them.
 aliases:
 - Object-Role Modeling

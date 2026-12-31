@@ -20,6 +20,7 @@ sources:
   - "EventStorming, https://www.eventstorming.com/"
 evidence:
   - {type: source-check, ref: "EventStorming, home page", date: 2026-12-31, note: "Grade C, the site of the person who developed the method. Supports: a flexible workshop in which people from different disciplines explore complex work together. The steps are described from common practice, not from this page. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/278", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked. The steps were named as common practice, not from the source."}
 summary: Explore with everybody in one room what happens in the work, event by event, before you model the data.
 aliases:
 - EventStorming

@@ -21,6 +21,7 @@ sources:
   - "Sadalage and Fowler, Evolutionary Database Design, 2016, https://martinfowler.com/articles/evodb.html"
 evidence:
   - {type: source-check, ref: "Sadalage and Fowler, Evolutionary Database Design", date: 2026-12-31, note: "Grade C, practitioners. Supports: the design of a database can grow in small steps, if every change is kept and checked together with the software. The questions, the numbers and the order are our own advice. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/278", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Start a new project with one page about what the data means, make the database schema for one small part right after it, and let both grow together.
 aliases:
 - How to Start a Data Model

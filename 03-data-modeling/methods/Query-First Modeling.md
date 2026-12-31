@@ -24,6 +24,7 @@ evidence:
   - {type: source-check, ref: "AWS, NoSQL design for DynamoDB", date: 2026-12-31, note: "Grade C, a supplier. Supports: with a relational database you can design without knowing the searches, and with this kind of database you should know them first. Checked by an AI assistant."}
   - {type: source-check, ref: "Apache Cassandra, Data modeling introduction", date: 2026-12-31, note: "Grade C, the documentation of a product. Supports: the searches determine the structure, and data is repeated in several tables. Checked by an AI assistant."}
   - {type: source-check, ref: "MongoDB, Designing Your Schema", date: 2026-12-31, note: "Grade C, the documentation of a product. Supports: first the most frequent operations, then the relations. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/278", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: List first which data is read and written together and how often, and shape the data after that.
 aliases:
 - Access Pattern Modeling

@@ -19,6 +19,7 @@ sources:
   - "Kimball Group, Four-Step Dimensional Design Process, https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/four-4-step-design-process/"
 evidence:
   - {type: source-check, ref: "Kimball Group, Four-Step Dimensional Design Process", date: 2026-12-31, note: "Grade C, the firm of the person who developed the method. Supports: the four decisions in this order, and that people from the business take part. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/278", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Design a model for reports in four steps - the process, what one row stands for, the dimensions and the facts.
 aliases:
 - Kimball Method
