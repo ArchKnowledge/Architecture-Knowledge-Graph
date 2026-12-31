@@ -12,11 +12,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "DataHub documentation, What is DataHub?, https://docs.datahub.com/docs/features"
 evidence:
   - {type: source-check, ref: "DataHub, What is DataHub?", date: 2026-12-24, note: "Grade A for the product itself. Supports: search over data sets and reports, origin of data, owners, collecting metadata from systems, and interfaces for other software. It is also offered as a cloud service. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/260", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Open-source data catalogue that collects metadata from many systems and makes it searchable.
 vendor: DataHub project (open source, and a cloud service)
 technology_version: not pinned

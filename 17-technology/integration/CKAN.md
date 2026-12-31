@@ -12,7 +12,7 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.1.0
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-31
 sources:
   - "CKAN, home page, https://ckan.org/"
   - "CKAN documentation, ckanext-dcat, https://docs.ckan.org/projects/ckanext-dcat/en/latest/"
@@ -20,6 +20,7 @@ sources:
 evidence:
   - {type: source-check, ref: "CKAN, home page", date: 2026-12-26, note: "Grade A for the product itself. Supports: open-source software for data hubs and data portals, in use at governments. Checked by an AI assistant."}
   - {type: source-check, ref: "ckanext-dcat, overview and harvester", date: 2026-12-26, note: "Grade A for the product itself. Supports: an extension publishes and reads descriptions of data sets in DCAT, imports them from other places, updates them, and removes what is gone there. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/260", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Open-source software for data portals, which can take over descriptions from other catalogues.
 vendor: CKAN project (open source)
 technology_version: not pinned

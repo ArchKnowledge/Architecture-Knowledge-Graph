@@ -10,16 +10,18 @@ epistemic_status: common-practice
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.1.1
 created: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-31
 sources:
   - "Splink documentation, https://moj-analytical-services.github.io/splink/"
 evidence:
   - {type: source-check, ref: "Splink, introduction", date: 2026-12-24, note: "Grade A for the product itself. Supports: matching records without a shared number by calculating how likely a match is, with the Fellegi-Sunter model, in Python or on Spark. Checked by an AI assistant."}
+  - {type: source-check, ref: "Splink documentation, home page, read again", date: 2026-12-31, note: "Grade A for the product itself. Supports: version 5 is the current one, and the documentation of version 4 is kept apart. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.1.1, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/260", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Open-source Python library that calculates how likely it is that two records are about the same thing.
 vendor: Splink project (open source, started at the UK Ministry of Justice)
-technology_version: not pinned
+technology_version: Splink 5
 lifecycle_status: current
 implements:
 - '[[Matching by Score]]'
@@ -60,4 +62,4 @@ Runs in Python on one computer, or on a cluster for very large sets.
 
 ## Verification Notes
 
-An example of the pattern, not a recommendation. Versions and support dates were not looked up.
+An example of the pattern, not a recommendation. Support dates were not looked up.

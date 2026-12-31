@@ -12,13 +12,14 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.2.0
 created: 2026-12-24
-updated: 2026-12-26
+updated: 2026-12-31
 sources:
   - "PostgreSQL Anonymizer documentation, Dynamic masking, https://postgresql-anonymizer.readthedocs.io/en/stable/dynamic_masking/"
   - "PostgreSQL Anonymizer documentation, Masking functions, https://postgresql-anonymizer.readthedocs.io/en/stable/masking_functions/"
 evidence:
   - {type: source-check, ref: "PostgreSQL Anonymizer, Dynamic masking", date: 2026-12-24, note: "Grade A for the product itself. Supports: hiding data from chosen database roles, while other roles still see the original. Checked by an AI assistant."}
   - {type: source-check, ref: "PostgreSQL Anonymizer, Masking functions, pseudonymization and generic hashing", date: 2026-12-26, note: "Grade A for the product itself. Supports: functions that always give the same replacement for the same person, with a secret salt that is empty unless you set it, and the warning that the result is still personal data. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/260", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: Open-source extension that hides sensitive values from chosen users of PostgreSQL.
 vendor: PostgreSQL Anonymizer project (open source)
 technology_version: not pinned
