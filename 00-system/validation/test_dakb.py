@@ -404,6 +404,7 @@ def website_tests() -> list:
         results.append((bar in page and bar in page_html and "awaiting human review" not in page + page_html, "website: every page says how much a person has reviewed", bar))
         results += site_search_tests(dist) + common_question_tests(dist)
         results += decide_page_tests(dist)
+        results += comparison_page_tests(dist)
         results += review_page_tests(dist)
         results += review_words_tests(dist)
     except ImportError:
@@ -636,6 +637,51 @@ def decide_page_tests(dist: Path) -> list:
             (len(got) == len(expected) and not wrong_turns, "website: decision pages name the same answers that would change the advice", str(wrong_turns[:2])),
             (html_ok and set(trees) == {p["tree"]["id"] for p in pages.values()} and all(h and (dist / h).exists() for h in linked),
              "website: every decision tree has a page with a text version, and its options have pages", str(linked))]
+
+
+def comparison_page_tests(dist: Path) -> list:
+    """The comparison in the browser gives the same order, first place and disagreements as the Python engine, for many sets of weights."""
+    import itertools
+    import random
+    import advisor
+    import dakb
+    import decision_engine as de
+    node = shutil.which("node")
+    if not node:
+        return [] if not os.environ.get("CI") else [(False, "website: comparisons agree with the engine", "node is not installed")]
+    g, pick, jobs, expected, lost = dakb.load_docs(), random.Random(0), [], [], []
+    for page in sorted((dist / "api" / "decisions").glob("*.json")):
+        p = json.loads(page.read_text(encoding="utf-8"))
+        models = advisor.linked_logic(g, de.find_object(g, p["decision"]["id"]))["scoring-model"]
+        if not models:
+            lost += [p["decision"]["id"]] if p["comparison"] else []
+            continue
+        model, ids = models[0].meta["scoring_model"], [c["id"] for c in models[0].meta["scoring_model"]["criteria"]]
+        conditions = [c for o in model["options"] for c in o.get("only_when") or []]
+        possible = {c["fact"]: [*de.candidates(c["fact"], [x for x in conditions if x["fact"] == c["fact"]]), "unknown", None] for c in conditions}
+        outcomes = [{"id": i, "options": [o["title"] for o in out["options"]]} for i, out in p["outcomes"].items()]
+        cases = []
+        for facts in itertools.islice(itertools.product(*possible.values()), 60):
+            facts = {f: v for f, v in zip(possible, facts) if v is not None}
+            for w in [[1] * len(ids), *([pick.choice([0, 1, 2]) for _ in ids] for _ in range(40))]:
+                if not any(w):
+                    continue
+                weights = {c["id"]: c["weight"] * x for c, x in zip(model["criteria"], w)}
+                fits = de.fitting(model, facts)
+                ranking, first = de.score(fits, weights), de.first_place(fits, weights)
+                advice = [{"from": {"id": "tree", "outcome": o["id"], "title": ""}, "options": [{"title": t} for t in o["options"]]} for o in outcomes]
+                clash = [c["text"].split(" puts ")[1].split(" first (")[0] for c in advisor.score_conflicts(advice, {"tree"}, models[0], ranking)]
+                cases.append([facts, weights])
+                expected.append([p["decision"]["id"], [[de.option_label(o), s] for o, s in ranking], first["options"], [[c["criterion"], c["options"]] for c in first["changes_if_doubled"]], clash])
+        jobs.append({"model": p["comparison"], "outcomes": outcomes, "cases": cases})
+    script = ("const d = require(process.argv[1]), jobs = JSON.parse(require('fs').readFileSync(0, 'utf8'));"
+              "console.log(JSON.stringify(jobs.flatMap(j => j.cases.map(([f, w]) => { const r = d.compare(j.model, f, w);"
+              "return [r.ranking.map(x => [x.option.label, x.score]), r.first, r.changes.map(c => [c.criterion, c.options]), d.disagreements(j.outcomes, r.ranking).map(x => x.first)]; }))));")
+    r = subprocess.run([node, "-e", script, str(dist / "assets" / "decide.js")], input=json.dumps(jobs), capture_output=True, text=True)
+    got = json.loads(r.stdout) if r.returncode == 0 else []
+    wrong = [(want, have) for want, have in zip(expected, got) if want[1:] != have]
+    return [(len(got) == len(expected) > 1000 and not wrong and not lost, "website: comparisons agree with the engine", r.stderr[-500:] + str(wrong[:2]) + str(lost)),
+            (not any(f.startswith("weight.") for f in de.facts_vocabulary()), "website: no fact is called weight.*, because the address uses that for criteria", "")]
 
 
 def main():
