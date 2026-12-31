@@ -12,11 +12,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
-updated: 2026-12-23
+updated: 2026-12-31
 sources:
   - "DAMA International, DAMA Data Management Body of Knowledge, https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/"
 evidence:
   - {type: source-check, ref: "DAMA International, page about the DMBOK", date: 2026-12-23, note: "Grade A. Supports: a framework that is not a prescriptive standard, a revision of the second edition in 2024, and work on version 3.0 since 2025. Does not give the year 2017 or list the knowledge areas. The book itself was not read. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/262", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: DAMA Data Management Body of Knowledge — an industry body of knowledge describing data management knowledge areas, including data architecture, modeling, governance, quality and metadata.
 aliases:
 - DMBOK

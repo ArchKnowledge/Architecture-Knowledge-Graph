@@ -12,11 +12,12 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
-evidence: []
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/262", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
 summary: Governed objects and data sets have an assigned owner and reviewer before entering review.
 realizes:
 - '[[Data Has an Accountable Owner]]'
@@ -52,7 +53,7 @@ Owner/reviewer fields populated with a real role or person.
 
 ## Validation
 
-Automated: E060 in validator.
+Automated for the topics in this knowledge graph: E060. It does not see your own data sets. Check those with [[Data Set Names One Owner]]; see [[Architecture Checks in the Delivery Pipeline]].
 
 ## Exception Process
 

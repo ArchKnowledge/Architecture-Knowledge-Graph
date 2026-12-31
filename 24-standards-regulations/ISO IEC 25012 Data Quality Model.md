@@ -12,13 +12,14 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
-updated: 2026-12-26
+updated: 2026-12-31
 sources:
   - "IEC Webstore, ISO/IEC 25012:2008, Software engineering - SQuaRE - Data quality model, https://webstore.iec.ch/en/publication/11246"
   - "VDE Verlag, free preview of ISO/IEC 25012:2008, https://assets.vde-verlag.de/iec-normen/preview-pdf/info_isoiec25012%7Bed1.0%7Den.pdf"
 evidence:
   - {type: source-check, ref: "IEC Webstore, ISO/IEC 25012:2008", date: 2026-12-26, note: "Grade A for title, edition and scope. Supports: edition 1 of December 2008, data kept in a structured format in a computer system, and fifteen characteristics seen from two points of view. The list of characteristics was not read. Checked by an AI assistant."}
   - {type: source-check, ref: "ISO/IEC 25012:2008 preview, sections 1 and 2", date: 2026-12-26, note: "Grade A. Supports: what is outside the scope, and what an organisation has to do to claim that it follows the standard. The preview stops after section 4. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/262", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: ISO/IEC 25012 — defines a general data quality model for data retained in a structured format within a computer system, with inherent and system-dependent characteristics.
 aliases:
 - ISO/IEC 25012

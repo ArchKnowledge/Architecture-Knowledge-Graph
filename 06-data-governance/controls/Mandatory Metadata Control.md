@@ -12,12 +12,13 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.1.0
+version: 0.2.0
 created: 2026-09-29
-updated: 2026-09-29
+updated: 2026-12-31
 sources: []
-evidence: []
-summary: Every governed artifact carries the mandatory metadata defined by its schema before it may leave draft/proposed.
+evidence:
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/262", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The exact words of the changes were not shown."}
+summary: Every governed artifact carries the mandatory metadata defined by its schema before it may be published. In this repository, that already counts for a draft.
 realizes:
 - '[[Metadata Is Captured by Design]]'
 part-of:
@@ -28,7 +29,7 @@ part-of:
 
 ## Control
 
-Every governed artifact carries the mandatory metadata defined by its schema before it may leave draft/proposed.
+Every governed artifact carries the mandatory metadata defined by its schema before it may be published. In this repository, that already counts for a draft.
 
 ## Purpose
 

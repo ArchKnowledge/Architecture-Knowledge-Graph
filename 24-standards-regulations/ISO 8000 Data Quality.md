@@ -12,11 +12,12 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
-updated: 2026-12-26
+updated: 2026-12-31
 sources:
   - "DIN Media, contents of ISO 8000-1:2022-04, Data quality - Part 1: Overview, https://www.din.de/de/mitwirken/normenausschuesse/nam/veroeffentlichungen/wdc-beuth:din21:354374860/toc-3355115/download"
 evidence:
   - {type: source-check, ref: "DIN Media, contents of ISO 8000-1:2022", date: 2026-12-26, note: "Grade B, a national standards body and not ISO itself. Supports: title, date, and the groups and numbers of the parts. The text of the standard was not read. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/262", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: ISO 8000 — a multi-part international standard series on data quality, including data quality management and the exchange of quality master data.
 aliases:
 - ISO 8000

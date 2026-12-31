@@ -12,7 +12,7 @@ reviewer: unassigned
 authority: unreviewed
 version: 0.2.0
 created: 2026-09-29
-updated: 2026-12-26
+updated: 2026-12-31
 sources:
   - "IEC Webstore, ISO/IEC 11179-1:2023, Framework, https://webstore.iec.ch/en/publication/81976"
   - "IEC Webstore, ISO/IEC 11179-3:2023, Metamodel for registry common facilities, https://webstore.iec.ch/en/publication/81977"
@@ -21,6 +21,7 @@ sources:
 evidence:
   - {type: source-check, ref: "IEC Webstore, parts 1, 3, 6 and 31", date: 2026-12-26, note: "Grade A for title, edition and scope. Supports: the 2023 editions, what each part is about, and that data elements and value domains are now in part 31. Only the catalogue pages were read, not the standard. Checked by an AI assistant."}
   - {type: source-check, ref: "IEC Webstore, parts 30, 33 and 35", date: 2026-12-26, note: "Grade A for title, edition and scope. Supports: further parts from January 2023 on basic attributes, data sets and models. Checked by an AI assistant."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.2.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/262", note: "Prepared by an AI assistant. Verdict: good, given on a description. Whether the reviewer read the whole page was not asked."}
 summary: ISO/IEC 11179 — a multi-part international standard for metadata registries, describing how to register, define, name and identify data elements and related concepts.
 aliases:
 - ISO/IEC 11179
