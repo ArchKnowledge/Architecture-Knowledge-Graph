@@ -12,7 +12,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
 updated: 2026-12-31
 sources: []
@@ -79,4 +79,4 @@ Generation is not approval. LLM-created objects enter at status `proposed` with 
 
 ## LLM Build Workflow
 
-Inspect taxonomy → inspect existing concepts → identify gaps → propose objects → check duplicates (validator label-collision warnings) → create objects → create relationships → validate metadata → validate governance → identify conflicts → propose changes (pull request) → human approval → publish.
+Look at what exists → find what is missing → write or change topics → link them → run the checks → open a pull request, which merges when the checks pass → a person reviews, and may approve later.

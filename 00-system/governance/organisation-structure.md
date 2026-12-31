@@ -22,7 +22,7 @@ Architecture-Knowledge-Graph                .github                         arch
 
 - A new repository needs a job that none of the three can do. Prefer a folder over a repository.
 - `SITE_TOKEN` can write to the site repository only. It is passed to `deploy-site.yml` on the `main` branch of `.github`, so `main` there must stay protected: a ruleset that requires a pull request and blocks deletions and force pushes. It must not require the checks of this repository (`schema`, `knowledge`, `links`, `governance`, `build`), because they do not run there and would block every merge.
-- GitHub protects `main` of this repository only while it is public (`CONTRIBUTING.md`, *Repository setup decisions*).
+- GitHub protects `main` of this repository only while it is public ([repository setup](repository-setup.md)).
 - The Claude GitHub App cannot create organisation repositories; the owner creates them.
 
 ### GitHub descriptions

@@ -1,6 +1,7 @@
 # Review process (spec §11). Each change to the knowledge graph is a pull request.
-version: 1.1.0
+version: 1.2.0
 # A change is merged first. Review and approval are separate steps, which can come later.
+# How a person does it: docs/APPROVE.md.
 # Being on `main` or on the website does not mean that an object is approved.
 steps:
   - id: submit
@@ -29,10 +30,10 @@ steps:
     phase: review
     actor: reviewer
     action: "Judge the object against the quality criteria (quality-model.yaml): accuracy, completeness, consistency, traceability, currency, applicability, clarity, reusability, authority, confidence. Record the review in `evidence`. Repeat it after two years. May move proposed -> under-review -> validated."
-  - id: triage
+  - id: ready
     phase: approval
-    actor: domain-owner
-    action: "Confirm the governance levels required (from the report)."
+    actor: reviewer
+    action: "Name the owner and move the object to `validated`. The checks require a review of this version in `evidence` (E094). The validation report lists the governance levels that need a decision."
   - id: level-decisions
     phase: approval
     actor: "approvers per level (decision-rights.yaml)"

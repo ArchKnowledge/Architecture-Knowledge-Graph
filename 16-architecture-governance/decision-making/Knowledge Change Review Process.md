@@ -12,7 +12,7 @@ epistemic_status: recommendation
 owner: unassigned
 reviewer: unassigned
 authority: unreviewed
-version: 0.2.0
+version: 0.3.0
 created: 2026-09-29
 updated: 2026-12-31
 sources: []
@@ -35,7 +35,7 @@ Bring a change into the knowledge graph through a pull request, and keep clear w
 
 ## Trigger
 
-A pull request from a `feature/`, `fix/`, `schema/`, `taxonomy/` or `governance/` branch.
+A pull request.
 
 ## Steps
 
@@ -54,12 +54,12 @@ A change is merged first. Review and approval are separate steps, which can come
 
 **Approval**
 
-6. **Triage** — the domain owner confirms the governance levels that are needed.
-7. **Level decisions** — semantic → information model → data architecture → technical ([[Decision Rights Model]]).
-8. **Record** — the governance record is added in the same pull request as the new status.
-9. **Release** — the publisher adds a publication record and tags a release.
+6. **Ready** — the reviewer names the owner and moves the topic to `validated`. That is possible only with a review of this version.
+7. **Decide** — a second person with the right role reads it and decides. A topic with several layers needs one decision per level: semantic → information model → data architecture → technical ([[Decision Rights Model]]).
+8. **Record** — the decision is added as a governance record, in the same pull request as the new status.
+9. **Release** — later, the publisher adds a publication record and tags a release.
 
-On 31 December 2026, steps 6 to 9 have not been used yet: nothing is approved.
+`docs/APPROVE.md` in the repository shows what to fill in. On 31 December 2026, steps 6 to 9 have not been used yet: nothing is approved.
 
 ## Inputs
 
@@ -71,4 +71,4 @@ A merged change and its history in Git. After a review: a record in `evidence`. 
 
 ## Roles
 
-Contributor, repository owner, reviewer, domain owner, approvers per level, publisher — see `00-system/governance/roles.yaml`.
+Contributor, repository owner, reviewer, approvers per level, publisher — see `00-system/governance/roles.yaml`.

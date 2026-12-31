@@ -4,7 +4,7 @@ The public website of the Architecture Knowledge Graph: a static site **generate
 
 ## Run locally
 
-Requirements: Python 3.9+.
+Requirements: Python 3.11 or later.
 
 ```bash
 pip install -r website/requirements.txt     # PyYAML, Markdown
