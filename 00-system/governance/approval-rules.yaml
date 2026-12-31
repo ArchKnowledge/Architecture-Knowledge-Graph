@@ -32,9 +32,9 @@ rules:
     statement: "A pull request whose validation report contains warnings must tick the acknowledgement box in the pull request template."
     enforced_by: [governance-check workflow]
   - id: AR-008
-    name: Code owners review
-    statement: "Every pull request is reviewed by the code owners of the paths it changes (.github/CODEOWNERS). Requires branch protection on main with 'Require review from Code Owners' - a repository setting."
-    enforced_by: [branch protection]
+    name: A second code owner makes reviews required
+    statement: "While there is one code owner (.github/CODEOWNERS), a pull request can merge without a code owner's review once its required checks pass. A pull request that somebody else opened is first read by a maintainer. When a second code owner joins, one approval and 'Require review from Code Owners' are turned on in the ruleset of main."
+    enforced_by: [owner of the repository]
   - id: AR-009
     name: Lifecycle transitions follow lifecycle.yaml
     statement: "Status changes follow the allowed transitions; IDs never change."

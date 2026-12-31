@@ -57,4 +57,4 @@ governance_roles:
 
 separation_of_duties:
   - "A decider in a governance record is neither the proposer of the change nor the owner of the object (AR-003)."
-  - "Changes to 00-system/ require maintainer or repository-owner review (CODEOWNERS)."
+  - "A change to 00-system/ that somebody else opened is read by a maintainer or the repository owner before it merges (AR-008)."
