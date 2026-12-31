@@ -16,6 +16,7 @@ updated: 2026-12-31
 sources: []
 evidence:
   - {type: review, by: DaLuSt, date: 2026-12-30, version: 0.3.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/231", note: "Prepared by an AI assistant. Verdict: good after changes, given on a description of the changes. The reviewer was shown the new scores and two totals."}
+  - {type: review, by: DaLuSt, date: 2026-12-31, version: 0.4.0, ref: "https://github.com/ArchKnowledge/Architecture-Knowledge-Graph/issues/251", note: "Prepared by an AI assistant. Verdict: good, given on a description. The highest and lowest scores of the new option were shown to the reviewer, without the reasons."}
 summary: Comparison of integration styles on fresh data, load on the source, history, business meaning, changes to the source application, effort, and whether it works when the source is down.
 scoring_model:
   scale:
